@@ -60,10 +60,9 @@ current release, so re-check all of them each release, including the ones the
 release summary never mentions: a renamed button in an unannounced change
 still breaks a step.
 
-- Run `python3 tools/guides_drift.py vX.Y.Z`. It lists each guide whose
-  `app_version` is older than the tag, each picture a guide uses whose sidecar
-  `appVersion` is older or null, and each Learn article that shares a stale
-  guide's steps through a partial.
+- Run `python3 tools/guides_drift.py vX.Y.Z` for the stale guides, the stale
+  or unverified pictures they use, and the Learn articles that share their
+  steps through a partial.
 - For each guide listed, re-read every step against the tag (labels, menu
   paths, defaults; `git -C ~/Mima/desktop show vX.Y.Z:<path>`), then give it
   one outcome:
