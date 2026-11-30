@@ -57,14 +57,17 @@ def page(title, body, composer=None, v07=False, agent="none"):
 <main>
 {body}
 </main>
-{composer or composer_html()}
+{composer or composer_html(emoji=v07)}
 </body>
 </html>
 """
 
 
-def composer_html(text="", nets=(), reply=None):
+def composer_html(text="", nets=(), reply=None, emoji=False):
     filled = bool(text)
+    # emoji: the Insert emoji button, a plain emoji before Attach media
+    # (Omnibox/EmojiPicker.tsx, Composer.tsx at v0.7.0).
+    emo = '<span class="emo">\U0001F642</span>' if emoji else ""
     # Reply mode (Composer.tsx "reply-context"): who you're replying to, above the box.
     ctx = ""
     if reply:
@@ -78,7 +81,7 @@ def composer_html(text="", nets=(), reply=None):
     return f"""<footer class="composer">
   {ctx}<div class="in">
     <div class="ta {'filled' if filled else ''}">{text or "What's on your mind?"}</div>
-    <span class="img">{icon('image')}</span>
+    {emo}<span class="img">{icon('image')}</span>
     <span class="btn-acc post-btn {'ready' if filled else ''}">Post</span>
   </div>
   <div class="net">
@@ -105,7 +108,7 @@ def news_head(view="Timeline"):
 </div>"""
 
 
-def post(av, name, nets, handle, time, body, link=None, counts=(0, 0, 0), liked=False, reshare=None, wrap=True, photo=None, state=None, error=None):
+def post(av, name, nets, handle, time, body, link=None, counts=(0, 0, 0), liked=False, reshare=None, wrap=True, photo=None, state=None, error=None, save=False):
     glyphs = "".join(glyph(n) for n in nets)
     meta = [] if len(nets) > 1 else [f"<span>@{handle}</span>", "<span>·</span>"]
     meta.append(f"<span>{time}</span>")
@@ -117,9 +120,12 @@ def post(av, name, nets, handle, time, body, link=None, counts=(0, 0, 0), liked=
         thumb = f'<div class="thumb"><img src="{img}" alt=""></div>' if img else ""
         card = f'<div class="card-link">{thumb}<div class="tx"><div class="dom">{dom}</div><div class="ttl">{ttl}</div><div class="desc">{desc}</div></div></div>'
     c, r, l = counts
+    # save: the Save (bookmark) button between Like and Share, on every post
+    # at v0.7.0 (NewsWall/PostCard.tsx).
+    bookmark = f"<span>{icon('bookmark')}</span>" if save else ""
     actions = f"""<div class="actions">
     <span>{icon('comments')}<b>{c}</b></span><span>{icon('repeat')}<b>{r}</b></span>
-    <span class="{'liked' if liked else ''}">{icon('heart-filled' if liked else 'heart')}<b>{l}</b></span><span>{icon('share')}</span>
+    <span class="{'liked' if liked else ''}">{icon('heart-filled' if liked else 'heart')}<b>{l}</b></span>{bookmark}<span>{icon('share')}</span>
   </div>"""
     # Sending states (PostCard.tsx): greyed "Posting…" while queued; "Not sent"
     # with Retry / Edit / Discard (UnsentPostActions.tsx) if a network refused it.
@@ -339,16 +345,6 @@ P_FAILED = dict(P_ME, nets=["x"], handle="rosalin_demo", time="2m ago",
 post_status = page("News Wall", news_head("Timeline") + '\n<div class="feed">' +
                    "".join(post(**p) for p in (P_SENDING, P_FAILED, P_SENT)) + "</div>")
 
-# The News Wall's sort menu, open (FeedSortDropdown.tsx, ui/Select.tsx).
-SORT_MENU = f"""<div class="menu">
-  <div class="it on">{icon('check')}Newest</div>
-  <div class="it hl">Most active</div>
-  <div class="it">Least active</div>
-</div>"""
-sort_head = news_head("Timeline").replace(f'<span class="select">Newest{icon("chevron-down")}</span>',
-                                          f'<span class="sel-wrap"><span class="select">Newest{icon("chevron-down")}</span>{SORT_MENU}</span>')
-sort_menu = page("News Wall", sort_head + '\n<div class="feed">' + "".join(post(**p) for p in (P_INES, P_DEV)) + "</div>")
-
 # Replying to your own cross-post: one reply, sent to each network's copy.
 omni_reply = page("News Wall", news_head("Timeline") + '\n<div class="feed">' + post(**P_SENT) + post(**P_INES) + "</div>",
                   composer=composer_html("Find your plot here: map.garden.example", nets=ALL_NETS,
@@ -380,8 +376,26 @@ def news_head_07(view="Timeline"):
 </div>"""
 
 
+def post_07(**p):
+    """A post as v0.7.0 draws it: with the Save (bookmark) button."""
+    return post(**p, save=True)
+
+
 # The header's way into Settings > Connectors (common/ConnectAgentButton.tsx, state none).
-agent_button = page("News Wall", news_head_07("Timeline") + '\n<div class="feed">' + post(**P_INES) + "</div>", v07=True)
+agent_button = page("News Wall", news_head_07("Timeline") + '\n<div class="feed">' + post_07(**P_INES) + "</div>", v07=True)
+
+# The News Wall's sort menu, open, at v0.7.0 (FeedSortDropdown.tsx, ui/Select.tsx):
+# the four FEED_SORT_OPTIONS of utils/feed-sort.ts, in the app's order.
+SORT_MENU = f"""<div class="menu">
+  <div class="it on">{icon('check')}Newest</div>
+  <div class="it hl">Most active</div>
+  <div class="it">Least active</div>
+  <div class="it">Recent interaction</div>
+</div>"""
+sort_head = news_head_07("Timeline").replace(f'<span class="select">Newest{icon("chevron-down")}</span>',
+                                             f'<span class="sel-wrap"><span class="select">Newest{icon("chevron-down")}</span>{SORT_MENU}</span>')
+assert SORT_MENU in sort_head
+sort_menu = page("News Wall", sort_head + '\n<div class="feed">' + "".join(post_07(**p) for p in (P_INES, P_DEV)) + "</div>", v07=True)
 
 
 # Settings > Connectors (Settings/McpPanel.tsx; prompts from mcp-snippets.ts
@@ -482,12 +496,12 @@ LISTS_RAIL = f"""<nav class="lists">
 </nav>"""
 LIST_POSTS = (dict(P_TOMAS, time="8m ago"), dict(P_INES, photo=None), P_BEA)
 lists_rail = page("News Wall", news_head_07("Timeline") + '\n<div class="tl-grid"><div></div><div class="feed">' +
-                  "".join(post(**p) for p in LIST_POSTS) + "</div>" + LISTS_RAIL + "</div>", v07=True)
+                  "".join(post_07(**p) for p in LIST_POSTS) + "</div>" + LISTS_RAIL + "</div>", v07=True)
 
 
 # Views for app-shots/animate.py scenes (see scenes.py): the News Wall at
 # v0.7.0 with the header button in each state, and Settings > Connectors over it.
-NEWS_07_BODY = news_head_07("Timeline") + '\n<div class="feed">' + "".join(post(**p) for p in LIST_POSTS) + "</div>"
+NEWS_07_BODY = news_head_07("Timeline") + '\n<div class="feed">' + "".join(post_07(**p) for p in LIST_POSTS) + "</div>"
 ANIM_VIEWS = {
     "anim-news": page("News Wall", NEWS_07_BODY, v07=True),
     "anim-news-connected": page("News Wall", NEWS_07_BODY, v07=True, agent="connected"),
@@ -531,16 +545,11 @@ ONBOARD_NETWORKS = f"""<!doctype html><html lang="en"><head><meta charset="utf-8
   </div>
 </div></body></html>"""
 
-# The News Wall Timeline for Guides, with two v0.7.0 controls the views above
-# leave out: each post's Save (bookmark) button, between Like and Share
-# (NewsWall/PostCard.tsx), and the composer's Insert emoji button, a plain
-# emoji set against Attach media (Omnibox/EmojiPicker.tsx, Composer.tsx).
-SHARE = f"<span>{icon('share')}</span>"
-IMG = '<span class="img">'
-assert SHARE in ANIM_VIEWS["anim-news"] and IMG in ANIM_VIEWS["anim-news"]
-NEWS_WALL = (ANIM_VIEWS["anim-news"]
-             .replace(SHARE, f"<span>{icon('bookmark')}</span>" + SHARE)
-             .replace(IMG, '<span class="emo">\U0001F642</span>' + IMG))
+# The News Wall Timeline for Guides: the `anim-news` page under its own name.
+# Every v0.7.0 view carries each post's Save (bookmark) button
+# (NewsWall/PostCard.tsx) and the composer's Insert emoji button
+# (Omnibox/EmojiPicker.tsx, Composer.tsx).
+NEWS_WALL = ANIM_VIEWS["anim-news"]
 
 for name, html in {**ANIM_VIEWS, "news-wall": NEWS_WALL, "onboard-networks": ONBOARD_NETWORKS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
     (HERE / f"{name}.html").write_text(html)
