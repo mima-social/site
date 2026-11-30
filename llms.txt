@@ -18,7 +18,7 @@
 - One feed for your people: the News Wall shows everyone you follow across networks, in a timeline or a board, ordered how you want. A post cross-posted to several networks shows up once.
 - Compose once, share everywhere: write one post and share it across multiple networks.
 - Every conversation in one universal inbox: mentions and DMs from every network, with pins and reminders.
-- Ask your AI about your people: connect Claude, Codex or any MCP app, and ask what you missed, who's waiting on you, or what a thread was about.
+- Ask your AI about your people: connect Claude, Codex or any local MCP app, and ask what you missed, who's waiting on you, or what a thread was about.
 - Lists: your lists from Bluesky and Mastodon appear beside the timeline, so you can read one group of people at a time.
 - Filters: hide reposts, mute accounts.
 
@@ -34,7 +34,7 @@
 
 - Mima has an MCP server built in. Connect the AI apps you already use, and they can read your feed and conversations from Mima, so you never have to paste a thing.
 - Works with the apps you use: one-click setup for Claude Desktop and Codex. Claude Code, Goose and other MCP apps connect with a prompt you copy from Settings. [How to connect](https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon/#how-to-connect-claude-desktop-codex-goose-or-another-agent).
-- Ask, don't scroll: "Who's waiting on a reply from me?" "Summarize what my friends posted today." "Find that thread about the meetup."
+- Ask, don't scroll: "Who's waiting on a reply from me?" "Catch me up on what Juno has been posting." "Find that thread about the meetup."
 - Every network in one question: Bluesky, X, LinkedIn and Mastodon answer together, through one connection.
 - The server is local and read-only, and off until you turn it on. It works with AI apps on the same computer; the agent cannot post or change anything. What you ask it about goes to that agent and the company that runs its model.
 
