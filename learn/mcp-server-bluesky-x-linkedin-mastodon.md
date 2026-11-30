@@ -2,7 +2,7 @@
 
 > Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon.
 
-Topic: AI agents · Updated: 2026-11-23 · Source: https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon/
+Topic: AI agents · Updated: 2026-11-30 · Source: https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon/
 
 ## TL;DR
 
@@ -16,8 +16,6 @@ MCP, the [Model Context Protocol](https://modelcontextprotocol.io), is the stand
 
 Most servers of this kind cover one network and need a developer key for it. Mima takes a different route. The app already keeps your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon in one place on your Mac, so its MCP server gives your agent one set of tools for all four. You sign in to each network once, in Mima, with no API keys to manage.
 
-![The top of Mima's News Wall, with the "Connect Mima to your agent" button in the top right corner](https://www.mima.social/site-assets/app/agent-button.webp "Start from the Connect Mima to your agent button in the top right. People and posts in these pictures are made up.")
-
 ## How to connect Claude Desktop, Codex, Goose or another agent
 
 Select **Connect Mima to your agent** in the top right of Mima, or open **Settings > Connectors**. Each app has its own card:
@@ -29,17 +27,19 @@ Select **Connect Mima to your agent** in the top right of Mima, or open **Settin
 | Claude Code | Copy a prompt and paste it into Claude Code. |
 | Goose and other apps that support local MCP | Copy a prompt for the app's chat or settings, from the **Other AI apps** card. |
 
-To connect Claude Desktop:
+Connecting Claude Desktop takes two clicks, then a restart of Claude Desktop:
 
-1. Open Mima, then **Settings > Connectors**.
+![Animation: in Mima, the pointer clicks Connect Mima to your agent in the top right. Settings opens on Connectors with the Local MCP server off. A click on Connect to Claude Desktop turns the server on and marks Claude Desktop as connected. Back on the News Wall, the header button reads Mima is connected to your agent.](https://www.mima.social/site-assets/app/connect-claude-desktop.mp4 "The whole connection, start to end. People and posts in these pictures are made up.")
+
+1. In Mima, select **Connect Mima to your agent** in the top right. Settings opens on the **Connectors** tab.
+
+   ![The top of Mima's News Wall. The Connect Mima to your agent button is in the top right corner, next to the light and dark mode switch.](https://www.mima.social/site-assets/app/agent-button.webp "Step 1: the button is in the top right of every Mima window.")
 2. Select **Connect to Claude Desktop**. Mima turns its server on and adds itself to Claude Desktop's settings.
-3. When Mima says it is done, quit Claude Desktop completely (Cmd+Q) and open it again. Mima's tools appear in a new chat.
 
-![Animation: in Mima, the pointer clicks Connect Mima to your agent in the top right. Settings opens on Connectors with the Local MCP server off. A click on Connect to Claude Desktop turns the server on and marks Claude Desktop as connected. Back on the News Wall, the header button reads Mima is connected to your agent.](https://www.mima.social/site-assets/app/connect-claude-desktop.mp4 "Connecting Claude Desktop takes two clicks. Then quit and reopen Claude Desktop.")
+   ![Mima Settings on the Connectors tab. The Local MCP server switch is on, the Claude Desktop card shows a check and a Disconnect button, and the ChatGPT, Claude Code and Other AI apps cards wait below.](https://www.mima.social/site-assets/app/connectors-card.webp "Step 2: after the click, the Local MCP server is on and the Claude Desktop card shows a check.")
+3. When Mima says **Done. Quit and reopen Claude Desktop to finish.**, quit Claude Desktop completely (Cmd+Q) and open it again. Mima's tools appear in a new chat.
 
-![Mima Settings, Connectors tab: the Local MCP server switch turned on, Claude Desktop connected, and cards for ChatGPT, Claude Code and other AI apps](https://www.mima.social/site-assets/app/connectors-card.webp "Settings, then Connectors: one card per app, and one switch at the top for all of them.")
-
-Mima has to be open while your agent uses it. Once an agent is connected, the button in the top right changes to say so.
+Mima has to be open while your agent uses it. Once an agent is connected, the button in the top right changes to **Mima is connected to your agent**.
 
 ## What you can ask your agent
 
@@ -84,6 +84,8 @@ It is also local. Chats on claude.ai and ordinary ChatGPT chats run in the cloud
 **Does Mima need to be open?** Yes. If Mima is closed or the server is off, your agent is told that Mima is not reachable.
 
 **Which version of Mima do I need?** Mima 0.7.0 or later, on an Apple Silicon Mac.
+
+Step-by-step: [Connect your AI agent to Mima](https://www.mima.social/guides/connect-your-agent/)
 
 ## Related guides
 

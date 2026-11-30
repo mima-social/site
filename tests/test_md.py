@@ -89,3 +89,50 @@ class VideoFigure(unittest.TestCase):
     def test_image_figures_are_unchanged(self):
         html_out, _ = md.to_html('![Alt](/site-assets/app/board.webp "Cap")\n')
         self.assertEqual(html_out.strip(), '<figure><img src="/site-assets/app/board.webp" alt="Alt" loading="lazy"><figcaption>Cap</figcaption></figure>')
+
+
+class Steps(unittest.TestCase):
+    """Numbered steps (#52): an ordered list becomes <ol class="steps"> when one
+    of its items carries a picture, an image alone on an indented line."""
+
+    BODY = ("Intro.\n\n"
+            "1. Open **Settings > Connectors**.\n\n"
+            '   ![The Connectors tab](/site-assets/app/a.webp "Caption one")\n'
+            "2. Select [Connect](/x/) now.\n"
+            "3. Quit and reopen.\n\n"
+            "   ![The flow, start to end](/site-assets/app/b.mp4)\n\n"
+            "After.\n")
+
+    def test_list_with_pictures_renders_steps_with_a_figure_per_picture(self):
+        out, _ = md.to_html(self.BODY)
+        self.assertEqual(out.count('<ol class="steps">'), 1)
+        self.assertEqual(out.count("<li"), 3)
+        self.assertIn('<li id="step-1"><p>Open <strong>Settings &gt; Connectors</strong>.</p>'
+                      '<figure><img src="/site-assets/app/a.webp" alt="The Connectors tab" loading="lazy">'
+                      "<figcaption>Caption one</figcaption></figure></li>", out)
+        self.assertIn('<li id="step-2"><p>Select <a href="/x/">Connect</a> now.</p></li>', out)
+        self.assertIn('<figure class="motion"><video src="/site-assets/app/b.mp4"', out)
+        self.assertTrue(out.endswith("</li></ol>\n<p>After.</p>"))
+
+    def test_steps_data_matches_the_list_items(self):
+        self.assertEqual(md.steps(self.BODY), [
+            {"id": "step-1", "text": "Open Settings > Connectors.", "image": "/site-assets/app/a.webp"},
+            {"id": "step-2", "text": "Select Connect now.", "image": None},
+            {"id": "step-3", "text": "Quit and reopen.", "image": "/site-assets/app/b-poster.webp"},
+        ])
+
+    def test_two_step_lists_number_their_ids_through(self):
+        body = "1. One.\n\n   ![A](/a.webp)\n\nBetween.\n\n1. Two.\n\n   ![B](/b.webp)\n"
+        self.assertEqual([s["id"] for s in md.steps(body)], ["step-1", "step-2"])
+
+    def test_a_step_keeps_its_nested_list(self):
+        out, _ = md.to_html("1. Pick one:\n   - this\n   - that\n\n   ![A](/a.webp)\n2. Done.\n")
+        self.assertIn('<li id="step-1"><p>Pick one:</p><ul><li>this</li><li>that</li></ul><figure>', out)
+
+    def test_list_without_pictures_is_not_steps(self):
+        out, _ = md.to_html("1. first\n2. second")
+        self.assertEqual(out, "<ol><li>first</li><li>second</li></ol>")
+        self.assertEqual(md.steps("1. first\n2. second"), [])
+
+    def test_bullets_with_a_picture_are_not_steps(self):
+        self.assertEqual(md.steps("- one\n\n  ![A](/a.webp)\n"), [])

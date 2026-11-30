@@ -1,6 +1,7 @@
 # mima.social: everything is public. Crawlers and AI agents are welcome.
 # Guides for agents live at /learn/. Every Learn page has a Markdown version,
-# linked from its <head>; start at /learn/index.md.
+# linked from its <head>; start at /learn/index.md. Step-by-step help for
+# Mima is at /guides/, with Markdown versions too; start at /guides/index.md.
 User-agent: *
 Allow: /
 Disallow: /api/
