@@ -71,7 +71,7 @@ To look at a dummy page in a browser, serve the repo root
 | `agent-button.html` | The top of the News Wall with the header's "Connect Mima to your agent" button | Learn: Mima 0.7.0, AI agents guide |
 | `lists-rail.html` | News Wall Timeline at 1280px with the Lists rail: a Bluesky list selected, a Mastodon list with the new-posts dot | Learn: Mima 0.7.0, lists guide |
 | `onboard-networks.html` | Onboarding's first step as a new person sees it: the Welcome heading and the Connect tiles (Bluesky, X Web Connector, X OAuth coming soon, LinkedIn Web Connector, Mastodon), Continue not yet available (dialog alone). Matched to `Onboarding/GettingStartedModal.tsx` and `Accounts/ConnectAccountForm.tsx` at `v0.7.0`; drawn from the source, not checked against the running app | Guides: install and connect |
-| `anim-news.html` | The News Wall Timeline at `v0.7.0` (also the page the animations play over) | Guides: `news-wall.webp` and, cropped to the composer, `composer.webp` |
+| `news-wall.html` | The News Wall Timeline at `v0.7.0`: the `anim-news` page plus each post's Save (bookmark) button and the composer's Insert emoji button, which the older 0.7.0 views leave out | Guides: `news-wall.webp` and, cropped to the composer, `composer.webp` |
 
    People and media are fictional:
    - handles use reserved `.example` domains or `_demo` suffixes so none can
@@ -100,8 +100,8 @@ To look at a dummy page in a browser, serve the repo root
 | `agent-button` | 960 × 360 | Learn. Short, so the header button reads |
 | `lists-rail` | 1280 × 800 | Learn. The rail only shows at 1280px and wider |
 | `onboard-networks` | 672 × 640 | Guides. The onboarding dialog's own size |
-| `news-wall` | 960 × 648, from `anim-news.html` | Guides |
-| `composer` | 960 × 648 from `anim-news.html`, cropped to the bottom 140 px | Guides: just the composer |
+| `news-wall` | 960 × 648 | Guides |
+| `composer` | 960 × 648 from `news-wall.html`, cropped to the bottom 140 px | Guides: just the composer |
    | `<view>-m` (phones) | 390 × 520, via `phone.html` | The narrow layout in `app.css` (`max-width: 520px`) reflows the UI, then the result is cropped to 780 × 1040 |
 
    Headless Chrome won't make a window narrower than ~500px, which is why the

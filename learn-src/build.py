@@ -566,7 +566,7 @@ def guide_page(g, by_slug):
     </aside>
     <div class="prose">
 {g['html']}
-<p class="stuck"><strong>Stuck?</strong> Ask in <a href="{DISCORD}">the Mima Discord</a>. The people who make Mima answer there.</p>
+<p class="stuck"><strong>Stuck?</strong> Ask in <a href="{DISCORD}">the Mima Discord</a>.</p>
     </div>
     <div class="after">{rel_html}</div>
   </article>

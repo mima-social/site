@@ -13,7 +13,7 @@ Connecting Claude Desktop takes two clicks, then a restart of Claude Desktop:
 
 1. In Mima, select **Connect Mima to your agent** in the top right. Settings opens on the **Connectors** tab.
 
-   ![The top of Mima's News Wall. The Connect Mima to your agent button is in the top right corner, next to the light and dark mode switch.](/site-assets/app/agent-button.webp "Step 1: the button is in the top right of every Mima window.")
+   ![The top of Mima's News Wall. The Connect Mima to your agent button is in the top right corner, next to the light and dark mode switch.](/site-assets/app/agent-button.webp "Step 1: the button is in the top right of the Mima window.")
 2. Select **Connect to Claude Desktop**. Mima turns its server on and adds itself to Claude Desktop's settings.
 
    ![Mima Settings on the Connectors tab. The Local MCP server switch is on, the Claude Desktop card shows a check and a Disconnect button, and the ChatGPT, Claude Code and Other AI apps cards wait below.](/site-assets/app/connectors-card.webp "Step 2: after the click, the Local MCP server is on and the Claude Desktop card shows a check.")

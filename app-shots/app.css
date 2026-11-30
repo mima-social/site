@@ -407,3 +407,6 @@ body.card-only .onb { width: 100%; border: 0; border-radius: 0; }
 .onb .dots { display: flex; justify-content: center; align-items: center; gap: 8px; }
 .onb .dots span { width: 10px; height: 10px; border-radius: 999px; background: var(--border-strong); opacity: 0.3; }
 .onb .dots span.on { width: 32px; background: var(--primary); opacity: 1; }
+
+/* Composer: Insert emoji (Omnibox/EmojiPicker.tsx at v0.7.0), a plain emoji in a 24px box, p-2, against Attach media. */
+.composer .emo { display: inline-flex; align-items: center; justify-content: center; box-sizing: content-box; width: 24px; height: 24px; padding: 8px; margin-right: -12px; font-size: 18px; line-height: 1; }

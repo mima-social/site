@@ -531,6 +531,17 @@ ONBOARD_NETWORKS = f"""<!doctype html><html lang="en"><head><meta charset="utf-8
   </div>
 </div></body></html>"""
 
-for name, html in {**ANIM_VIEWS, "onboard-networks": ONBOARD_NETWORKS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
+# The News Wall Timeline for Guides, with two v0.7.0 controls the views above
+# leave out: each post's Save (bookmark) button, between Like and Share
+# (NewsWall/PostCard.tsx), and the composer's Insert emoji button, a plain
+# emoji set against Attach media (Omnibox/EmojiPicker.tsx, Composer.tsx).
+SHARE = f"<span>{icon('share')}</span>"
+IMG = '<span class="img">'
+assert SHARE in ANIM_VIEWS["anim-news"] and IMG in ANIM_VIEWS["anim-news"]
+NEWS_WALL = (ANIM_VIEWS["anim-news"]
+             .replace(SHARE, f"<span>{icon('bookmark')}</span>" + SHARE)
+             .replace(IMG, '<span class="emo">\U0001F642</span>' + IMG))
+
+for name, html in {**ANIM_VIEWS, "news-wall": NEWS_WALL, "onboard-networks": ONBOARD_NETWORKS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
     (HERE / f"{name}.html").write_text(html)
     print("wrote", f"app-shots/{name}.html")

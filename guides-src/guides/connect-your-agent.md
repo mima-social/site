@@ -14,7 +14,7 @@ Mima can share what it holds with an AI app on the same Mac: your posts, mention
 ## Before you start
 
 - You need Mima 0.7.0 or later.
-- Install the AI app you want to connect, and open it at least once.
+- Install the AI app you want to connect.
 - What your agent reads becomes part of its chat. If the agent uses a cloud model, as Claude Desktop and Codex do, that text goes to the company that runs the model. Connect only an agent you would trust with your messages.
 
 ## Connect your agent

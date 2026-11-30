@@ -10,8 +10,8 @@ Mima has two main views, **News** and **Conversations**, and one composer at the
 
 1. Select **News** in the top bar. The News Wall shows posts from the people you follow on every network you connected.
 
-   ![Mima's News Wall in Timeline view. The top bar has News and Conversations, with a badge of 4 on Conversations, and a Connect Mima to your agent button on the right. Under it, the News Wall heading with network buttons, a Timeline and Board switch, a sort menu set to Newest, and All and Saved. Two posts follow, and the composer sits at the bottom.](https://www.mima.social/site-assets/app/news-wall.webp "The News Wall in Timeline view. People and posts in these pictures are made up.")
-2. To see one network at a time, select its button beside the **News Wall** heading. Select **All** to see every network again.
+   ![Mima's News Wall in Timeline view. The top bar has News and Conversations, with a badge of 4 on Conversations, and a Connect Mima to your agent button on the right. Under it, the News Wall heading with network buttons, a Timeline and Board switch, a sort menu set to Newest, and All and Saved. Two posts follow, each with reply, repost, like, bookmark and share buttons, and the composer sits at the bottom.](https://www.mima.social/site-assets/app/news-wall.webp "The News Wall in Timeline view. People and posts in these pictures are made up.")
+2. To see posts from one connected account, select its network button beside the **News Wall** heading. Select **All** to see every account again.
 3. Switch between **Timeline** and **Board**. They are two ways to look at the same posts: Timeline is one column in order, and Board is a grid of cards.
 4. Open the sort menu, which reads **Newest** at first. The other orders are **Most active**, **Least active** and **Recent interaction**.
 5. Select **Saved** to see only the posts you saved with a post's bookmark button. Select **All** beside it to return.
@@ -31,18 +31,18 @@ Lists are read-only in Mima. You create and edit them on Bluesky or Mastodon.
 
 1. Select the box at the bottom of the window that says **What's on your mind?** and type your post.
 
-   ![Mima's composer at the bottom of the window: a text box that says What's on your mind?, a Post button, four round network buttons for Bluesky, X, Mastodon and LinkedIn, and a note that Command and Enter posts.](https://www.mima.social/site-assets/app/composer.webp "The composer sits at the bottom of the window.")
+   ![Mima's composer at the bottom of the window: a text box that says What's on your mind?, an emoji button, an attach media button, a Post button, four round network buttons for Bluesky, X, Mastodon and LinkedIn, and a note that Command and Enter posts.](https://www.mima.social/site-assets/app/composer.webp "The composer sits at the bottom of the window.")
 2. Choose where it goes with the round network buttons under the box.
 3. Select **Post**, or press Cmd+Enter.
 
-Mima posts directly to Bluesky and Mastodon. For X and LinkedIn, it opens the platform's own composer with your text filled in, and you select Post there.
+For X and LinkedIn, Mima opens the platform's own composer with your text filled in, and you post it there yourself.
 
 ## Conversations
 
 <!-- steps -->
-1. Select **Conversations** in the top bar. It collects your messages, mentions and DMs from every connected network. The badge on the tab counts unread conversations.
+1. Select **Conversations** in the top bar. The badge on the tab counts your unread conversations.
 2. Narrow the list with the filters at the top: by account, by read status (**All** or **Unread**) and by visibility (**All**, **Public** or **Private**).
-3. Use **Pin conversation** to keep a conversation at hand, and **Set reminder** to have one come back later.
+3. Each conversation in the list has two buttons: **Pin conversation** and **Set reminder**.
 
 ## Settings
 

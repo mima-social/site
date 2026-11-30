@@ -44,9 +44,9 @@ X and LinkedIn connect through a Beta feature that Mima calls a Web Connector.
 <!-- steps -->
 1. Select **X (Web Connector)** or **LinkedIn (Web Connector)**.
 2. Read the warning, **Experimental Feature - Use with Caution**. Using this connector may violate the platform's Terms of Service, and your account could be suspended or banned. To go on, select **I Understand, Continue**.
-3. Sign in on the platform's own login page, which opens inside Mima. Mima does not store your password.
+3. Sign in on the platform's own login page when Mima opens it. Mima does not store your password.
 
-On X and LinkedIn, Mima reads your timeline, mentions and DMs. To post or reply there, Mima opens the platform's own composer with your text filled in, and you select Post on the platform.
+Posting works differently on these two networks: Mima opens the platform's own composer with your text filled in, and you post it there yourself.
 
 ## Finish setting up
 

@@ -9,7 +9,7 @@ Mima can share what it holds with an AI app on the same Mac: your posts, mention
 ## Before you start
 
 - You need Mima 0.7.0 or later.
-- Install the AI app you want to connect, and open it at least once.
+- Install the AI app you want to connect.
 - What your agent reads becomes part of its chat. If the agent uses a cloud model, as Claude Desktop and Codex do, that text goes to the company that runs the model. Connect only an agent you would trust with your messages.
 
 ## Connect your agent
@@ -29,7 +29,7 @@ Connecting Claude Desktop takes two clicks, then a restart of Claude Desktop:
 
 1. In Mima, select **Connect Mima to your agent** in the top right. Settings opens on the **Connectors** tab.
 
-   ![The top of Mima's News Wall. The Connect Mima to your agent button is in the top right corner, next to the light and dark mode switch.](https://www.mima.social/site-assets/app/agent-button.webp "Step 1: the button is in the top right of every Mima window.")
+   ![The top of Mima's News Wall. The Connect Mima to your agent button is in the top right corner, next to the light and dark mode switch.](https://www.mima.social/site-assets/app/agent-button.webp "Step 1: the button is in the top right of the Mima window.")
 2. Select **Connect to Claude Desktop**. Mima turns its server on and adds itself to Claude Desktop's settings.
 
    ![Mima Settings on the Connectors tab. The Local MCP server switch is on, the Claude Desktop card shows a check and a Disconnect button, and the ChatGPT, Claude Code and Other AI apps cards wait below.](https://www.mima.social/site-assets/app/connectors-card.webp "Step 2: after the click, the Local MCP server is on and the Claude Desktop card shows a check.")

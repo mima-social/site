@@ -219,3 +219,27 @@ class Guides(unittest.TestCase):
         self.assertLess(once.index("## Guides"), once.index("## Optional"))
         self.assertIn("- [Connect a thing to Mima](https://www.mima.social/guides/connect-a-thing.md): "
                       "Connect a thing in two clicks. (Works with Mima 0.7.0.)", once)
+
+    def test_related_guide_is_listed_and_an_unknown_slug_fails_the_build(self):
+        (g,) = self.load(GUIDE.replace("app_version: 0.7.0", "app_version: 0.7.0\nrelated: other"))
+        other = dict(g, slug="other", title="Other guide", url="/guides/other/", md_url="/guides/other.md", related=[])
+        both = {g["slug"]: g, "other": other}
+        self.assertIn('<li class="entry"><h3><a href="/guides/other/">Other guide</a></h3>'
+                      '<p>Connect a thing in two clicks.</p><p class="meta">Guide</p></li>', build.guide_page(g, both))
+        self.assertIn("## Related\n\n- [Other guide](https://www.mima.social/guides/other.md)", build.guide_md(g, both))
+        with self.assertRaises(SystemExit) as stop:
+            build.guide_page(g, {g["slug"]: g})
+        self.assertIn("other", str(stop.exception))
+
+    def test_index_markdown_lists_guides_under_their_sections(self):
+        text = build.guides_index_md(self.load())
+        self.assertIn("## AI agents\n\n- [Connect a thing to Mima](https://www.mima.social/guides/connect-a-thing.md): "
+                      "Connect a thing in two clicks. (Works with Mima 0.7.0.)", text)
+
+    def test_guide_markdown_copy_has_absolute_links_and_the_stuck_line(self):
+        (g,) = self.load()
+        text = build.guide_md(g, {g["slug"]: g})
+        self.assertIn("![The Settings window](https://www.mima.social/site-assets/app/a.webp", text)
+        self.assertIn("Stuck? Ask in the Mima Discord: https://discord.gg/", text)
+        self.assertNotIn("<!-- include", text)
+
