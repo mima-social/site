@@ -62,3 +62,16 @@ for spec in "inbox-summary 960 648" "accounts-card 720 650" "post-status 960 820
   rm "site-assets/app/$OUT.png"
   echo "rendered site-assets/app/$OUT.webp"
 done
+# Guides views (/guides/), matched to the v0.7.0 tag: onboarding's first step,
+# the News Wall Timeline (the page the animations play over), and its composer.
+for spec in "onboard-networks 672 640 onboard-networks" "anim-news 960 648 news-wall" "anim-news 960 648 composer"; do
+  set -- $spec
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
+    --virtual-time-budget=4000 --window-size="$2,$3" \
+    --screenshot="site-assets/app/$4.png" "http://localhost:$PORT/app-shots/$1.html" 2>/dev/null
+  # The composer shot keeps only the bottom of the window, so the composer reads.
+  CROP=""; [ "$4" = composer ] && CROP="-crop 0 1016 1920 280"
+  cwebp -quiet -q 88 $CROP "site-assets/app/$4.png" -o "site-assets/app/$4.webp"
+  rm "site-assets/app/$4.png"
+  echo "rendered site-assets/app/$4.webp"
+done

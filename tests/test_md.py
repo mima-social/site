@@ -136,3 +136,23 @@ class Steps(unittest.TestCase):
 
     def test_bullets_with_a_picture_are_not_steps(self):
         self.assertEqual(md.steps("- one\n\n  ![A](/a.webp)\n"), [])
+
+
+class StepsMarker(unittest.TestCase):
+    """`<!-- steps -->` on the line above an ordered list makes it numbered
+    steps even when no step has a picture."""
+
+    def test_marked_list_without_pictures_renders_steps(self):
+        out, _ = md.to_html("<!-- steps -->\n1. Open it.\n2. Close it.\n\nAfter.\n")
+        self.assertEqual(out, '<ol class="steps"><li id="step-1"><p>Open it.</p></li>'
+                              '<li id="step-2"><p>Close it.</p></li></ol>\n<p>After.</p>')
+        self.assertEqual(len(md.steps("<!-- steps -->\n\n1. Open it.\n2. Close it.\n")), 2)
+
+    def test_marker_applies_to_the_next_list_only(self):
+        out, _ = md.to_html("<!-- steps -->\n1. One.\n\nText.\n\n1. Plain.\n")
+        self.assertEqual(out.count('<ol class="steps">'), 1)
+        self.assertIn("<ol><li>Plain.</li></ol>", out)
+
+    def test_marker_before_something_else_is_dropped(self):
+        out, _ = md.to_html("<!-- steps -->\nJust text.\n\n- a bullet\n")
+        self.assertEqual(out, "<p>Just text.</p>\n<ul><li>a bullet</li></ul>")

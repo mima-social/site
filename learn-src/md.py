@@ -103,6 +103,7 @@ def _list(lines):
     return "".join(out)
 
 
+_STEPS_MARK = re.compile(r"^<!--\s*steps\s*-->$")
 _FIGURE = re.compile(r'^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)$')
 
 
@@ -136,8 +137,8 @@ def _plain(text):
 
 def _steps(lines, found):
     """Numbered steps: an ordered list in which at least one item carries a
-    picture. Each item is its instruction, an optional nested list, and at
-    most one figure under it:
+    picture, or one with `<!-- steps -->` on the line above it. Each item is
+    its instruction, an optional nested list, and at most one figure under it:
 
         1. Select **Connect**.
 
@@ -188,6 +189,7 @@ def _render(body, found=None):
     lines = body.splitlines()
     out, headings, used = [], [], set()
     found = [] if found is None else found
+    marked = False  # a `<!-- steps -->` line: the list that follows is numbered steps
     i = 0
     while i < len(lines):
         line = lines[i]
@@ -195,6 +197,11 @@ def _render(body, found=None):
         if not stripped:
             i += 1
             continue
+        if _STEPS_MARK.match(stripped):
+            marked = True
+            i += 1
+            continue
+        steps_next, marked = marked, False
         if stripped.startswith("```"):
             lang = stripped[3:].strip()
             code = []
@@ -263,7 +270,7 @@ def _render(body, found=None):
                     break
                 items.append(lines[i])
                 i += 1
-            if pictured and line[0].isdigit():
+            if (pictured or steps_next) and line[0].isdigit():
                 out.append(_steps(items, found))
             else:
                 out.append(_list(items))

@@ -496,6 +496,41 @@ ANIM_VIEWS = {
        for s in ("off", "connecting", "done")},
 }
 
-for name, html in {**ANIM_VIEWS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
+# ---------------------------------------------------------------- Guides views
+# Onboarding step 1, "connect a network", as a new person first sees it at
+# v0.7.0: Onboarding/GettingStartedModal.tsx (heading, intro, footer, four
+# progress dots) around Accounts/ConnectAccountForm.tsx in 'full' mode (the
+# tiles, in the app's order). Substack has no tile in a release build
+# (electron/shared/platform-release.ts: SUBSTACK_RELEASED is false).
+# The trimmed wordmark artboard is 94 of the full 108 units wide.
+
+def net_tile(net, name, sub, beta=False, soon=False):
+    badge = '<span class="wbeta">Beta</span>' if beta else ""
+    return (f'<div class="net{" soon" if soon else ""}"><span class="mark {net}">{icon("s-" + net)}</span>'
+            f'<div><b>{name}{badge}</b><small>{sub}</small></div></div>')
+
+
+ONBOARD_NETWORKS = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Onboarding: connect a network (Mima dummy view)</title><link rel="stylesheet" href="app.css"></head>
+<body class="card-only"><div class="onb">
+  <h2>Welcome to <span class="wm"><svg viewBox="0 0 94 52" fill="currentColor" aria-label="Mima"><path d="{WORDMARK}"/></svg><span class="slot"><i></i><span class="beta">beta</span></span></span></h2>
+  <p class="desc">Mima collects all your social feeds and friends in one calm place where you can read, reply, message, and share. The more accounts you connect, the better Mima gets. Connect a few below to get started.</p>
+  <div class="region"><div class="nets">
+    {net_tile("bluesky", "Bluesky", "Sign in with your browser")}
+    {net_tile("x", "X (Web Connector)", "Log in to X in Mima", beta=True)}
+    {net_tile("x", "X (OAuth)", "Coming soon", soon=True)}
+    {net_tile("linkedin", "LinkedIn (Web Connector)", "Log in with your browser", beta=True)}
+    {net_tile("mastodon", "Mastodon", "Connect with your instance")}
+  </div></div>
+  <div class="foot">
+    <div class="navslot">
+      <p class="req">Don't see your network?<span>{icon("plus")}Request a platform</span></p>
+      <p class="hint">Connect at least one account to continue</p>
+      <div class="cont">Continue</div>
+    </div>
+    <div class="dots"><span class="on"></span><span></span><span></span><span></span></div>
+  </div>
+</div></body></html>"""
+
+for name, html in {**ANIM_VIEWS, "onboard-networks": ONBOARD_NETWORKS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
     (HERE / f"{name}.html").write_text(html)
     print("wrote", f"app-shots/{name}.html")

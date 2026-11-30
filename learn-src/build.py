@@ -574,7 +574,7 @@ def guide_page(g, by_slug):
 {band()}{foot()}"""
 
 
-GUIDES_DESC = ("Step-by-step help for Mima, with a picture for each step: set it up, connect your networks "
+GUIDES_DESC = ("Step-by-step help for Mima, with pictures of the app: set it up, connect your networks "
                "and your AI agent, and find your way around.")
 
 
@@ -612,7 +612,7 @@ def guides_index_page(guides):
   <section class="intro guides-intro">
     <div class="wrap">
       <h1>How to do things in Mima</h1>
-      <p class="lede">Step-by-step help, with a picture for each step. Every guide says which version of Mima it was checked against.</p>
+      <p class="lede">Step-by-step help, with pictures of the app. Every guide says which version of Mima it was checked against.</p>
       <p class="agents">For AI assistants, every guide is also published as Markdown and listed in <a href="/llms.txt">llms.txt</a>. Wondering whether Mima is for you? Start with <a href="/learn/">Learn</a>.</p>
     </div>
   </section>

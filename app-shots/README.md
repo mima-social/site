@@ -39,8 +39,8 @@ To look at a dummy page in a browser, serve the repo root
    All / Saved after the sort). The older views keep the earlier chrome.
 
    Copied as-is from the app repo:
-   - `fonts/`: Gen Interface JP (UI), Source Sans 3 (what people wrote) and
-     Source Serif 4 italic (AI text).
+   - `fonts/`: Gen Interface JP (UI, and its Display cut in SemiBold and Bold),
+     Source Sans 3 (what people wrote) and Source Serif 4 italic (AI text).
    - `icons.svg`: the app's icon set (`src/assets/icons/*.svg`) plus the solid
      platform marks from `src/components/common/PlatformIcon.tsx`. It includes the
      app's own Claude and OpenAI marks (`Claude.svg`, `OpenAI.svg`), which
@@ -70,6 +70,8 @@ To look at a dummy page in a browser, serve the repo root
 | `connectors-card.html` | Settings, Connectors tab: Local MCP server on, Claude Desktop connected, the other three app cards not yet connected (dialog alone) | Learn: Mima 0.7.0, AI agents guide |
 | `agent-button.html` | The top of the News Wall with the header's "Connect Mima to your agent" button | Learn: Mima 0.7.0, AI agents guide |
 | `lists-rail.html` | News Wall Timeline at 1280px with the Lists rail: a Bluesky list selected, a Mastodon list with the new-posts dot | Learn: Mima 0.7.0, lists guide |
+| `onboard-networks.html` | Onboarding's first step as a new person sees it: the Welcome heading and the Connect tiles (Bluesky, X Web Connector, X OAuth coming soon, LinkedIn Web Connector, Mastodon), Continue not yet available (dialog alone). Matched to `Onboarding/GettingStartedModal.tsx` and `Accounts/ConnectAccountForm.tsx` at `v0.7.0`; drawn from the source, not checked against the running app | Guides: install and connect |
+| `anim-news.html` | The News Wall Timeline at `v0.7.0` (also the page the animations play over) | Guides: `news-wall.webp` and, cropped to the composer, `composer.webp` |
 
    People and media are fictional:
    - handles use reserved `.example` domains or `_demo` suffixes so none can
@@ -97,6 +99,9 @@ To look at a dummy page in a browser, serve the repo root
 | `connectors-card` | 720 × 928 | Learn. The height fits the dialog's content: change it if the cards change |
 | `agent-button` | 960 × 360 | Learn. Short, so the header button reads |
 | `lists-rail` | 1280 × 800 | Learn. The rail only shows at 1280px and wider |
+| `onboard-networks` | 672 × 640 | Guides. The onboarding dialog's own size |
+| `news-wall` | 960 × 648, from `anim-news.html` | Guides |
+| `composer` | 960 × 648 from `anim-news.html`, cropped to the bottom 140 px | Guides: just the composer |
    | `<view>-m` (phones) | 390 × 520, via `phone.html` | The narrow layout in `app.css` (`max-width: 520px`) reflows the UI, then the result is cropped to 780 × 1040 |
 
    Headless Chrome won't make a window narrower than ~500px, which is why the
