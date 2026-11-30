@@ -346,13 +346,13 @@ The palette is a single purple accent scale on lilac neutrals, with hot pink and
 
 ## Layout
 
-The page is a centred column with a max width of 1180px (wrap) and fluid gutters of 20–48px. Sections stack full-bleed with alternating grounds: lilac hero with a painted plate, then lilac-soft (how it helps), lilac (demo), Ube Night (privacy), Ube Lavender (AI), a lime band, lilac (keep up), and onyx footer. Vertical rhythm is section padding of clamp(64px, 9vw, 120px). The closing band is tighter, at clamp(48px, 6vw, 80px).
+The page is a centred column with a max width of 1180px (wrap) and fluid gutters of 20–48px. Sections stack full-bleed with alternating grounds: lilac hero with a painted plate, then lilac-soft (how it helps), lilac (agent, then demo), Ube Night (privacy), Ube Lavender (AI), a lime band, lilac (keep up), and onyx footer. Vertical rhythm is section padding of clamp(64px, 9vw, 120px). The closing band is tighter, at clamp(48px, 6vw, 80px).
 
-The hero is centred and symmetrical: logo top-left, headline, subhead, CTA flanked by sparks, then the network row. Below it, the showcase breaks out of the wrap by up to 80px per side as a two-column grid, with the tab list at 0.8fr and the window at 1.45fr. "How it helps" mirrors this with the window first at 1.25fr and outcomes at 1fr. Privacy points sit in two columns. The AI section is a 1.1fr/1fr grid with copy and hairline points left, the example card right.
+The hero is centred and symmetrical: logo top-left, headline, subhead, CTA flanked by sparks, then the network row. Below it, the showcase breaks out of the wrap by up to 80px per side as a two-column grid, with the tab list at 0.8fr and the window at 1.45fr. "How it helps" mirrors this with the window first at 1.25fr and outcomes at 1fr. The agent section flips it: outcomes and an ink pill at 1fr, then the chat window at 1.25fr. Privacy points sit in two columns. The AI section is a 1.1fr/1fr grid with copy and hairline points left, the example card right.
 
 Responsive behaviour:
 - At ≤900px all grids become a single column, and the product window moves above the tabs.
-- At ≤600px the window switches to a portrait 780×1040 phone render (max 420px), and the compose zoom, typing and scrolling timeline are dropped.
+- At ≤600px the window switches to a portrait 780×1040 phone render (max 420px), and the compose zoom, typing, scrolling timeline and agent chat video are dropped.
 - At ≤560px sparks hide and the Download and ink pills go full width.
 
 Internal gaps step through 8, 14–16 and 22–24px.
@@ -400,7 +400,7 @@ There are no square corners and no visible borders, except the window's hairline
 ### Buttons
 - **Shape:** full pill (999px).
 - **Download (primary):** hot-pink pill with a two-row grid: download icon, a 600 title, and a smaller "Free · for Apple Silicon Macs" line. It carries the CTA glow. On hover it turns deep pink, lifts 1px and the glow grows. On press it scales to 0.99. It is the only primary button, repeated once in the lime closing band.
-- **Ink (secondary):** ink pill, 3.375rem tall, 600 1rem white label with an optional 20px trailing or leading icon. On hover it drops to 88% opacity, and it scales to 0.98 on press. Used for "Get updates" and "Join the Discord".
+- **Ink (secondary):** ink pill, 3.375rem tall, 600 1rem white label with an optional 20px trailing or leading icon. On hover it drops to 88% opacity, and it scales to 0.98 on press. Used for "Get updates", "Join the Discord" and "See how to connect".
 - **Retry (tertiary):** Ube Mist pill with a 1.5px Wisteria border and Deep Ube text.
 - **Small Download (Learn bar):** a hot-pink pill at 600 0.9375rem with an 18px download icon and the small CTA glow; it rises 1px and deepens on hover. Below 560px it reads "Download".
 - **Calm Download (Learn band):** the full two-row Download pill in Ube Night with a Ube Night glow, darkening to Ube Plum. It is used where the bar's pink pill already holds the page's pink.
@@ -418,6 +418,7 @@ A vertical tablist next to the product window. Each tab has a 52px white icon di
 A 16px-radius frame on lilac ground with the window-lift shadow and hairline, at an 800/540 aspect ratio. It shows product rasters that cross-fade over 0.5s. Views can act out the feature they show:
 - **Feed:** the News Wall board raster.
 - **Compose:** the raster zooms 1.65× from its bottom-left corner over 0.9s, the upper part fades to the app ground, and a post types itself over the composer (55ms per character) behind an Ube Purple caret.
+- **Agent chat:** the tour's fourth view and the agent section show a generic, unbranded AI chat window (white ground, neutral greys) answering a question from Mima. It is not Mima and not any real assistant: no product name, logo or look. In the agent section a video of the same chat (question typed, "Searching Mima", answer streamed) plays over the still while on screen, with a round pause control (Ube Mist, control lift). At ≤600px and under reduced motion only the still shows.
 - **Catch up:** in "How it helps", a timeline strip scrolls behind the window chrome on a 160s linear loop. It pauses on hover, focus or its round pause control (which carries the control lift), and stays still under reduced motion.
 
 Values inside the window (the typing overlay's Source Sans 3, the #f8f8f8 app ground) belong to the depicted app, not to the site system. The rasters come from `app-shots/`: hand-recreated Mima app pages (real Ube app styles from the desktop repo, fictional people and posts) built by `build.py` and rendered by `render.sh` to `site-assets/app/*.webp`, at 2x 800×540 plus a 780×1040 phone variant, each with a provenance `.json`. Those dummy pages document the app's look. They are not part of this site's system.

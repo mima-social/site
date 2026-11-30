@@ -70,6 +70,7 @@ To look at a dummy page in a browser, serve the repo root
 | `connectors-card.html` | Settings, Connectors tab: Local MCP server on, Claude Desktop connected, the other three app cards not yet connected (dialog alone) | Learn: Mima 0.7.0, AI agents guide |
 | `agent-button.html` | The top of the News Wall with the header's "Connect Mima to your agent" button | Learn: Mima 0.7.0, AI agents guide |
 | `lists-rail.html` | News Wall Timeline at 1280px with the Lists rail: a Bluesky list selected, a Mastodon list with the new-posts dot | Learn: Mima 0.7.0, lists guide |
+| `agent-chat.html` | **Not a Mima view.** A generic, unbranded AI chat window: asked "Who's waiting on a reply from me?", it lists three people from the cast, with a "from Mima" chip | Hero tour: "Ask your AI about your people"; the "Bring your socials to your AI" section |
 
    People and media are fictional:
    - handles use reserved `.example` domains or `_demo` suffixes so none can
@@ -78,12 +79,20 @@ To look at a dummy page in a browser, serve the repo root
      (`assets/posts/*.webp`) are AI-generated, each with its generation prompt
      embedded or in a `.json` sidecar.
 
+   **The AI chat window** (`agent-chat.html`, styled by `agent-chat.css`, not
+   `app.css`) stands in for whichever AI app someone connects to Mima's MCP
+   server. Keep it generic: neutral greys and a plain sans, no Claude, ChatGPT
+   or other product name, logo or look (the Claude and OpenAI marks in
+   `icons.svg` are for the Connectors cards only). The only brand in it is
+   Mima's. The assistant only reads; Mima's server cannot post or reply.
+
 3. **Rendering.** `render.sh` loads each page in headless Chrome at 2× pixel
    density and converts it to WebP:
 
    | Output | Window (CSS px) | Notes |
    |---|---|---|
    | `board`, `compose`, `conversations`, `feed` | 960 × 648 | Shared size, so the app chrome matches across shots |
+   | `agent-chat` | 960 × 648 | The generic AI chat window, at the tour's size. Has a phone render too |
    | `thread` | 800 × 540 | |
    | `summary` | 800 × 660 | |
    | `summary-card` | 720 × 542 | Close-up for the AI section |
@@ -127,7 +136,10 @@ To add one:
    attribute when it has no class of its own.
 2. **Write the scene** in `scenes.py`: its window size, and steps of
    `view`, `ms`, an optional `to` selector the pointer glides to, and `click`.
-   The file's docstring lists every field.
+   The file's docstring lists every field. For typing or streaming text, one
+   view can draw itself: mark its step `clock` and give the page a
+   `window.mimaFrame(ms)` that sets the page for that moment (see
+   `agent-chat`).
 3. **Watch it** before rendering: serve the repo root and open
    `/app-shots/player.html?scene=<scene>`. It loops.
 4. **Render**, then look at frames from the video, not only the player.
@@ -150,11 +162,12 @@ it themselves.
 | Scene | Window (CSS px) | Length | Used for |
 |---|---|---|---|
 | `connect-claude-desktop` | 960 × 800 | 12 s | Learn: MCP server guide |
+| `agent-chat` | 960 × 648 | 10.5 s | Landing page: "Bring your socials to your AI" |
 
 ## How the site uses the images
 
-- **Hero tour** (`index.html` `#shot`, `launch.js`): the three tabs crossfade
-  between `board`, `compose` and `conversations`.
+- **Hero tour** (`index.html` `#shot`, `launch.js`): the four tabs crossfade
+  between `board`, `compose`, `conversations` and `agent-chat`.
   - The compose tab zooms 2× into the composer of `compose.webp`. The typed
     message is real HTML over the image (`.typing`), positioned in container
     units so it lines up at any size.
@@ -164,6 +177,9 @@ it themselves.
   scrolls behind a window cut over the feed area: `top` and `height` in
   `launch.css`, with the loop distance set by `@keyframes timeline`, which
   equals the strip's height ÷ width × 100cqw.
+- **Bring your socials to your AI** (`.chat-win`): `agent-chat.webp` is the
+  still, and `agent-chat.mp4` plays over it while the section is on screen,
+  with a pause button. Phones and reduced motion keep the still.
 - **AI section**: `summary-card.webp`.
 - **Learn guides** use the Learn views above as figures in their Markdown
   (`![alt](/site-assets/app/<view>.webp "caption")`), plus `conversations.webp`.

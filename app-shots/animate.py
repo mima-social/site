@@ -37,6 +37,8 @@ OUT = ROOT / "site-assets" / "app"
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 SCALE = 1.5   # device pixels per CSS px: 960 wide -> 1440, sharp without a heavy file
 WORKERS = 6
+# What a scene's pages show, for its sidecar; a scene's `origin` replaces it.
+MIMA_ORIGIN = "fictional content; real Mima UI styles from mima-social/desktop"
 
 sys.path.insert(0, str(HERE))
 from scenes import SCENES  # noqa: E402
@@ -96,8 +98,7 @@ def render(name, scene, port):
     w, h = (int(round(x * SCALE / 2)) * 2 for x in scene["size"])
     (OUT / f"{name}.mp4.json").write_text(json.dumps({
         "prompt": f"Origin: rendered by app-shots/animate.py from the scene `{name}` in app-shots/scenes.py, "
-                  "played over dummy pages from app-shots/build.py (fictional content; real Mima UI styles "
-                  "from mima-social/desktop).",
+                  f"played over dummy pages from app-shots/build.py ({scene.get('origin', MIMA_ORIGIN)}).",
         "alt": scene["alt"],
         "width": w, "height": h, "seconds": round(len(times) / scene["fps"], 1),
         "createdAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),

@@ -47,6 +47,8 @@ Shipped (latest release v0.7.0, 2026-11-22; only the entries marked 0.7.0 were r
 
 Copy decisions (user, 2026-10-14): X and LinkedIn may be presented alongside Bluesky and Mastodon without Beta labels or assisted-posting caveats on the website ("People care about capability, not minutiae"); "Compose once … post it to every network" stays.
 
+Copy decisions (owner, 2026-11-25, mima-social/site#50): the website sells what AI does for you and does not reassure people who don't want AI ("They are not a customer"). No "works with no AI", "off until you turn it on" or "see what's AI and what's human" copy, and no bring-your-own-key copy (being removed, desktop#2300). The MCP server is a main feature. The Privacy facts below still bind every claim.
+
 Not shipped (do not claim): Windows/Linux/Intel builds, Telegram, RSS, newsletters, WhatsApp, Signal, topic clustering, hate/toxicity screening, multiple accounts per network, direct posting or DMing on X/LinkedIn, open source.
 
 Undecided: public download URL (repo is private; placeholder until hosted), demo video, future pricing ("free at launch", paid features possible later).

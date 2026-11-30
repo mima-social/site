@@ -46,5 +46,26 @@ window.SCENES = {
         "ms": 2800
       }
     ]
+  },
+  "agent-chat": {
+    "size": [
+      960,
+      648
+    ],
+    "fps": 20,
+    "start": [
+      0.5,
+      0.5
+    ],
+    "pointer": false,
+    "origin": "a generic, unbranded AI chat window with fictional people; it is not the Mima UI and not any real assistant product",
+    "alt": "In a chat with an AI assistant, a question types itself: Who's waiting on a reply from me? The assistant shows that it is searching Mima, then lists three friends' unanswered messages, each with its network, found through Mima.",
+    "steps": [
+      {
+        "view": "agent-chat",
+        "ms": 10500,
+        "clock": true
+      }
+    ]
   }
 };

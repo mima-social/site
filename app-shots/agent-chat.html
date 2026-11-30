@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI agent chat (generic dummy view, not a real product)</title>
+<link rel="stylesheet" href="agent-chat.css">
+</head>
+<body>
+<header class="bar"><div class="dots"><span></span><span></span><span></span></div><span class="name">AI assistant</span></header>
+<main>
+  <div class="col">
+    <p class="ask" id="ask">Who’s waiting on a reply from me?</p>
+    <p class="tool" id="tool" hidden><span class="chip-m"><svg class="mima-m" viewBox="-12 -4 268 200" fill="none" aria-hidden="true"><path d="M3.01758 36.5533C113.893 61.0258 139.836 162.633 108.399 174.083C67.8228 188.862 20.4979 20.4917 96.0396 14.1447C150.822 9.54191 175.95 117.698 175.95 117.698C175.95 117.698 181.943 27.9814 222.897 37.1569C263.851 46.3324 240.253 149.073 240.253 149.073" stroke="currentColor" stroke-width="28" stroke-linecap="round"/></svg></span>Searching Mima<span class="dotdot" id="dotdot">...</span></p>
+    <div class="answer" id="answer">
+      <p class="intro" data-stream>Three people are waiting on a reply from you:</p>
+      <ul class="waiting">
+        <li><img class="av" src="../assets/avatars/a2.png" alt=""><div><div class="who"><b>Tomás Ruiz</b><span class="net bluesky"><svg class="i" aria-hidden="true"><use href="icons.svg#s-bluesky"/></svg>Bluesky</span></div><div class="why" data-stream>Asked if you’re coming Thursday and saved you a seat.</div></div></li><li><img class="av" src="../assets/avatars/a4.png" alt=""><div><div class="who"><b>Juno Park</b><span class="net x"><svg class="i" aria-hidden="true"><use href="icons.svg#s-x"/></svg>X</span></div><div class="why" data-stream>Needs someone on the door for the launch party.</div></div></li><li><img class="av" src="../assets/avatars/a7.png" alt=""><div><div class="who"><b>camerawork</b><span class="net mastodon"><svg class="i" aria-hidden="true"><use href="icons.svg#s-mastodon"/></svg>Mastodon</span></div><div class="why" data-stream>Is sending the scans tonight and asked which ones you want.</div></div></li>
+      </ul>
+      <p class="source" id="source"><span class="chip-m"><svg class="mima-m" viewBox="-12 -4 268 200" fill="none" aria-hidden="true"><path d="M3.01758 36.5533C113.893 61.0258 139.836 162.633 108.399 174.083C67.8228 188.862 20.4979 20.4917 96.0396 14.1447C150.822 9.54191 175.95 117.698 175.95 117.698C175.95 117.698 181.943 27.9814 222.897 37.1569C263.851 46.3324 240.253 149.073 240.253 149.073" stroke="currentColor" stroke-width="28" stroke-linecap="round"/></svg></span>from Mima</p>
+    </div>
+  </div>
+</main>
+<footer class="composer"><div class="box"><span class="field"><span id="typed"></span><span class="caret" id="caret" hidden></span><span class="ph" id="ph">Type a message</span></span><span class="send">Send</span></div></footer>
+<script>
+// The frame at `ms` into the agent-chat scene, as a pure function of ms: the
+// question types into the box, is sent, a tool step shows, the answer streams.
+(function () {
+  var Q = 'Who’s waiting on a reply from me?';
+  var TYPE_AT = 600, PER_CHAR = 60, SENT_AT = TYPE_AT + Q.length * PER_CHAR + 400;
+  var TOOL_AT = SENT_AT + 300, ANSWER_AT = TOOL_AT + 1700, PER_STREAM = 16, ROW_GAP = 180;
+  var $ = function (id) { return document.getElementById(id); };
+  var streams = Array.prototype.map.call(document.querySelectorAll("[data-stream]"), function (el) {
+    return { el: el, text: el.textContent, row: el.closest("li") };
+  });
+  window.mimaFrame = function (ms) {
+    var n = Math.max(0, Math.min(Q.length, Math.floor((ms - TYPE_AT) / PER_CHAR)));
+    var sent = ms >= SENT_AT;
+    $("typed").textContent = sent ? "" : Q.slice(0, n);
+    $("ph").hidden = !sent && n > 0;
+    $("caret").hidden = sent || ms < TYPE_AT - 300 || Math.floor(ms / 500) % 2 === 1 && n >= Q.length;
+    $("ask").hidden = !sent;
+    $("tool").hidden = !(ms >= TOOL_AT && ms < ANSWER_AT);
+    $("dotdot").textContent = "...".slice(0, 1 + Math.floor(Math.max(0, ms - TOOL_AT) / 320) % 3);
+    $("answer").hidden = ms < ANSWER_AT;
+    var at = ANSWER_AT;
+    streams.forEach(function (s) {
+      var shown = Math.max(0, Math.min(s.text.length, Math.floor((ms - at) / PER_STREAM)));
+      s.el.textContent = s.text.slice(0, shown);
+      if (s.row) s.row.style.visibility = ms >= at ? "visible" : "hidden";
+      at += s.text.length * PER_STREAM + ROW_GAP;
+    });
+    $("source").style.visibility = ms >= at ? "visible" : "hidden";
+  };
+})();
+</script>
+</body>
+</html>

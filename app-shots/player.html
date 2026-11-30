@@ -29,6 +29,7 @@
   var stage = document.getElementById("stage"), pointer = document.getElementById("pointer"), ring = document.getElementById("ring");
   var W = scene.size[0], H = scene.size[1];
   stage.style.width = W + "px"; stage.style.height = H + "px";
+  if (scene.pointer === false) { pointer.style.display = "none"; ring.style.display = "none"; }
 
   var CLICK = 260;   // ms of press at the end of a clicking step
   var TRAVEL = 0.62; // share of a step the pointer spends gliding to its target
@@ -74,6 +75,9 @@
     });
     frames[s.view].style.opacity = mix;
     if (prev && prev !== s.view && mix < 1) frames[prev].style.opacity = 1;
+    // A `clock` step lets the view draw its own frame for this moment.
+    var own = s.clock && frames[s.view].contentWindow.mimaFrame;
+    if (own) own(local);
 
     var from = i > 0 ? points[i - 1] : [scene.start[0] * W, scene.start[1] * H], to = points[i];
     var travel = s.click ? Math.max(1, s.ms - CLICK - 120) * 1 : s.ms * TRAVEL;

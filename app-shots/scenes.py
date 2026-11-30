@@ -8,11 +8,16 @@ build.py writes. Each step shows one view for `ms` milliseconds:
     to     CSS selector in that view; the pointer glides to its centre
     click  True: the pointer clicks when it arrives, at the end of the step
     fade   crossfade from the previous view, in ms (default 200)
+    clock  True: the view draws itself. The player calls the view's own
+           window.mimaFrame(ms) with the time since the step began, so a view
+           can type or stream text (it must be a pure function of ms)
 
 `size` is the window in CSS px, like the stills in render.sh. `poster_ms` picks
 the still shown before the video plays (default: the last frame, so the
 poster shows the result). `alt` describes the whole animation in words, for
-the sidecar and for whoever writes the guide's alt text.
+the sidecar and for whoever writes the guide's alt text. `pointer: False` hides
+the pointer in a scene nobody clicks in. `origin` replaces the sidecar's note
+on what the pages show, for a scene that is not the Mima UI.
 """
 
 SCENES = {
@@ -31,6 +36,22 @@ SCENES = {
             {"view": "anim-connectors-done", "ms": 2600, "fade": 150},
             {"view": "anim-connectors-done", "ms": 1500, "to": '[data-anim="close-settings"]', "click": True, "fade": 0},
             {"view": "anim-news-connected", "ms": 2800},
+        ],
+    },
+    # The site's MCP section: a made-up, unbranded chat window (build.py,
+    # "AI agent chat"). One view that draws itself from the clock.
+    "agent-chat": {
+        "size": (960, 648),
+        "fps": 20,
+        "start": (0.5, 0.5),
+        "pointer": False,
+        "origin": "a generic, unbranded AI chat window with fictional people; it is not the Mima UI and not any real "
+                  "assistant product",
+        "alt": "In a chat with an AI assistant, a question types itself: Who's waiting on a reply from me? The "
+               "assistant shows that it is searching Mima, then lists three friends' unanswered messages, each with "
+               "its network, found through Mima.",
+        "steps": [
+            {"view": "agent-chat", "ms": 10500, "clock": True},
         ],
     },
 }
