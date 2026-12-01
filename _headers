@@ -10,3 +10,13 @@
 /guides/*.md
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
+# Markdown for agents (#62): these pages answer `Accept: text/markdown` with
+# Markdown (netlify/edge-functions/markdown.ts), so the HTML says it varies by
+# Accept and no cache hands one kind of client the other's copy. Keep one
+# rule per `[[edge_functions]]` path in netlify.toml.
+/
+  Vary: Accept
+/learn/*
+  Vary: Accept
+/guides/*
+  Vary: Accept

@@ -63,7 +63,8 @@ export function estimateTokens(text) {
 
 const isHtml = (res) => /^text\/html\b/i.test(res.headers.get("content-type") || "");
 
-// Add `Vary: Accept` to a response we pass through, changing nothing else.
+// Add `Vary: Accept` to an agent's response that could not become Markdown,
+// changing nothing else.
 function varyOnAccept(res) {
   const vary = res.headers.get("vary") || "";
   if (/(^|,)\s*(accept|\*)\s*(,|$)/i.test(vary)) return res;
@@ -116,9 +117,11 @@ export function createHandler({ fetch, convert, logError = console.error }) {
     if (request.method !== "GET" && request.method !== "HEAD") return;
     if (!isContentPage(url.pathname)) return;
 
-    // Browsers and everything else: today's response, plus Vary: Accept so
-    // no cache hands this HTML to an agent or an agent's Markdown to a browser.
-    if (!wantsMarkdown(request.headers.get("accept"))) return varyOnAccept(await context.next());
+    // Browsers and everything else are left alone completely. Passing their
+    // response through here (even unchanged) makes Netlify weaken its ETag,
+    // and a revalidating browser then gets the whole page again instead of a
+    // 304. Their `Vary: Accept` comes from _headers instead.
+    if (!wantsMarkdown(request.headers.get("accept"))) return;
 
     // 1. The twin, where the section has one.
     const twin = twinFor(url.pathname);

@@ -157,22 +157,37 @@ function assertMarkdownHeaders(res, body) {
   assert.equal(res.headers.get("etag"), null); // never the HTML page's validator
 }
 
-test("a browser request passes through with the same body and headers, plus Vary: Accept", async () => {
+test("a browser request is not handled at all: Netlify serves it as it always did", async () => {
   const { call, log } = setup();
-  const res = await call("/learn/private-unified-social-inbox-mac/", { accept: "text/html,*/*;q=0.8" });
-  assert.equal(res.status, 200);
-  assert.equal(res.headers.get("content-type"), "text/html; charset=UTF-8");
-  assert.equal(res.headers.get("etag"), '"abc"');
-  assert.equal(res.headers.get("vary"), "Accept");
-  assert.equal(await res.text(), HTML);
-  assert.deepEqual([log.next, log.fetched.length, log.converted], [1, 0, 0]);
+  for (const accept of ["text/html,application/xhtml+xml,*/*;q=0.8", "*/*", undefined, "text/markdown;q=0"]) {
+    assert.equal(await call("/learn/private-unified-social-inbox-mac/", { accept }), undefined, String(accept));
+    assert.equal(await call("/", { accept }), undefined, String(accept));
+  }
+  assert.deepEqual([log.next, log.fetched.length, log.converted], [0, 0, 0]);
 });
 
-test("pass-through keeps an existing Vary and does not repeat Accept", async () => {
-  let s = setup({ page: () => htmlResponse(200, { Vary: "Accept-Encoding" }) });
-  assert.equal((await s.call("/")).headers.get("vary"), "Accept-Encoding, Accept");
-  s = setup({ page: () => htmlResponse(200, { Vary: "accept, Accept-Encoding" }) });
-  assert.equal((await s.call("/")).headers.get("vary"), "accept, Accept-Encoding");
+test("an agent's response that stays HTML keeps an existing Vary and does not repeat Accept", async () => {
+  const notHtml = (vary) => () => new Response("{}", { headers: { "Content-Type": "application/json", Vary: vary } });
+  let s = setup({ page: notHtml("Accept-Encoding") });
+  assert.equal((await s.call("/", { accept: "text/markdown" })).headers.get("vary"), "Accept-Encoding, Accept");
+  s = setup({ page: notHtml("accept, Accept-Encoding") });
+  assert.equal((await s.call("/", { accept: "text/markdown" })).headers.get("vary"), "accept, Accept-Encoding");
+});
+
+// The HTML pages get `Vary: Accept` from _headers, so every path the edge
+// function runs on needs a rule there.
+test("_headers sends Vary: Accept on every path netlify.toml gives the edge function", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const root = new URL("../", import.meta.url);
+  const toml = await readFile(new URL("netlify.toml", root), "utf8");
+  const headers = await readFile(new URL("_headers", root), "utf8");
+  const paths = [...toml.matchAll(/^\s*path\s*=\s*"([^"]+)"/gm)].map((m) => m[1]);
+  assert.deepEqual(paths, ["/", "/learn/*", "/guides/*"]);
+  assert.doesNotMatch(toml, /^\s*\[build/m); // no [build] section: the UI's publish settings stay
+  for (const path of paths) {
+    const rule = headers.split(/\n(?=\S)/).filter((block) => block.split("\n")[0].trim() === path);
+    assert.ok(rule.some((block) => /^\s+Vary:\s*Accept\s*$/m.test(block)), `_headers has no "Vary: Accept" for ${path}`);
+  }
 });
 
 test("a path that is not a content page is not handled at all, even for an agent", async () => {
@@ -271,7 +286,7 @@ test("a conversion error returns the original HTML and logs the reason; next() r
 
 test("an unexpected error passes the request through instead of failing it", async () => {
   const { call, log } = setup({ page: () => { throw new Error("origin hiccup"); } });
-  assert.equal(await call("/learn/", { accept: "text/html" }), undefined);
+  assert.equal(await call("/", { accept: "text/markdown" }), undefined);
   assert.match(log.errors.join("\n"), /origin hiccup/);
 });
 
