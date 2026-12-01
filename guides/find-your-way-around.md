@@ -12,7 +12,7 @@ The News Wall is where you read. It puts the posts from the people you follow, o
 
 1. Select **News** in the top bar. The News Wall shows posts from the people you follow on every network you connected.
 
-   ![Mima's News Wall in Timeline view. The top bar has News and Conversations, with a badge of 4 on Conversations, and a Connect Mima to your agent button on the right. Under it, the News Wall heading with network buttons, a Timeline and Board switch, a sort menu set to Newest, and All and Saved. Two posts follow, each with reply, repost, like, bookmark and share buttons, and the composer sits at the bottom.](https://www.mima.social/site-assets/app/news-wall.webp "The News Wall in Timeline view. People and posts in these pictures are made up.")
+   ![Mima's News Wall in Timeline view. The top bar has News and Conversations, with a badge of 4 on Conversations, and a Connect Mima to your agent button on the right. Under it, the News Wall heading with an All button, a button for each of four networks and a plus button, then a Timeline and Board switch, a sort menu set to Newest, and All and Saved. Two posts follow, each with reply, repost, like, bookmark and share buttons, and the composer sits at the bottom.](https://www.mima.social/site-assets/app/news-wall.webp "The News Wall in Timeline view. People and posts in these pictures are made up.")
 2. To see posts from one connected account, select its network button beside the **News Wall** heading. Select **All** to see every account again.
 3. Switch between **Timeline** and **Board**. They are two ways to look at the same posts: Timeline is one column in order, and Board is a grid of cards.
 4. Open the sort menu, which reads **Newest** at first. The other orders are **Most active**, **Least active** and **Recent interaction**.
@@ -39,8 +39,8 @@ The composer is how you post. You write once and send the post to one network or
 
 1. Select the box at the bottom of the window that says **What's on your mind?** and type your post.
 
-   ![Mima's composer at the bottom of the window: a text box that says What's on your mind?, an emoji button, an attach media button, a Post button, four round network buttons for Bluesky, X, Mastodon and LinkedIn, and a note that Command and Enter posts.](https://www.mima.social/site-assets/app/composer.webp "The composer sits at the bottom of the window.")
-2. Choose where it goes with the round network buttons under the box.
+   ![Mima's composer at the bottom of the window: a text box that says What's on your mind?, an emoji button, an attach media button and a Post button. Under them, the words Post to, four round network buttons for Bluesky, X, Mastodon and LinkedIn, with Bluesky and Mastodon selected, a plus button, and a note that Command and Enter posts.](https://www.mima.social/site-assets/app/composer.webp "The composer sits at the bottom of the window.")
+2. Choose where it goes with the round network buttons beside **Post to**, under the box. A selected network has a ring around it.
 3. Select **Post**, or press Cmd+Enter.
 
 For X and LinkedIn, Mima opens the platform's own composer with your text filled in, and you post it there yourself.
@@ -51,7 +51,7 @@ Conversations is where you talk with people. It puts your replies, mentions and 
 
 1. Select **Conversations** in the top bar. The badge on the tab counts your unread conversations.
 
-   ![The top of Mima's Conversations view, down to the end of the list. The composer under the list is not in the picture. Under the top bar, the Conversations heading with filters: an All button, a button for each of four networks, a plus button, then All, Public and Private, then All and Unread. Below is a list of eight conversations. Each shows a picture, a name, the network, public or private, how long ago, and the last message. The first is pinned. Two have an unread count of 1. One has a reminder clock before its name. The pointer is on the fifth, which shows its Pin conversation and Set reminder buttons. The last is from Mima.](https://www.mima.social/site-assets/app/conversations-07.webp "Conversations, without the composer under the list. The pointer is on the fifth conversation, so its two buttons show.")
+   ![Mima's Conversations view. Under the top bar, the Conversations heading with filters: an All button, a button for each of four networks, a plus button, then All, Public and Private, then All and Unread. Below is a list of eight conversations. Each shows a picture, a name, the network, public or private, how long ago, and the last message. The first is pinned. Two have an unread count of 1. One has a reminder clock before its name. The pointer is on the fifth, which shows its Pin conversation and Set reminder buttons. The last is from Mima. The composer is at the bottom of the window.](https://www.mima.social/site-assets/app/conversations-07.webp "Conversations. The pointer is on the fifth conversation, so its two buttons show.")
 2. Narrow the list with the filters at the top: by account, by visibility (**All**, **Public** or **Private**) and by read status (**All** or **Unread**).
 3. Select a conversation to open it. You can read the whole thread and reply there.
 4. Point at a conversation to show its two buttons. **Pin conversation** keeps it at the top of the list. **Set reminder** brings it back up the list **In 1 hour**, **Tomorrow** or **Next week**.

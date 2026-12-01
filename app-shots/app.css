@@ -461,3 +461,18 @@ body.card-only .onb { width: 100%; border: 0; border-radius: 0; }
 .ver { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 .ver p { margin: 0; }
 .btn-sm { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 8px 16px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 500; white-space: nowrap; }
+
+/* ---- The composer at v0.7.0 (Omnibox/Composer.tsx, PlatformSelector.tsx) ---- */
+/* Row two leads with "Post to" (type-caption, --muted-foreground); 16px between items. */
+.c07 .toggles { align-items: center; }
+.c07 .pt { font-size: 12px; line-height: 1.33; color: var(--muted-fg); }
+/* A network button: a raised 32px disc with no border (--shadow-toggle) and a 20px solid mark.
+   Unselected: grey mark on --muted. Selected: the mark in its network colour on --card, inside a
+   1.5px grey ring (ui/ProgressRing.tsx with ringColor: r 10 of 24, --progress-ring-track-faint). */
+.tg7 { position: relative; width: 32px; height: 32px; flex: 0 0 auto; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--muted); color: var(--muted-fg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08); }
+.tg7 svg.i { width: 20px; height: 20px; }
+.tg7.on { background: var(--card); }
+.tg7.on.bluesky-c { color: var(--bluesky); }
+.tg7.on.mastodon-c { color: var(--mastodon); }
+.tg7 .ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tg7 .ring circle { stroke: var(--muted-fg); }

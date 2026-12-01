@@ -28,7 +28,8 @@ def glyph(net):
 
 
 def page(title, body, composer=None, v07=False, agent="none"):
-    # v07: the v0.7.0 title bar (App.tsx). No version label, no "Settings" on
+    # v07: the v0.7.0 shell (App.tsx): the composer of composer_07(), the unread
+    # badge in the CountBadge colours (body class v07c), and this title bar. No version label, no "Settings" on
     # macOS; the right side is ConnectAgentButton (state none), then the theme toggle.
     version = "" if v07 else '<span class="version">v0.2.0</span>'
     # agent: ConnectAgentButton's state, "none" or "connected" (AGENT_CONNECTION_UI).
@@ -43,7 +44,7 @@ def page(title, body, composer=None, v07=False, agent="none"):
 <title>{title} (Mima dummy view)</title>
 <link rel="stylesheet" href="app.css">
 </head>
-<body>
+<body{' class="v07c"' if v07 else ""}>
 <header class="titlebar">
   <div class="lights"><span></span><span></span><span></span></div>
   <svg class="wordmark" viewBox="0 0 108 52" fill="currentColor" aria-label="Mima"><path d="{WORDMARK}"/></svg>
@@ -57,17 +58,47 @@ def page(title, body, composer=None, v07=False, agent="none"):
 <main>
 {body}
 </main>
-{composer or composer_html(emoji=v07)}
+{composer or (composer_07() if v07 else composer_html())}
 </body>
 </html>
 """
 
 
-def composer_html(text="", nets=(), reply=None, emoji=False):
+def composer_07():
+    """The composer as v0.7.0 first shows it with four networks connected
+    (Omnibox/Composer.tsx, PlatformSelector.tsx, EmojiPicker.tsx).
+
+    Row one: the text box, Insert emoji (a plain emoji), Attach media, Post
+    (dimmed until there is something to post). Row two: the "Post to" label,
+    one round button per network in the app's order, the "+" that opens
+    Settings > Accounts (common/AddAccountButton.tsx: shown while a network is
+    left to connect), and the shortcut hint. Bluesky and Mastodon start
+    selected: a white disc, the mark in its network colour, a thin grey ring.
+    X and LinkedIn post through their own composer, so they start unselected
+    (activeSelection.ts defaultPlatformSelection): a grey mark on a grey disc.
+    """
+    ring = ('<svg class="ring" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+            '<circle cx="12" cy="12" r="10" stroke-width="1.5"/></svg>')
+    toggles = "".join(
+        f'<span class="tg7{" on " + n + "-c" if n in ("bluesky", "mastodon") else ""}">'
+        f'{ring if n in ("bluesky", "mastodon") else ""}{icon("s-" + n)}</span>'
+        for n in ("bluesky", "x", "mastodon", "linkedin")
+    )
+    return f"""<footer class="composer c07">
+  <div class="in">
+    <div class="ta">What's on your mind?</div>
+    <span class="emo">\U0001F642</span><span class="img">{icon('image')}</span>
+    <span class="btn-acc post-btn">Post</span>
+  </div>
+  <div class="net">
+    <div class="toggles"><span class="pt">Post to</span>{toggles}<span class="tg7 add">{icon('plus')}</span></div>
+    <span class="hint"><kbd>⌘</kbd> + <kbd>Enter</kbd> to post</span>
+  </div>
+</footer>"""
+
+
+def composer_html(text="", nets=(), reply=None):
     filled = bool(text)
-    # emoji: the Insert emoji button, a plain emoji before Attach media
-    # (Omnibox/EmojiPicker.tsx, Composer.tsx at v0.7.0).
-    emo = '<span class="emo">\U0001F642</span>' if emoji else ""
     # Reply mode (Composer.tsx "reply-context"): who you're replying to, above the box.
     ctx = ""
     if reply:
@@ -81,7 +112,7 @@ def composer_html(text="", nets=(), reply=None, emoji=False):
     return f"""<footer class="composer">
   {ctx}<div class="in">
     <div class="ta {'filled' if filled else ''}">{text or "What's on your mind?"}</div>
-    {emo}<span class="img">{icon('image')}</span>
+    <span class="img">{icon('image')}</span>
     <span class="btn-acc post-btn {'ready' if filled else ''}">Post</span>
   </div>
   <div class="net">
@@ -364,6 +395,9 @@ def news_head_07(view="Timeline"):
         f'<span class="pill"><span class="{n}">{icon("s-" + n)}</span></span>'
         for n in ("bluesky", "x", "linkedin", "mastodon")
     )
+    # "+" Add an account closes the chips while a network is left to connect
+    # (Conversations/PlatformFilterToggles.tsx, common/AddAccountButton.tsx).
+    pills += f'<span class="pill add">{icon("plus")}</span>'
     seg = "".join(f'<span class="{"on" if v == view else ""}">{v}</span>' for v in ("Timeline", "Board"))
     return f"""<div class="head v07">
   <div class="ttl"><h1 class="type-h2">News Wall</h1></div>
@@ -616,14 +650,11 @@ ROWS_07 = [
     row_07("Pixel Bot", "5h ago", "more robots please", AV.format(5), "bluesky", "public", you=True),
     row_07("Mima", "2d ago", "Hello from Mima!", mima=True),
 ]
-# The picture ends under the list: no composer (an HTML comment fills its slot).
-# The title bar's badge counts unread conversations: two here, in the
-# CountBadge colours (.v07c in app.css).
-conversations_07 = page("Conversations", conv_head_07() + '\n<ul class="rows lifted">' + "".join(ROWS_07) + "</ul>",
-                        composer="<!-- no composer: the picture ends under the list -->", v07=True)
-assert '<body>' in conversations_07 and '<span class="badge">4</span>' in conversations_07
-conversations_07 = (conversations_07.replace("<body>", '<body class="v07c">')
-                    .replace('<span class="badge">4</span>', '<span class="badge">2</span>'))
+# The composer is on Conversations too (App.tsx). The title bar's badge counts
+# unread conversations: two here.
+conversations_07 = page("Conversations", conv_head_07() + '\n<ul class="rows lifted">' + "".join(ROWS_07) + "</ul>", v07=True)
+assert '<span class="badge">4</span>' in conversations_07
+conversations_07 = conversations_07.replace('<span class="badge">4</span>', '<span class="badge">2</span>')
 
 # Settings as Mima > Settings… opens it: the General tab
 # (Settings/SettingsModal.tsx, Settings/PreferencesPanel.tsx). Appearance

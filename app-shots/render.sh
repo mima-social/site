@@ -100,10 +100,10 @@ for spec in "onboard-networks 672 640 onboard-networks" "news-wall 960 648 news-
   stamp "$4.webp" "$1"
   echo "rendered site-assets/app/$4.webp"
 done
-# More Guides views at the v0.7.0 tag: Conversations (the window down to the
-# end of the list, no composer) and Settings > General (the dialog alone).
+# More Guides views at the v0.7.0 tag: Conversations (the whole window, its
+# list fully in view) and Settings > General (the dialog alone).
 # Each height fits its content: change it if the rows or the panel change.
-for spec in "conversations-07 960 752" "settings-general 720 808"; do
+for spec in "conversations-07 960 866" "settings-general 720 808"; do
   set -- $spec
   want "$1" || continue
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
