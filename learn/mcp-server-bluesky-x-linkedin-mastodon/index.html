@@ -44,7 +44,7 @@
       "url": "https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon/",
       "mainEntityOfPage": "https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon/",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-11-23",
+      "dateModified": "2026-11-30",
       "articleSection": "AI agents",
       "inLanguage": "en",
       "timeRequired": "PT5M",
@@ -194,6 +194,7 @@
     <nav class="bar-nav" aria-label="Site">
       <a href="/">Home</a>
       <a href="/learn/" aria-current="true">Learn</a>
+      <a href="/guides/">Guides</a>
     </nav>
     <a class="pill" href="https://www.mima.social/download" data-download><svg class="i" aria-hidden="true" focusable="false"><use href="#i-download"></use></svg><span>Download<span class="wide"> for Mac</span></span></a>
   </div>
@@ -209,7 +210,7 @@
     <aside class="margin" aria-label="About this guide">
       <dl class="facts">
         <div><dt>Topic</dt><dd><a href="/learn/topics/ai-agents/">AI agents</a></dd></div>
-        <div><dt>Updated</dt><dd><time datetime="2026-11-23">23 Nov 2026</time></dd></div>
+        <div><dt>Updated</dt><dd><time datetime="2026-11-30">30 Nov 2026</time></dd></div>
         <div><dt>Reading time</dt><dd>5 min</dd></div>
         <div><dt>Plain text</dt><dd><a href="/learn/mcp-server-bluesky-x-linkedin-mastodon.md" type="text/markdown">Markdown version</a></dd></div>
       </dl>
@@ -221,15 +222,13 @@
 <h2 id="what-an-mcp-server-does-for-your-social-accounts">What an MCP server does for your social accounts</h2>
 <p>MCP, the <a href="https://modelcontextprotocol.io">Model Context Protocol</a>, is the standard way to give an AI agent tools. A social media MCP server gives the agent tools for your accounts, so you can ask "who is waiting on a reply from me?" and get an answer from your real messages.</p>
 <p>Most servers of this kind cover one network and need a developer key for it. Mima takes a different route. The app already keeps your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon in one place on your Mac, so its MCP server gives your agent one set of tools for all four. You sign in to each network once, in Mima, with no API keys to manage.</p>
-<figure><img src="/site-assets/app/agent-button.webp" alt="The top of Mima&#x27;s News Wall, with the &quot;Connect Mima to your agent&quot; button in the top right corner" loading="lazy"><figcaption>Start from the Connect Mima to your agent button in the top right. People and posts in these pictures are made up.</figcaption></figure>
 <h2 id="how-to-connect-claude-desktop-codex-goose-or-another-agent">How to connect Claude Desktop, Codex, Goose or another agent</h2>
 <p>Select <strong>Connect Mima to your agent</strong> in the top right of Mima, or open <strong>Settings &gt; Connectors</strong>. Each app has its own card:</p>
 <div class="table-wrap"><table><thead><tr><th scope="col">App</th><th scope="col">How it connects</th></tr></thead><tbody><tr><td>Claude Desktop</td><td>One click: <strong>Connect to Claude Desktop</strong>.</td></tr><tr><td>Codex in the ChatGPT app</td><td>One click: <strong>Connect to ChatGPT</strong>. This also covers the Codex command line and editor extension.</td></tr><tr><td>Claude Code</td><td>Copy a prompt and paste it into Claude Code.</td></tr><tr><td>Goose and other apps that support local MCP</td><td>Copy a prompt for the app's chat or settings, from the <strong>Other AI apps</strong> card.</td></tr></tbody></table></div>
-<p>To connect Claude Desktop:</p>
-<ol><li>Open Mima, then <strong>Settings &gt; Connectors</strong>.</li><li>Select <strong>Connect to Claude Desktop</strong>. Mima turns its server on and adds itself to Claude Desktop's settings.</li><li>When Mima says it is done, quit Claude Desktop completely (Cmd+Q) and open it again. Mima's tools appear in a new chat.</li></ol>
-<figure class="motion"><video src="/site-assets/app/connect-claude-desktop.mp4" poster="/site-assets/app/connect-claude-desktop-poster.webp" aria-label="Animation: in Mima, the pointer clicks Connect Mima to your agent in the top right. Settings opens on Connectors with the Local MCP server off. A click on Connect to Claude Desktop turns the server on and marks Claude Desktop as connected. Back on the News Wall, the header button reads Mima is connected to your agent." controls muted loop playsinline preload="none"></video><figcaption>Connecting Claude Desktop takes two clicks. Then quit and reopen Claude Desktop.</figcaption></figure>
-<figure><img src="/site-assets/app/connectors-card.webp" alt="Mima Settings, Connectors tab: the Local MCP server switch turned on, Claude Desktop connected, and cards for ChatGPT, Claude Code and other AI apps" loading="lazy"><figcaption>Settings, then Connectors: one card per app, and one switch at the top for all of them.</figcaption></figure>
-<p>Mima has to be open while your agent uses it. Once an agent is connected, the button in the top right changes to say so.</p>
+<p>Connecting Claude Desktop takes two clicks, then a restart of Claude Desktop:</p>
+<figure class="motion"><video src="/site-assets/app/connect-claude-desktop.mp4" poster="/site-assets/app/connect-claude-desktop-poster.webp" aria-label="Animation: in Mima, the pointer clicks Connect Mima to your agent in the top right. Settings opens on Connectors with the Local MCP server off. A click on Connect to Claude Desktop turns the server on and marks Claude Desktop as connected. Back on the News Wall, the header button reads Mima is connected to your agent." controls muted loop playsinline preload="none"></video><figcaption>The whole connection, start to end. People and posts in these pictures are made up.</figcaption></figure>
+<ol class="steps"><li id="step-1"><p>In Mima, select <strong>Connect Mima to your agent</strong> in the top right. Settings opens on the <strong>Connectors</strong> tab.</p><figure><img src="/site-assets/app/agent-button.webp" alt="The top of Mima&#x27;s News Wall. The Connect Mima to your agent button is in the top right corner, next to the light and dark mode switch." loading="lazy"><figcaption>Step 1: the button is in the top right of the Mima window.</figcaption></figure></li><li id="step-2"><p>Select <strong>Connect to Claude Desktop</strong>. Mima turns its server on and adds itself to Claude Desktop's settings.</p><figure><img src="/site-assets/app/connectors-card.webp" alt="Mima Settings on the Connectors tab. The Local MCP server switch is on, the Claude Desktop card shows a check and a Disconnect button, and the ChatGPT, Claude Code and Other AI apps cards wait below." loading="lazy"><figcaption>Step 2: after the click, the Local MCP server is on and the Claude Desktop card shows a check.</figcaption></figure></li><li id="step-3"><p>When Mima says <strong>Done. Quit and reopen Claude Desktop to finish.</strong>, quit Claude Desktop completely (Cmd+Q) and open it again. Mima's tools appear in a new chat.</p></li></ol>
+<p>Mima has to be open while your agent uses it. Once an agent is connected, the button in the top right changes to <strong>Mima is connected to your agent</strong>.</p>
 <h2 id="what-you-can-ask-your-agent">What you can ask your agent</h2>
 <p>Your agent gets nine tools. They list your connected accounts, count unread conversations, list and open conversations, search messages and posts, fetch a post, follow a thread, and list one person's recent posts. Posts come with their like, repost and reply counts, so the agent can compare them.</p>
 <p>Some things to try:</p>
@@ -250,6 +249,7 @@
 <p><strong>Does it work with ChatGPT?</strong> With Codex in the ChatGPT desktop app, yes. Ordinary ChatGPT chats cannot reach a server on your Mac.</p>
 <p><strong>Does Mima need to be open?</strong> Yes. If Mima is closed or the server is off, your agent is told that Mima is not reachable.</p>
 <p><strong>Which version of Mima do I need?</strong> Mima 0.7.0 or later, on an Apple Silicon Mac.</p>
+<p>Step-by-step: <a href="/guides/connect-your-agent/">Connect your AI agent to Mima</a></p>
     </div>
     <section class="try" aria-labelledby="try-title">
       <h2 id="try-title">Try it in Mima</h2>
@@ -264,7 +264,7 @@
   <div class="wrap">
     <p class="legal"><strong>Mima Labs LTD</strong>&nbsp;is registered in England and Wales, company number 17376227<br />
       <i>36 East Stockwell Street, Colchester, Essex, CO1 1ST, England, United Kingdom</i><br />
-      <a href="mailto:aloha@mima.social">aloha@mima.social</a> · <a href="/learn/">Learn</a></p>
+      <a href="mailto:aloha@mima.social">aloha@mima.social</a> · <a href="/learn/">Learn</a> · <a href="/guides/">Guides</a></p>
     <div class="foot-follow"><span>Follow Mima</span><ul class="socials" aria-label="Mima on social media"><li><a class="soc bluesky" href="https://bsky.app/profile/mima.social" rel="me noopener" aria-label="Mima on Bluesky" title="Mima on Bluesky"><svg class="i" aria-hidden="true" focusable="false"><use href="#s-bluesky"></use></svg></a></li><li><a class="soc x" href="https://x.com/mimalabs" rel="me noopener" aria-label="Mima on X" title="Mima on X"><svg class="i" aria-hidden="true" focusable="false"><use href="#s-x"></use></svg></a></li><li><a class="soc linkedin" href="https://www.linkedin.com/company/mima-labs/" rel="me noopener" aria-label="Mima on LinkedIn" title="Mima on LinkedIn"><svg class="i" aria-hidden="true" focusable="false"><use href="#s-linkedin"></use></svg></a></li><li><a class="soc mastodon" href="https://mastodon.social/@mimalabs" rel="me noopener" aria-label="Mima on Mastodon" title="Mima on Mastodon"><svg class="i" aria-hidden="true" focusable="false"><use href="#s-mastodon"></use></svg></a></li></ul></div>
     <p class="byline"><span>Made with</span><svg class="i" aria-hidden="true" focusable="false"><use href="#heart-filled"></use></svg><span>and</span><svg class="i" aria-hidden="true" focusable="false"><use href="#sparkle"></use></svg><span>by <a href="https://dressedforspace.com">Dressed for Space</a></span></p>
   </div>

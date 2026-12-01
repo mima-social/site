@@ -58,3 +58,21 @@ jobs:
             echo "::error::Generated files are out of date. Run python3 learn-src/build.py and commit the result."
             exit 1
           fi
+
+      # A to-do list, never a gate (#53): which guides and app pictures are
+      # behind the Latest Mima release. mima-social/desktop is private, so
+      # naming the release needs a token that can read it, in the
+      # DESKTOP_READ_TOKEN secret. Without one the report says the release is
+      # unknown and lists only the pictures no release vouches for.
+      - name: Guides drift report (does not fail the job)
+        if: always()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.DESKTOP_READ_TOKEN }}
+        run: |
+          {
+            echo "### Guides drift"
+            echo '```'
+            python3 tools/guides_drift.py
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"

@@ -47,7 +47,7 @@ Your new post shows up in Mima's News Wall as one card, with a badge for each ne
 
 The News Wall shows the people you follow in time order, and you can sort it by newest, most active, least active or recent interaction, which puts the people you go back and forth with first. While you are scrolled down reading, new posts wait behind a small "new posts" button until you ask for them, so your place never moves. You can also narrow the Timeline to one of your [Bluesky or Mastodon lists](/learn/bluesky-mastodon-lists-one-app/). As replies come in, the unified inbox brings mentions and direct messages from your connected networks into one place, with pins and reminders for follow-up. To answer replies to a cross-post, reply once and choose which networks' copies to reply to.
 
-![The News Wall sort menu open, with Newest, Most active and Least active](/site-assets/app/sort-menu.webp "The sort menu on the News Wall.")
+![The News Wall sort menu open, with Newest, Most active, Least active and Recent interaction](/site-assets/app/sort-menu.webp "The sort menu on the News Wall.")
 
 ![Mima Conversations: a list of DMs and mentions from Bluesky, X, LinkedIn and Mastodon, with a pinned conversation, an unread count and a reminder](/site-assets/app/conversations.webp "Conversations: mentions and DMs from every network, with pins and reminders.")
 

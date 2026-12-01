@@ -4,7 +4,7 @@ slug: mcp-server-bluesky-x-linkedin-mastodon
 summary: Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon.
 topic: AI agents
 order: 1
-updated: 2026-11-23
+updated: 2026-11-30
 published: 2026-11-23
 related: private-unified-social-inbox-mac, bluesky-mastodon-lists-one-app
 mima: Connect your AI agent to your posts, mentions and DMs from four networks, through one switch you control.
@@ -21,8 +21,6 @@ mima: Connect your AI agent to your posts, mentions and DMs from four networks, 
 MCP, the [Model Context Protocol](https://modelcontextprotocol.io), is the standard way to give an AI agent tools. A social media MCP server gives the agent tools for your accounts, so you can ask "who is waiting on a reply from me?" and get an answer from your real messages.
 
 Most servers of this kind cover one network and need a developer key for it. Mima takes a different route. The app already keeps your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon in one place on your Mac, so its MCP server gives your agent one set of tools for all four. You sign in to each network once, in Mima, with no API keys to manage.
-
-![The top of Mima's News Wall, with the "Connect Mima to your agent" button in the top right corner](/site-assets/app/agent-button.webp "Start from the Connect Mima to your agent button in the top right. People and posts in these pictures are made up.")
 
 ## How to connect Claude Desktop, Codex, Goose or another agent
 
@@ -71,3 +69,5 @@ It is also local. Chats on claude.ai and ordinary ChatGPT chats run in the cloud
 **Does Mima need to be open?** Yes. If Mima is closed or the server is off, your agent is told that Mima is not reachable.
 
 **Which version of Mima do I need?** Mima 0.7.0 or later, on an Apple Silicon Mac.
+
+Step-by-step: [Connect your AI agent to Mima](/guides/connect-your-agent/)

@@ -53,6 +53,39 @@ hand-written parts of `llms.txt` in step.
 **Done when** every change from step 1 has one outcome, shown as a table in the
 PR body.
 
+## 2b. Re-check every guide
+
+Guides at `/guides/` (`guides-src/guides/`) promise steps that work in the
+current release, so re-check all of them each release, including the ones the
+release summary never mentions: a renamed button in an unannounced change
+still breaks a step.
+
+- Run `python3 tools/guides_drift.py vX.Y.Z` for the stale guides, the stale
+  or unverified pictures they use, and the Learn articles that share their
+  steps through a partial.
+- For each guide listed, re-read every step against the tag (labels, menu
+  paths, defaults; `git -C ~/Mima/desktop show vX.Y.Z:<path>`), then give it
+  one outcome:
+  - **(a) Nothing changed:** set `app_version` to the new release.
+  - **(b) Steps changed:** rewrite them and re-render the affected pictures,
+    updating `app-shots/app.css` from the tag first when the component's look
+    changed. Then set `app_version`.
+  - **(c) Removed, or moved behind a flag:** take the guide down, or mark it,
+    and say which.
+- A picture's version lives in `VIEW_VERSIONS` in `app-shots/provenance.py`.
+  Raise a view's entry only after comparing its markup and styles with the
+  tag and looking at the new render; `render.sh` and `animate.py` then write
+  it to the sidecar. A picture you could not compare stays null and goes
+  under "Not verified" in the PR.
+- A listed Learn article shows the same steps: rebuild, and read its page.
+
+The PR body gains a "Guides re-checked" table: guide, old version, new
+version, outcome (a, b or c), and the file at the tag that proves it.
+
+**Done when** `python3 tools/guides_drift.py vX.Y.Z` prints "Nothing stale",
+or every line it still prints is under "Not verified" in the PR body, and the
+table has a row for every guide.
+
 ## 3. Write each guide as an answer
 
 - **Title: the question**, in the reader's words, naming the things they would
