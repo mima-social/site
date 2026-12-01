@@ -47,6 +47,8 @@ VIEW_VERSIONS = {
 NOT_MIMA = {
     "agent-chat": "a generic, unbranded AI chat window that answers in plain text, with invented posts and "
                   "numbers from app-shots/build.py; it is not the Mima UI and not any real assistant product",
+    "agent-people": "a generic, unbranded AI chat window that answers in plain text, about fictional people from "
+                    "app-shots/build.py; it is not the Mima UI and not any real assistant product",
 }
 
 

@@ -527,10 +527,9 @@ AGENT_TOP = [
     ("LinkedIn", "A year of mapping: what I learned", "Fri", 27, 3, 8),
     ("Mastodon", "Compost bin photos", "Sat", 19, 14, 5),
 ]
-# Shown in the window's title bar on every render, so the picture always says
-# its content is illustrative, wherever the site puts it.
-# The phone render keeps only the first word, for room.
-AGENT_LABEL = 'Example<span class="more">: made-up posts</span>'
+# The title bar says "Example: made-up posts" on every render, so the picture
+# always says its content is illustrative, wherever the site puts it. The phone
+# render keeps only the first word, for room.
 # (bold lead, the rest)
 AGENT_NOTES = [
     ("Runner-up:", "your tomato question on Bluesky (22 likes, 9 replies)."),
@@ -544,7 +543,9 @@ def top_row(net, title, day, likes, reposts, replies):
     return f"<tr data-row>{cell(net)}{post}{cell(likes)}{cell(reposts)}{cell(replies)}</tr>"
 
 
-agent_chat = f"""<!doctype html>
+def chat_page(question, status, plan, answer, label):
+    """The chat window: one question, the status, plan and "Used Mima" lines, and the answer's HTML."""
+    return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -552,25 +553,15 @@ agent_chat = f"""<!doctype html>
 <link rel="stylesheet" href="agent-chat.css">
 </head>
 <body>
-<header class="bar"><div class="dots"><span></span><span></span><span></span></div><span class="name">AI assistant</span><span class="example">{AGENT_LABEL}</span></header>
+<header class="bar"><div class="dots"><span></span><span></span><span></span></div><span class="name">AI assistant</span><span class="example">Example<span class="more">: {label}</span></span></header>
 <main>
   <div class="col">
-    <p class="ask" id="ask">{AGENT_QUESTION}</p>
-    <p class="status" id="status">{AGENT_STATUS}<span id="dotdot">…</span></p>
-    <p class="plan" id="plan"><span data-stream>{AGENT_PLAN}</span></p>
+    <p class="ask" id="ask">{question}</p>
+    <p class="status" id="status">{status}<span id="dotdot">…</span></p>
+    <p class="plan" id="plan"><span data-stream>{plan}</span></p>
     <p class="used" id="used">Used Mima <span class="chev">›</span></p>
     <div class="answer" id="answer">
-      <p><span data-stream>{AGENT_INTRO}</span></p>
-      <table>
-        <colgroup><col class="c-net"><col><col class="c-n"><col class="c-n c-r"><col class="c-n"></colgroup>
-        <thead><tr data-row>{"".join(f"<th><span data-stream>{h}</span></th>" for h in ("Network", "Top post", "Likes", "Reposts", "Replies"))}</tr></thead>
-        <tbody>
-          {"".join(top_row(*r) for r in AGENT_TOP)}
-        </tbody>
-      </table>
-      <ul>
-        {"".join(f"<li data-row><b data-stream>{lead}</b> <span data-stream>{rest}</span></li>" for lead, rest in AGENT_NOTES)}
-      </ul>
+      {answer}
     </div>
   </div>
 </main>
@@ -582,7 +573,7 @@ agent_chat = f"""<!doctype html>
 // Streamed text keeps its place: the part not yet shown is there but hidden, so
 // the layout never moves and the last frame is the still.
 (function () {{
-  var Q = {AGENT_QUESTION!r};
+  var Q = {question!r};
   var TYPE_AT = 600, PER_CHAR = 38, SENT_AT = TYPE_AT + Q.length * PER_CHAR + 400;
   var STATUS_AT = SENT_AT + 300, PLAN_AT = STATUS_AT + 900, PER_STREAM = 9, GAP = 110;
   var $ = function (id) {{ return document.getElementById(id); }};
@@ -631,6 +622,47 @@ agent_chat = f"""<!doctype html>
 </body>
 </html>
 """
+
+
+def bullets(notes):
+    return "<ul>" + "".join(f"<li data-row><b data-stream>{lead}</b> <span data-stream>{rest}</span></li>"
+                            for lead, rest in notes) + "</ul>"
+
+
+AGENT_ANSWER = f"""<p><span data-stream>{AGENT_INTRO}</span></p>
+      <table>
+        <colgroup><col class="c-net"><col><col class="c-n"><col class="c-n c-r"><col class="c-n"></colgroup>
+        <thead><tr data-row>{"".join(f"<th><span data-stream>{h}</span></th>" for h in ("Network", "Top post", "Likes", "Reposts", "Replies"))}</tr></thead>
+        <tbody>
+          {"".join(top_row(*r) for r in AGENT_TOP)}
+        </tbody>
+      </table>
+      {bullets(AGENT_NOTES)}"""
+agent_chat = chat_page(AGENT_QUESTION, AGENT_STATUS, AGENT_PLAN, AGENT_ANSWER, "made-up posts")
+
+# The hero tour's fourth tab, "Ask your AI about your people": the same window
+# with a question about people. v0.7.0 can answer it with list_conversations,
+# which returns each conversation's network, people, unread count, reminder and
+# last message, and says whether that message is yours.
+# The answer agrees with the Conversations picture (ROWS above): only Tomás
+# Ruiz and camerawork have the last word there, and Marisol Vega has a reminder.
+PEOPLE_QUESTION = "Who’s waiting on a reply from me?"
+PEOPLE_STATUS = "Checking your conversations"
+PEOPLE_PLAN = "I’ll look in Mima for conversations where the last message isn’t yours."
+PEOPLE_INTRO = "Two people are waiting on a reply from you:"
+PEOPLE_WAITING = [
+    ("Tomás Ruiz", "on Bluesky, 7 minutes ago: asked if you’re coming Thursday and saved you a seat. "
+                   "Two messages are unread."),
+    ("camerawork", "on Mastodon, 4 hours ago: is sending you the scans tonight."),
+]
+PEOPLE_OUTRO = ("In your other conversations, the last message is yours. You set a reminder on your chat with "
+                "Marisol Vega on LinkedIn.")
+agent_people = chat_page(
+    PEOPLE_QUESTION, PEOPLE_STATUS, PEOPLE_PLAN,
+    f"""<p><span data-stream>{PEOPLE_INTRO}</span></p>
+      {bullets(PEOPLE_WAITING)}
+      <p class="outro"><span data-stream>{PEOPLE_OUTRO}</span></p>""",
+    "made-up people")
 
 
 # Views for app-shots/animate.py scenes (see scenes.py): the News Wall at
@@ -685,6 +717,6 @@ ONBOARD_NETWORKS = f"""<!doctype html><html lang="en"><head><meta charset="utf-8
 # (Omnibox/EmojiPicker.tsx, Composer.tsx).
 NEWS_WALL = ANIM_VIEWS["anim-news"]
 
-for name, html in {**ANIM_VIEWS, "agent-chat": agent_chat, "news-wall": NEWS_WALL, "onboard-networks": ONBOARD_NETWORKS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
+for name, html in {**ANIM_VIEWS, "agent-chat": agent_chat, "agent-people": agent_people, "news-wall": NEWS_WALL, "onboard-networks": ONBOARD_NETWORKS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
     (HERE / f"{name}.html").write_text(html)
     print("wrote", f"app-shots/{name}.html")

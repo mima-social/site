@@ -48,6 +48,7 @@ th { font-weight: 600; }
 tbody tr:last-child td { border-bottom: 0; }
 ul { margin: 8px 0 0; padding-left: 22px; }
 li + li { margin-top: 2px; }
+.outro { margin-top: 9px; }
 b { font-weight: 600; }
 
 .composer { flex: 0 0 auto; padding: 12px 32px 20px; }
@@ -73,6 +74,7 @@ b { font-weight: 600; }
     .c-n.c-r { width: 60px; }
     th, td { padding: 4px 6px 4px 0; }
     ul { margin-top: 5px; padding-left: 18px; }
+    .outro { margin-top: 6px; }
     .composer { padding: 8px 14px 12px; }
     .box { padding: 6px 6px 6px 14px; }
     .send { font-size: 13px; padding: 6px 12px; }

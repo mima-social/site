@@ -25,14 +25,15 @@ python3 -m http.server "$PORT" >/dev/null 2>&1 &
 SERVER=$!
 trap 'kill $SERVER' EXIT
 sleep 1
-# agent-chat is the generic AI chat window for the site's MCP section, not a Mima view.
-for view in feed board compose conversations thread summary agent-chat; do
+# agent-chat (the site's MCP section) and agent-people (the hero tour's fourth
+# tab) are the generic AI chat window, not Mima views.
+for view in feed board compose conversations thread summary agent-chat agent-people; do
   want "$view" || continue
   VW="$W"; VH="$H"
   # The board is shown at a wide window, like the real app's masonry wall.
   [ "$view" = summary ] && VH=660
   # Board: a slightly larger window so four columns fit and the UI stays legible.
-  { [ "$view" = board ] || [ "$view" = compose ] || [ "$view" = conversations ] || [ "$view" = feed ] || [ "$view" = agent-chat ]; } && VW=960 && VH=648
+  { [ "$view" = board ] || [ "$view" = compose ] || [ "$view" = conversations ] || [ "$view" = feed ] || [ "$view" = agent-chat ] || [ "$view" = agent-people ]; } && VW=960 && VH=648
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
     --virtual-time-budget=4000 --window-size="$VW,$VH" \
     --screenshot="site-assets/app/$view.png" "http://localhost:$PORT/app-shots/$view.html" 2>/dev/null
