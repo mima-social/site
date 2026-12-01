@@ -8,13 +8,13 @@
 # sources, tools, tests and docs. `!` forces the 404 even though the file
 # exists. The list is INTERNAL in learn-src/build.py, which also writes the
 # matching Disallow lines in robots.txt; tests/test_build.py checks both.
-/app-shots/*    /404  404!
-/learn-src/*    /404  404!
-/guides-src/*   /404  404!
-/content/*      /404  404!
-/tools/*        /404  404!
-/tests/*        /404  404!
-/netlify/*      /404  404!
-/README.md      /404  404!
-/PRODUCT.md     /404  404!
-/DESIGN.md      /404  404!
+/app-shots/*    /404.html  404!
+/learn-src/*    /404.html  404!
+/guides-src/*   /404.html  404!
+/content/*      /404.html  404!
+/tools/*        /404.html  404!
+/tests/*        /404.html  404!
+/netlify/*      /404.html  404!
+/README.md      /404.html  404!
+/PRODUCT.md     /404.html  404!
+/DESIGN.md      /404.html  404!
