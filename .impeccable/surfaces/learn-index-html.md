@@ -30,3 +30,7 @@ FIRST VIEWPORT: Index: bar (wordmark left, Learn nav, small Download pill right)
 FORM: Field guide shelves, position 5 on the ordered list; seed:f40533d57939158c. Signature interaction: margin contents tracks the section being read (scroll-spy), and shelves overflow into topic pages.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+
+## Extension: Guides (/guides/, mima-social/site#52, owner decision 2026-11-27)
+
+Guides are step-by-step help for people who already have Mima, built by the same `learn-src/build.py` from `guides-src/guides/`. No design round: they are this surface, extended. Same bar, article grid, margin fact sheet, band and footer. The one new component is numbered steps (Ube Night discs, lime numerals, a figure under a step); the fact sheet gains a "Works with Mima X.Y.Z" row; the index groups guides by section on shelves. No Try card: the reader has the app. DESIGN.md → Components → Guides records it.
