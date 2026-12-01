@@ -60,6 +60,7 @@ Guides from the makers of Mima. Each is also published as Markdown at the link b
 ### Comparisons
 
 - [Private Social Account Managers: Local Desktop vs Self-Hosted Tools](https://www.mima.social/learn/private-social-account-managers.md): Mima is a local Mac app for following people and replying across Bluesky, X, LinkedIn, and Mastodon; Mixpost is a self-hosted or cloud scheduler; Flare is an open-source client with more networks.
+- [Social Media Aggregator for Personal Feeds vs. Social Walls](https://www.mima.social/learn/social-media-aggregator-personal-feeds-vs-social-walls.md): "Social media aggregator" describes two separate tools. Compare personal feed apps like Mima with website walls like Juicer, Curator.io, and Walls.io.
 
 ## Guides
 
