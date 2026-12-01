@@ -2,3 +2,19 @@
 # keeps Mima-latest-arm64.dmg current in R2 (mima-social/desktop#1406), so this
 # never needs editing per release.
 /download  https://pub-f7141bd96095491bab8797067970afc0.r2.dev/Mima-latest-arm64.dmg  302
+
+# Netlify publishes the whole repo root, so these keep the repo's own files off
+# the site (#63): the dummy app pages (fictional people and posts), the build
+# sources, tools, tests and docs. `!` forces the 404 even though the file
+# exists. The list is INTERNAL in learn-src/build.py, which also writes the
+# matching Disallow lines in robots.txt; tests/test_build.py checks both.
+/app-shots/*    /404  404!
+/learn-src/*    /404  404!
+/guides-src/*   /404  404!
+/content/*      /404  404!
+/tools/*        /404  404!
+/tests/*        /404  404!
+/netlify/*      /404  404!
+/README.md      /404  404!
+/PRODUCT.md     /404  404!
+/DESIGN.md      /404  404!

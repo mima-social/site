@@ -255,3 +255,87 @@ class Guides(unittest.TestCase):
         self.assertIn("Stuck? Ask in the Mima Discord: https://discord.gg/", text)
         self.assertNotIn("<!-- include", text)
 
+
+
+# ---------------------------------------------------------------- what's public (#63)
+
+import urllib.robotparser  # noqa: E402
+
+ROOT = pathlib.Path(build.ROOT)
+INTERNAL_URLS = [
+    "/app-shots/board.html", "/app-shots/README.md", "/learn-src/build.py",
+    "/guides-src/guides/install-and-connect.md", "/content/partials/connect-agent-howto.md",
+    "/tools/submit_pages.py", "/tests/test_build.py", "/netlify/functions/email-download.mjs",
+    "/README.md", "/PRODUCT.md", "/DESIGN.md",
+]
+PUBLIC_URLS = [
+    "/", "/learn/", "/learn/index.md", "/learn/topics/posting/", "/guides/", "/guides/index.md",
+    "/site-assets/app/board.webp", "/llms.txt", "/sitemap.xml", "/launch.css", "/download",
+    "/oauth/bluesky/client-metadata.json",
+]
+
+
+class RealSitemap(unittest.TestCase):
+    """The sitemap built from the real sources lists real public pages only."""
+
+    def locs(self):
+        topics = build.load_topics()
+        articles = build.load_articles(topics)
+        root = ET.fromstring(build.sitemap(topics, articles, build.load_guides()))
+        return [u.find("s:loc", NS).text for u in root.findall("s:url", NS)]
+
+    def test_every_url_is_a_real_public_page(self):
+        locs = self.locs()
+        self.assertGreater(len(locs), 3)
+        for loc in locs:
+            with self.subTest(loc=loc):
+                self.assertTrue(loc.startswith(build.SITE + "/"), "not on the site")
+                path = loc[len(build.SITE):]
+                self.assertTrue(path == "/" or path.startswith(("/learn/", "/guides/", "/labs/")),
+                                "outside /, /learn/, /guides/ and /labs/")
+                self.assertTrue(path.endswith("/"), "not a page folder")
+                self.assertTrue((ROOT / path.strip("/") / "index.html").is_file(), "no generated index.html")
+                for bad in ("app-shots", "-src/", "/content/", "/tools/", "/tests/", "/netlify/"):
+                    self.assertNotIn(bad, path)
+                self.assertFalse(path.endswith(".md"))
+
+    def test_no_url_is_listed_twice(self):
+        locs = self.locs()
+        self.assertEqual(len(locs), len(set(locs)))
+
+
+class Internals(unittest.TestCase):
+    """Repo internals are blocked for crawlers and 404 in production."""
+
+    def robots(self):
+        parser = urllib.robotparser.RobotFileParser()
+        parser.parse(build.ROBOTS.splitlines())
+        return parser
+
+    def test_robots_disallows_internal_paths(self):
+        robots = self.robots()
+        for path in INTERNAL_URLS:
+            with self.subTest(path=path):
+                self.assertFalse(robots.can_fetch("*", build.SITE + path))
+
+    def test_robots_still_allows_public_pages(self):
+        robots = self.robots()
+        for path in PUBLIC_URLS:
+            with self.subTest(path=path):
+                self.assertTrue(robots.can_fetch("*", build.SITE + path))
+
+    def test_robots_file_matches_the_source(self):
+        self.assertEqual((ROOT / "robots.txt").read_text(), build.ROBOTS)
+
+    def test_redirects_force_a_404_for_every_internal_path(self):
+        rules = [line.split() for line in (ROOT / "_redirects").read_text().splitlines()
+                 if line.strip() and not line.startswith("#")]
+        forced = {r[0] for r in rules if r[-1] == "404!"}
+        self.assertEqual(forced, set(build.INTERNAL))
+
+    def test_internal_list_covers_every_internal_folder_in_the_repo(self):
+        for path in INTERNAL_URLS:
+            with self.subTest(path=path):
+                self.assertTrue((ROOT / path.lstrip("/")).is_file(), "test names a file that is gone")
+                self.assertTrue(any(path == rule or (rule.endswith("/*") and path.startswith(rule[:-1]))
+                                    for rule in build.INTERNAL))
