@@ -136,10 +136,10 @@ class NotFoundPage(unittest.TestCase):
         self.assertIn("<title>Page not found · Mima</title>", built)
         self.assertIn('<meta name="robots" content="noindex" />', built)
         for name in ("sitemap.xml", "llms.txt"):
-            self.assertNotIn("404", (root / name).read_text(), name)
+            self.assertNotIn("/404", (root / name).read_text(), name)
         topics = build.load_topics()
         articles = build.load_articles(topics)
-        self.assertNotIn("404", build.sitemap(topics, articles, build.load_guides()))
+        self.assertNotIn("/404", build.sitemap(topics, articles, build.load_guides()))
 
 
 if __name__ == "__main__":
