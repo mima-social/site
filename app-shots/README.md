@@ -94,7 +94,8 @@ To look at a dummy page in a browser, serve the repo root
    mima-social/desktop): this question needs `list_accounts`, then
    `get_author_posts` with `since: "7d"`, which returns likes, reposts and
    replies. The posts and numbers are invented; say so wherever the picture
-   is shown (alt text, and the note under the section's window). The phone
+   is shown: the title bar carries "Example: made-up posts" on every
+   render ("Example" alone on the phone render), and the alt text and the note under the section's window say it too. The phone
    render drops the plan sentence and the days so the answer fits.
 
 3. **Rendering.** `render.sh` loads each page in headless Chrome at 2× pixel

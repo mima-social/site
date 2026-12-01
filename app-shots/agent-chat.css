@@ -24,6 +24,8 @@ body {
 .bar .dots { position: absolute; left: 18px; top: 17px; display: flex; gap: 8px; }
 .bar .dots span { width: 12px; height: 12px; border-radius: 50%; background: #cdcdd6; }
 .bar .name { font-size: 14px; font-weight: 600; color: var(--quiet); }
+/* Says the content is illustrative, on every render. */
+.bar .example { position: absolute; right: 18px; top: 13px; font-size: 14px; color: var(--faint); }
 
 /* A long chat keeps its newest lines in view, like a scrolled chat: the
    column sits at the top while it fits, and clips at the top when it does not. */
@@ -58,6 +60,8 @@ b { font-weight: 600; }
 /* Phone render (phone.html, 390px wide) */
 @media (max-width: 520px) {
     body { font-size: 13px; line-height: 1.35; }
+    .bar .example { right: 12px; top: 15px; font-size: 12px; }
+    .bar .more { display: none; }
     main { padding: 12px 14px 0; }
     .ask { max-width: 94%; padding: 7px 12px; }
     .status { margin-top: 10px; }

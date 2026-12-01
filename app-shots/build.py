@@ -509,10 +509,14 @@ AGENT_INTRO = "Your best post on each network in the last seven days, by likes +
 # Each one must beat the runner-up named below on likes + reposts + replies.
 AGENT_TOP = [
     ("Bluesky", "The garden map is live", "Tue", 48, 11, 6),
-    ("X", "Doors at 7 on Thursday", "Wed", 31, 9, 4),
+    ("X", "Seed swap this Sunday", "Wed", 31, 9, 4),
     ("LinkedIn", "A year of mapping: what I learned", "Fri", 27, 3, 8),
     ("Mastodon", "Compost bin photos", "Sat", 19, 14, 5),
 ]
+# Shown in the window's title bar on every render, so the picture always says
+# its content is illustrative, wherever the site puts it.
+# The phone render keeps only the first word, for room.
+AGENT_LABEL = 'Example<span class="more">: made-up posts</span>'
 # (bold lead, the rest)
 AGENT_NOTES = [
     ("Runner-up:", "your tomato question on Bluesky (22 likes, 9 replies)."),
@@ -534,7 +538,7 @@ agent_chat = f"""<!doctype html>
 <link rel="stylesheet" href="agent-chat.css">
 </head>
 <body>
-<header class="bar"><div class="dots"><span></span><span></span><span></span></div><span class="name">AI assistant</span></header>
+<header class="bar"><div class="dots"><span></span><span></span><span></span></div><span class="name">AI assistant</span><span class="example">{AGENT_LABEL}</span></header>
 <main>
   <div class="col">
     <p class="ask" id="ask">{AGENT_QUESTION}</p>
