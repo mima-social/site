@@ -35,9 +35,11 @@ VIEW_VERSIONS = {
     "anim-news": "0.7.0",
     "anim-news-connected": "0.7.0",
     "connectors-card": "0.7.0",
+    "conversations-07": "0.7.0",
     "lists-rail": "0.7.0",
     "news-wall": "0.7.0",
     "onboard-networks": "0.7.0",
+    "settings-general": "0.7.0",
     "sort-menu": "0.7.0",
 }
 

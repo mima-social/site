@@ -34,7 +34,8 @@ To look at a dummy page in a browser, serve the repo root
      `ui/AiSparkle.tsx`) components, matched value by value.
 
    The Mima 0.7.0 views (`connectors-card`, `agent-button`, `lists-rail`,
-   `sort-menu`, `news-wall`, `onboard-networks` and the `anim-*` views)
+   `sort-menu`, `news-wall`, `onboard-networks`, `conversations-07`,
+   `settings-general` and the `anim-*` views)
    follow the `v0.7.0` tag instead: `Settings/McpPanel.tsx`,
    `common/ConnectAgentButton.tsx`, `NewsWall/ListsSidebar.tsx`,
    `NewsWall/FeedSortDropdown.tsx`, and that version's title bar and page

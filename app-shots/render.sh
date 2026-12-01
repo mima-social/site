@@ -105,10 +105,12 @@ done
 # Each height fits its content: change it if the rows or the panel change.
 for spec in "conversations-07 960 752" "settings-general 720 808"; do
   set -- $spec
+  want "$1" || continue
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
     --virtual-time-budget=4000 --window-size="$2,$3" \
     --screenshot="site-assets/app/$1.png" "http://localhost:$PORT/app-shots/$1.html" 2>/dev/null
   cwebp -quiet -q 88 "site-assets/app/$1.png" -o "site-assets/app/$1.webp"
   rm "site-assets/app/$1.png"
+  stamp "$1.webp" "$1"
   echo "rendered site-assets/app/$1.webp"
 done
