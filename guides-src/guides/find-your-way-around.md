@@ -23,11 +23,13 @@ Mima has two main views, **News** and **Conversations**, and one composer at the
 
 While you are scrolled down in the Timeline, Mima holds new posts back. A button tells you how many are waiting, such as "3 new posts". Select it when you want them.
 
+> **Pro tip:** You can combine **Board** and **Most active** as a dashboard of posts to engage with at the start of your day.
+
 ## Lists
 
-1. Make the Mima window wide. In Timeline view, a **Lists** column appears to the right of your feed, with your lists from Bluesky and Mastodon grouped by network. In a narrower window, the same choice is in a **Lists** menu at the top of the News Wall.
+1. Look for **Lists** in the sidebar, or as a dropdown next to **Saved**. Your lists from Bluesky and Mastodon are grouped by network.
 
-   ![Mima's Timeline in a wide window with the Lists column on the right: All posts, then lists grouped under Bluesky and Mastodon, each with a count of people. One list is selected.](/site-assets/app/lists-rail.webp "Lists sit beside the Timeline in a wide window.")
+   ![Mima's Timeline in a wide window with the Lists column on the right: All posts, then lists grouped under Bluesky and Mastodon, each with a count of people. One list is selected.](/site-assets/app/lists-rail.webp "Lists in the sidebar.")
 2. Select a list to see only posts from the people on it. Select **All posts** to return to everyone you follow.
 
 Lists are read-only in Mima. You create and edit them on Bluesky or Mastodon.
