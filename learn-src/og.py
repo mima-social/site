@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render a share image (Open Graph / social card) for every Learn and Labs page.
+"""Render a share image (Open Graph / social card) for every Learn, Guides and Labs page.
 
 Run after the build, then build again so the pages point at the new images:
 
@@ -36,6 +36,7 @@ TEMPLATE = "og-learn.html"
 LABS_TEMPLATE = "og-labs.html"
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 DEFAULT_SHOT = "/site-assets/app/board.webp"
+GUIDES_SHOT = "/site-assets/app/news-wall.webp"  # the Guides index: the News Wall at the current release
 FIGURE = re.compile(r"!\[[^\]]*\]\((/site-assets/app/[^)\s]+)")
 
 
@@ -77,6 +78,7 @@ def pages():
 
 
 def learn_pages():
+    """(key, params) for every Learn and Guides page."""
     topics = build.load_topics()
     articles = build.load_articles(topics)
     yield "learn", {"title": "Keep up with your people, not the algorithms", "tag": "Learn", "shot": DEFAULT_SHOT}
@@ -86,6 +88,11 @@ def learn_pages():
                                          "shot": first_shot(t["articles"][0]["body_md"])}
     for a in articles:
         yield a["slug"], {"title": a["title"], "tag": f"Learn · {a['topic']}", "shot": first_shot(a["body_md"])}
+    guides = build.load_guides()
+    if guides:
+        yield "guides", {"title": "How to do things in Mima", "tag": "Guides", "shot": GUIDES_SHOT}
+    for g in guides:
+        yield build.og_key(g["url"]), {"title": g["title"], "tag": f"Guides · {g['section']}", "shot": first_shot(g["body_md"])}
 
 
 def serve():

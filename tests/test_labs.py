@@ -312,12 +312,12 @@ class LearnBuildHooks(unittest.TestCase):
         self.assertEqual(build.nav_link("/learn/", "Learn", "/learn/x/"), '<a href="/learn/" aria-current="true">Learn</a>')
         self.assertEqual(build.nav_link("/learn/", "Learn", "/labs/"), '<a href="/learn/">Learn</a>')
 
-    def test_bar_has_home_and_labs_but_no_learn(self):
+    def test_bar_has_home_labs_and_guides_but_no_learn(self):
         # Learn is for agents (#59): it is linked from the footer, not the bar.
-        for path in ("/learn/", "/learn/a-guide/", "/labs/", "/labs/a-post/"):
+        for path in ("/learn/", "/learn/a-guide/", "/guides/", "/guides/a-guide/", "/labs/", "/labs/a-post/"):
             page = build.head("T", "D", path, {})
             nav = re.search(r'<nav class="bar-nav"[^>]*>(.*?)</nav>', page, re.S).group(1)
-            self.assertEqual(re.findall(r'href="([^"]*)"', nav), ["/", "/labs/"], path)
+            self.assertEqual(re.findall(r'href="([^"]*)"', nav), ["/", "/labs/", "/guides/"], path)
         self.assertIn('<a href="/learn/">Learn</a>', build.foot())
 
     def test_og_key_for_labs(self):
@@ -329,18 +329,18 @@ class LearnBuildHooks(unittest.TestCase):
     def test_sitemap_takes_extra_rows(self):
         a = {"url": "/learn/one/", "updated_d": datetime.date(2026, 3, 1)}
         xml = build.sitemap([{"url": "/learn/topics/t/", "articles": [a]}], [a],
-                            [("/labs/", datetime.date(2026, 4, 1))])
+                            more=[("/labs/", datetime.date(2026, 4, 1))])
         self.assertIn("<url><loc>https://www.mima.social/labs/</loc><lastmod>2026-04-01</lastmod></url>", xml)
         ET.fromstring(xml)
 
-    def test_replace_section(self):
+    def test_put_section_adds_replaces_and_removes(self):
         text = "# Mima\n\n## Learn\n\nold\n\n## Optional\n\n- x\n"
-        added = build.replace_section(text, "Labs", "## Labs\n\nnew\n")
+        added = build.put_section(text, "Labs", "## Labs\n\nnew\n")
         self.assertEqual(added, "# Mima\n\n## Learn\n\nold\n\n## Labs\n\nnew\n\n## Optional\n\n- x\n")
-        self.assertEqual(build.replace_section(added, "Labs", "## Labs\n\nnewer\n"),
+        self.assertEqual(build.put_section(added, "Labs", "## Labs\n\nnewer\n"),
                          "# Mima\n\n## Learn\n\nold\n\n## Labs\n\nnewer\n\n## Optional\n\n- x\n")
-        self.assertEqual(build.replace_section(added, "Labs", ""), text)   # nothing published: section goes
-        self.assertEqual(build.replace_section(text, "Labs", ""), text)    # and is not added
+        self.assertEqual(build.put_section(added, "Labs", ""), text)   # nothing published: section goes
+        self.assertEqual(build.put_section(text, "Labs", ""), text)    # and is not added
 
 
 if __name__ == "__main__":
