@@ -7,7 +7,7 @@ step.
 | File | What it is |
 |---|---|
 | `index.html` | The landing page |
-| `launch.css`, `launch.js` | Its styles and motion: wordmark draw-on, rotating headline, feature tour, timeline scroller, background squiggles |
+| `launch.css`, `launch.js` | Its styles and motion: wordmark draw-on, rotating headline, feature tour, timeline scroller, agent chat animation, background squiggles |
 | `app.js` | Newsletter signup (posts to Loops). The form is also a [WebMCP](https://webmachinelearning.github.io/webmcp/) tool, `subscribe_to_mima_updates` (declarative, with an imperative fallback), and replies to agents with the real result. |
 | `llms.txt` | Plain-language summary of Mima for AI assistants and crawlers ([llmstxt.org](https://llmstxt.org)). Keep it in step with the page copy. Its `## Learn` and `## Guides` sections are generated (see below). |
 | `learn/`, `learn-src/` | Learn, the knowledge base: generated pages in `learn/`, Markdown sources and the build script in `learn-src/` (see below) |
@@ -31,8 +31,8 @@ Preview locally from the repo root:
 python3 -m http.server 8765   # then open http://localhost:8765/
 ```
 
-Add `#tour-compose` or `#tour-conversations` to the URL to open the feature tour
-on that tab.
+Add `#tour-compose`, `#tour-conversations` or `#tour-agent` to the URL to open the
+feature tour on that tab.
 
 ## Learn (the knowledge base)
 
@@ -254,6 +254,9 @@ How it works:
 - **Phones:** separate narrow renders for phone screens.
 - **On the page:** the composer zoom types real text over its screenshot, and
   the "Catch up" timeline scrolls behind its screenshot.
+- **The AI chat** in the tour's fourth tab and the "Bring your socials to your
+  AI" section is a made-up, unbranded chat window, not a Mima view and not any
+  real assistant. Never give it a real product's name, logo or look.
 
 Full details are in [`app-shots/README.md`](app-shots/README.md). Keeping the
 screenshots in sync with the app is tracked in mima-social/desktop#1396.

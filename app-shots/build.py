@@ -499,6 +499,172 @@ lists_rail = page("News Wall", news_head_07("Timeline") + '\n<div class="tl-grid
                   "".join(post_07(**p) for p in LIST_POSTS) + "</div>" + LISTS_RAIL + "</div>", v07=True)
 
 
+# ---------------------------------------------------------------- AI agent chat (site: MCP feature)
+# Not a Mima view: a made-up, unbranded chat window standing in for whichever
+# AI app the person connected to Mima's MCP server. It must not look like, or
+# name, any real assistant (no Claude, ChatGPT or other product mark), and the
+# assistant only reads: Mima's server cannot post or reply.
+#
+# The assistant answers in plain Markdown text (a sentence, a table, bullets),
+# the way agents do: no avatars, icons, chips or cards. Mima does not ship MCP
+# Apps (rich answers drawn by the server) at v0.7.0, so never draw one here.
+# The question is one the v0.7.0 tools can answer (list_accounts, then
+# get_author_posts with since: "7d", which returns likes, reposts and replies).
+#
+# Styles are in agent-chat.css. The page shows the finished answer;
+# window.mimaFrame(ms) redraws it for any moment of the `agent-chat` scene
+# (scenes.py). Keep AGENT_END_MS in step with that scene's length.
+AGENT_QUESTION = "Over the last week, which of my posts have done the best on each network?"
+AGENT_STATUS = "Checking your accounts"
+AGENT_PLAN = "I’ll get your accounts and last week’s posts from Mima, then rank them for each network."
+AGENT_INTRO = "Your best post on each network in the last seven days, by likes + reposts + replies:"
+# Rosa Lin's (P_ME) invented posts: (network, top post, day, likes, reposts, replies).
+# The phone render drops the day and the plan sentence so the answer fits.
+# Each one must beat the runner-up named below on likes + reposts + replies.
+AGENT_TOP = [
+    ("Bluesky", "The garden map is live", "Tue", 48, 11, 6),
+    ("X", "Seed swap this Sunday", "Wed", 31, 9, 4),
+    ("LinkedIn", "A year of mapping: what I learned", "Fri", 27, 3, 8),
+    ("Mastodon", "Compost bin photos", "Sat", 19, 14, 5),
+]
+# The title bar says "Example: made-up posts" on every render, so the picture
+# always says its content is illustrative, wherever the site puts it. The phone
+# render keeps only the first word, for room.
+# (bold lead, the rest)
+AGENT_NOTES = [
+    ("Runner-up:", "your tomato question on Bluesky (22 likes, 9 replies)."),
+    ("Pattern:", "posts with photos did best on three of the four networks."),
+]
+
+
+def top_row(net, title, day, likes, reposts, replies):
+    cell = "<td><span data-stream>{}</span></td>".format
+    post = f'<td><span data-stream>{title}</span><span class="day" data-stream> ({day})</span></td>'
+    return f"<tr data-row>{cell(net)}{post}{cell(likes)}{cell(reposts)}{cell(replies)}</tr>"
+
+
+def chat_page(question, status, plan, answer, label):
+    """The chat window: one question, the status, plan and "Used Mima" lines, and the answer's HTML."""
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI agent chat (generic dummy view, not a real product)</title>
+<link rel="stylesheet" href="agent-chat.css">
+</head>
+<body>
+<header class="bar"><div class="dots"><span></span><span></span><span></span></div><span class="name">AI assistant</span><span class="example">Example<span class="more">: {label}</span></span></header>
+<main>
+  <div class="col">
+    <p class="ask" id="ask">{question}</p>
+    <p class="status" id="status">{status}<span id="dotdot">…</span></p>
+    <p class="plan" id="plan"><span data-stream>{plan}</span></p>
+    <p class="used" id="used">Used Mima <span class="chev">›</span></p>
+    <div class="answer" id="answer">
+      {answer}
+    </div>
+  </div>
+</main>
+<footer class="composer"><div class="box"><span class="field"><span id="typed"></span><span class="caret" id="caret" hidden></span><span class="ph" id="ph">Type a message</span></span><span class="send">Send</span></div></footer>
+<script>
+// The frame at `ms` into the agent-chat scene, as a pure function of ms: the
+// question types into the box and is sent, a status line shows, the assistant
+// says what it will do, "Used Mima" appears, then the answer streams.
+// Streamed text keeps its place: the part not yet shown is there but hidden, so
+// the layout never moves and the last frame is the still.
+(function () {{
+  var Q = {question!r};
+  var TYPE_AT = 600, PER_CHAR = 38, SENT_AT = TYPE_AT + Q.length * PER_CHAR + 400;
+  var STATUS_AT = SENT_AT + 300, PLAN_AT = STATUS_AT + 900, PER_STREAM = 9, GAP = 110;
+  var $ = function (id) {{ return document.getElementById(id); }};
+  var show = function (el, on) {{ el.style.visibility = on ? "visible" : "hidden"; }};
+  var streams = Array.prototype.map.call(document.querySelectorAll("[data-stream]"), function (el) {{
+    var rest = document.createElement("span"), text = el.textContent;
+    rest.style.visibility = "hidden";
+    el.textContent = "";
+    var shown = el.appendChild(document.createTextNode(text));
+    el.appendChild(rest);
+    return {{ shown: shown, rest: rest, text: text, row: el.closest("[data-row]"), plan: !!el.closest("#plan") }};
+  }});
+  var planLen = streams[0].text.length;
+  var USED_AT = PLAN_AT + planLen * PER_STREAM + 800, ANSWER_AT = USED_AT + 600;
+  // When each stream starts. A table row or bullet shows when its first text does.
+  var at = ANSWER_AT, rowAt = [];
+  streams.forEach(function (s, i) {{
+    if (s.plan) {{ s.at = PLAN_AT; return; }}
+    var first = !s.row || s.row !== (streams[i - 1] || {{}}).row;
+    if (first && i > 1) at += GAP;
+    s.at = at;
+    if (first && s.row) rowAt.push([s.row, at]);
+    at += s.text.length * PER_STREAM;
+  }});
+  window.mimaEnd = at; // when the last character lands; the scene should hold after it
+  window.mimaFrame = function (ms) {{
+    var n = Math.max(0, Math.min(Q.length, Math.floor((ms - TYPE_AT) / PER_CHAR)));
+    var sent = ms >= SENT_AT;
+    $("typed").textContent = sent ? "" : Q.slice(0, n);
+    $("ph").hidden = !sent && n > 0;
+    $("caret").hidden = sent || ms < TYPE_AT - 300 || Math.floor(ms / 500) % 2 === 1 && n >= Q.length;
+    show($("ask"), sent);
+    show($("status"), ms >= STATUS_AT);
+    // The dots count up while the assistant works, then rest as an ellipsis.
+    $("dotdot").textContent = ms >= USED_AT ? "…" : "...".slice(0, 1 + Math.floor(Math.max(0, ms - STATUS_AT) / 320) % 3);
+    show($("used"), ms >= USED_AT);
+    rowAt.forEach(function (r) {{ show(r[0], ms >= r[1]); }});
+    streams.forEach(function (s) {{
+      var k = Math.max(0, Math.min(s.text.length, Math.floor((ms - s.at) / PER_STREAM)));
+      s.shown.data = s.text.slice(0, k);
+      s.rest.textContent = s.text.slice(k);
+    }});
+  }};
+}})();
+</script>
+</body>
+</html>
+"""
+
+
+def bullets(notes):
+    return "<ul>" + "".join(f"<li data-row><b data-stream>{lead}</b> <span data-stream>{rest}</span></li>"
+                            for lead, rest in notes) + "</ul>"
+
+
+AGENT_ANSWER = f"""<p><span data-stream>{AGENT_INTRO}</span></p>
+      <table>
+        <colgroup><col class="c-net"><col><col class="c-n"><col class="c-n c-r"><col class="c-n"></colgroup>
+        <thead><tr data-row>{"".join(f"<th><span data-stream>{h}</span></th>" for h in ("Network", "Top post", "Likes", "Reposts", "Replies"))}</tr></thead>
+        <tbody>
+          {"".join(top_row(*r) for r in AGENT_TOP)}
+        </tbody>
+      </table>
+      {bullets(AGENT_NOTES)}"""
+agent_chat = chat_page(AGENT_QUESTION, AGENT_STATUS, AGENT_PLAN, AGENT_ANSWER, "made-up posts")
+
+# The hero tour's fourth tab, "Ask your AI about your people": the same window
+# with a question about people. v0.7.0 can answer it with list_conversations,
+# which returns each conversation's network, people, unread count, reminder and
+# last message, and says whether that message is yours.
+# The answer agrees with the Conversations picture (ROWS above): only Tomás
+# Ruiz and camerawork have the last word there, and Marisol Vega has a reminder.
+PEOPLE_QUESTION = "Who’s waiting on a reply from me?"
+PEOPLE_STATUS = "Checking your conversations"
+PEOPLE_PLAN = "I’ll look in Mima for conversations where the last message isn’t yours."
+PEOPLE_INTRO = "Two people are waiting on a reply from you:"
+PEOPLE_WAITING = [
+    ("Tomás Ruiz", "on Bluesky, 7 minutes ago: asked if you’re coming Thursday and saved you a seat. "
+                   "Two messages are unread."),
+    ("camerawork", "on Mastodon, 4 hours ago: is sending you the scans tonight."),
+]
+PEOPLE_OUTRO = ("In your other conversations, the last message is yours. You set a reminder on your chat with "
+                "Marisol Vega on LinkedIn.")
+agent_people = chat_page(
+    PEOPLE_QUESTION, PEOPLE_STATUS, PEOPLE_PLAN,
+    f"""<p><span data-stream>{PEOPLE_INTRO}</span></p>
+      {bullets(PEOPLE_WAITING)}
+      <p class="outro"><span data-stream>{PEOPLE_OUTRO}</span></p>""",
+    "made-up people")
+
+
 # Views for app-shots/animate.py scenes (see scenes.py): the News Wall at
 # v0.7.0 with the header button in each state, and Settings > Connectors over it.
 NEWS_07_BODY = news_head_07("Timeline") + '\n<div class="feed">' + "".join(post_07(**p) for p in LIST_POSTS) + "</div>"
@@ -551,6 +717,6 @@ ONBOARD_NETWORKS = f"""<!doctype html><html lang="en"><head><meta charset="utf-8
 # (Omnibox/EmojiPicker.tsx, Composer.tsx).
 NEWS_WALL = ANIM_VIEWS["anim-news"]
 
-for name, html in {**ANIM_VIEWS, "news-wall": NEWS_WALL, "onboard-networks": ONBOARD_NETWORKS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
+for name, html in {**ANIM_VIEWS, "agent-chat": agent_chat, "agent-people": agent_people, "news-wall": NEWS_WALL, "onboard-networks": ONBOARD_NETWORKS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
     (HERE / f"{name}.html").write_text(html)
     print("wrote", f"app-shots/{name}.html")

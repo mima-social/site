@@ -46,5 +46,25 @@ window.SCENES = {
         "ms": 2800
       }
     ]
+  },
+  "agent-chat": {
+    "size": [
+      960,
+      648
+    ],
+    "fps": 20,
+    "start": [
+      0.5,
+      0.5
+    ],
+    "pointer": false,
+    "alt": "In a chat with an AI assistant, a question types itself: Over the last week, which of my posts have done the best on each network? The assistant shows Checking your accounts, says it will get the accounts and last week's posts from Mima, and shows Used Mima. Its answer streams in as plain text: a table of the top post on Bluesky, X, LinkedIn and Mastodon with likes, reposts and replies, then two short notes. The posts and numbers are made up.",
+    "steps": [
+      {
+        "view": "agent-chat",
+        "ms": 14000,
+        "clock": true
+      }
+    ]
   }
 };
