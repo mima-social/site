@@ -45,7 +45,7 @@ Shipped (latest release v0.7.0, 2026-11-22; only the entries marked 0.7.0 were r
 - **Agent connection (0.7.0):** a local, read-only MCP server, off by default, for Claude Desktop, Codex (ChatGPT app), Claude Code, Goose and other local-MCP apps; set up from "Connect Mima to your agent" in the header or Settings > Connectors. Loopback only, token-protected. Do not claim "nothing leaves your Mac": text the agent reads goes to the agent and the company running its model. Cloud chats (claude.ai, ordinary ChatGPT) cannot reach it.
 - **AI (optional):** Thread Summaries via a local model (Llama 3.2 3B, ~2GB, offline) or the user's own OpenAI/Anthropic/Google key, or off.
 
-Copy decisions (user, 2026-10-14): X and LinkedIn may be presented alongside Bluesky and Mastodon without Beta labels or assisted-posting caveats on the website ("People care about capability, not minutiae"); "Compose once … post it to every network" stays.
+Copy decisions (user, 2026-10-14; scoped to the landing page on 2026-12-01): on the landing page (`index.html`), X and LinkedIn may be presented alongside Bluesky and Mastodon without Beta labels or assisted-posting caveats ("People care about capability, not minutiae"); "Compose once … post it to every network" stays there. `llms.txt` and the Learn guides describe assisted posting precisely, because agents repeat them as fact.
 
 Not shipped (do not claim): Windows/Linux/Intel builds, Telegram, RSS, newsletters, WhatsApp, Signal, topic clustering, hate/toxicity screening, multiple accounts per network, direct posting or DMing on X/LinkedIn, open source.
 

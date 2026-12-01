@@ -16,7 +16,8 @@
 ## What it does
 
 - One feed for your people: the News Wall shows everyone you follow across networks, in a timeline or a board, ordered how you want. A post cross-posted to several networks shows up once.
-- Compose once, share everywhere: write one post and share it across multiple networks.
+- Compose once, share everywhere: write one post for several networks. Mima posts to Bluesky and Mastodon directly.
+- On X and LinkedIn, posting and replying are assisted: Mima opens the network's own composer with your text, links and images filled in, and you click Post there.
 - Every conversation in one universal inbox: mentions and DMs from every network, with pins and reminders.
 - Lists: your lists from Bluesky and Mastodon appear beside the timeline, so you can read one group of people at a time.
 - Filters: hide reposts, mute accounts.
