@@ -270,7 +270,6 @@ footer.site .soc:focus-visible { box-shadow: 0 0 0 3px var(--onyx), 0 0 0 6px va
 }
 @media (max-width: 560px) {
     .wide { display: none; }
-    .bar-nav a:first-child { display: none; }
     .bar-row { gap: 8px; }
     .wordmark { width: 80px; }
     .bar-nav { gap: 0; }
@@ -285,6 +284,9 @@ footer.site .soc:focus-visible { box-shadow: 0 0 0 3px var(--onyx), 0 0 0 6px va
     .pill svg { display: none; }
     .pill { padding-inline: 13px; }
     .bar-nav a { padding-inline: 7px; }
+}
+@media (max-width: 340px) {
+    .bar-nav a:first-child { display: none; } /* Home: the wordmark is the home link too */
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

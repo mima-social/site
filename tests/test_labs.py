@@ -312,6 +312,14 @@ class LearnBuildHooks(unittest.TestCase):
         self.assertEqual(build.nav_link("/learn/", "Learn", "/learn/x/"), '<a href="/learn/" aria-current="true">Learn</a>')
         self.assertEqual(build.nav_link("/learn/", "Learn", "/labs/"), '<a href="/learn/">Learn</a>')
 
+    def test_bar_has_home_and_labs_but_no_learn(self):
+        # Learn is for agents (#59): it is linked from the footer, not the bar.
+        for path in ("/learn/", "/learn/a-guide/", "/labs/", "/labs/a-post/"):
+            page = build.head("T", "D", path, {})
+            nav = re.search(r'<nav class="bar-nav"[^>]*>(.*?)</nav>', page, re.S).group(1)
+            self.assertEqual(re.findall(r'href="([^"]*)"', nav), ["/", "/labs/"], path)
+        self.assertIn('<a href="/learn/">Learn</a>', build.foot())
+
     def test_og_key_for_labs(self):
         self.assertEqual(build.og_key("/labs/"), "labs")
         self.assertEqual(build.og_key("/labs/a-post/"), "labs-a-post")

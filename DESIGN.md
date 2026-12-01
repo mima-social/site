@@ -410,7 +410,7 @@ Learn pages share the 1180px wrap and gutters, under a compact bar (20px block p
 - **Article:** a two-column grid, with the reading column at the 68ch measure and a margin of at least 220px, 40–96px apart. The title block spans both (max 52rem). The margin is sticky at 24px from the top and holds the fact sheet and "On this page". The Try card and the related lists follow the prose in the reading column.
 - **Topic:** the same two-column grid, with the entry list (max 52rem) left and a margin holding the topic pills and the Mima note.
 - Pages open at clamp(24px, 4vw, 48px) and close at clamp(64px, 9vw, 112px). Prose flows at 1.1em between blocks, 2.2em above h2 and 1.8em above h3.
-- At ≤960px Learn grids collapse to one column, the article margin moves above the prose and stops being sticky, and "On this page" is hidden. At ≤560px the bar drops its Home link and the "for Mac" words, sets the wordmark at 80px and tightens the nav and pill padding, and full Download pills go full width. At ≤380px the bar's small Download pill drops its icon.
+- At ≤960px Learn grids collapse to one column, the article margin moves above the prose and stops being sticky, and "On this page" is hidden. At ≤560px the bar drops the "for Mac" words, sets the wordmark at 80px and tightens the nav and pill padding, and full Download pills go full width. At ≤380px the bar's small Download pill drops its icon. At ≤340px the bar drops its Home link; the wordmark is the home link there.
 
 ### Labs
 Labs pages share the 1180px wrap, the gutters and the bar, and close on the lime band and onyx footer. The bar sits on the sleeve's Ube Night ground.
@@ -493,7 +493,7 @@ A white 24px-radius card with the card-lift shadow, set on the Ube Lavender AI s
 ### Navigation
 The landing page has no nav bar. The animated Mima wordmark sits top-left as the home link: the M strokes on over 350ms (cubic-bezier(0.45, 0, 0.55, 1)), then "ima" fades in over 150ms.
 
-Learn and Labs share a compact bar: the wordmark (96–124px, 80px at ≤560px) left, then Home, Learn and Labs as nav pills (600 0.9375rem in Void Slate; hover is a 70% white wash, the current section is Deep Ube on Ube Lavender), and the small pink Download pill pushed right. Article and topic pages put a breadcrumb under the bar: 600 0.9375rem Deep Ube links separated by Ube Haze slashes. At ≤560px the Home link is dropped and the padding tightens, and at ≤380px the Download pill drops its icon.
+Learn and Labs share a compact bar: the wordmark (96–124px, 80px at ≤560px) left, then Home and Labs as nav pills (600 0.9375rem in Void Slate; hover is a 70% white wash, the current section is Deep Ube on Ube Lavender), and the small pink Download pill pushed right. The bar holds Home and the sections written for people. Learn is written mainly for AI agents, so it is linked from the footer only and no pill is current on a Learn page. Article and topic pages put a breadcrumb under the bar: 600 0.9375rem Deep Ube links separated by Ube Haze slashes. At ≤560px the padding tightens, at ≤380px the Download pill drops its icon, and at ≤340px the Home link is dropped.
 
 On Labs the bar takes its dark variant, on the sleeve's Ube Night ground: a white wordmark, nav pills in a-200 (hover is white text on a 10% Ube Lavender wash, the current section is white on a 16% Ube Lavender wash), and the pink Download pill without its glow. Labs is the current section on the index and on every post. Posts have no breadcrumb.
 
