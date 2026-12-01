@@ -232,7 +232,6 @@ def head(title, description, path, jsonld, extra=""):
     <a class="logo" href="/" aria-label="Mima home">{WORDMARK}</a>
     <nav class="bar-nav" aria-label="Site">
       <a href="/">Home</a>
-      {nav_link('/learn/', 'Learn', path)}
       {nav_link('/guides/', 'Guides', path)}
     </nav>
     <a class="pill" href="{DOWNLOAD}" data-download>{icon('i-download')}<span>Download<span class="wide"> for Mac</span></span></a>

@@ -2,6 +2,7 @@
 
 import datetime
 import json
+import re
 import unittest
 import xml.etree.ElementTree as ET
 
@@ -59,6 +60,19 @@ class CrumbsLd(unittest.TestCase):
             {"@type": "ListItem", "position": 1, "name": "Learn", "item": "https://www.mima.social/learn/"},
             {"@type": "ListItem", "position": 2, "name": "Guide", "item": "https://www.mima.social/learn/g/"},
         ])
+
+
+class BarAndFooter(unittest.TestCase):
+    # #59: Learn is for agents, so the top bar must not link to it; the
+    # footer keeps the link so agents and crawlers still reach it.
+    def test_bar_nav_has_no_learn_link_and_footer_keeps_it(self):
+        for path in ("/learn/", "/learn/topics/posting/", "/learn/one/", "/guides/", "/guides/one/"):
+            page = build.head("T", "D", path, {})
+            nav = re.search(r'<nav class="bar-nav"[^>]*>(.*?)</nav>', page, re.S)
+            self.assertIsNotNone(nav, "the bar keeps its <nav class=\"bar-nav\"> element")
+            self.assertNotIn('href="/learn/"', nav.group(1), path)
+            self.assertIn('<a href="/">Home</a>', nav.group(1), path)
+        self.assertIn('<a href="/learn/">Learn</a>', build.foot())
 
 
 if __name__ == "__main__":
@@ -186,9 +200,7 @@ class Guides(unittest.TestCase):
     def test_guides_link_is_current_in_the_bar_on_guide_pages_only(self):
         _, page = self.page()
         self.assertIn('<a href="/guides/" aria-current="true">Guides</a>', page)
-        self.assertIn('<a href="/learn/">Learn</a>', page)
         learn = build.head("T", "D", "/learn/", {})
-        self.assertIn('<a href="/learn/" aria-current="page">Learn</a>', learn)
         self.assertIn('<a href="/guides/">Guides</a>', learn)
 
     def test_index_groups_guides_by_section_in_section_order(self):
