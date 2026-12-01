@@ -467,6 +467,15 @@ Guides are step-by-step help for people who already have Mima. A guide page is a
 - **Stuck line:** every guide ends with an Ube Mist callout (16px radius, no stripe): a Deep Ube "Stuck?" run-in and a link to the Discord.
 - **Index:** a single-column intro (headline max 16ch, lede, the Markdown note), then one white 24px shelf per section in an auto-fill grid (columns at least 420px). A shelf head is the section name (display face, 1.5rem) over a Void Muted count; each guide is a hairline row with a 600 1.0625rem title and its one-sentence summary in Void Slate. Shelves never show thumbnails.
 
+### Not Found Page
+`404.html` is the Learn surface again, not a new one: the same bar (with the page's one pink, the small Download pill) and the onyx footer, with no lime band between, because a lost visitor needs a way back before a pitch. One block sits centred in a 36rem column:
+- the brand's M loop squiggle (56px, Ube Haze 12-unit round stroke, tilted -14deg) that draws on once over 1.2s and is already drawn under reduced motion;
+- the page title ("This page isn't here") and a Lead line, both centred;
+- **three ways forward** (Home, Guides, Join the Discord) as hairline entry rows in a white 24px card with the sheet lift: a 600 Ink title with a trailing Ube Purple arrow that slides 3px on hover, over a one-line Void Slate description. The rows are left-aligned inside the centred column;
+- a Small Void Slate line with the email address for reporting the broken link.
+
+When the address nearly names a real page, a 600 "Did you mean" line with one link appears between the Lead and the card. Nothing on the page is pink except the bar's pill, and nothing loops.
+
 ### Closing Band and Footer
 Learn and Guides reuse the landing page's lime band (headline left, Download right, wrapping) and onyx footer unchanged. The band's Download is the Calm (Ube Night) variant there. The footer links Learn and Guides after the email address.
 
