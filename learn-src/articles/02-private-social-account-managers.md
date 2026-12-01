@@ -5,7 +5,7 @@ summary: Mima is a local Mac app for following people and replying across Bluesk
 topic: Comparisons
 order: 1
 updated: 2026-11-10
-related: cross-post-bluesky-x-linkedin-mastodon-mac
+related: social-media-aggregator-personal-feeds-vs-social-walls, cross-post-bluesky-x-linkedin-mastodon-mac
 mima: A private, unified feed and inbox for Bluesky, X, LinkedIn and Mastodon, running on your Mac.
 ---
 
