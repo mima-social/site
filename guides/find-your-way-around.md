@@ -4,7 +4,7 @@
 
 Section: Get started · Works with Mima 0.7.0 · Updated: 2026-12-01 · Source: https://www.mima.social/guides/find-your-way-around/
 
-Mima has two places to read: the News Wall and Conversations. The composer is how you post, and it stays at the bottom of the window in both. This tour covers each of them, then Settings.
+Mima has two places: the News Wall, where you read, and Conversations, where you talk with people. The composer is how you post, and it stays at the bottom of the window in both. This tour covers each of them, then Settings.
 
 ## The News Wall
 
@@ -51,7 +51,7 @@ Conversations is where you talk with people. It puts your replies, mentions and 
 
 1. Select **Conversations** in the top bar. The badge on the tab counts your unread conversations.
 
-   ![Mima's Conversations view. Under the top bar, the Conversations heading with filters: an All button, a button for each of four networks, a plus button, then All, Public and Private, then All and Unread. Below is a list of eight conversations. Each shows a picture, a name, the network, public or private, how long ago, and the last message. The first is pinned. Two have an unread count of 1. One has a reminder clock before its name. The pointer is on the fifth, which shows its Pin conversation and Set reminder buttons. The last is from Mima.](https://www.mima.social/site-assets/app/conversations-07.webp "Conversations. The pointer is on the fifth conversation, so its two buttons show.")
+   ![The top of Mima's Conversations view, down to the end of the list. The composer under the list is not in the picture. Under the top bar, the Conversations heading with filters: an All button, a button for each of four networks, a plus button, then All, Public and Private, then All and Unread. Below is a list of eight conversations. Each shows a picture, a name, the network, public or private, how long ago, and the last message. The first is pinned. Two have an unread count of 1. One has a reminder clock before its name. The pointer is on the fifth, which shows its Pin conversation and Set reminder buttons. The last is from Mima.](https://www.mima.social/site-assets/app/conversations-07.webp "Conversations, without the composer under the list. The pointer is on the fifth conversation, so its two buttons show.")
 2. Narrow the list with the filters at the top: by account, by visibility (**All**, **Public** or **Private**) and by read status (**All** or **Unread**).
 3. Select a conversation to open it. You can read the whole thread and reply there.
 4. Point at a conversation to show its two buttons. **Pin conversation** keeps it at the top of the list. **Set reminder** brings it back up the list **In 1 hour**, **Tomorrow** or **Next week**.
