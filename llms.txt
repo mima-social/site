@@ -5,6 +5,7 @@
 - Status: beta. Free. macOS on Apple Silicon only (no Intel, Windows or Linux build yet).
 - Networks: Bluesky, Mastodon, X and LinkedIn. You sign in with your existing accounts, so no new signup is needed. X and LinkedIn support is in beta.
 - Made by Mima Labs LTD (England and Wales).
+- For AI agents: send the header `Accept: text/markdown` to any page on www.mima.social to get it as Markdown.
 
 ## Get Mima
 
