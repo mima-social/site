@@ -62,7 +62,7 @@ Stuck? Ask in the Mima Discord: https://discord.gg/KE3utP26kG
 
 ## Related
 
-- [Find your way around Mima](https://www.mima.social/guides/find-your-way-around.md): A tour of Mima's three places, the News Wall, the composer and Conversations, and the controls that filter and sort what you see.
+- [Find your way around Mima](https://www.mima.social/guides/find-your-way-around.md): A tour of Mima's functionality, settings and controls.
 - [Connect your AI agent to Mima](https://www.mima.social/guides/connect-your-agent.md): Let Claude Desktop, Codex, Claude Code, Goose or another AI app on your Mac search and read your posts, mentions and DMs through Mima.
 
 ---
