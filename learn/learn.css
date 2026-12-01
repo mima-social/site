@@ -254,6 +254,24 @@ h1 { font: 800 clamp(2.5rem, 5vw, 4rem)/1.04 var(--font-display); letter-spacing
 .after { grid-area: after; margin-top: clamp(40px, 5vw, 56px); display: grid; gap: 32px; }
 .after section { max-width: var(--measure); }
 
+/* ---- not found (404.html): one short block, centred, then the footer ---- */
+.lost { padding-block: clamp(32px, 6vw, 72px) clamp(64px, 9vw, 112px); }
+.lost > .wrap { max-width: calc(36rem + 2 * var(--gutter)); text-align: center; }
+.lost-loop { display: block; width: 56px; height: auto; margin: 0 auto 20px; overflow: visible; fill: none; stroke: var(--a-300); stroke-width: 12; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; transform: rotate(-14deg); }
+.lost .lede { margin-inline: auto; }
+.lost-hint { margin: 20px 0 0; font-weight: 600; }
+.lost-ways { margin-top: clamp(28px, 4vw, 40px); background: var(--card); border-radius: 24px; padding: 6px 26px; box-shadow: var(--lift); text-align: left; }
+.lost-ways .entry a { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--ink); font-weight: 600; text-decoration: none; }
+.lost-ways .entry a:hover { color: var(--a-700); text-decoration: underline; }
+.lost-ways svg { width: 18px; height: 18px; color: var(--a-600); transition: transform 0.2s var(--ease); }
+.lost-ways a:hover svg { transform: translateX(3px); }
+.lost-report { margin: 28px auto 0; max-width: 30rem; font-size: 0.9375rem; color: var(--void-600); text-wrap: balance; }
+/* The squiggle draws on once. It is drawn from the start for readers who asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+    .lost-loop path { animation: lost-draw 1.2s cubic-bezier(0.45, 0, 0.55, 1) 0.2s backwards; }
+}
+@keyframes lost-draw { from { stroke-dashoffset: 1; } }
+
 /* ---- closing band and footer (as on the landing page) ---- */
 .band { background: var(--lime-band); padding-block: clamp(48px, 6vw, 80px); }
 .band .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; }
