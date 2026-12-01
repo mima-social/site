@@ -22,6 +22,7 @@ step.
 | `content/partials/` | Shared text, written once and included in several pages with `<!-- include: name -->` (see "Shared text" below) |
 | `app-shots/` | Dummy app pages and the script that renders the app screenshots |
 | `PRODUCT.md`, `DESIGN.md` | Product facts and copy rules; the page's design system |
+| `tools/guides_drift.py` | Lists the guides and app pictures that are behind a Mima release (see "Keeping Guides in step with the app") |
 | `tests/`, `.github/workflows/checks.yml` | Unit tests for the build scripts and Netlify function, and the PR check workflow that runs them (see Tests) |
 
 Preview locally from the repo root:
@@ -168,6 +169,35 @@ related: other-guide-slug, a-learn-article-slug
   shows an older version of the app.
 - Everything else (Markdown supported, shared text, claims) works as in Learn.
 
+### Keeping Guides in step with the app
+
+Every Mima release, each guide's steps and pictures are checked against the
+new tag. Two version stamps make that possible: a guide's `app_version`, and
+`appVersion` in each app picture's sidecar (`site-assets/app/<file>.json`; a
+release, or `null` for a picture nobody compared with one). The drift report
+reads both:
+
+```sh
+python3 tools/guides_drift.py            # against the Latest desktop release (needs `gh` with access)
+python3 tools/guides_drift.py v0.8.0     # against a tag
+python3 tools/guides_drift.py --json
+```
+
+It lists each guide older than the tag, each picture a guide uses that is
+older or unverified, and each Learn article that shares a stale guide's steps
+through a partial. It always exits 0: it is a to-do list, not a gate. Pictures
+only Learn articles use are outside its scope.
+
+- **On a release**, `/generate-learn-content` step 2b runs it and re-checks
+  every guide it lists.
+- **On every pull request**, the Checks workflow prints it in the job summary
+  without failing. `mima-social/desktop` is private, so the workflow can name
+  the Latest release only when the `DESKTOP_READ_TOKEN` secret holds a token
+  that can read it. Without the secret the report says the release is
+  unknown.
+- **Picture versions** are set in `app-shots/provenance.py`; see "Which
+  release a picture matches" in `app-shots/README.md`.
+
 ## Tests
 
 Unit tests live in `tests/` and use the built-in runners, so there is nothing
@@ -181,7 +211,8 @@ node --test "tests/**/*.test.mjs"   # Node 24 needs the glob; `tests/` alone fai
 The **Checks** GitHub Action (`.github/workflows/checks.yml`) runs both on every
 pull request and push to `main`, along with the JS syntax check, Python compile,
 the `index.html` JSON-LD parse, and a Learn rebuild that fails if the generated
-files differ from what's committed.
+files differ from what's committed. Its last step prints the Guides drift
+report in the job summary and never fails the job.
 
 ## Telling search engines about new pages
 

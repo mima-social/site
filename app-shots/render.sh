@@ -1,7 +1,10 @@
 #!/bin/sh
 # Render the dummy app pages to the screenshots the site uses.
 #   python3 app-shots/build.py && sh app-shots/render.sh
+#   sh app-shots/render.sh agent-button sort-menu   # only these pictures
 # Needs Google Chrome and cwebp (brew install webp). Output: site-assets/app/<view>.webp
+# and its sidecar <view>.webp.json, which records the Mima release the view was
+# matched against (app-shots/provenance.py).
 set -e
 cd "$(dirname "$0")/.."
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
@@ -9,11 +12,21 @@ PORT="${PORT:-8799}"
 W="${W:-800}"
 H="${H:-540}"
 mkdir -p site-assets/app
+# Pictures to render: the names given, or all of them.
+ONLY=" $* "
+want() {
+  [ "$ONLY" = "  " ] && return 0
+  case "$ONLY" in *" $1 "*) return 0 ;; esac
+  return 1
+}
+# Write a picture's sidecar: stamp <file in site-assets/app> <view>
+stamp() { python3 app-shots/provenance.py "$1" "$2"; }
 python3 -m http.server "$PORT" >/dev/null 2>&1 &
 SERVER=$!
 trap 'kill $SERVER' EXIT
 sleep 1
 for view in feed board compose conversations thread summary; do
+  want "$view" || continue
   VW="$W"; VH="$H"
   # The board is shown at a wide window, like the real app's masonry wall.
   [ "$view" = summary ] && VH=660
@@ -23,6 +36,7 @@ for view in feed board compose conversations thread summary; do
     --virtual-time-budget=4000 --window-size="$VW,$VH" \
     --screenshot="site-assets/app/$view.png" "http://localhost:$PORT/app-shots/$view.html" 2>/dev/null
   cwebp -quiet -q 88 "site-assets/app/$view.png" -o "site-assets/app/$view.webp"
+  stamp "$view.webp" "$view"
   MV="$view"; [ "$view" = compose ] && MV=compose-typed
   # Phone frame: the same page rendered at a narrow window, so the UI reflows
   # and stays legible at 390px.
@@ -30,29 +44,37 @@ for view in feed board compose conversations thread summary; do
     --virtual-time-budget=4000 --window-size=600,520 \
     --screenshot="site-assets/app/$view-m.png" "http://localhost:$PORT/app-shots/phone.html#$MV" 2>/dev/null
   cwebp -quiet -q 88 -crop 0 0 780 1040 "site-assets/app/$view-m.png" -o "site-assets/app/$view-m.webp"
+  stamp "$view-m.webp" "$MV"
   rm "site-assets/app/$view-m.png"
   rm "site-assets/app/$view.png"
   echo "rendered site-assets/app/$view.webp"
 done
 # Summary dialog close-up (site AI section).
+if want summary-card; then
 "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
   --virtual-time-budget=4000 --window-size=720,542 \
   --screenshot="site-assets/app/summary-card.png" "http://localhost:$PORT/app-shots/summary-card.html" 2>/dev/null
 cwebp -quiet -q 88 "site-assets/app/summary-card.png" -o "site-assets/app/summary-card.webp"
 rm "site-assets/app/summary-card.png"
+stamp summary-card.webp summary-card
 echo "rendered site-assets/app/summary-card.webp"
+fi
 # Tall timeline strip, scrolled inside a window frame on the site.
+if want timeline-strip; then
 "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
   --virtual-time-budget=4000 --window-size=960,3400 \
   --screenshot="site-assets/app/timeline-strip.png" "http://localhost:$PORT/app-shots/timeline-strip.html" 2>/dev/null
 cwebp -quiet -q 84 "site-assets/app/timeline-strip.png" -o "site-assets/app/timeline-strip.webp"
 rm "site-assets/app/timeline-strip.png"
+stamp timeline-strip.webp timeline-strip
 echo "rendered site-assets/app/timeline-strip.webp"
+fi
 # Learn guide views: the cross-posting and inbox guides, then the Mima 0.7.0
-# guides (connectors-card, agent-button, lists-rail).
+# guides (connectors-card, agent-button, lists-rail). sort-menu is 0.7.0 too.
 for spec in "inbox-summary 960 648" "accounts-card 720 650" "post-status 960 820" "sort-menu 960 420" "omni-reply 960 648" "compose-typed 960 648" "connectors-card 720 928" "agent-button 960 360" "lists-rail 1280 800"; do
   set -- $spec
   OUT="$1"; [ "$1" = compose-typed ] && OUT=compose-typed-desk
+  want "$OUT" || continue
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
     --virtual-time-budget=4000 --window-size="$2,$3" \
     --screenshot="site-assets/app/$OUT.png" "http://localhost:$PORT/app-shots/$1.html" 2>/dev/null
@@ -60,12 +82,14 @@ for spec in "inbox-summary 960 648" "accounts-card 720 650" "post-status 960 820
   CROP=""; [ "$OUT" = compose-typed-desk ] && CROP="-crop 0 720 1920 576"
   cwebp -quiet -q 88 $CROP "site-assets/app/$OUT.png" -o "site-assets/app/$OUT.webp"
   rm "site-assets/app/$OUT.png"
+  stamp "$OUT.webp" "$1"
   echo "rendered site-assets/app/$OUT.webp"
 done
 # Guides views (/guides/), matched to the v0.7.0 tag: onboarding's first step,
 # the News Wall Timeline, and its composer.
 for spec in "onboard-networks 672 640 onboard-networks" "news-wall 960 648 news-wall" "news-wall 960 648 composer"; do
   set -- $spec
+  want "$4" || continue
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
     --virtual-time-budget=4000 --window-size="$2,$3" \
     --screenshot="site-assets/app/$4.png" "http://localhost:$PORT/app-shots/$1.html" 2>/dev/null
@@ -73,6 +97,7 @@ for spec in "onboard-networks 672 640 onboard-networks" "news-wall 960 648 news-
   CROP=""; [ "$4" = composer ] && CROP="-crop 0 1016 1920 280"
   cwebp -quiet -q 88 $CROP "site-assets/app/$4.png" -o "site-assets/app/$4.webp"
   rm "site-assets/app/$4.png"
+  stamp "$4.webp" "$1"
   echo "rendered site-assets/app/$4.webp"
 done
 # More Guides views at the v0.7.0 tag: Conversations (the window down to the

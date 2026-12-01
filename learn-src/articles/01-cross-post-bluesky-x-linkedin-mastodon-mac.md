@@ -4,7 +4,7 @@ slug: cross-post-bluesky-x-linkedin-mastodon-mac
 summary: On an Apple Silicon Mac, Mima lets you sign in to Bluesky, X, LinkedIn, and Mastodon with each network’s own login, then compose once and publish across all four accounts.
 topic: Posting
 order: 1
-updated: 2026-11-23
+updated: 2026-11-30
 published: 2026-11-09
 mima: Write once, share to Bluesky, X, LinkedIn and Mastodon, and answer every reply from one place.
 ---
@@ -12,7 +12,7 @@ mima: Write once, share to Bluesky, X, LinkedIn and Mastodon, and answer every r
 ## TL;DR
 
 - On an Apple Silicon Mac, [Mima](https://www.mima.social) lets you sign in to Bluesky, X, LinkedIn, and Mastodon with each network’s own login. You can then compose once and publish across the four accounts.
-- Mima brings incoming posts from your social networks into a feed you can sort by newest, most active or least active. Meanwhile, mentions and DMs accumulate in a unified inbox.
+- Mima brings incoming posts from your social networks into a feed you can sort by newest, most active, least active or recent interaction. Meanwhile, mentions and DMs accumulate in a unified inbox.
 - Choose Mima for cross-platform posting from a private desktop app.
 
 ## Cross-platform posting across four separate accounts on one Mac, from one app
@@ -45,9 +45,9 @@ Your new post shows up in Mima's News Wall as one card, with a badge for each ne
 
 ![The News Wall showing three of your posts: one greyed out and marked Posting…, one marked Not sent with Retry, Edit and Discard buttons, and one sent to all four networks with replies and likes](/site-assets/app/post-status.webp "Sending, not sent, and sent to all four networks.")
 
-The News Wall shows the people you follow in time order, and you can sort it by newest, most active or least active. While you are scrolled down reading, new posts wait behind a small "new posts" button until you ask for them, so your place never moves. You can also narrow the Timeline to one of your [Bluesky or Mastodon lists](/learn/bluesky-mastodon-lists-one-app/). As replies come in, the unified inbox brings mentions and direct messages from your connected networks into one place, with pins and reminders for follow-up. To answer replies to a cross-post, reply once and choose which networks' copies to reply to.
+The News Wall shows the people you follow in time order, and you can sort it by newest, most active, least active or recent interaction, which puts the people you go back and forth with first. While you are scrolled down reading, new posts wait behind a small "new posts" button until you ask for them, so your place never moves. You can also narrow the Timeline to one of your [Bluesky or Mastodon lists](/learn/bluesky-mastodon-lists-one-app/). As replies come in, the unified inbox brings mentions and direct messages from your connected networks into one place, with pins and reminders for follow-up. To answer replies to a cross-post, reply once and choose which networks' copies to reply to.
 
-![The News Wall sort menu open, with Newest, Most active and Least active](/site-assets/app/sort-menu.webp "The sort menu on the News Wall.")
+![The News Wall sort menu open, with Newest, Most active, Least active and Recent interaction](/site-assets/app/sort-menu.webp "The sort menu on the News Wall.")
 
 ![Mima Conversations: a list of DMs and mentions from Bluesky, X, LinkedIn and Mastodon, with a pinned conversation, an unread count and a reminder](/site-assets/app/conversations.webp "Conversations: mentions and DMs from every network, with pins and reminders.")
 
