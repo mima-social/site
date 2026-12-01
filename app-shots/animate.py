@@ -68,12 +68,19 @@ def check(name, scene):
             sys.exit(f"{name}: step {i} clicks but lasts {s['ms']} ms; give it at least 600")
 
 
-def shoot(url, out, size):
+def shoot(url, out, size, tries=3):
+    """Screenshot one frame. Headless Chrome now and then exits without writing
+    the file when many run at once, so a missing or empty frame is shot again."""
     w, h = size
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
-                    f"--force-device-scale-factor={SCALE}", "--virtual-time-budget=4000",
-                    f"--window-size={w},{h}", f"--screenshot={out}", url],
-                   check=True, capture_output=True)
+    for attempt in range(1, tries + 1):
+        done = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+                               f"--force-device-scale-factor={SCALE}", "--virtual-time-budget=4000",
+                               f"--window-size={w},{h}", f"--screenshot={out}", url],
+                              capture_output=True)
+        if done.returncode == 0 and out.exists() and out.stat().st_size > 0:
+            return
+        print(f"frame {out.name}: no screenshot (try {attempt} of {tries})", file=sys.stderr)
+    sys.exit(f"animate.py: Chrome did not write {out.name} after {tries} tries ({url})")
 
 
 def render(name, scene, port):

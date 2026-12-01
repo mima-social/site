@@ -58,12 +58,12 @@ window.SCENES = {
       0.5
     ],
     "pointer": false,
-    "origin": "a generic, unbranded AI chat window with fictional people; it is not the Mima UI and not any real assistant product",
-    "alt": "In a chat with an AI assistant, a question types itself: Who's waiting on a reply from me? The assistant shows that it is searching Mima, then lists three friends' unanswered messages, each with its network, found through Mima.",
+    "origin": "a generic, unbranded AI chat window with invented posts and numbers; it is not the Mima UI and not any real assistant product",
+    "alt": "In a chat with an AI assistant, a question types itself: Over the last week, which of my posts have done the best on each network? The assistant shows Checking your accounts, says it will get the accounts and last week's posts from Mima, and shows Used Mima. Its answer streams in as plain text: a table of the top post on Bluesky, X, LinkedIn and Mastodon with likes, reposts and replies, then two short notes. The posts and numbers are made up.",
     "steps": [
       {
         "view": "agent-chat",
-        "ms": 10500,
+        "ms": 14000,
         "clock": true
       }
     ]

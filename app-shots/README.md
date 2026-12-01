@@ -70,7 +70,7 @@ To look at a dummy page in a browser, serve the repo root
 | `connectors-card.html` | Settings, Connectors tab: Local MCP server on, Claude Desktop connected, the other three app cards not yet connected (dialog alone) | Learn: Mima 0.7.0, AI agents guide |
 | `agent-button.html` | The top of the News Wall with the header's "Connect Mima to your agent" button | Learn: Mima 0.7.0, AI agents guide |
 | `lists-rail.html` | News Wall Timeline at 1280px with the Lists rail: a Bluesky list selected, a Mastodon list with the new-posts dot | Learn: Mima 0.7.0, lists guide |
-| `agent-chat.html` | **Not a Mima view.** A generic, unbranded AI chat window: asked "Who's waiting on a reply from me?", it lists three people from the cast, with a "from Mima" chip | Hero tour: "Ask your AI about your people"; the "Bring your socials to your AI" section |
+| `agent-chat.html` | **Not a Mima view.** A generic, unbranded AI chat window: asked "Over the last week, which of my posts have done the best on each network?", it answers in plain text: "Checking your accounts…", what it will do, "Used Mima ›", then a table (Network, Top post, Likes, Reposts, Replies) and two bullets. Invented posts and numbers for the cast's Rosa Lin | Hero tour: "Ask your AI about your people"; the "Bring your socials to your AI" section |
 
    People and media are fictional:
    - handles use reserved `.example` domains or `_demo` suffixes so none can
@@ -83,8 +83,19 @@ To look at a dummy page in a browser, serve the repo root
    `app.css`) stands in for whichever AI app someone connects to Mima's MCP
    server. Keep it generic: neutral greys and a plain sans, no Claude, ChatGPT
    or other product name, logo or look (the Claude and OpenAI marks in
-   `icons.svg` are for the Connectors cards only). The only brand in it is
-   Mima's. The assistant only reads; Mima's server cannot post or reply.
+   `icons.svg` are for the Connectors cards only). The assistant only reads;
+   Mima's server cannot post or reply.
+
+   The assistant answers in **plain Markdown text**, the way agents do: a
+   sentence, a table, a bullet list. No avatars, network icons, chips or cards:
+   those would read as MCP Apps (answers the server draws), which Mima does not
+   ship at v0.7.0. "Mima" appears only as a word ("Used Mima ›"). Ask it only
+   what the shipped tools can answer (`electron/main/mcp/tools.ts` in
+   mima-social/desktop): this question needs `list_accounts`, then
+   `get_author_posts` with `since: "7d"`, which returns likes, reposts and
+   replies. The posts and numbers are invented; say so wherever the picture
+   is shown (alt text, and the note under the section's window). The phone
+   render drops the plan sentence and the days so the answer fits.
 
 3. **Rendering.** `render.sh` loads each page in headless Chrome at 2× pixel
    density and converts it to WebP:
@@ -151,7 +162,8 @@ To add one:
 How it works: `player.html` draws the frame for any time `t`
 (`?scene=<scene>&t=<ms>`), as a pure function of `t`. `animate.py` writes
 `scenes.js` from `scenes.py`, screenshots one frame per 1/fps second in
-headless Chrome at 1.5× pixel density, and joins them with `ffmpeg`. The views
+headless Chrome at 1.5× pixel density, and joins them with `ffmpeg`. A frame Chrome
+fails to write is shot again, up to three times. The views
 sit in stacked iframes and crossfade.
 
 On the page (`learn-src/md.py`, `learn/learn.js`), an animation is a muted,
@@ -162,7 +174,7 @@ it themselves.
 | Scene | Window (CSS px) | Length | Used for |
 |---|---|---|---|
 | `connect-claude-desktop` | 960 × 800 | 12 s | Learn: MCP server guide |
-| `agent-chat` | 960 × 648 | 10.5 s | Landing page: "Bring your socials to your AI" |
+| `agent-chat` | 960 × 648 | 14 s | Landing page: "Bring your socials to your AI" |
 
 ## How the site uses the images
 
