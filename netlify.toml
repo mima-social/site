@@ -7,21 +7,31 @@
 # redirects stay in _headers and _redirects. Each path below also has a
 # `Vary: Accept` rule in _headers (a unit test keeps the two in step).
 #
+# Each entry runs only when the request's Accept header mentions
+# text/markdown (the `header` condition, a regular expression). A browser's
+# request never reaches the function.
+#
 # Never add /app-shots/* (dummy app pages with made-up people), /api/*,
 # /oauth/* or the asset folders. The function also refuses them itself.
 
 [[edge_functions]]
   function = "markdown"
   path = "/"
+  [edge_functions.header]
+  accept = "text/markdown"
 
 [[edge_functions]]
   function = "markdown"
   path = "/learn/*"
+  [edge_functions.header]
+  accept = "text/markdown"
 
 [[edge_functions]]
   function = "markdown"
   path = "/guides/*"
+  [edge_functions.header]
+  accept = "text/markdown"
 
-# When Labs (#47) merges, add the same entry for "/labs/*", and a
-# `Vary: Accept` rule for it in _headers. Its twin mapping is already in
-# netlify/lib/markdown-for-agents.mjs.
+# When Labs (#47) merges, add the same entry (with its header condition) for
+# "/labs/*", and a `Vary: Accept` rule for it in _headers. Its twin mapping
+# is already in netlify/lib/markdown-for-agents.mjs.

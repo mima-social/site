@@ -117,10 +117,12 @@ export function createHandler({ fetch, convert, logError = console.error }) {
     if (request.method !== "GET" && request.method !== "HEAD") return;
     if (!isContentPage(url.pathname)) return;
 
-    // Browsers and everything else are left alone completely. Passing their
-    // response through here (even unchanged) makes Netlify weaken its ETag,
-    // and a revalidating browser then gets the whole page again instead of a
-    // 304. Their `Vary: Accept` comes from _headers instead.
+    // Browsers and everything else are left alone completely. netlify.toml
+    // already keeps them away (it runs this only when Accept mentions
+    // text/markdown), so this catches what its pattern lets through, such as
+    // `text/markdown;q=0`. Passing a response through here, even unchanged,
+    // makes Netlify weaken its ETag, and a revalidating browser then gets the
+    // whole page again instead of a 304. `Vary: Accept` comes from _headers.
     if (!wantsMarkdown(request.headers.get("accept"))) return;
 
     // 1. The twin, where the section has one.

@@ -60,7 +60,9 @@ curl -H "Accept: text/markdown" https://www.mima.social/learn/mcp-server-bluesky
   (from `_headers`), so a cache never gives one kind of client the other's
   copy.
 
-It is a Netlify Edge Function, `netlify/edge-functions/markdown.ts`. The
+It is a Netlify Edge Function, `netlify/edge-functions/markdown.ts`.
+`netlify.toml` runs it only when the request's `Accept` header mentions
+`text/markdown`, so a browser's request never reaches it. The
 rules (which paths, which `Accept` headers, which Markdown copy) are in
 `netlify/lib/markdown-for-agents.mjs`, tested by
 `tests/markdown-for-agents.test.mjs`. The conversion is in

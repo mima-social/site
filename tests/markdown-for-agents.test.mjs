@@ -184,6 +184,12 @@ test("_headers sends Vary: Accept on every path netlify.toml gives the edge func
   const headers = await readFile(new URL("_headers", root), "utf8");
   const paths = [...toml.matchAll(/^\s*path\s*=\s*"([^"]+)"/gm)].map((m) => m[1]);
   assert.deepEqual(paths, ["/", "/learn/*", "/guides/*"]);
+  // Every entry runs only for a request whose Accept mentions text/markdown.
+  const entries = toml.split("[[edge_functions]]").slice(1);
+  assert.equal(entries.length, paths.length);
+  for (const entry of entries) {
+    assert.match(entry, /^\s*\[edge_functions\.header\]\s*\n\s*accept\s*=\s*"text\/markdown"\s*$/m);
+  }
   assert.doesNotMatch(toml, /^\s*\[build/m); // no [build] section: the UI's publish settings stay
   for (const path of paths) {
     const rule = headers.split(/\n(?=\S)/).filter((block) => block.split("\n")[0].trim() === path);

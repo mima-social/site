@@ -1,8 +1,9 @@
 // Markdown for agents (#62).
 //
 // A request that sends `Accept: text/markdown` gets Markdown instead of HTML,
-// so an AI agent spends far fewer tokens on the page. Every other request is
-// left to Netlify untouched; _headers adds `Vary: Accept` to those pages.
+// so an AI agent spends far fewer tokens on the page. Every other request
+// never reaches this function (netlify.toml runs it only when Accept mentions
+// text/markdown); _headers adds `Vary: Accept` to those pages.
 //
 //   1. A page with a hand-built Markdown twin (Learn, Guides) gets the twin.
 //   2. A page with no twin (the landing page), or whose twin is missing,
@@ -23,6 +24,11 @@
 //   node --test "tests/**/*.test.mjs"
 import { createHandler } from "../lib/markdown-for-agents.mjs";
 import { htmlToMarkdown } from "../lib/html-to-markdown.mjs";
+
+// If the function itself fails (at load, or past a limit), Netlify carries on
+// and serves the page as if the function were not there. The paths and the
+// Accept condition are in netlify.toml; Netlify merges the two.
+export const config = { onError: "bypass" };
 
 export default createHandler({
   fetch: (url: URL, init?: RequestInit) => fetch(url, init),
