@@ -63,7 +63,7 @@ It is a Netlify Edge Function, `netlify/edge-functions/markdown.ts`. The
 rules (which paths, which `Accept` headers, which Markdown copy) are in
 `netlify/lib/markdown-for-agents.mjs`, tested by
 `tests/markdown-for-agents.test.mjs`. The conversion is in
-`netlify/lib/html-to-markdown.ts`.
+`netlify/lib/html-to-markdown.mjs`.
 
 - **To add a section with Markdown copies:** add its line to `SECTIONS` in
   `netlify/lib/markdown-for-agents.mjs`, and an `[[edge_functions]]` entry

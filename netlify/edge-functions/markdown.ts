@@ -21,9 +21,9 @@
 // http://localhost:8888/... The logic is unit-tested in Node:
 //   node --test "tests/**/*.test.mjs"
 import { createHandler } from "../lib/markdown-for-agents.mjs";
-import { htmlToMarkdown } from "../lib/html-to-markdown.ts";
+import { htmlToMarkdown } from "../lib/html-to-markdown.mjs";
 
 export default createHandler({
-  fetch: (url: URL | string, init?: RequestInit) => fetch(url, init),
+  fetch: (url: URL, init?: RequestInit) => fetch(url, init),
   convert: htmlToMarkdown,
 });

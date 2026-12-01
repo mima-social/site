@@ -1,12 +1,17 @@
 // Turn one of the site's HTML pages into Markdown (#62), for the pages that
 // have no hand-built Markdown twin (the landing page, and any section page
-// whose twin is missing). Runs in Netlify's Deno edge runtime only; the
-// Node-tested logic is in markdown-for-agents.mjs.
+// whose twin is missing). Runs in Netlify's Deno edge runtime only (Node
+// cannot resolve the two imports); the Node-tested logic is in
+// markdown-for-agents.mjs. Plain JavaScript, so `node --check` can parse it.
 //
-// Turndown needs a DOM. Its own DOM library (domino) does not work under
-// Deno, so the page is parsed with deno-dom and the element handed to Turndown.
-import TurndownService from "npm:turndown@7.2.5";
-import { DOMParser } from "jsr:@b-fuze/deno-dom@0.1.56";
+// Turndown needs a DOM, and its own DOM library (domino) does not work under
+// Deno. So the page is parsed with deno-dom and the element handed to
+// Turndown's browser build, which brings no DOM of its own.
+//
+// Both are URL imports with pinned versions: the site has no package.json,
+// and without one Netlify's edge bundler cannot resolve `npm:` or `jsr:`.
+import TurndownService from "https://esm.sh/turndown@7.2.5?target=es2022";
+import { DOMParser } from "https://deno.land/x/deno_dom@v0.1.56/deno-dom-wasm.ts";
 
 // Everything that is not the page's content: code and vector art, the site
 // chrome (top bar, navigation, footer, margin notes, skip link, the lime
@@ -31,8 +36,7 @@ const turndown = new TurndownService({
 // "-   item" and "1.  item" -> "- item" and "1. item": same Markdown, fewer bytes.
 turndown.addRule("listItem", {
   filter: "li",
-  // deno-lint-ignore no-explicit-any
-  replacement(content: string, node: any, options: any) {
+  replacement(content, node, options) {
     const parent = node.parentNode;
     let marker = options.bulletListMarker + " ";
     if (parent?.nodeName === "OL") {
@@ -46,7 +50,7 @@ turndown.addRule("listItem", {
 });
 
 /** The page's content as Markdown. `baseUrl` makes links and pictures absolute. */
-export function htmlToMarkdown(html: string, baseUrl: string): string {
+export function htmlToMarkdown(html, baseUrl) {
   const doc = new DOMParser().parseFromString(html, "text/html");
   const root = doc?.body;
   if (!root) throw new Error("the page has no <body>");
