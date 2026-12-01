@@ -25,7 +25,7 @@ OWN-WORLD: Mima Ube world. Lilac ground, white 24px shelves with soft Ube lift, 
 
 STORY: The reader sees the newest guides in a running list, scans topic shelves for their question, opens a guide, gets the short answer at once, reads the steps with facts in the margin, learns what Mima does differently, and downloads or keeps browsing the topic.
 
-FIRST VIEWPORT: Index: bar (wordmark left, Learn nav, small Download pill right); headline and lede left with the Latest list (5 newest, date and topic) right; then topic shelves in an auto-fill grid, each capped at 5 entries with "All N guides" linking to the topic page. Article: breadcrumb, title, short-answer lead; reading column at 68ch with a sticky right margin holding the fact sheet and On this page contents.
+FIRST VIEWPORT: Index: bar (wordmark left, Home and Guides nav, small Download pill right; Learn is linked from the footer only); headline and lede left with the Latest list (5 newest, date and topic) right; then topic shelves in an auto-fill grid, each capped at 5 entries with "All N guides" linking to the topic page. Article: breadcrumb, title, short-answer lead; reading column at 68ch with a sticky right margin holding the fact sheet and On this page contents.
 
 FORM: Field guide shelves, position 5 on the ordered list; seed:f40533d57939158c. Signature interaction: margin contents tracks the section being read (scroll-spy), and shelves overflow into topic pages.
 
