@@ -30,12 +30,12 @@ Mima also lets you reply to your own cross-posts from the same composer, which m
 
 On an Apple Silicon Mac, [Mima](https://www.mima.social) supports all four networks. You connect your existing accounts using each network’s own login, then compose once and send the post to them, confirming it in X's and LinkedIn's own composers. Mima also brings your chronological feeds and inbox into its desktop app, so you can read posts and handle replies without returning to four separate apps.
 
-| Network | How Mima publishes | What you do | What a post can carry (Mima 0.7.0) |
+| Network | How Mima publishes | What you do | Verified limits (Mima 0.7.0) |
 | --- | --- | --- | --- |
 | Bluesky | Directly, through Bluesky's API | Nothing more | Up to 4 images in a post. No video. |
 | Mastodon | Directly, through Mastodon's API | Nothing more | Up to 4 images or videos in a post. |
-| X | Opens X's own composer in a Mima window, with your post filled in | Click Post in X's composer | Text and links. |
-| LinkedIn | Opens LinkedIn's own composer in a Mima window, with your post filled in | Click Post in LinkedIn's composer | Text and links. For a reply, you paste your text. |
+| X | Opens X's own composer in a Mima window, with your post filled in | Click Post in X's composer | Text, links, and up to 4 images (JPEG, PNG, WebP, GIF). |
+| LinkedIn | Opens LinkedIn's own composer in a Mima window, with your post filled in | Click Post in LinkedIn's composer | Text, links, and up to 20 images (JPEG, PNG, GIF). For a reply, you paste your text. |
 
 ## How Mima's compose-once workflow actually works
 
@@ -52,14 +52,14 @@ After connecting the accounts, you can begin to compose messages once and send t
 1. **Connect your accounts**, as above.
 2. **Write your post once** in Mima's composer, and switch on the networks you want. The tooltips on the X and LinkedIn toggles say "(opens a new page)".
 3. **Select Post.** Mima publishes the Bluesky and Mastodon copies directly. You do nothing more for those two.
-4. **Confirm on X and LinkedIn.** For each of the two that you switched on, Mima opens that network's own composer in a window, with your text filled in. Check the post, then click **Post** in that window. Mima does not click Post for you. If you close the window without posting, nothing is posted to that network, and you return to Mima's composer with the same contents and that network still switched on.
+4. **Confirm on X and LinkedIn.** For each of the two that you switched on, Mima opens that network's own composer in a window, with your text filled in and your images added. Check the post, then click **Post** in that window. Mima does not click Post for you. If you close the window without posting, nothing is posted to that network, and you return to Mima's composer with the same contents and that network still switched on.
 5. **Check the News Wall** for the status of each copy, as described below.
 
 If your X or LinkedIn session has expired when the composer opens, Mima saves the post to **Drafts** with the reason, for example "X needs you to sign in again. Your post was not sent." Sign in in that window, and Mima opens your post there again.
 
 ## Checking your posts after publishing: feed and inbox
 
-Your new post shows up in Mima's News Wall as one card, with a badge for each network it went to. While it is still sending, the card is greyed out and marked "Posting…". An X or LinkedIn copy is sent only when you click Post in that network's composer, and Mima closes the composer when the network accepts the post. If a copy that Mima sends itself, to Bluesky or Mastodon, cannot be sent, the card is marked "Not sent" with the reason, and you can retry it, edit it in the composer, or discard it. If X rejects your post, Mima shows a message with **Try again**, which opens X's composer with your post again. A post that could not reach X's or LinkedIn's composer, because you were offline or had to sign in again, is saved to **Drafts**.
+Your new post shows up in Mima's News Wall as one card, with a badge for each network it went to. While it is still sending, the card is greyed out and marked "Posting…". An X or LinkedIn copy is sent only when you click Post in that network's composer, and Mima closes the composer when the network accepts the post. If a copy that Mima sends itself, to Bluesky or Mastodon, cannot be sent, the card is marked "Not sent" with the reason, and you can retry it, edit it in the composer, or discard it. Retry is for Bluesky and Mastodon only. If the X or LinkedIn step fails, because you are offline or you need to sign in again, Mima saves the post to **Drafts** with the reason. Open Drafts and select the post to put it back in the composer, then select Post again.
 
 ![The News Wall showing three of your posts: one greyed out and marked Posting…, one marked Not sent with Retry, Edit and Discard buttons, and one sent to all four networks with replies and likes](/site-assets/app/post-status.webp "Sending, not sent, and sent to all four networks.")
 
