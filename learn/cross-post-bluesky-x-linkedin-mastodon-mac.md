@@ -74,10 +74,6 @@ Mima supports cross-posting to [Bluesky, X, LinkedIn, and Mastodon](https://www.
 
 Mima’s compose-and-publish workflow fits when you want to write a post on your Mac and publish it yourself. If posts must go live while you are away, or clients must approve drafts before publication, look for a scheduler or agency tool built around those steps.
 
-Approval needs depend on who can publish. [BskyGrowth’s small-team guidance](https://blog.bskygrowth.com/social-media-approval-workflow-small-team/) says a solo operator posting under their own name may not need formal review. It suggests that two or three people can use a shared checklist, while a third regular contributor who needs a separate reviewer role may justify a paid approval tool.
-
-Multi-client work adds another coordination problem. [Schedulala describes](https://schedulala.com/blog/social-media-workflow-agency-best-practices) agencies losing approvals in message threads and risking posts to the wrong account as client counts grow. Both sources offer general workflow advice, not evidence of a specific Mima limit.
-
 ## FAQ
 
 **Does Mima post to X and LinkedIn automatically?** No. Mima opens X's or LinkedIn's own composer with your post filled in, and you click Post there. Mima publishes to Bluesky and Mastodon directly.
