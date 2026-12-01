@@ -256,7 +256,6 @@ class Guides(unittest.TestCase):
         self.assertNotIn("<!-- include", text)
 
 
-
 # ---------------------------------------------------------------- what's public (#63)
 
 import urllib.robotparser  # noqa: E402
@@ -333,7 +332,7 @@ class Internals(unittest.TestCase):
         forced = {r[0] for r in rules if r[-1] == "404!"}
         self.assertEqual(forced, set(build.INTERNAL))
 
-    def test_internal_list_covers_every_internal_folder_in_the_repo(self):
+    def test_sample_internal_files_exist_and_are_covered(self):
         for path in INTERNAL_URLS:
             with self.subTest(path=path):
                 self.assertTrue((ROOT / path.lstrip("/")).is_file(), "test names a file that is gone")
