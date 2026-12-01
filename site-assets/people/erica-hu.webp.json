@@ -1,0 +1,15 @@
+{
+  "prompt": "Origin: Erica Hu's public X profile picture, the og:image of https://x.com/epricat as served to a logged-out request on 2026-12-01. A real photo of a real person, used with their permission. Not generated, not edited beyond resizing.",
+  "person": "Erica Hu",
+  "source": "https://x.com/epricat",
+  "image": "https://pbs.twimg.com/profile_images/2090091772156264448/hd_vzUtA_400x400.jpg",
+  "permission": [
+    "https://github.com/mima-social/site/issues/20#issuecomment-6963052137",
+    "https://github.com/mima-social/site/issues/20#issuecomment-6998588582"
+  ],
+  "permissionNote": "Name, title and photo OK'd on Discord; the owner confirmed the photo permission on 2026-11-19.",
+  "fetchedAt": "2026-12-01T18:48:01Z",
+  "createdAt": "2026-12-01T18:48:01.000Z",
+  "size": "112 x 112 WebP (2x for a 56px circle), resized from the 400 x 400 JPEG with cwebp -q 84",
+  "use": "Testimonial on the landing page (index.html), mima-social/site#20. Replace the file if the person changes their picture or withdraws permission."
+}

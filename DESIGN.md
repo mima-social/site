@@ -432,6 +432,12 @@ On Ube Night: a 44px, 14px-radius tile at 12% lime holding a lime line icon, a w
 ### AI Example Card
 A white 24px-radius card with the card-lift shadow, set on the Ube Lavender AI section. It shows a short thread (40px round avatars, Small names at 600 and messages in Void Slate, a "+ N more replies" line in Void Muted), then the AI summary panel: Ube Mist ground, 16px radius, a Deep Ube 600 0.75rem sentence-case label ("AI summary · on this Mac") over the summary in the AI voice. A Void Muted caption marks it as illustrative.
 
+### Testimonials
+Real quotes from people who use Mima, in a short section straight after the hero's feature tour, on Lilac Ground with band padding (48–80px). Each quote is a `figure`: the quote in the UI sans at 600 clamp(1.25rem, 1.8vw, 1.5rem)/1.3 in Ink (max 30ch), with no quote-mark ornament, then a 56px circle, the person's name at 600 (a link in the site link style when they have one) and a Void Slate Small role line. Quotes sit two across under Ube Lavender hairlines, and one column at ≤700px. There are no cards, stars, logos or carousels.
+- **A person wrote it, so it is never in the AI serif** (the AI Voice Rule).
+- **Photo or initials disc:** a photo appears only with that person's permission, saved in `site-assets/people/` as a 112px WebP with a provenance sidecar (source, date fetched, the permission). It is never loaded from another site. Without a photo the circle is an initials disc: Ube Lavender with Deep Ube 600 initials, hidden from screen readers because the name is next to it.
+- **Quotes are exact.** They are trimmed only with "…", as approved on the issue that collected them. `tests/test_testimonials.py` holds the approved text.
+
 ### Navigation
 The landing page has no nav bar. The animated Mima wordmark sits top-left as the home link: the M strokes on over 350ms (cubic-bezier(0.45, 0, 0.55, 1)), then "ima" fades in over 150ms.
 
