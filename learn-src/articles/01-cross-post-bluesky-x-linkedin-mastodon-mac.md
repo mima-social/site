@@ -24,18 +24,18 @@ Mima is a private desktop app for Apple Silicon Macs, made for posting right awa
 
 ![The Mima composer with a short message typed in and the Bluesky, X, Mastodon and LinkedIn toggles all switched on](/site-assets/app/compose-typed-desk.webp "Write once, with all four networks switched on. X and LinkedIn then open their own composers, where you click Post. People and posts in these pictures are made up.")
 
-Mima also lets you reply to your own cross-posts from the same composer, which makes threads and "link in reply" type posting easier across the four networks. Replies to the Bluesky and Mastodon copies go out directly. For the X copy, Mima opens that post on X with your reply filled in, and you click Reply there. For the LinkedIn copy, Mima opens that post on LinkedIn, and you copy your reply from Mima into LinkedIn's comment box and post it there. Additionally, as people reply to your posts on different networks, you can start your reply to them from one place in Mima, in the same way.
+Mima also lets you reply to your own cross-posts from the same composer, which makes threads and "link in reply" type posting easier across the four networks. Replies to the Bluesky and Mastodon copies go out directly. Replies to the X and LinkedIn copies are assisted, like posts: Mima opens the post on that network, and you confirm the reply there. On X, your reply is filled in, and you click Reply. On LinkedIn, Mima opens the post; paste your reply, which stays in Mima's composer for you to copy, and confirm. Additionally, as people reply to your posts on different networks, you can start your reply to them from one place in Mima, in the same way.
 
 ![The composer replying to your own cross-post: a box shows “Replying to” with the original post, a link is typed in, and all four networks are selected](/site-assets/app/omni-reply.webp "Replying to your own cross-post starts a reply to every copy you choose: handy for a link in reply. The X and LinkedIn replies finish in each network’s own window.")
 
 On an Apple Silicon Mac, [Mima](https://www.mima.social) supports all four networks. You connect your existing accounts using each network’s own login, then compose once and send the post to them, confirming it in X's and LinkedIn's own composers. Mima also brings your chronological feeds and inbox into its desktop app, so you can read posts and handle replies without returning to four separate apps.
 
-| Network | How Mima publishes | What you do | Verified limits (Mima 0.7.0) |
+| Network | How Mima publishes | What you do | What a post can carry (Mima 0.7.0) |
 | --- | --- | --- | --- |
 | Bluesky | Directly, through Bluesky's API | Nothing more | Up to 4 images in a post. No video. |
 | Mastodon | Directly, through Mastodon's API | Nothing more | Up to 4 images or videos in a post. |
-| X | Opens X's own composer in a Mima window, with your post filled in | Click Post in X's composer | Up to 4 images, or 1 video, in a post. |
-| LinkedIn | Opens LinkedIn's own composer in a Mima window, with your post filled in | Click Post in LinkedIn's composer | Up to 20 images, or 1 video, in a post. Mima cannot fill in a reply for you. |
+| X | Opens X's own composer in a Mima window, with your post filled in | Click Post in X's composer | Text and links. |
+| LinkedIn | Opens LinkedIn's own composer in a Mima window, with your post filled in | Click Post in LinkedIn's composer | Text and links. For a reply, you paste your text. |
 
 ## How Mima's compose-once workflow actually works
 
@@ -52,10 +52,8 @@ After connecting the accounts, you can begin to compose messages once and send t
 1. **Connect your accounts**, as above.
 2. **Write your post once** in Mima's composer, and switch on the networks you want. The tooltips on the X and LinkedIn toggles say "(opens a new page)".
 3. **Select Post.** Mima publishes the Bluesky and Mastodon copies directly. You do nothing more for those two.
-4. **Confirm on X and LinkedIn.** For each of the two that you switched on, Mima opens that network's own composer in a window, with your text filled in and your images added. Check the post, then click **Post** in that window. Mima does not click Post for you. If Mima cannot add an image, it tells you, and you can add the image in that window before you post.
+4. **Confirm on X and LinkedIn.** For each of the two that you switched on, Mima opens that network's own composer in a window, with your text filled in. Check the post, then click **Post** in that window. Mima does not click Post for you. If you close the window without posting, nothing is posted to that network, and you return to Mima's composer with the same contents and that network still switched on.
 5. **Check the News Wall** for the status of each copy, as described below.
-
-If you close X's or LinkedIn's composer without posting, nothing is posted to that network. Your post stays in Mima's composer with the note "Not posted to X. Your post is still here." (or LinkedIn), and when you select Post again, Mima opens only the composer you closed.
 
 If your X or LinkedIn session has expired when the composer opens, Mima saves the post to **Drafts** with the reason, for example "X needs you to sign in again. Your post was not sent." Sign in in that window, and Mima opens your post there again.
 
@@ -77,13 +75,13 @@ Mima supports cross-posting to [Bluesky, X, LinkedIn, and Mastodon](https://www.
 
 ### When a scheduler or agency tool fits better than compose-and-publish
 
-Mima’s compose-and-publish workflow fits when you want to write a post on your Mac and publish it yourself. If posts must go live while you are away, or clients must approve drafts before publication, look for a scheduler or agency tool built around those steps.
+Mima’s compose-and-publish workflow fits when you want to write a post on your Mac and publish it yourself. If posts must go live while you are away, or clients must approve drafts before publication, look for a scheduler or agency tool built around those steps. A scheduler publishes at a time you set, without you at your Mac. An agency tool adds review and sign-off before a post goes out.
 
 ## FAQ
 
 **Does Mima post to X and LinkedIn automatically?** No. Mima opens X's or LinkedIn's own composer with your post filled in, and you click Post there. Mima publishes to Bluesky and Mastodon directly.
 
-**What happens if I close the X or LinkedIn composer without posting?** Nothing is posted to that network. Your post stays in Mima's composer, and you can select Post again to open that network's composer again.
+**What happens if I close the X or LinkedIn composer without posting?** Nothing is posted to that network. You return to Mima's composer with the same contents and that network still switched on, so you can select Post again.
 
 **Which Mac hardware do I need?** An Apple Silicon Mac.
 
