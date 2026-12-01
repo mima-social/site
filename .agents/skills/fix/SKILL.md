@@ -73,7 +73,7 @@ not an incidental error. Save the exact command/script and its output for the PR
 body. If you can't reproduce it, say so and stop; don't fix blind.
 
 **Testable code gets a unit test.** When the bug is in `learn-src/*.py`,
-`tools/*.py` or `netlify/functions/*.mjs`, the red check is a failing test in
+`tools/*.py`, `netlify/functions/*.mjs` or `netlify/lib/*.mjs`, the red check is a failing test in
 `tests/` (`tests/test_<module>.py` with `unittest`, or `tests/<name>.test.mjs`
 with `node:test`), committed with the fix so CI reruns it on every PR. Watch it
 go red for the right reason (the assertion on the defect, not an import error)
@@ -111,7 +111,7 @@ run them locally first:
 ```bash
 python3 -m unittest discover -s tests        # Python unit tests
 node --test "tests/**/*.test.mjs"            # Node unit tests (Node 24 needs the glob; `tests/` alone fails)
-for f in launch.js app.js learn/learn.js netlify/functions/*.mjs; do node --check "$f"; done   # JS parses (one file per call)
+for f in launch.js app.js learn/learn.js netlify/functions/*.mjs netlify/lib/*.mjs netlify/lib/*.ts netlify/edge-functions/*.ts; do node --check "$f"; done   # JS parses (one file per call)
 python3 -m py_compile learn-src/*.py tools/*.py app-shots/*.py tests/*.py
 python3 learn-src/build.py && git status --short   # generated files in step: no unexpected diff
 python3 -c "import json,re,sys; [json.loads(m) for m in re.findall(r'<script type=\"application/ld\+json\">(.*?)</script>', open('index.html').read(), re.S)]"

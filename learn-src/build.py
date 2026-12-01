@@ -735,6 +735,7 @@ ROBOTS = f"""# mima.social: everything is public. Crawlers and AI agents are wel
 # Guides for agents live at /learn/. Every Learn page has a Markdown version,
 # linked from its <head>; start at /learn/index.md. Step-by-step help for
 # Mima is at /guides/, with Markdown versions too; start at /guides/index.md.
+# Or ask any page for Markdown: send the header "Accept: text/markdown".
 User-agent: *
 Allow: /
 Disallow: /api/

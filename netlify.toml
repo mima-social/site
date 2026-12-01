@@ -1,0 +1,25 @@
+# Markdown for agents (#62): netlify/edge-functions/markdown.ts answers
+# `Accept: text/markdown` with Markdown on the content pages below.
+#
+# Only edge function routes belong in this file. There is no [build] section
+# on purpose: the site has no build step, and its publish settings live in
+# the Netlify UI, which a [build] section here would override. Headers and
+# redirects stay in _headers and _redirects.
+#
+# Never add /app-shots/* (dummy app pages with made-up people), /api/*,
+# /oauth/* or the asset folders. The function also refuses them itself.
+
+[[edge_functions]]
+  function = "markdown"
+  path = "/"
+
+[[edge_functions]]
+  function = "markdown"
+  path = "/learn/*"
+
+[[edge_functions]]
+  function = "markdown"
+  path = "/guides/*"
+
+# When Labs (#47) merges, add the same entry for "/labs/*". Its twin mapping
+# is already in netlify/lib/markdown-for-agents.mjs.
