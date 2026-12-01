@@ -84,7 +84,7 @@ If you want a personal feed reader on desktop, Mima is available for Apple Silic
 
 - [Private Social Account Managers: Local Desktop vs Self-Hosted Tools](https://www.mima.social/learn/private-social-account-managers.md): Mima is a local Mac app for following people and replying across Bluesky, X, LinkedIn, and Mastodon; Mixpost is a self-hosted or cloud scheduler; Flare is an open-source client with more networks.
 - [Private Unified Social Inbox for Mac: Manage Messages and Mentions with Mima](https://www.mima.social/learn/private-unified-social-inbox-mac.md): Mima brings mentions and DMs from Bluesky, X, LinkedIn, and Mastodon into one private inbox on your Mac, where you can filter, reply, pin conversations, set reminders, and catch up with optional Thread Summaries.
-- [How to Cross-Post to Bluesky, X, LinkedIn, and Mastodon from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you sign in to Bluesky, X, LinkedIn, and Mastodon with each network’s own login, then compose once and publish across all four accounts.
+- [How to Cross-Post to Bluesky, X, LinkedIn, and Mastodon from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, X, LinkedIn, and Mastodon. It publishes to Bluesky and Mastodon directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there.
 
 ---
 
