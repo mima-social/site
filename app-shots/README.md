@@ -15,7 +15,8 @@ sh app-shots/render.sh       # render them to site-assets/app/*.webp
 
 `render.sh` needs Google Chrome (headless) and `cwebp` (`brew install webp`).
 It starts a temporary static server on port 8799 (override with `PORT=`), so
-run it from anywhere; it works from the repo root.
+run it from anywhere; it works from the repo root. To render only some
+pictures, name them: `sh app-shots/render.sh agent-button sort-menu`.
 
 To look at a dummy page in a browser, serve the repo root
 (`python3 -m http.server`) and open, for example, `/app-shots/board.html`.
@@ -32,15 +33,21 @@ To look at a dummy page in a browser, serve the repo root
      (`ConversationSummaryOverlay.tsx`, `SummaryWithReferences.tsx`,
      `ui/AiSparkle.tsx`) components, matched value by value.
 
-   The three Mima 0.7.0 views (`connectors-card`, `agent-button`,
-   `lists-rail`) follow the `v0.7.0` tag instead: `Settings/McpPanel.tsx`,
-   `common/ConnectAgentButton.tsx`, `NewsWall/ListsSidebar.tsx`, and that
-   version's title bar and page header (no version label or Settings link,
-   All / Saved after the sort). The older views keep the earlier chrome.
+   The Mima 0.7.0 views (`connectors-card`, `agent-button`, `lists-rail`,
+   `sort-menu`, `news-wall`, `onboard-networks` and the `anim-*` views)
+   follow the `v0.7.0` tag instead: `Settings/McpPanel.tsx`,
+   `common/ConnectAgentButton.tsx`, `NewsWall/ListsSidebar.tsx`,
+   `NewsWall/FeedSortDropdown.tsx`, and that version's title bar and page
+   header (no version label or Settings link, All / Saved after the sort).
+   Their posts have the Save (bookmark) button between Like and Share
+   (`PostCard.tsx`) and their composer has the Insert emoji button
+   (`EmojiPicker.tsx`): `post_07()` and `page(v07=True)` in `build.py`. The
+   older views keep the earlier chrome and are recorded as unverified (see
+   "Which release a picture matches").
 
    Copied as-is from the app repo:
-   - `fonts/`: Gen Interface JP (UI), Source Sans 3 (what people wrote) and
-     Source Serif 4 italic (AI text).
+   - `fonts/`: Gen Interface JP (UI, and its Display cut in SemiBold and Bold),
+     Source Sans 3 (what people wrote) and Source Serif 4 italic (AI text).
    - `icons.svg`: the app's icon set (`src/assets/icons/*.svg`) plus the solid
      platform marks from `src/components/common/PlatformIcon.tsx`. It includes the
      app's own Claude and OpenAI marks (`Claude.svg`, `OpenAI.svg`), which
@@ -63,7 +70,7 @@ To look at a dummy page in a browser, serve the repo root
    | `phone.html` | Loads any page in a 390px frame | Phone renders (see below) |
    | `accounts-card.html` | Settings, Accounts tab with all four networks connected (dialog alone) | Learn: cross-posting guide |
    | `post-status.html` | Your own posts on the News Wall: Posting…, Not sent (Retry / Edit / Discard), and sent to four networks | Learn: cross-posting guide |
-   | `sort-menu.html` | The News Wall sort menu open: Newest, Most active, Least active | Learn: cross-posting guide |
+   | `sort-menu.html` | The News Wall at `v0.7.0` with the sort menu open: Newest, Most active, Least active, Recent interaction (`utils/feed-sort.ts`) | Learn: cross-posting guide |
    | `omni-reply.html` | The composer replying to your own cross-post, all four networks selected | Learn: cross-posting guide |
    | `accounts.html` | The same Settings dialog over the board | Spare view |
    | `inbox-summary.html` | Conversations list with an AI summary row for a busy conversation | Learn: inbox guide |
@@ -71,6 +78,8 @@ To look at a dummy page in a browser, serve the repo root
 | `agent-button.html` | The top of the News Wall with the header's "Connect Mima to your agent" button | Learn: Mima 0.7.0, AI agents guide |
 | `lists-rail.html` | News Wall Timeline at 1280px with the Lists rail: a Bluesky list selected, a Mastodon list with the new-posts dot | Learn: Mima 0.7.0, lists guide |
 | `agent-chat.html` | **Not a Mima view.** A generic, unbranded AI chat window: asked "Over the last week, which of my posts have done the best on each network?", it answers in plain text: "Checking your accounts…", what it will do, "Used Mima ›", then a table (Network, Top post, Likes, Reposts, Replies) and two bullets. Invented posts and numbers for the cast's Rosa Lin | Hero tour: "Ask your AI about your people"; the "Bring your socials to your AI" section |
+| `onboard-networks.html` | Onboarding's first step as a new person sees it: the Welcome heading and the Connect tiles (Bluesky, X Web Connector, X OAuth coming soon, LinkedIn Web Connector, Mastodon), Continue not yet available (dialog alone). Matched to `Onboarding/GettingStartedModal.tsx` and `Accounts/ConnectAccountForm.tsx` at `v0.7.0`; drawn from the source, not checked against the running app | Guides: install and connect |
+| `news-wall.html` | The News Wall Timeline at `v0.7.0`: the `anim-news` page under its own name, with each post's Save (bookmark) button and the composer's Insert emoji button | Guides: `news-wall.webp` and, cropped to the composer, `composer.webp` |
 
    People and media are fictional:
    - handles use reserved `.example` domains or `_demo` suffixes so none can
@@ -118,10 +127,37 @@ To look at a dummy page in a browser, serve the repo root
 | `connectors-card` | 720 × 928 | Learn. The height fits the dialog's content: change it if the cards change |
 | `agent-button` | 960 × 360 | Learn. Short, so the header button reads |
 | `lists-rail` | 1280 × 800 | Learn. The rail only shows at 1280px and wider |
+| `onboard-networks` | 672 × 640 | Guides. The onboarding dialog's own size |
+| `news-wall` | 960 × 648 | Guides |
+| `composer` | 960 × 648 from `news-wall.html`, cropped to the bottom 140 px | Guides: just the composer |
    | `<view>-m` (phones) | 390 × 520, via `phone.html` | The narrow layout in `app.css` (`max-width: 520px`) reflows the UI, then the result is cropped to 780 × 1040 |
 
    Headless Chrome won't make a window narrower than ~500px, which is why the
    phone frames go through `phone.html` (a 390px iframe).
+
+## Which release a picture matches
+
+Every picture has a sidecar, `site-assets/app/<file>.json`, written by
+`render.sh` (stills) and `animate.py` (animations) through `provenance.py`.
+Its `appVersion` is the Mima release whose tag the view was compared with, or
+`null` when no release vouches for it. `tools/guides_drift.py` reads it to
+list the pictures a new release has left behind (README, "Keeping Guides in
+step with the app").
+
+- **One place sets versions:** `VIEW_VERSIONS` in `provenance.py`, keyed by
+  view. A view that isn't listed is `null`.
+- **Raise a view's version only after** comparing its markup and styles with
+  `mima-social/desktop` at that tag and looking at the new render. A release
+  shipping is not a reason: `null` is the honest value for a view nobody
+  compared.
+- **An animation** takes the release all its views share, else `null`.
+- **Edit the map, never a sidecar.** `tests/test_provenance.py` fails when a
+  sidecar disagrees with the map.
+- Views matched against the `next` branch before v0.7.0 are `null`
+  (`board`, `compose`, `conversations`, `feed`, `thread`, `accounts-card`,
+  `post-status`, `omni-reply`, `compose-typed`, `inbox-summary`). `summary`,
+  `summary-card`, `timeline-strip` and the animation's poster have no sidecar
+  yet; they get one the next time they are rendered.
 
 ## Animations
 
@@ -138,7 +174,9 @@ python3 app-shots/animate.py          # every scene (or name one)
 `animate.py` needs Google Chrome, `ffmpeg` and `cwebp` (`brew install ffmpeg webp`).
 For each scene it writes `site-assets/app/<scene>.mp4` (H.264, no sound),
 `<scene>-poster.webp` (the still shown before it plays) and `<scene>.mp4.json`
-(origin, size, length and a description in words).
+(origin, the Mima release it matches, size, length and a description in
+words). It takes each frame again when Chrome fails, up to three times; on a
+busy machine, lower the number of captures at once with `WORKERS=2`.
 
 To add one:
 
@@ -163,8 +201,7 @@ To add one:
 How it works: `player.html` draws the frame for any time `t`
 (`?scene=<scene>&t=<ms>`), as a pure function of `t`. `animate.py` writes
 `scenes.js` from `scenes.py`, screenshots one frame per 1/fps second in
-headless Chrome at 1.5× pixel density, and joins them with `ffmpeg`. A frame Chrome
-fails to write is shot again, up to three times. The views
+headless Chrome at 1.5× pixel density, and joins them with `ffmpeg`. The views
 sit in stacked iframes and crossfade.
 
 On the page (`learn-src/md.py`, `learn/learn.js`), an animation is a muted,
@@ -216,7 +253,8 @@ sips -s format jpeg -s formatOptions 88 site-assets/og.png --out site-assets/og-
 
 - **Different fake content:** edit `build.py`, then run both commands.
 - **The app's UI changed:** update `app.css` (and the markup helpers in
-  `build.py`) to match `mima-social/desktop@next`, then re-render. Check the
+  `build.py`) to match the release's tag in `mima-social/desktop`, re-render,
+  and raise the view's entry in `provenance.py`. Check the
   hero tour, the "Catch up" scroller and the AI section afterwards; overlay
   positions depend on the layout.
 - **New fake photo or avatar:** generate it, save it under `assets/`, and keep

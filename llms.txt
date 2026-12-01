@@ -67,6 +67,19 @@ Guides from the makers of Mima. Each is also published as Markdown at the link b
 
 - [Private Social Account Managers: Local Desktop vs Self-Hosted Tools](https://www.mima.social/learn/private-social-account-managers.md): Mima is a local Mac app for following people and replying across Bluesky, X, LinkedIn, and Mastodon; Mixpost is a self-hosted or cloud scheduler; Flare is an open-source client with more networks.
 
+## Guides
+
+Step-by-step help for people who use Mima, with the Mima release each was checked against. Each is Markdown at the link below; the HTML version is at the same path without `.md`. Index: https://www.mima.social/guides/index.md
+
+### Get started
+
+- [Install Mima and connect your first network](https://www.mima.social/guides/install-and-connect.md): Download Mima for your Mac, open it, and sign in to Bluesky, Mastodon, X or LinkedIn so Mima can start collecting your feeds. (Works with Mima 0.7.0.)
+- [Find your way around Mima](https://www.mima.social/guides/find-your-way-around.md): A tour of Mima's three places, the News Wall, the composer and Conversations, and the controls that filter and sort what you see. (Works with Mima 0.7.0.)
+
+### AI agents
+
+- [Connect your AI agent to Mima](https://www.mima.social/guides/connect-your-agent.md): Let Claude Desktop, Codex, Claude Code, Goose or another AI app on your Mac search and read your posts, mentions and DMs through Mima. (Works with Mima 0.7.0.)
+
 ## Optional
 
 - [Contact](mailto:aloha@mima.social): aloha@mima.social

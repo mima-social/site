@@ -9,7 +9,8 @@ For each scene it writes, in site-assets/app/:
 
     <scene>.mp4          H.264, no sound, plays everywhere
     <scene>-poster.webp  the still shown before it plays
-    <scene>.mp4.json     where it came from, its size and length, and its alt text
+    <scene>.mp4.json     where it came from, the Mima release it matches (provenance.py),
+                         its size and length, and its alt text
 
 How: player.html draws the frame for any time t, headless Chrome screenshots
 one frame per 1/fps second, and ffmpeg joins them. Needs Google Chrome, ffmpeg
@@ -19,7 +20,6 @@ before rendering, serve the repo root and open
 """
 
 import concurrent.futures
-import datetime
 import functools
 import http.server
 import json
@@ -36,11 +36,11 @@ ROOT = HERE.parent
 OUT = ROOT / "site-assets" / "app"
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 SCALE = 1.5   # device pixels per CSS px: 960 wide -> 1440, sharp without a heavy file
-WORKERS = 6
-# What a scene's pages show, for its sidecar; a scene's `origin` replaces it.
-MIMA_ORIGIN = "fictional content; real Mima UI styles from mima-social/desktop"
+WORKERS = int(os.environ.get("WORKERS", "6"))   # Chrome captures at once; lower it on a busy machine
+TRIES = 3   # per frame
 
 sys.path.insert(0, str(HERE))
+import provenance  # noqa: E402
 from scenes import SCENES  # noqa: E402
 
 
@@ -68,19 +68,18 @@ def check(name, scene):
             sys.exit(f"{name}: step {i} clicks but lasts {s['ms']} ms; give it at least 600")
 
 
-def shoot(url, out, size, tries=3):
-    """Screenshot one frame. Headless Chrome now and then exits without writing
-    the file when many run at once, so a missing or empty frame is shot again."""
+def shoot(url, out, size):
     w, h = size
-    for attempt in range(1, tries + 1):
-        done = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
-                               f"--force-device-scale-factor={SCALE}", "--virtual-time-budget=4000",
-                               f"--window-size={w},{h}", f"--screenshot={out}", url],
-                              capture_output=True)
-        if done.returncode == 0 and out.exists() and out.stat().st_size > 0:
+    cmd = [CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars",
+           f"--force-device-scale-factor={SCALE}", "--virtual-time-budget=4000",
+           f"--window-size={w},{h}", f"--screenshot={out}", url]
+    # Headless Chrome sometimes exits non-zero while shutting down on a busy
+    # machine. Take the frame again rather than lose the whole render.
+    for attempt in range(TRIES):
+        if subprocess.run(cmd, capture_output=True).returncode == 0:
             return
-        print(f"frame {out.name}: no screenshot (try {attempt} of {tries})", file=sys.stderr)
-    sys.exit(f"animate.py: Chrome did not write {out.name} after {tries} tries ({url})")
+        pathlib.Path(out).unlink(missing_ok=True)
+    sys.exit(f"Chrome failed {TRIES} times on {url}")
 
 
 def render(name, scene, port):
@@ -103,13 +102,8 @@ def render(name, scene, port):
         subprocess.run(["cwebp", "-quiet", "-q", "88", str(tmp / f"f{poster:05d}.png"),
                         "-o", str(OUT / f"{name}-poster.webp")], check=True)
     w, h = (int(round(x * SCALE / 2)) * 2 for x in scene["size"])
-    (OUT / f"{name}.mp4.json").write_text(json.dumps({
-        "prompt": f"Origin: rendered by app-shots/animate.py from the scene `{name}` in app-shots/scenes.py, "
-                  f"played over dummy pages from app-shots/build.py ({scene.get('origin', MIMA_ORIGIN)}).",
-        "alt": scene["alt"],
-        "width": w, "height": h, "seconds": round(len(times) / scene["fps"], 1),
-        "createdAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z"),
-    }, indent=2) + "\n")
+    provenance.write(f"{name}.mp4", provenance.scene(
+        name, [s["view"] for s in scene["steps"]], scene["alt"], w, h, round(len(times) / scene["fps"], 1)), OUT)
     print(f"rendered site-assets/app/{name}.mp4 ({len(times)} frames, {mp4.stat().st_size // 1024} KB)")
 
 

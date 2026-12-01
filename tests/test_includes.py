@@ -52,6 +52,34 @@ class Includes(unittest.TestCase):
         self.assertNotIn("<!-- include", page)
         self.assertNotIn("<!-- include", text)
 
+    def test_one_partial_feeds_a_guide_and_a_learn_article_and_both_follow_it(self):
+        # #52: the agent-setup steps exist once. Change the partial, and the
+        # Guide page and the Learn article page both change.
+        guides = self.src.parent / "guides-src"
+        guides.mkdir()
+        (guides / "g.md").write_text(
+            "---\ntitle: Do it\nslug: do-it\nsummary: S\nsection: AI agents\nupdated: 2026-11-30\n"
+            "app_version: 0.7.0\nrelated: one\n---\n\n<!-- include: steps -->\n")
+        self.article("## How\n\n<!-- include: steps -->\n")
+
+        def pages():
+            articles, by_slug = self.load()
+            (g,) = build.load_guides(guides, self.partials)
+            return build.guide_page(g, {**by_slug, g["slug"]: g}), build.article_page(articles[0], by_slug)
+
+        step = '<ol class="steps"><li id="step-1"><p>Select <strong>{}</strong>.</p><figure><img src="/a.webp" alt="A"'
+        self.partial("steps", "1. Select **Connect**.\n\n   ![A](/a.webp)\n")
+        for page in pages():
+            self.assertIn(step.format("Connect"), page)
+        self.partial("steps", "1. Select **Join**.\n\n   ![A](/a.webp)\n")
+        guide, article = pages()
+        for page in (guide, article):
+            self.assertIn(step.format("Join"), page)
+            self.assertNotIn("Connect</strong>", page)
+        # The guide's `related` names a Learn article; it is listed with its section.
+        self.assertIn('<a href="/learn/one/">T</a>', guide)
+        self.assertIn('<p class="meta">Learn · Agents</p>', guide)
+
     def test_expanded_body_equals_the_same_text_written_inline(self):
         # What keeps a page byte-identical when its text moves into a partial:
         # the partial's trailing newline must not add or remove a blank line.

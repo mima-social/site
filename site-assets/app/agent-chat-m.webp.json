@@ -1,5 +1,5 @@
 {
-  "prompt": "Origin: rendered by app-shots/render.sh from the dummy page app-shots/agent-chat.html (a generic, unbranded AI chat window answering in plain text, with invented posts and numbers for the fictional Rosa Lin from app-shots/build.py; it is not the Mima UI and not any real assistant product).",
-  "alt": "An example chat with an AI assistant. Asked which posts did best on each network over the last week, it answers in plain text: a table of the top post on Bluesky, X, LinkedIn and Mastodon with likes, reposts and replies, then two short notes. The posts and numbers are made up.",
-  "createdAt": "2026-12-01T05:08:29.000Z"
+  "prompt": "Origin: rendered by app-shots/render.sh from the dummy page app-shots/agent-chat.html (a generic, unbranded AI chat window that answers in plain text, with invented posts and numbers from app-shots/build.py; it is not the Mima UI and not any real assistant product).",
+  "appVersion": null,
+  "createdAt": "2026-12-01T05:17:25.000Z"
 }

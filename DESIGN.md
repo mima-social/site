@@ -364,6 +364,7 @@ Learn pages share the 1180px wrap and gutters, under a compact bar (20px block p
 - **Topic:** the same two-column grid, with the entry list (max 52rem) left and a margin holding the topic pills and the Mima note.
 - Pages open at clamp(24px, 4vw, 48px) and close at clamp(64px, 9vw, 112px). Prose flows at 1.1em between blocks, 2.2em above h2 and 1.8em above h3.
 - At ≤960px Learn grids collapse to one column, the article margin moves above the prose and stops being sticky, and "On this page" is hidden. At ≤560px the bar drops its Home link and the "for Mac" words, and full Download pills go full width.
+- **Guides** (`/guides/`) are an extension of Learn, not a new world: the same bar, wrap, article grid, margin, band and footer. See "Guides" under Components for the two things they add.
 
 ## Elevation & Depth
 
@@ -435,7 +436,7 @@ A white 24px-radius card with the card-lift shadow, set on the Ube Lavender AI s
 ### Navigation
 The landing page has no nav bar. The animated Mima wordmark sits top-left as the home link: the M strokes on over 350ms (cubic-bezier(0.45, 0, 0.55, 1)), then "ima" fades in over 150ms.
 
-Learn has a compact bar: the wordmark (96–124px) left, then Home and Learn as nav pills (600 0.9375rem in Void Slate; hover is a 70% white wash, the current section is Deep Ube on Ube Lavender), and the small pink Download pill pushed right. Article and topic pages put a breadcrumb under the bar: 600 0.9375rem Deep Ube links separated by Ube Haze slashes.
+Learn has a compact bar: the wordmark (96–124px) left, then Home and the sections written for people (Guides today, Labs when it ships) as nav pills (600 0.9375rem in Void Slate; hover is a 70% white wash, the current section is Deep Ube on Ube Lavender), and the small pink Download pill pushed right. Learn is written mainly for AI agents and crawlers, so it has no pill in the bar: it is linked from the footer only. At ≤560px the Home pill is hidden (the wordmark is the home link), so the bar is the wordmark, the section pills and Download. Article and topic pages put a breadcrumb under the bar: 600 0.9375rem Deep Ube links separated by Ube Haze slashes.
 
 ### Learn Entries and Lists
 An entry row is a title (600 1.0625rem, Ink, Deep Ube and underlined on hover), an optional one-line summary in Void Slate at 0.9375rem, and a meta line (date · topic) in Void Muted at 0.875rem with tabular numerals. Rows are separated by Ube Lavender hairlines, with no border above the first. The **Latest** list sets five such rows (no summaries) in a white 24px card with the sheet lift. On a topic page the full list sits in one white card, with titles in the display face. A "more" link (600 0.9375rem, Deep Ube, trailing arrow that slides 3px on hover) closes lists.
@@ -460,8 +461,15 @@ Closes every article. An Ube Night 24px card: a section-heading title in white, 
 ### Topic Margin
 The topic page's margin holds "All topics" as wrapping pills (white with Deep Ube text, Ube Lavender on hover; the current topic is ink with white text), then the Mima note: an Ube Lavender 24px block with a-900 copy and the compact ink Download pill.
 
+### Guides
+Guides are step-by-step help for people who already have Mima. A guide page is a Learn article page with these differences: the breadcrumb is "Guides", the summary under the title has no "In short" run-in, there is no Try It in Mima card (the reader has the app), and the page closes with the lime band. "On this page" shows only when a guide has more than one heading.
+- **Numbered steps** (`ol.steps`, the only new component): each step is a 36px Ube Night (`a-950`) disc with a lime (`lime-band`) numeral in the display face (800 1.0625rem, tabular), set in a 52px left gutter, 4px above the text's top so the disc centres on the first line. The instruction is body text with the app's exact labels in 600. Steps sit 28px apart. A step's picture is a figure 16px under its instruction, aligned with the text, with the reading column's 16px radius, window lift and Void Slate caption. At ≤560px the figure pulls back over the gutter and runs the full column width. A step reached by its link (`#step-3`) gets a Ube Purple ring around its disc. No connector line between discs, and never a step without its number.
+- **Fact sheet "Works with" row:** the margin fact sheet reads Section, Updated, **Works with** (value "Mima 0.7.0", the release the steps were checked against, in 600 with tabular numerals), Plain text. It replaces Learn's Topic and Reading time rows.
+- **Stuck line:** every guide ends with an Ube Mist callout (16px radius, no stripe): a Deep Ube "Stuck?" run-in and a link to the Discord.
+- **Index:** a single-column intro (headline max 16ch, lede, the Markdown note), then one white 24px shelf per section in an auto-fill grid (columns at least 420px). A shelf head is the section name (display face, 1.5rem) over a Void Muted count; each guide is a hairline row with a 600 1.0625rem title and its one-sentence summary in Void Slate. Shelves never show thumbnails.
+
 ### Closing Band and Footer
-Learn reuses the landing page's lime band (headline left, Download right, wrapping) and onyx footer unchanged. The band's Download is the Calm (Ube Night) variant on Learn.
+Learn and Guides reuse the landing page's lime band (headline left, Download right, wrapping) and onyx footer unchanged. The band's Download is the Calm (Ube Night) variant there. The footer links Learn and Guides after the email address.
 
 ## Do's and Don'ts
 

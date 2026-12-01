@@ -1,0 +1,56 @@
+---
+title: Find your way around Mima
+slug: find-your-way-around
+summary: A tour of Mima's three places, the News Wall, the composer and Conversations, and the controls that filter and sort what you see.
+section: Get started
+order: 2
+updated: 2026-11-30
+app_version: 0.7.0
+related: install-and-connect, bluesky-mastodon-lists-one-app, private-unified-social-inbox-mac
+---
+
+Mima has two main views, **News** and **Conversations**, and one composer at the bottom of the window. This tour takes them in order.
+
+## The News Wall
+
+1. Select **News** in the top bar. The News Wall shows posts from the people you follow on every network you connected.
+
+   ![Mima's News Wall in Timeline view. The top bar has News and Conversations, with a badge of 4 on Conversations, and a Connect Mima to your agent button on the right. Under it, the News Wall heading with network buttons, a Timeline and Board switch, a sort menu set to Newest, and All and Saved. Two posts follow, each with reply, repost, like, bookmark and share buttons, and the composer sits at the bottom.](/site-assets/app/news-wall.webp "The News Wall in Timeline view. People and posts in these pictures are made up.")
+2. To see posts from one connected account, select its network button beside the **News Wall** heading. Select **All** to see every account again.
+3. Switch between **Timeline** and **Board**. They are two ways to look at the same posts: Timeline is one column in order, and Board is a grid of cards.
+4. Open the sort menu, which reads **Newest** at first. The other orders are **Most active**, **Least active** and **Recent interaction**.
+5. Select **Saved** to see only the posts you saved with a post's bookmark button. Select **All** beside it to return.
+
+While you are scrolled down in the Timeline, Mima holds new posts back. A button tells you how many are waiting, such as "3 new posts". Select it when you want them.
+
+## Lists
+
+1. Make the Mima window wide. In Timeline view, a **Lists** column appears to the right of your feed, with your lists from Bluesky and Mastodon grouped by network. In a narrower window, the same choice is in a **Lists** menu at the top of the News Wall.
+
+   ![Mima's Timeline in a wide window with the Lists column on the right: All posts, then lists grouped under Bluesky and Mastodon, each with a count of people. One list is selected.](/site-assets/app/lists-rail.webp "Lists sit beside the Timeline in a wide window.")
+2. Select a list to see only posts from the people on it. Select **All posts** to return to everyone you follow.
+
+Lists are read-only in Mima. You create and edit them on Bluesky or Mastodon.
+
+## The composer
+
+1. Select the box at the bottom of the window that says **What's on your mind?** and type your post.
+
+   ![Mima's composer at the bottom of the window: a text box that says What's on your mind?, an emoji button, an attach media button, a Post button, four round network buttons for Bluesky, X, Mastodon and LinkedIn, and a note that Command and Enter posts.](/site-assets/app/composer.webp "The composer sits at the bottom of the window.")
+2. Choose where it goes with the round network buttons under the box.
+3. Select **Post**, or press Cmd+Enter.
+
+For X and LinkedIn, Mima opens the platform's own composer with your text filled in, and you post it there yourself.
+
+## Conversations
+
+<!-- steps -->
+1. Select **Conversations** in the top bar. The badge on the tab counts your unread conversations.
+2. Narrow the list with the filters at the top: by account, by read status (**All** or **Unread**) and by visibility (**All**, **Public** or **Private**).
+3. Each conversation in the list has two buttons: **Pin conversation** and **Set reminder**.
+
+## Settings
+
+<!-- steps -->
+1. In the menu bar, choose **Mima > Settings…**, or press Cmd+, (comma).
+2. Pick a tab: **General**, **Accounts**, **AI**, **Your Data**, **Filters**, **Connectors** or **Advanced**.

@@ -16,8 +16,8 @@ build.py writes. Each step shows one view for `ms` milliseconds:
 the still shown before the video plays (default: the last frame, so the
 poster shows the result). `alt` describes the whole animation in words, for
 the sidecar and for whoever writes the guide's alt text. `pointer: False` hides
-the pointer in a scene nobody clicks in. `origin` replaces the sidecar's note
-on what the pages show, for a scene that is not the Mima UI.
+the pointer in a scene nobody clicks in. A scene that is not the
+Mima UI says what it shows in provenance.py (NOT_MIMA).
 """
 
 SCENES = {
@@ -45,8 +45,6 @@ SCENES = {
         "fps": 20,
         "start": (0.5, 0.5),
         "pointer": False,
-        "origin": "a generic, unbranded AI chat window with invented posts and numbers; it is not the Mima UI and "
-                  "not any real assistant product",
         "alt": "In a chat with an AI assistant, a question types itself: Over the last week, which of my posts have "
                "done the best on each network? The assistant shows Checking your accounts, says it will get the "
                "accounts and last week's posts from Mima, and shows Used Mima. Its answer streams in as plain text: "
