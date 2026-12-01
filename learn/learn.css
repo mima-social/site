@@ -293,7 +293,8 @@ footer.site .soc:focus-visible { box-shadow: 0 0 0 3px var(--onyx), 0 0 0 6px va
 @media (max-width: 560px) {
     .wide { display: none; }
     .bar-nav a:first-child { display: none; }
-    /* Three things share a phone-width bar: the wordmark, Learn and Guides, and Download. */
+    /* Three things share a phone-width bar: the wordmark (the way home), Guides and Download.
+       Home stays hidden here: with it, Guides touches the Download pill at 390px. */
     .bar-row { gap: 10px; }
     .wordmark { width: 80px; }
     .bar-nav a { padding: 8px 9px; }

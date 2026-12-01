@@ -70,6 +70,8 @@ To look at a dummy page in a browser, serve the repo root
 | `connectors-card.html` | Settings, Connectors tab: Local MCP server on, Claude Desktop connected, the other three app cards not yet connected (dialog alone) | Learn: Mima 0.7.0, AI agents guide |
 | `agent-button.html` | The top of the News Wall with the header's "Connect Mima to your agent" button | Learn: Mima 0.7.0, AI agents guide |
 | `lists-rail.html` | News Wall Timeline at 1280px with the Lists rail: a Bluesky list selected, a Mastodon list with the new-posts dot | Learn: Mima 0.7.0, lists guide |
+| `conversations-07.html` | Conversations at `v0.7.0`, from the title bar to the end of the list (no composer): the shared page header with the account chips and their "+" (`PlatformFilterToggles.tsx`, `AddAccountButton.tsx`), All / Public / Private and All / Unread; the list as one lifted card with a pinned row, two unread rows with `CountBadge` counts, a row with a reminder, one row drawn hovered so Pin conversation and Set reminder show, and Mima's own conversation last (`ConversationsView.tsx`, `ConversationListItem.tsx`, `SystemConversationListItem.tsx`). Drawn from the source, not checked against the running app. The older `conversations.html` keeps the earlier chrome for the landing page | Guides: find your way around |
+| `settings-general.html` | Settings as Mima > Settings… opens it: the General tab with Appearance (Light / Dark / System, System selected), Accent color (Ube selected) and Version with Check for updates (dialog alone). Matched to `Settings/SettingsModal.tsx` and `Settings/PreferencesPanel.tsx` at `v0.7.0`; drawn from the source, not checked against the running app | Guides: find your way around |
 | `onboard-networks.html` | Onboarding's first step as a new person sees it: the Welcome heading and the Connect tiles (Bluesky, X Web Connector, X OAuth coming soon, LinkedIn Web Connector, Mastodon), Continue not yet available (dialog alone). Matched to `Onboarding/GettingStartedModal.tsx` and `Accounts/ConnectAccountForm.tsx` at `v0.7.0`; drawn from the source, not checked against the running app | Guides: install and connect |
 | `news-wall.html` | The News Wall Timeline at `v0.7.0`: the `anim-news` page plus each post's Save (bookmark) button and the composer's Insert emoji button, which the older 0.7.0 views leave out | Guides: `news-wall.webp` and, cropped to the composer, `composer.webp` |
 
@@ -102,6 +104,8 @@ To look at a dummy page in a browser, serve the repo root
 | `onboard-networks` | 672 × 640 | Guides. The onboarding dialog's own size |
 | `news-wall` | 960 × 648 | Guides |
 | `composer` | 960 × 648 from `news-wall.html`, cropped to the bottom 140 px | Guides: just the composer |
+| `conversations-07` | 960 × 752 | Guides. The height fits the eight rows: change it if the rows change |
+| `settings-general` | 720 × 808 | Guides. The height fits the General panel |
    | `<view>-m` (phones) | 390 × 520, via `phone.html` | The narrow layout in `app.css` (`max-width: 520px`) reflows the UI, then the result is cropped to 780 × 1040 |
 
    Headless Chrome won't make a window narrower than ~500px, which is why the

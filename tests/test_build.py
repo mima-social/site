@@ -186,10 +186,18 @@ class Guides(unittest.TestCase):
     def test_guides_link_is_current_in_the_bar_on_guide_pages_only(self):
         _, page = self.page()
         self.assertIn('<a href="/guides/" aria-current="true">Guides</a>', page)
-        self.assertIn('<a href="/learn/">Learn</a>', page)
         learn = build.head("T", "D", "/learn/", {})
-        self.assertIn('<a href="/learn/" aria-current="page">Learn</a>', learn)
         self.assertIn('<a href="/guides/">Guides</a>', learn)
+
+    def test_the_bar_has_home_and_guides_and_no_learn_link(self):
+        # Learn is for agents (#59): the bar doesn't link it, on Guides or on
+        # Learn's own pages. The footer still does.
+        for path in ("/learn/", "/learn/some-article/", "/guides/", "/guides/some-guide/"):
+            bar = re.search(r'<nav class="bar-nav".*?</nav>', build.head("T", "D", path, {}), re.S).group(0)
+            self.assertEqual(re.findall(r'<a href="([^"]+)"', bar), ["/", "/guides/"], path)
+            self.assertNotIn("/learn/", bar, path)
+            self.assertNotIn("Learn", bar, path)
+        self.assertIn('<a href="/learn/">Learn</a>', build.foot())
 
     def test_index_groups_guides_by_section_in_section_order(self):
         guides = self.load()

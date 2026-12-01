@@ -75,3 +75,15 @@ for spec in "onboard-networks 672 640 onboard-networks" "news-wall 960 648 news-
   rm "site-assets/app/$4.png"
   echo "rendered site-assets/app/$4.webp"
 done
+# More Guides views at the v0.7.0 tag: Conversations (the window down to the
+# end of the list, no composer) and Settings > General (the dialog alone).
+# Each height fits its content: change it if the rows or the panel change.
+for spec in "conversations-07 960 752" "settings-general 720 808"; do
+  set -- $spec
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
+    --virtual-time-budget=4000 --window-size="$2,$3" \
+    --screenshot="site-assets/app/$1.png" "http://localhost:$PORT/app-shots/$1.html" 2>/dev/null
+  cwebp -quiet -q 88 "site-assets/app/$1.png" -o "site-assets/app/$1.webp"
+  rm "site-assets/app/$1.png"
+  echo "rendered site-assets/app/$1.webp"
+done

@@ -1,17 +1,19 @@
 ---
 title: Find your way around Mima
 slug: find-your-way-around
-summary: A tour of Mima's three places, the News Wall, the composer and Conversations, and the controls that filter and sort what you see.
+summary: A tour of Mima's functionality, settings and controls.
 section: Get started
 order: 2
-updated: 2026-11-30
+updated: 2026-12-01
 app_version: 0.7.0
 related: install-and-connect, bluesky-mastodon-lists-one-app, private-unified-social-inbox-mac
 ---
 
-Mima has two main views, **News** and **Conversations**, and one composer at the bottom of the window. This tour takes them in order.
+Mima has two places to read: the News Wall and Conversations. The composer is how you post, and it stays at the bottom of the window in both. This tour covers each of them, then Settings.
 
 ## The News Wall
+
+The News Wall is where you read. It puts the posts from the people you follow, on every network you connected, into one feed, and its controls let you filter and sort that feed.
 
 1. Select **News** in the top bar. The News Wall shows posts from the people you follow on every network you connected.
 
@@ -25,7 +27,9 @@ While you are scrolled down in the Timeline, Mima holds new posts back. A button
 
 > **Pro tip:** You can combine **Board** and **Most active** as a dashboard of posts to engage with at the start of your day.
 
-## Lists
+### Lists
+
+A list narrows the Timeline to the people on it, such as close friends or one interest. Mima brings in the lists you already have on Bluesky and Mastodon. Lists filter the Timeline, not the Board.
 
 1. Look for **Lists** in the sidebar, or as a dropdown next to **Saved**. Your lists from Bluesky and Mastodon are grouped by network.
 
@@ -35,6 +39,8 @@ While you are scrolled down in the Timeline, Mima holds new posts back. A button
 Lists are read-only in Mima. You create and edit them on Bluesky or Mastodon.
 
 ## The composer
+
+The composer is how you post. You write once and send the post to one network or to several at the same time. It is at the bottom of the window on the News Wall and in Conversations.
 
 1. Select the box at the bottom of the window that says **What's on your mind?** and type your post.
 
@@ -46,13 +52,23 @@ For X and LinkedIn, Mima opens the platform's own composer with your text filled
 
 ## Conversations
 
-<!-- steps -->
+Conversations is where you talk with people. It puts your replies, mentions and direct messages from every network you connected into one list, so you can answer them without opening each app.
+
 1. Select **Conversations** in the top bar. The badge on the tab counts your unread conversations.
-2. Narrow the list with the filters at the top: by account, by read status (**All** or **Unread**) and by visibility (**All**, **Public** or **Private**).
-3. Each conversation in the list has two buttons: **Pin conversation** and **Set reminder**.
+
+   ![Mima's Conversations view. Under the top bar, the Conversations heading with filters: an All button, a button for each of four networks, a plus button, then All, Public and Private, then All and Unread. Below is a list of eight conversations. Each shows a picture, a name, the network, public or private, how long ago, and the last message. The first is pinned. Two have an unread count of 1. One has a reminder clock before its name. The pointer is on the fifth, which shows its Pin conversation and Set reminder buttons. The last is from Mima.](/site-assets/app/conversations-07.webp "Conversations. The pointer is on the fifth conversation, so its two buttons show.")
+2. Narrow the list with the filters at the top: by account, by visibility (**All**, **Public** or **Private**) and by read status (**All** or **Unread**).
+3. Select a conversation to open it. You can read the whole thread and reply there.
+4. Point at a conversation to show its two buttons. **Pin conversation** keeps it at the top of the list. **Set reminder** brings it back up the list **In 1 hour**, **Tomorrow** or **Next week**.
+
+The conversation named **Mima** is from us. It tells you what is new in each version.
 
 ## Settings
 
-<!-- steps -->
-1. In the menu bar, choose **Mima > Settings…**, or press Cmd+, (comma).
-2. Pick a tab: **General**, **Accounts**, **AI**, **Your Data**, **Filters**, **Connectors** or **Advanced**.
+Settings is where you change how Mima looks and works: its appearance, your connected accounts, AI, your data, filters and connectors.
+
+1. In the menu bar, choose **Mima > Settings…**, or press Cmd+, (comma). Settings opens on the **General** tab.
+
+   ![Mima's Settings on the General tab. The tabs are General, Accounts, AI, Your Data, Filters, Connectors and Advanced. Under Appearance are three buttons, Light, Dark and System, with System selected. Under Accent color are four choices, Ube, Matcha, Soda and Persimmon, with Ube selected. Under Version is the line Your version: Mima v0.7.0 and a Check for updates button.](/site-assets/app/settings-general.webp "Settings opens on the General tab.")
+2. On **General**, choose **Light**, **Dark** or **System** under **Appearance**, and a colour under **Accent color**. **Check for updates** is under **Version**.
+3. Pick another tab for the rest: **Accounts**, **AI**, **Your Data**, **Filters**, **Connectors** or **Advanced**.

@@ -545,3 +545,105 @@ NEWS_WALL = (ANIM_VIEWS["anim-news"]
 for name, html in {**ANIM_VIEWS, "news-wall": NEWS_WALL, "onboard-networks": ONBOARD_NETWORKS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
     (HERE / f"{name}.html").write_text(html)
     print("wrote", f"app-shots/{name}.html")
+
+
+# ---------------------------------------------------------------- Guides views: Conversations and Settings at v0.7.0
+# Matched to the v0.7.0 tag of mima-social/desktop. Kept apart from the views
+# above so their pages stay as they are.
+
+# Conversations (Conversations/ConversationsView.tsx): the shared PageHeader
+# with the account chips (PlatformFilterToggles.tsx, closed by the "+" of
+# common/AddAccountButton.tsx, which shows while a network is left to connect),
+# then All / Public / Private (VisibilityFilter.tsx) and All / Unread
+# (ReadStatusToggle.tsx). The list is one lifted card. A row
+# (ConversationListItem.tsx) ends with Pin conversation and Set reminder, then
+# the unread count (ui/CountBadge.tsx). Pin stays on a pinned row; otherwise
+# both buttons show only while the pointer is on the row, so one row is drawn
+# hovered. The avatar shows the other people, never you (AvatarCluster.tsx).
+# Mima's own conversation (SystemConversationListItem.tsx, MimaAvatar.tsx) has
+# no network or visibility badge; its preview is the bundled welcome's title.
+MIMA_MARK = ('<svg viewBox="0 0 262 189" fill="none" aria-hidden="true"><path d="M3.01758 36.5533C113.893 61.0258 139.836 162.633 '
+             '108.399 174.083C67.8228 188.862 20.4979 20.4917 96.0396 14.1447C150.822 9.54191 175.95 117.698 175.95 117.698C175.95 '
+             '117.698 181.943 27.9814 222.897 37.1569C263.851 46.3324 240.253 149.073 240.253 149.073" stroke="#fff" stroke-width="28"/></svg>')
+
+
+def conv_head_07():
+    chips = '<span class="pill on">All</span>' + "".join(
+        f'<span class="pill"><span class="{n}">{icon("s-" + n)}</span></span>'
+        for n in ("bluesky", "x", "linkedin", "mastodon")
+    ) + f'<span class="pill add">{icon("plus")}</span>'
+    return f"""<div class="head v07">
+  <div class="ttl"><h1 class="type-h2">Conversations</h1></div>
+  <div class="ctrls">
+    <div class="pills">{chips}</div>
+    <div class="seg slim"><span class="on">All</span><span>Public</span><span>Private</span></div>
+    <div class="seg slim"><span class="on">All</span><span>Unread</span></div>
+  </div>
+</div>"""
+
+
+def row_07(name, time, preview, av=None, net=None, vis=None, you=False, pinned=False, unread=0, reminder=False, hover=False, mima=False):
+    who = f'<span class="mima-av">{MIMA_MARK}</span>' if mima else f'<img class="av" src="{av}" alt="">'
+    rem = icon("reminder", "rem") if reminder else ""
+    badges = "" if mima else f'{glyph(net)}<span class="vis">({vis})</span>'
+    pv = f"<b>You: </b>{preview}" if you else preview
+    cls = " ".join(c for c, on in (("pinned", pinned), ("unread", unread and not pinned), ("hover", hover)) if on)
+    count = f'<span class="count">{unread}</span>' if unread else ""
+    return f"""<li class="row {cls}">{who}
+  <div class="tx"><div class="l1">{rem}<span class="nm">{name}</span><span class="grp07">{badges}<span class="t">{time}</span></span></div>
+  <div class="l2">{pv}</div></div>
+  <div class="end"><span class="acts"><span class="act pin-b">{icon("pin")}</span><span class="act rem-b">{icon("reminder")}</span></span>{count}</div>
+</li>"""
+
+
+# Order as the app sorts it: pinned first, then by last activity.
+ROWS_07 = [
+    row_07("Juno Park", "23h ago", "Ship it!", AV.format(4), "x", "private", you=True, pinned=True),
+    row_07("Tomás Ruiz", "7m ago", "Are you coming Thursday? I saved you a seat", AV.format(2), "bluesky", "private", unread=1),
+    row_07("Marisol Vega", "29m ago", "Let's pick this up after my sabbatical!", AV.format(6), "linkedin", "private", you=True, reminder=True),
+    row_07("Ines Okafor", "1h ago", "Saved you a zine. Come find me at the market!", AV.format(0), "bluesky", "public", unread=1),
+    row_07("Mochi the cat", "3h ago", "I'm stealing your avatar idea", AV.format(1), "x", "private", you=True, hover=True),
+    row_07("camerawork", "4h ago", "Sending you the scans tonight", AV.format(7), "mastodon", "private"),
+    row_07("Pixel Bot", "5h ago", "more robots please", AV.format(5), "bluesky", "public", you=True),
+    row_07("Mima", "2d ago", "Hello from Mima!", mima=True),
+]
+# The picture ends under the list: no composer (an HTML comment fills its slot).
+# The title bar's badge counts unread conversations: two here, in the
+# CountBadge colours (.v07c in app.css).
+conversations_07 = page("Conversations", conv_head_07() + '\n<ul class="rows lifted">' + "".join(ROWS_07) + "</ul>",
+                        composer="<!-- no composer: the picture ends under the list -->", v07=True)
+assert '<body>' in conversations_07 and '<span class="badge">4</span>' in conversations_07
+conversations_07 = (conversations_07.replace("<body>", '<body class="v07c">')
+                    .replace('<span class="badge">4</span>', '<span class="badge">2</span>'))
+
+# Settings as Mima > Settings… opens it: the General tab
+# (Settings/SettingsModal.tsx, Settings/PreferencesPanel.tsx). Appearance
+# follows the system until you choose (contexts/ThemeContext.tsx), and the
+# accent is Ube. Each swatch is that theme's --a-500 (styles/globals.css).
+ACCENTS = (("Ube", "Purple (brand default)", "#9b6fc4"), ("Matcha", "Green", "#72A880"),
+           ("Soda", "Blue", "#3d7eb8"), ("Persimmon", "Orange", "#fd5a35"))
+
+
+def accent_card(name, desc, colour, on=False):
+    tick = f'<span class="tick">{icon("check")}</span>' if on else ""
+    return (f'<div class="accent{" on" if on else ""}"><span class="sw" style="background:{colour}"></span>'
+            f'<div class="tx"><b>{name}</b><small>{desc}</small></div>{tick}</div>')
+
+
+settings_general = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Settings: General (Mima dummy view)</title><link rel="stylesheet" href="app.css"></head>
+<body class="card-only"><div class="settings gen">
+  <div class="sh"><span class="ttl">Settings</span>{icon('close', 'x')}</div>
+  <div class="tabs">{''.join(f'<span class="{"on" if t == "General" else ""}">{t}</span>' for t in SETTINGS_TABS_07)}</div>
+  <div class="sbody">
+    <section><h3>Appearance</h3>
+      <div class="modes"><span>Light</span><span>Dark</span><span class="on">System</span></div></section>
+    <section><h3>Accent color</h3>
+      <div class="accents">{''.join(accent_card(*a, on=(a[0] == "Ube")) for a in ACCENTS)}</div></section>
+    <section><h3>Version</h3>
+      <div class="ver"><p>Your version: Mima v0.7.0</p><span class="btn-sm">Check for updates</span></div></section>
+  </div>
+</div></body></html>"""
+
+for name, html in {"conversations-07": conversations_07, "settings-general": settings_general}.items():
+    (HERE / f"{name}.html").write_text(html)
+    print("wrote", f"app-shots/{name}.html")
