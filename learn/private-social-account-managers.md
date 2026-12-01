@@ -98,7 +98,7 @@ If you want to manage multiple social media accounts through a local feed and in
 ## Related guides
 
 - [Social Media Aggregator for Personal Feeds vs. Social Walls](https://www.mima.social/learn/social-media-aggregator-personal-feeds-vs-social-walls.md): "Social media aggregator" describes two separate tools. Compare personal feed apps like Mima with website walls like Juicer, Curator.io, and Walls.io.
-- [How to Cross-Post to Bluesky, X, LinkedIn, and Mastodon from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you sign in to Bluesky, X, LinkedIn, and Mastodon with each network’s own login, then compose once and publish across all four accounts.
+- [How to Cross-Post to Bluesky, X, LinkedIn, and Mastodon from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, X, LinkedIn, and Mastodon. It publishes to Bluesky and Mastodon directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there.
 
 ---
 

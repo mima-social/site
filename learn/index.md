@@ -24,7 +24,7 @@ All Reading guides: https://www.mima.social/learn/topics/reading.md
 
 Write once and share to Bluesky, X, LinkedIn and Mastodon, then keep up with the replies in one place.
 
-- [How to Cross-Post to Bluesky, X, LinkedIn, and Mastodon from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you sign in to Bluesky, X, LinkedIn, and Mastodon with each network’s own login, then compose once and publish across all four accounts. (Updated 2026-11-30.)
+- [How to Cross-Post to Bluesky, X, LinkedIn, and Mastodon from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, X, LinkedIn, and Mastodon. It publishes to Bluesky and Mastodon directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there. (Updated 2026-12-01.)
 
 All Posting guides: https://www.mima.social/learn/topics/posting.md
 
