@@ -1,0 +1,14 @@
+{
+  "prompt": "Origin: a photo of Hugh Evans supplied by the owner on 2026-12-01 (hugh-evans-source.png). A real photo of a real person. Not generated, not edited beyond cropping and resizing.",
+  "person": "Hugh Evans",
+  "source": "supplied by the owner, 2026-12-01",
+  "image": "hugh-evans-source.png",
+  "permission": [
+    "https://github.com/mima-social/site/pull/74"
+  ],
+  "permissionNote": "The owner supplied this photo for the testimonial on 2026-12-01 (relayed on PR #74).",
+  "fetchedAt": "2026-12-01",
+  "createdAt": "2026-12-01T21:30:00.000Z",
+  "size": "128 x 128 WebP (2x for a 64px circle), resized from the 1306 x 1306 PNG with cwebp -q 84",
+  "use": "Testimonial on the landing page (index.html), mima-social/site#20. Replace the file if the person changes their picture or withdraws permission."
+}

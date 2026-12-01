@@ -14,16 +14,17 @@ import unittest
 import _paths
 
 # Exact text from the owner's "Ready to build" comment on #20 (2026-12-01).
-# (quote, name, link or None, photo path or None)
+# Hugh's link and both later photos came from the owner the same day (PR #74).
+# (quote, name, link, photo path)
 APPROVED = [
     ("The board is super intuitive and makes glancing through multiple threads so much easier.",
      "Sterling Chin", "https://sterlingchin.com/", "site-assets/people/sterling-chin.webp"),
     ("I don’t open LinkedIn and get distracted by all the “look at me” slop anymore!",
      "Erica Hu", "https://x.com/epricat", "site-assets/people/erica-hu.webp"),
     ("…mima is the product, not my personal data",
-     "Hugh Evans", None, None),
+     "Hugh Evans", "https://hughevans.dev", "site-assets/people/hugh-evans.webp"),
     ("…I can use LinkedIn at an arms length.",
-     "Dan Shaw", "https://x.com/dshaw", None),
+     "Dan Shaw", "https://x.com/dshaw", "site-assets/people/dan-shaw.webp"),
 ]
 
 
