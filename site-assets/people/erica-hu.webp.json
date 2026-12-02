@@ -10,6 +10,6 @@
   "permissionNote": "Name, title and photo OK'd on Discord; the owner confirmed the photo permission on 2026-11-19.",
   "fetchedAt": "2026-12-01T18:48:01Z",
   "createdAt": "2026-12-01T18:48:01.000Z",
-  "size": "128 x 128 WebP (2x for a 64px circle), resized from the 400 x 400 JPEG with cwebp -q 84",
+  "size": "88 x 88 WebP (2x for a 44px circle), resized from the 400 x 400 JPEG with cwebp -q 86",
   "use": "Testimonial on the landing page (index.html), mima-social/site#20. Replace the file if the person changes their picture or withdraws permission."
 }
