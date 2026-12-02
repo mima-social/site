@@ -1,14 +1,14 @@
 {
-  "prompt": "Origin: a photo of Dan Shaw supplied by the owner on 2026-12-01 (dan-shaw-source.png). A real photo of a real person. Not generated, not edited beyond cropping and resizing.",
+  "prompt": "Origin: a photo of Dan Shaw that Dan chose himself and the owner supplied on 2026-12-02 (dan-shaw.webp, 88 x 88). It replaces the banner crop used before. A real photo of a real person. Not generated, and not edited: the file is used as supplied.",
   "person": "Dan Shaw",
-  "source": "supplied by the owner, 2026-12-01",
-  "image": "dan-shaw-source.png",
+  "source": "supplied by the owner, 2026-12-02 (Dan's own choice)",
+  "image": "dan-shaw.webp",
   "permission": [
     "https://github.com/mima-social/site/pull/74"
   ],
-  "permissionNote": "The owner supplied this photo for the testimonial on 2026-12-01 (relayed on PR #74).",
-  "fetchedAt": "2026-12-01",
-  "createdAt": "2026-12-01T21:30:00.000Z",
-  "size": "88 x 88 WebP (2x for a 44px circle), cropped from the 1500 x 500 PNG to the 500 x 500 square at x=550 (centred on his face; the source itself ends at his hairline), then resized with cwebp -q 86",
+  "permissionNote": "The owner said on 2026-12-02 that Dan wants this picture used for his testimonial (recorded on PR #74).",
+  "fetchedAt": "2026-12-02",
+  "createdAt": "2026-12-02T07:56:00.000Z",
+  "size": "88 x 88 WebP (2x for a 44px circle), as supplied",
   "use": "Testimonial on the landing page (index.html), mima-social/site#20. Replace the file if the person changes their picture or withdraws permission."
 }
