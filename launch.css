@@ -221,7 +221,7 @@ h2 { font: 800 clamp(2rem, 3.6vw, 3rem)/1.08 var(--font-display); letter-spacing
 .voices { position: relative; overflow: hidden; background: var(--a-100); padding-block: clamp(48px, 5vw, 72px); }
 /* The brand's stamp and postmark (Mima style guide, marketing backgrounds), tucked behind the cards' top right corner.
    The picture's ground is a-100 and its postmark is cut at its right edge, so it stays flush right on this ground. */
-.voices::before { content: ""; position: absolute; right: 0; top: 12px; width: clamp(120px, 19vw, 240px); aspect-ratio: 1310 / 1360; background: url("assets/plates/stamp-postmark.webp") right top / contain no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%); mask-image: linear-gradient(90deg, transparent, #000 16%); pointer-events: none; }
+.voices::before { content: ""; position: absolute; right: 0; top: 12px; width: clamp(120px, 19vw, 240px); aspect-ratio: 1310 / 1360; background: url("assets/plates/stamp-postmark.webp") right top / contain no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent, var(--ink) 16%); mask-image: linear-gradient(90deg, transparent, var(--ink) 16%); pointer-events: none; }
 .voices .wrap { position: relative; }
 .voices h2 { font-size: clamp(1.625rem, 2.6vw, 2rem); line-height: 1.12; }
 .voice-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 20px; margin-top: 44px; }
