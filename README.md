@@ -19,6 +19,7 @@ step.
 | `_redirects` | Netlify redirects: `/download` → the latest .dmg |
 | `oauth/bluesky/client-metadata.json` | Bluesky OAuth client metadata for the desktop app. Must stay at this path on `www.mima.social`. |
 | `site-assets/`, `assets/` | Fonts, logo, hero art, app screenshots, fake avatars and photos |
+| `site-assets/people/` | Real profile pictures for the landing page's testimonials, used with each person's permission. Each has a `.json` sidecar with its source, the date fetched and the permission (#20). Never load these from another site. |
 | `content/partials/` | Shared text, written once and included in several pages with `<!-- include: name -->` (see "Shared text" below) |
 | `app-shots/` | Dummy app pages and the script that renders the app screenshots |
 | `PRODUCT.md`, `DESIGN.md` | Product facts and copy rules; the page's design system |

@@ -61,7 +61,8 @@ Undecided: public download URL (repo is private; placeholder until hosted), demo
 ## Evidence on Hand
 
 - Real app (can be screenshotted by the founders); onboarding copy; brand guide; marketing backgrounds; app icons.
-- Absent, do not fabricate: testimonials, user counts, press, benchmarks, reviews, real app screenshots in this repo, the demo video.
+- Testimonials: only the quotes approved on mima-social/site#20, word for word (trimmed only with "…"), with the name, role line, link and photo each person agreed to. `tests/test_testimonials.py` holds the approved text. Add or change a quote on the issue first.
+- Absent, do not fabricate: further testimonials, user counts, press, benchmarks, reviews, real app screenshots in this repo, the demo video.
 
 ## Product Principles
 

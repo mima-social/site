@@ -432,6 +432,15 @@ On Ube Night: a 44px, 14px-radius tile at 12% lime holding a lime line icon, a w
 ### AI Example Card
 A white 24px-radius card with the card-lift shadow, set on the Ube Lavender AI section. It shows a short thread (40px round avatars, Small names at 600 and messages in Void Slate, a "+ N more replies" line in Void Muted), then the AI summary panel: Ube Mist ground, 16px radius, a Deep Ube 600 0.75rem sentence-case label ("AI summary · on this Mac") over the summary in the AI voice. A Void Muted caption marks it as illustrative.
 
+### Testimonials
+Real quotes from people who use Mima, in a short section straight after the hero's feature tour. Each quote is a small post card, like a post on the News Wall. The section sits on Ube Lavender (a-100) with 48–72px block padding. Its headline is set at the section-heading size (clamp 1.625–2rem), smaller than the other landing headlines, and carries the hero's Ube Purple spark.
+- **Card:** Card White, 24px radius, 20px padding, the shelf lift. The person comes first: a 44px circle photo, the name at 600 as a link in the site link style, and a 0.875rem role line in Void Slate. The quote follows in Body (400, 1.0625rem), in Ink, with no quote-mark ornament. The name link has a 44px tap height, and its focus ring hugs the name.
+- **Layout:** four across, top-aligned, so short quotes make short cards. Two across at ≤1000px and one column at ≤700px. No stars, logos or carousels, and no motion.
+- **Stamp and postmark:** the brand's "mima.social / where your people are" postage stamp and round postmark, from the Mima style guide's marketing backgrounds, sit behind the cards' top right corner (120–240px wide, flush with the page's right edge, faded in at its left). It is a raster on the guide's own Ube Lavender, so it is used only on an a-100 ground, and only flush right, because the postmark is cut at the picture's edge. The postmark's maroon ink and the stamp's lime loop belong to the brand picture, not to the site palette. The hot-pink squiggle beside them in the original was painted out (the One Pink Rule). Decorative: no alt text. The file is `assets/plates/stamp-postmark.webp`, with a provenance sidecar.
+- **A person wrote it, so it is never in the AI serif** (the AI Voice Rule).
+- **Photos** appear only with that person's permission, saved in `site-assets/people/` as an 88px WebP with a provenance sidecar (source, date, the permission). They are never loaded from another site. Someone with no photo gets an initials disc in the same circle: Ube Lavender with Deep Ube 600 initials, hidden from screen readers because the name is next to it.
+- **Quotes are exact.** They are trimmed only with "…", as approved on the issue that collected them. `tests/test_testimonials.py` holds the approved text.
+
 ### Navigation
 The landing page has no nav bar. The animated Mima wordmark sits top-left as the home link: the M strokes on over 350ms (cubic-bezier(0.45, 0, 0.55, 1)), then "ima" fades in over 150ms.
 
