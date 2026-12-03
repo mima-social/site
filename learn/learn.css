@@ -306,6 +306,11 @@ footer.site .soc:focus-visible { box-shadow: 0 0 0 3px var(--onyx), 0 0 0 6px va
     /* Phones: a step's picture runs the full column width, under its number. */
     .steps figure { margin-left: -52px; }
 }
+@media (max-width: 380px) {
+    .pill svg { display: none; }
+    .pill { padding-inline: 13px; }
+    .bar-nav a { padding-inline: 7px; }
+}
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; }
