@@ -160,7 +160,7 @@
   showcase.addEventListener("mouseleave", function () { paused = false; });
   showcase.addEventListener("focusin", function () { paused = true; });
   showcase.addEventListener("focusout", function () { paused = false; });
-  // #tour-compose / #tour-conversations open the tour on that tab (for links
+  // #tour-compose / #tour-conversations / #tour-agent open the tour on that tab (for links
   // and previews).
   var hashTab = location.hash.indexOf("#tour-") === 0 ? location.hash.slice(6) : "";
   var hashIndex = tabs.map(function (t) { return t.getAttribute("data-shot"); }).indexOf(hashTab);
@@ -184,6 +184,38 @@
   });
   win.addEventListener("mouseenter", function () { apply(true); });
   win.addEventListener("mouseleave", function () { apply(held); });
+})();
+
+// The agent chat plays while it is on screen and stops when it leaves or its
+// button is pressed. Phones and reduced motion keep the still (launch.css), so
+// the video is never fetched there.
+(function () {
+  "use strict";
+  var win = document.querySelector(".chat-win");
+  var video = win && win.querySelector("video");
+  var btn = document.querySelector(".chat-cap .chat-pause");
+  if (!video || !btn) return;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm || !("IntersectionObserver" in window)) { win.classList.add("still"); return; }
+  var phone = window.matchMedia("(max-width: 600px)");
+  var held = false;
+  var seen = false;
+  function sync() {
+    if (seen && !held && !phone.matches) {
+      var playing = video.play();
+      if (playing && playing.catch) playing.catch(function () {});
+    } else video.pause();
+  }
+  btn.addEventListener("click", function () {
+    held = !held;
+    btn.setAttribute("aria-pressed", held ? "true" : "false");
+    btn.setAttribute("aria-label", held ? "Play the chat animation" : "Pause the chat animation");
+    sync();
+  });
+  new IntersectionObserver(function (entries) {
+    seen = entries[entries.length - 1].isIntersecting;
+    sync();
+  }, { threshold: 0.5 }).observe(win);
 })();
 
 // Doodles: every few seconds a brand squiggle draws itself somewhere in the

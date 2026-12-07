@@ -110,6 +110,8 @@ To look at a dummy page in a browser, serve the repo root
 | `connectors-card.html` | Settings at `v0.8.0` (eight tabs), Connectors tab: Local MCP server on, Claude Desktop connected, the other three app cards not yet connected (dialog alone) | Learn: AI agents guide |
 | `agent-button.html` | The top of the News Wall with the header's "Connect Mima to your agent" button | Learn: AI agents guide |
 | `lists-rail.html` | News Wall Timeline at 1280px with the Lists rail: a Bluesky list selected, a Mastodon list with the new-posts dot. At this width the header has no Lists dropdown | Learn: lists guide |
+| `agent-chat.html` | **Not a Mima view.** A generic, unbranded AI chat window: asked "Over the last week, which of my posts have done the best on each network?", it answers in plain text: "Checking your accounts…", what it will do, "Used Mima ›", then a table (Network, Top post, Likes, Reposts, Replies) and two bullets. Invented posts and numbers for the cast's Rosa Lin | The "Give your AI Assistant social awareness" section (still and animation) |
+| `agent-people.html` | **Not a Mima view.** The same chat window with a question about people: asked "Who's waiting on a reply from me?", it answers in plain text with two bullets (Tomás Ruiz on Bluesky, camerawork on Mastodon) and a closing note. It agrees with the Conversations picture. Labelled "Example: made-up people" | Hero tour: "Connect to your AI Assistant" |
 | `conversations-07.html` | Conversations at `v0.8.0`, the whole window (the name is from the release that first drew it): the shared page header with the five account chips (`PlatformFilterToggles.tsx`), All / Public / Private and All / Unread; the list as one lifted card with a pinned row, two unread rows with `CountBadge` counts, a row with a reminder, one row drawn hovered so Pin conversation and Set reminder show, a public reply on Substack among the unread, and Mima's own conversation last (`ConversationsView.tsx`, `ConversationListItem.tsx`, `SystemConversationListItem.tsx`). Its shell was checked against a screenshot of the running app; the rows were not. `conversations.html` is the landing page's shorter cut of the same list | Guides: find your way around; and, cropped to the composer, `composer.webp` |
 | `settings-general.html` | Settings as Mima > Settings… opens it: the General tab with Appearance (Light / Dark / System, System selected), Accent color (Ube selected) and Version ("Your version: Mima v0.8.0") with Check for updates (dialog alone). The eight tabs are wider than the dialog, so the last runs off its edge, as in the app. Matched to `Settings/SettingsModal.tsx` and `Settings/PreferencesPanel.tsx` at `v0.8.0`; drawn from the source, not checked against the running app | Guides: find your way around |
 | `onboard-networks.html` | Onboarding's first step as a new person sees it: the Welcome heading and the Connect tiles in the app's order (Bluesky, LinkedIn Web Connector, Mastodon, Substack Web Connector, X Web Connector, X OAuth coming soon), Continue not yet available (dialog alone). The tiles' region scrolls in the app, so the last row is cut. A screenshot of the running app with every network connected confirms the tiles' order, marks and the scrolling region; the not-yet-connected state shown here was not seen running. Matched to `Onboarding/GettingStartedModal.tsx` and `Accounts/ConnectAccountForm.tsx` at `v0.8.0`; drawn from the source, not checked against the running app | Guides: install and connect |
@@ -127,6 +129,27 @@ To look at a dummy page in a browser, serve the repo root
      (`assets/posts/*.webp`) are AI-generated, each with its generation prompt
      embedded or in a `.json` sidecar.
 
+   **The AI chat window** (`agent-chat.html` and `agent-people.html`, both from
+   `chat_page()` in `build.py` and styled by `agent-chat.css`, not
+   `app.css`) stands in for whichever AI app someone connects to Mima's MCP
+   server. Keep it generic: neutral greys and a plain sans, no Claude, ChatGPT
+   or other product name, logo or look (the Claude and OpenAI marks in
+   `icons.svg` are for the Connectors cards only). The assistant only reads;
+   Mima's server cannot post or reply.
+
+   The assistant answers in **plain Markdown text**, the way agents do: a
+   sentence, a table, a bullet list. No avatars, network icons, chips or cards:
+   those would read as MCP Apps (answers the server draws), which Mima does not
+   ship at v0.7.0. "Mima" appears only as a word ("Used Mima ›"). Ask it only
+   what the shipped tools can answer (`electron/main/mcp/tools.ts` in
+   mima-social/desktop): the posts question needs `list_accounts`, then
+   `get_author_posts` with `since: "7d"`, which returns likes, reposts and
+   replies; the people question needs `list_conversations`, which says whose
+   message is last in each conversation. The content is invented; say so
+   wherever a picture is shown: the title bar carries "Example: made-up posts"
+   (or "made-up people") on every render ("Example" alone on the phone render), and the alt text and the note under the section's window say it too. The phone
+   render drops the plan sentence and the days so the answer fits.
+
 3. **Rendering.** `render.sh` loads each page in headless Chrome at 2× pixel
    density and converts it to WebP:
 
@@ -134,6 +157,8 @@ To look at a dummy page in a browser, serve the repo root
    |---|---|---|
    | `board`, `compose`, `conversations` | 960 × 648 | The hero tour. Each is a 1104 × 745 window drawn into this size (`html.wide` in `app.css`, zoom 960 / 1104), so the Board has three columns wide enough for a post's action row, and the chrome matches across the three |
    | `feed` | 960 × 648 | True scale, to match `timeline-strip` |
+   | `agent-people` | 960 × 648 | The generic AI chat window, at the tour's size. Has a phone render too |
+   | `agent-chat` | 780 × 600 | The same window for the agent section: narrower, so its text is larger on the page and the answer fills it. Has a phone render too |
    | `thread` | 800 × 540 | |
    | `summary` | 800 × 660 | |
    | `summary-card` | 720 × 542 | Close-up for the AI section |
@@ -229,7 +254,10 @@ To add one:
    attribute when it has no class of its own.
 2. **Write the scene** in `scenes.py`: its window size, and steps of
    `view`, `ms`, an optional `to` selector the pointer glides to, and `click`.
-   The file's docstring lists every field.
+   The file's docstring lists every field. For typing or streaming text, one
+   view can draw itself: mark its step `clock` and give the page a
+   `window.mimaFrame(ms)` that sets the page for that moment (see
+   `agent-chat`). Give the step `from` to open on a later moment of that clock.
 3. **Watch it** before rendering: serve the repo root and open
    `/app-shots/player.html?scene=<scene>`. It loops.
 4. **Render**, then look at frames from the video, not only the player.
@@ -252,11 +280,12 @@ it themselves.
 | Scene | Window (CSS px) | Length | Used for |
 |---|---|---|---|
 | `connect-claude-desktop` | 960 × 800 | 12 s | Learn: MCP server guide |
+| `agent-chat` | 780 × 600 | 12.5 s | Landing page: "Give your AI Assistant social awareness". Opens as the question is sent (`from`), so no frame is an empty chat |
 
 ## How the site uses the images
 
-- **Hero tour** (`index.html` `#shot`, `launch.js`): the three tabs crossfade
-  between `board`, `compose` and `conversations`.
+- **Hero tour** (`index.html` `#shot`, `launch.js`): the four tabs crossfade
+  between `board`, `compose`, `conversations` and `agent-people`.
   - The compose tab zooms 2× into the lower left of `compose.webp`, where the
     text box and the "Post to" row are. The typed message is real HTML over
     the image (`.typing` in `launch.css`), positioned in container units so
@@ -279,6 +308,10 @@ it themselves.
     and below make the 24px gap where it repeats.
   - Change the header's height, the composer's, or the strip's posts and you
     must re-cut the window and recompute the loop.
+- **Give your AI Assistant social awareness** (`.chat-win`): `agent-chat.webp` is the
+  still, and `agent-chat.mp4` plays over it while the section is on screen,
+  with a pause button under the window, beside the caption. Phones and reduced
+  motion keep the still.
 - **AI section**: `summary-card.webp`.
 - **Learn guides** use the Learn views above as figures in their Markdown
   (`![alt](/site-assets/app/<view>.webp "caption")`), plus `conversations.webp`.

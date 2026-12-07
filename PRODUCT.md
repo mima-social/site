@@ -50,6 +50,8 @@ Shipped (latest release v0.8.0, 2026-12-07; only the entries marked 0.7.0 or 0.8
 
 Copy decisions (user, 2026-10-14; scoped to the landing page on 2026-12-01): on the landing page (`index.html`), X and LinkedIn may be presented alongside Bluesky and Mastodon without Beta labels or assisted-posting caveats ("People care about capability, not minutiae"); "Compose once … post it to every network" stays there. `llms.txt` and the Learn guides describe assisted posting precisely, because agents repeat them as fact.
 
+Copy decisions (owner, 2026-11-25, mima-social/site#50): the website sells what AI does for you and does not reassure people who don't want AI ("They are not a customer"). No "works with no AI", "off until you turn it on" or "see what's AI and what's human" copy, and no bring-your-own-key copy (being removed, desktop#2300). The MCP server is a main feature. The Privacy facts below still bind every claim.
+
 Not shipped (do not claim): Windows/Linux/Intel builds, Telegram, RSS, newsletters other than Substack (and no publishing of Substack articles), WhatsApp, Signal, topic clustering, hate/toxicity screening, multiple accounts per network, direct posting or DMing on X/LinkedIn, open source.
 
 Undecided: public download URL (repo is private; placeholder until hosted), demo video, future pricing ("free at launch", paid features possible later).
@@ -64,7 +66,8 @@ Undecided: public download URL (repo is private; placeholder until hosted), demo
 ## Evidence on Hand
 
 - Real app (can be screenshotted by the founders); onboarding copy; brand guide; marketing backgrounds; app icons.
-- Absent, do not fabricate: testimonials, user counts, press, benchmarks, reviews, real app screenshots in this repo, the demo video.
+- Testimonials: only the quotes approved on mima-social/site#20, word for word (trimmed only with "…"), with the name, role line, link and photo each person agreed to. `tests/test_testimonials.py` holds the approved text. Add or change a quote on the issue first.
+- Absent, do not fabricate: further testimonials, user counts, press, benchmarks, reviews, real app screenshots in this repo, the demo video.
 
 ## Product Principles
 

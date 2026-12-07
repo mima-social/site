@@ -7,7 +7,7 @@ step.
 | File | What it is |
 |---|---|
 | `index.html` | The landing page |
-| `launch.css`, `launch.js` | Its styles and motion: wordmark draw-on, rotating headline, feature tour, timeline scroller, background squiggles |
+| `launch.css`, `launch.js` | Its styles and motion: wordmark draw-on, rotating headline, feature tour, timeline scroller, agent chat animation, background squiggles |
 | `app.js` | Newsletter signup (posts to Loops). The form is also a [WebMCP](https://webmachinelearning.github.io/webmcp/) tool, `subscribe_to_mima_updates` (declarative, with an imperative fallback), and replies to agents with the real result. |
 | `llms.txt` | Plain-language summary of Mima for AI assistants and crawlers ([llmstxt.org](https://llmstxt.org)). Keep it in step with the page copy. Its `## Learn` and `## Guides` sections are generated (see below). |
 | `learn/`, `learn-src/` | Learn, the knowledge base: generated pages in `learn/`, Markdown sources and the build script in `learn-src/` (see below) |
@@ -19,6 +19,7 @@ step.
 | `_redirects` | Netlify redirects: `/download` → the latest .dmg |
 | `oauth/bluesky/client-metadata.json` | Bluesky OAuth client metadata for the desktop app. Must stay at this path on `www.mima.social`. |
 | `site-assets/`, `assets/` | Fonts, logo, hero art, app screenshots, fake avatars and photos |
+| `site-assets/people/` | Real profile pictures for the landing page's testimonials, used with each person's permission. Each has a `.json` sidecar with its source, the date fetched and the permission (#20). Never load these from another site. |
 | `content/partials/` | Shared text, written once and included in several pages with `<!-- include: name -->` (see "Shared text" below) |
 | `app-shots/` | Dummy app pages and the script that renders the app screenshots |
 | `PRODUCT.md`, `DESIGN.md` | Product facts and copy rules; the page's design system |
@@ -31,8 +32,8 @@ Preview locally from the repo root:
 python3 -m http.server 8765   # then open http://localhost:8765/
 ```
 
-Add `#tour-compose` or `#tour-conversations` to the URL to open the feature tour
-on that tab.
+Add `#tour-compose`, `#tour-conversations` or `#tour-agent` to the URL to open the
+feature tour on that tab.
 
 ## Learn (the knowledge base)
 
@@ -254,6 +255,13 @@ How it works:
 - **Phones:** separate narrow renders for phone screens.
 - **On the page:** the composer zoom types real text over its screenshot, and
   the "Catch up" timeline scrolls behind its screenshot.
+- **The AI chat** in the tour's fourth tab and the "Give your AI Assistant
+  social awareness" section is a made-up, unbranded chat window, not a Mima view and not any
+  real assistant. Never give it a real product's name, logo or look. The AI
+  apps' own logos sit beside the copy instead, as self-hosted files in
+  `site-assets/logos/`, each with a `.json` note of its source and licence.
+  OpenAI's Blossom is used under OpenAI's brand terms, accepted by the owner
+  (#50); if OpenAI objects, remove it.
 
 Full details are in [`app-shots/README.md`](app-shots/README.md). Keeping the
 screenshots in sync with the app is tracked in mima-social/desktop#1396.

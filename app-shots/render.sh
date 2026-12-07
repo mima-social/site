@@ -25,14 +25,19 @@ python3 -m http.server "$PORT" >/dev/null 2>&1 &
 SERVER=$!
 trap 'kill $SERVER' EXIT
 sleep 1
-for view in feed board compose conversations thread summary; do
+# agent-chat (the site's MCP section) and agent-people (the hero tour's fourth
+# tab) are the generic AI chat window, not Mima views.
+for view in feed board compose conversations thread summary agent-chat agent-people; do
   want "$view" || continue
   VW="$W"; VH="$H"
   [ "$view" = summary ] && VH=660
-  # The hero tour's three pictures and the scroller's frame share one size.
+  # The hero tour's pictures and the scroller's frame share one size.
   # board, compose and conversations draw a 1104px window into it (html.wide
   # in app.css), so the Board has three columns.
-  { [ "$view" = board ] || [ "$view" = compose ] || [ "$view" = conversations ] || [ "$view" = feed ]; } && VW=960 && VH=648
+  { [ "$view" = board ] || [ "$view" = compose ] || [ "$view" = conversations ] || [ "$view" = feed ] || [ "$view" = agent-people ]; } && VW=960 && VH=648
+  # The agent section's chat: a narrower, shorter canvas, so its text is larger
+  # on the page and the finished answer fills the window.
+  [ "$view" = agent-chat ] && VW=780 && VH=600
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
     --virtual-time-budget=4000 --window-size="$VW,$VH" \
     --screenshot="site-assets/app/$view.png" "http://localhost:$PORT/app-shots/$view.html" 2>/dev/null
