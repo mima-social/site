@@ -288,7 +288,7 @@ def msg(text, time, self=False):
 thread = page("Conversations", conv_head + '\n<div class="rows">' + "".join(ROWS) + f"""</div>
 <div class="scrim"><div class="dialog">
   <div class="dh"><img class="av" src="{AV.format(2)}" alt="">
-    <div><div class="ttl">Tomás Ruiz</div><span class="tag">bluesky</span><span class="vis">(private)</span></div>
+    <div><h2 class="ttl">Tomás Ruiz</h2><span class="tag">bluesky</span><span class="vis">(private)</span></div>
     {icon('close', 'x')}
   </div>
   <div class="msgs">
@@ -315,7 +315,7 @@ def gmsg(av, who, text, time):
 summary = page("Conversations", conv_head.replace('class="conv-head"', 'class="conv-head"') + '\n<div class="rows">' + "".join(SUM_ROWS) + f"""</div>
 <div class="scrim"><div class="dialog">
   <div class="dh"><div class="grp"><img src="{AV.format(0)}" alt=""><img src="{AV.format(2)}" alt=""></div>
-    <div><div class="ttl">Launch party crew</div><span class="tag">bluesky</span><span class="vis">(private)</span></div>
+    <div><h2 class="ttl">Launch party crew</h2><span class="tag">bluesky</span><span class="vis">(private)</span></div>
     {icon('close', 'x')}
   </div>
   <div class="catchup">
@@ -348,7 +348,7 @@ def account(net, label, handle, cls):
 
 
 ACCOUNTS_DIALOG = f"""<div class="scrim"><div class="settings">
-  <div class="sh"><span class="ttl">Settings</span>{icon('close', 'x')}</div>
+  <div class="sh"><h2 class="ttl">Settings</h2>{icon('close', 'x')}</div>
   <div class="tabs">{''.join(f'<span class="{"on" if t == "Accounts" else ""}">{t}</span>' for t in ("General", "Accounts", "AI", "Your Data", "Filters", "Advanced"))}</div>
   <div class="sbody">
     <div class="sb-head"><h3 class="type-h2">Accounts</h3>{icon('reload-right')}</div>
@@ -483,7 +483,7 @@ def connectors_dialog(claude="connected"):
     # A prompt only works while the server is on (McpPanel promptLabel).
     copy = "Copy prompt" if on else "Turn on and copy prompt"
     return f"""<div class="settings">
-  <div class="sh"><span class="ttl">Settings</span><span data-anim="close-settings">{icon('close', 'x')}</span></div>
+  <div class="sh"><h2 class="ttl">Settings</h2><span data-anim="close-settings">{icon('close', 'x')}</span></div>
   <div class="tabs">{''.join(f'<span class="{"on" if t == "Connectors" else ""}">{t}</span>' for t in SETTINGS_TABS_07)}</div>
   <div class="sbody mcp">
     <section>
@@ -849,7 +849,7 @@ def accent_card(name, desc, colour, on=False):
 
 settings_general = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Settings: General (Mima dummy view)</title><link rel="stylesheet" href="app.css"></head>
 <body class="card-only"><div class="settings gen">
-  <div class="sh"><span class="ttl">Settings</span>{icon('close', 'x')}</div>
+  <div class="sh"><h2 class="ttl">Settings</h2>{icon('close', 'x')}</div>
   <div class="tabs">{''.join(f'<span class="{"on" if t == "General" else ""}">{t}</span>' for t in SETTINGS_TABS_07)}</div>
   <div class="sbody">
     <section><h3>Appearance</h3>

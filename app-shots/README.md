@@ -175,6 +175,22 @@ step with the app").
   `summary-card`, `timeline-strip` and the animation's poster have no sidecar
   yet; they get one the next time they are rendered.
 
+## Design review
+
+The design detector (Impeccable) checks these pages against
+[`DESIGN.md`](DESIGN.md) in this folder, which describes the **app's** design
+system, not the website's. When it flags a page:
+
+1. Find the app's value for that element at the release tag.
+2. If the page drifted from the app, fix the page and re-render its pictures.
+3. If the page matches the app and the app's value is a token missing from
+   `DESIGN.md`, add the token there.
+4. If the page matches the app and the finding is still right (a contrast or
+   heading problem in the app itself), leave the page faithful and report it
+   to `mima-social/desktop`.
+
+Do not add ignore entries for these pages to `.impeccable/config.json`.
+
 ## Animations
 
 A Learn guide can show a feature in motion. An animation is a **scene**: a
