@@ -77,7 +77,7 @@
     if (prev && prev !== s.view && mix < 1) frames[prev].style.opacity = 1;
     // A `clock` step lets the view draw its own frame for this moment.
     var own = s.clock && frames[s.view].contentWindow.mimaFrame;
-    if (own) own(local);
+    if (own) own(local + (s.from || 0));
 
     var from = i > 0 ? points[i - 1] : [scene.start[0] * W, scene.start[1] * H], to = points[i];
     var travel = s.click ? Math.max(1, s.ms - CLICK - 120) * 1 : s.ms * TRAVEL;

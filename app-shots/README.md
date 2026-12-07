@@ -125,7 +125,8 @@ To look at a dummy page in a browser, serve the repo root
    | Output | Window (CSS px) | Notes |
    |---|---|---|
    | `board`, `compose`, `conversations`, `feed` | 960 × 648 | Shared size, so the app chrome matches across shots |
-   | `agent-chat`, `agent-people` | 960 × 648 | The generic AI chat window, at the tour's size. Each has a phone render too |
+   | `agent-people` | 960 × 648 | The generic AI chat window, at the tour's size. Has a phone render too |
+   | `agent-chat` | 780 × 600 | The same window for the agent section: narrower, so its text is larger on the page and the answer fills it. Has a phone render too |
    | `thread` | 800 × 540 | |
    | `summary` | 800 × 660 | |
    | `summary-card` | 720 × 542 | Close-up for the AI section |
@@ -204,7 +205,7 @@ To add one:
    The file's docstring lists every field. For typing or streaming text, one
    view can draw itself: mark its step `clock` and give the page a
    `window.mimaFrame(ms)` that sets the page for that moment (see
-   `agent-chat`).
+   `agent-chat`). Give the step `from` to open on a later moment of that clock.
 3. **Watch it** before rendering: serve the repo root and open
    `/app-shots/player.html?scene=<scene>`. It loops.
 4. **Render**, then look at frames from the video, not only the player.
@@ -227,7 +228,7 @@ it themselves.
 | Scene | Window (CSS px) | Length | Used for |
 |---|---|---|---|
 | `connect-claude-desktop` | 960 × 800 | 12 s | Learn: MCP server guide |
-| `agent-chat` | 960 × 648 | 14 s | Landing page: "Give your AI Assistant social awareness" |
+| `agent-chat` | 780 × 600 | 12.5 s | Landing page: "Give your AI Assistant social awareness". Opens as the question is sent (`from`), so no frame is an empty chat |
 
 ## How the site uses the images
 
@@ -244,7 +245,8 @@ it themselves.
   equals the strip's height ÷ width × 100cqw.
 - **Give your AI Assistant social awareness** (`.chat-win`): `agent-chat.webp` is the
   still, and `agent-chat.mp4` plays over it while the section is on screen,
-  with a pause button. Phones and reduced motion keep the still.
+  with a pause button under the window, beside the caption. Phones and reduced
+  motion keep the still.
 - **AI section**: `summary-card.webp`.
 - **Learn guides** use the Learn views above as figures in their Markdown
   (`![alt](/site-assets/app/<view>.webp "caption")`), plus `conversations.webp`.

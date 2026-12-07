@@ -33,7 +33,10 @@ for view in feed board compose conversations thread summary agent-chat agent-peo
   # The board is shown at a wide window, like the real app's masonry wall.
   [ "$view" = summary ] && VH=660
   # Board: a slightly larger window so four columns fit and the UI stays legible.
-  { [ "$view" = board ] || [ "$view" = compose ] || [ "$view" = conversations ] || [ "$view" = feed ] || [ "$view" = agent-chat ] || [ "$view" = agent-people ]; } && VW=960 && VH=648
+  { [ "$view" = board ] || [ "$view" = compose ] || [ "$view" = conversations ] || [ "$view" = feed ] || [ "$view" = agent-people ]; } && VW=960 && VH=648
+  # The agent section's chat: a narrower, shorter canvas, so its text is larger
+  # on the page and the finished answer fills the window.
+  [ "$view" = agent-chat ] && VW=780 && VH=600
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
     --virtual-time-budget=4000 --window-size="$VW,$VH" \
     --screenshot="site-assets/app/$view.png" "http://localhost:$PORT/app-shots/$view.html" 2>/dev/null

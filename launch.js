@@ -193,7 +193,7 @@
   "use strict";
   var win = document.querySelector(".chat-win");
   var video = win && win.querySelector("video");
-  var btn = win && win.querySelector(".chat-pause");
+  var btn = document.querySelector(".chat-cap .chat-pause");
   if (!video || !btn) return;
   var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (calm || !("IntersectionObserver" in window)) { win.classList.add("still"); return; }

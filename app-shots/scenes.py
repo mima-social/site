@@ -11,6 +11,8 @@ build.py writes. Each step shows one view for `ms` milliseconds:
     clock  True: the view draws itself. The player calls the view's own
            window.mimaFrame(ms) with the time since the step began, so a view
            can type or stream text (it must be a pure function of ms)
+    from   with clock: start the view's clock this many ms in, so the step
+           opens on a later moment of the view (default 0)
 
 `size` is the window in CSS px, like the stills in render.sh. `poster_ms` picks
 the still shown before the video plays (default: the last frame, so the
@@ -41,18 +43,21 @@ SCENES = {
     # The site's MCP section: a made-up, unbranded chat window (build.py,
     # "AI agent chat"). One view that draws itself from the clock.
     "agent-chat": {
-        "size": (960, 648),
+        "size": (780, 600),
         "fps": 20,
         "start": (0.5, 0.5),
         "pointer": False,
-        "alt": "In a chat with an AI assistant, a question types itself: Over the last week, which of my posts have "
-               "done the best on each network? The assistant shows Checking your accounts, says it will get the "
+        "alt": "In a chat with an AI assistant, the question has just been sent: Over the last week, which of my posts "
+               "have done the best on each network? The assistant shows Checking your accounts, says it will get the "
                "accounts and last week's posts from Mima, and shows Used Mima. Its answer streams in as plain text: "
                "a table of the top post on Bluesky, X, LinkedIn and Mastodon with likes, reposts and replies, then "
                "two short notes. The posts and numbers are made up.",
         "steps": [
-            # The answer ends near 11.5 s (window.mimaEnd in agent-chat.html); the rest is a hold.
-            {"view": "agent-chat", "ms": 14000, "clock": True},
+            # Opens as the question is sent (3.8 s into the page's clock), so no
+            # frame is an empty chat. The answer ends at 11.6 s on that clock
+            # (window.mimaEnd in agent-chat.html), 7.8 s into the video; the
+            # last 4.7 s hold the finished answer, which is also the poster.
+            {"view": "agent-chat", "ms": 12500, "clock": True, "from": 3800},
         ],
     },
 }
