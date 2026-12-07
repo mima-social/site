@@ -12,15 +12,6 @@
     "ignoreFiles": [],
     "ignoreValues": [
       {
-        "rule": "design-system-font",
-        "value": "*",
-        "files": [
-          "app-shots/app.css"
-        ],
-        "createdAt": "2026-10-15T03:22:12.624Z",
-        "reason": "Agent: app-shots/ are fixture pages replicating the Mima desktop app UI (fonts copied from mima-social/desktop@next) to render screenshots; they follow the app's type system, not the website's DESIGN.md"
-      },
-      {
         "rule": "buried-raster",
         "value": "*",
         "files": [
@@ -85,33 +76,6 @@
         ],
         "createdAt": "2026-11-09T18:51:22.305Z",
         "reason": "Agent: code samples in Learn articles need a monospace; system mono stack, used only for code and pre"
-      },
-      {
-        "rule": "design-system-font",
-        "value": "*",
-        "files": [
-          "app-shots/sort-menu.html"
-        ],
-        "createdAt": "2026-12-07T02:12:38.782Z",
-        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css. Owner approved recording it, 2026-12-07."
-      },
-      {
-        "rule": "design-system-font",
-        "value": "*",
-        "files": [
-          "app-shots/onboard-networks.html"
-        ],
-        "createdAt": "2026-12-07T02:12:39.058Z",
-        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css. Owner approved recording it, 2026-12-07."
-      },
-      {
-        "rule": "design-system-font",
-        "value": "*",
-        "files": [
-          "app-shots/news-wall.html"
-        ],
-        "createdAt": "2026-12-07T02:12:39.100Z",
-        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css. Owner approved recording it, 2026-12-07."
       }
     ]
   }
