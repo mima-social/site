@@ -28,20 +28,24 @@ DESKTOP = "mima-social/desktop"
 # Views not listed here follow the `next` branch as it stood before v0.7.0
 # (the v0.2.0 label, the Settings link, no Save or emoji button): unverified.
 VIEW_VERSIONS = {
-    "agent-button": "0.7.0",
-    "anim-connectors-connecting": "0.7.0",
-    "anim-connectors-done": "0.7.0",
-    "anim-connectors-off": "0.7.0",
-    "anim-news": "0.7.0",
-    "anim-news-connected": "0.7.0",
-    "connectors-card": "0.7.0",
-    "conversations-07": "0.7.0",
-    "lists-rail": "0.7.0",
-    "news-wall": "0.7.0",
-    "news-wall-saved": "0.7.0",
-    "onboard-networks": "0.7.0",
-    "settings-general": "0.7.0",
-    "sort-menu": "0.7.0",
+    "agent-button": "0.8.0",
+    "anim-connectors-connecting": "0.8.0",
+    "anim-connectors-done": "0.8.0",
+    "anim-connectors-off": "0.8.0",
+    "anim-news": "0.8.0",
+    "anim-news-connected": "0.8.0",
+    "connectors-card": "0.8.0",
+    "conversations-07": "0.8.0",
+    "lists-rail": "0.8.0",
+    "news-wall": "0.8.0",
+    "news-wall-saved": "0.8.0",
+    "notifications-card": "0.8.0",
+    "onboard-networks": "0.8.0",
+    "settings-general": "0.8.0",
+    "sort-menu": "0.8.0",
+    "substack-wall": "0.8.0",
+    "video-compose": "0.8.0",
+    "video-post": "0.8.0",
 }
 
 

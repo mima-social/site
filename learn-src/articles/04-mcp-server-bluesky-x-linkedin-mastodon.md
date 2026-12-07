@@ -4,7 +4,7 @@ slug: mcp-server-bluesky-x-linkedin-mastodon
 summary: Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon.
 topic: AI agents
 order: 1
-updated: 2026-11-30
+updated: 2026-12-07
 published: 2026-11-23
 related: private-unified-social-inbox-mac, bluesky-mastodon-lists-one-app
 mima: Connect your AI agent to your posts, mentions and DMs from four networks, through one switch you control.
@@ -37,6 +37,8 @@ Some things to try:
 - "Find every DM where someone asked me to collaborate."
 - "What did people reply to my latest Bluesky post?"
 - "Which of my posts this month got the most replies, and what do they have in common?"
+
+Since Mima 0.8.0, a connected [Substack](/learn/substack-notes-desktop-app-mac/) account is included as well.
 
 The agent sees what Mima has stored as of its last sync. It cannot fetch anything new from the networks, and reading a conversation through an agent does not mark it read in Mima. Accounts you have muted or blocked stay hidden, as they do in the app.
 

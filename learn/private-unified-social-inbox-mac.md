@@ -2,7 +2,7 @@
 
 > Mima brings mentions and DMs from Bluesky, X, LinkedIn, and Mastodon into one private inbox on your Mac, where you can filter, reply, pin conversations, set reminders, and catch up with optional Thread Summaries.
 
-Topic: Conversations · Updated: 2026-11-23 · Source: https://www.mima.social/learn/private-unified-social-inbox-mac/
+Topic: Conversations · Updated: 2026-12-07 · Source: https://www.mima.social/learn/private-unified-social-inbox-mac/
 
 ## TL;DR
 
@@ -27,6 +27,8 @@ When a conversation has too many unread messages, enable Thread Summaries to cat
 ![The Conversations list with a busy group chat showing an AI summary, in italic serif type, in place of its latest message, above the network, Public and Private, and Unread filters](https://www.mima.social/site-assets/app/inbox-summary.webp "In the inbox, a busy conversation shows its summary in place of the latest message. AI-written text is set in its own style.")
 
 ![The same group conversation open, with a “Catch up on this conversation” summary at the top](https://www.mima.social/site-assets/app/summary-card.webp "Open the conversation and the summary is waiting at the top.")
+
+Since Mima 0.8.0, replies, mentions and one-to-one DMs from [Substack](https://www.mima.social/learn/substack-notes-desktop-app-mac/) arrive in the same inbox. Mima's Dock icon shows how many conversations are unread, and you can turn on [alerts for new DMs and mentions](https://www.mima.social/learn/notifications-dms-mentions-all-networks-mac/).
 
 ## How Mima keeps your conversations private
 

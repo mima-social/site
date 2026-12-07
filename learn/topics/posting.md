@@ -4,7 +4,8 @@
 
 Source: https://www.mima.social/learn/topics/posting/ · Part of https://www.mima.social/learn/index.md
 
-- [How to Cross-Post to Bluesky, X, LinkedIn, and Mastodon from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, X, LinkedIn, and Mastodon. It publishes to Bluesky and Mastodon directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there. (Updated 2026-12-01.)
+- [How to Cross-Post to Bluesky, X, LinkedIn, and Mastodon from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, X, LinkedIn, and Mastodon. It publishes to Bluesky and Mastodon directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there. (Updated 2026-12-07.)
+- [How Do I Post One Video to Bluesky, Mastodon, X, LinkedIn and Substack?](https://www.mima.social/learn/post-video-bluesky-mastodon-x-linkedin-substack.md): In Mima, a free Mac app, you attach a video to one post and send it to Bluesky, LinkedIn, Mastodon, Substack and X together. An MP4 under 99 MB that runs between 3 seconds and 2 minutes 20 seconds fits all five. (Updated 2026-12-07.)
 
 ---
 

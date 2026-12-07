@@ -27,16 +27,20 @@ def glyph(net):
     return icon(net, "g")
 
 
-def page(title, body, composer=None, v07=False, agent="none"):
-    # v07: the v0.7.0 shell (App.tsx): the composer of composer_07(), the unread
-    # badge in the CountBadge colours (body class v07c), and this title bar. No version label, no "Settings" on
-    # macOS; the right side is ConnectAgentButton (state none), then the theme toggle.
-    version = "" if v07 else '<span class="version">v0.2.0</span>'
+def page(title, body, composer=None, v08=False, agent="none"):
+    # v08: the v0.8.0 shell (App.tsx): the logo lockup with its beta badge
+    # (common/MimaLogo.tsx, ui/BetaBadge.tsx), no version label and no
+    # "Settings" on macOS, the unread badge in the CountBadge colours, and on
+    # the right ConnectAgentButton, then the theme toggle. The composer is
+    # composer_08(). Without it: the pre-0.7.0 shell the landing page uses.
+    version = "" if v08 else '<span class="version">v0.2.0</span>'
+    wordmark = (LOGO_08 if v08 else
+                f'<svg class="wordmark" viewBox="0 0 108 52" fill="currentColor" aria-label="Mima"><path d="{WORDMARK}"/></svg>')
     # agent: ConnectAgentButton's state, "none" or "connected" (AGENT_CONNECTION_UI).
     agent_btn = (f'<span class="agent-btn ok">{icon("check")}Mima is connected to your agent</span>' if agent == "connected"
                  else f'<span class="agent-btn">{icon("sparkling")}Connect Mima to your agent</span>')
-    right = (f'{agent_btn}{icon("moon")}'
-             if v07 else f'{icon("moon")}<span>Settings</span>')
+    right = (f'{agent_btn}<span class="tt">{icon("moon")}</span>'
+             if v08 else f'{icon("moon")}<span>Settings</span>')
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -44,10 +48,10 @@ def page(title, body, composer=None, v07=False, agent="none"):
 <title>{title} (Mima dummy view)</title>
 <link rel="stylesheet" href="app.css">
 </head>
-<body{' class="v07c"' if v07 else ""}>
+<body{' class="v08"' if v08 else ""}>
 <header class="titlebar">
   <div class="lights"><span></span><span></span><span></span></div>
-  <svg class="wordmark" viewBox="0 0 108 52" fill="currentColor" aria-label="Mima"><path d="{WORDMARK}"/></svg>
+  {wordmark}
   {version}
   <nav class="nav">
     <a class="{'on' if title.startswith('News') else ''}">{icon('megaphone')}News</a>
@@ -58,40 +62,59 @@ def page(title, body, composer=None, v07=False, agent="none"):
 <main>
 {body}
 </main>
-{composer or (composer_07() if v07 else composer_html())}
+{composer or (composer_08() if v08 else composer_html())}
 </body>
 </html>
 """
 
 
-def composer_07():
-    """The composer as v0.7.0 first shows it with four networks connected
-    (Omnibox/Composer.tsx, PlatformSelector.tsx, EmojiPicker.tsx).
+# The logo lockup (common/MimaLogo.tsx): the trimmed wordmark (94 of the 108
+# artboard units), then the beta pill, centred on the letters' middle.
+LOGO_08 = (f'<span class="logo8"><svg viewBox="0 0 94 52" fill="currentColor" aria-label="Mima"><path d="{WORDMARK}"/></svg>'
+           '<span class="slot"><i></i><span class="beta">beta</span></span></span>')
 
-    Row one: the text box, Insert emoji (a plain emoji), Attach media, Post
-    (dimmed until there is something to post). Row two: the "Post to" label,
-    one round button per network in the app's order, the "+" that opens
-    Settings > Accounts (common/AddAccountButton.tsx: shown while a network is
-    left to connect), and the shortcut hint. Bluesky and Mastodon start
-    selected: a white disc, the mark in its network colour, a thin grey ring.
-    X and LinkedIn post through their own composer, so they start unselected
-    (activeSelection.ts defaultPlatformSelection): a grey mark on a grey disc.
+# The demo persona's five networks in the app's order (utils/platform-order.ts:
+# by display name). Bluesky, Mastodon and Substack post directly, so they start
+# selected in the composer; X and LinkedIn post through their own composer and
+# start unselected (Omnibox/activeSelection.ts defaultPlatformSelection).
+NETS_08 = ("bluesky", "linkedin", "mastodon", "substack", "x")
+DIRECT_08 = ("bluesky", "mastodon", "substack")
+# Note length limits (utils/char-limit.ts), for the composer's fill ring.
+CHAR_LIMITS = {"bluesky": 300, "mastodon": 500, "substack": 10000, "x": 280, "linkedin": 3000}
+
+
+def composer_08(text="", media="", selected=DIRECT_08):
+    """The composer at v0.8.0 with five networks connected (Omnibox/Composer.tsx,
+    PlatformSelector.tsx, EmojiPicker.tsx, MediaAttachmentStrip.tsx).
+
+    Attached media sits above the text box. Row one: the text box, Insert
+    emoji (a plain emoji), Attach media, Post (dimmed until there is something
+    to post). Row two: the "Post to" label, one round button per network in
+    the app's order, and the shortcut hint. No "+": every network that has a
+    Connect tile is connected (common/AddAccountButton.tsx hides it then).
+    A selected network: a white disc, the mark in its glyph colour, a thin
+    grey ring that fills with the post's length (ui/ProgressRing.tsx with
+    ringColor). Unselected: a grey mark on a grey disc.
     """
-    ring = ('<svg class="ring" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
-            '<circle cx="12" cy="12" r="10" stroke-width="1.5"/></svg>')
+    def ring(net):
+        frac = min(1, len(text) / CHAR_LIMITS[net]) if text else 0
+        arc = (f'<circle class="arc" cx="12" cy="12" r="10" stroke-width="3" stroke-linecap="round" pathLength="100" '
+               f'stroke-dasharray="100" stroke-dashoffset="{100 * (1 - frac):.1f}"/>') if frac else ""
+        return (f'<svg class="ring" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+                f'<circle class="track" cx="12" cy="12" r="10" stroke-width="1.5"/>{arc}</svg>')
     toggles = "".join(
-        f'<span class="tg7{" on " + n + "-c" if n in ("bluesky", "mastodon") else ""}">'
-        f'{ring if n in ("bluesky", "mastodon") else ""}{icon("s-" + n)}</span>'
-        for n in ("bluesky", "x", "mastodon", "linkedin")
+        f'<span class="tg8{" on " + n + "-c" if n in selected else ""}">{ring(n) if n in selected else ""}{icon("s-" + n)}</span>'
+        for n in NETS_08
     )
-    return f"""<footer class="composer c07">
-  <div class="in">
-    <div class="ta">What's on your mind?</div>
+    ready = bool(text or media)
+    return f"""<footer class="composer c08">
+  {media}<div class="in">
+    <div class="ta{' filled' if text else ''}">{text or "What's on your mind?"}</div>
     <span class="emo">\U0001F642</span><span class="img">{icon('image')}</span>
-    <span class="btn-acc post-btn">Post</span>
+    <span class="btn-acc post-btn{' ready' if ready else ''}">Post</span>
   </div>
   <div class="net">
-    <div class="toggles"><span class="pt">Post to</span>{toggles}<span class="tg7 add">{icon('plus')}</span></div>
+    <div class="toggles"><span class="pt">Post to</span>{toggles}</div>
     <span class="hint"><kbd>⌘</kbd> + <kbd>Enter</kbd> to post</span>
   </div>
 </footer>"""
@@ -387,51 +410,140 @@ omni_reply = page("News Wall", news_head("Timeline") + '\n<div class="feed">' + 
 # (ConversationListItem.tsx: shown when a conversation has >1 unread).
 inbox_summary = page("Conversations", conv_head + '\n<div class="rows">' + "".join(SUM_ROWS) + "</div>")
 
-# ---------------------------------------------------------------- Mima 0.7.0 views
-# Matched to the v0.7.0 tag of mima-social/desktop.
+# ---------------------------------------------------------------- Mima 0.8.0 views
+# Matched to the v0.8.0 tag of mima-social/desktop, each piece against the tag
+# itself (README, "Which release a picture matches").
 
-def news_head_07(view="Timeline", saved=False):
-    # PageHeader.tsx at v0.7.0: full width, title left, controls right; no
-    # reload button, and All / Saved (SavedFilterToggle.tsx) after the sort.
-    pills = '<span class="pill on">All</span>' + "".join(
-        f'<span class="pill"><span class="{n}">{icon("s-" + n)}</span></span>'
-        for n in ("bluesky", "x", "linkedin", "mastodon")
-    )
-    # "+" Add an account closes the chips while a network is left to connect
-    # (Conversations/PlatformFilterToggles.tsx, common/AddAccountButton.tsx).
-    pills += f'<span class="pill add">{icon("plus")}</span>'
-    seg = "".join(f'<span class="{"on" if v == view else ""}">{v}</span>' for v in ("Timeline", "Board"))
-    return f"""<div class="head v07">
-  <div class="ttl"><h1 class="type-h2">News Wall</h1></div>
+def news_head_08(view="Timeline", saved=False, lists=True):
+    """The News Wall's header (common/PageHeader.tsx, NewsWall.tsx): the title,
+    then the controls in the app's order. They wrap under the title when the
+    row does not fit, as in the app.
+
+    - Account chips (Conversations/PlatformFilterToggles.tsx): All, then one
+      per connected account in the app's order. An unselected chip's glyph is
+      the solid mark in its platform glyph colour. No "+" chip: nothing is
+      left to connect.
+    - Timeline / Board (NewsWall/ViewToggle.tsx) and All / Saved
+      (SavedFilterToggle.tsx): an icon and a label each; the current one sits
+      on a lifted --card thumb (--shadow-chip).
+    - Sort (FeedSortDropdown.tsx) and Lists (ListsPicker.tsx): the Button
+      primitive's outline pill, 36px tall, with a chevron. Lists shows on the
+      Timeline below 1280px, where the Lists rail has no room: lists=False
+      for the wide window that has the rail.
+    """
+    views = "".join(f'<span class="{"on" if v == view else ""}">{icon(i)}{v}</span>'
+                    for v, i in (("Timeline", "document"), ("Board", "grid")))
+    show = f'<span class="{"" if saved else "on"}">All</span><span class="{"on" if saved else ""}">{icon("bookmark")}Saved</span>'
+    picker = f'<span class="select">Lists{icon("chevron-down")}</span>' if lists and view == "Timeline" else ""
+    return f"""<div class="head v08">
+  <div class="ttl"><h2 class="type-h2">News Wall</h2></div>
   <div class="ctrls">
-    <div class="pills">{pills}</div>
-    <div class="seg">{seg}</div>
+    <div class="pills">{chips_08()}</div>
+    <div class="radio8">{views}</div>
     <span class="select">Newest{icon('chevron-down')}</span>
-    <div class="savedtg">{'<span>All</span><span class="on">' if saved else '<span class="on">All</span><span>'}{icon('bookmark')}Saved</span></div>
+    <div class="radio8">{show}</div>
+    {picker}
   </div>
 </div>"""
 
 
-def post_07(**p):
-    """A post as v0.7.0 draws it: with the Save (bookmark) button."""
-    return post(**p, save=True)
+def chips_08():
+    return '<span class="pill on">All</span>' + "".join(
+        f'<span class="pill"><span class="{n}">{icon("s-" + n)}</span></span>' for n in NETS_08)
 
+
+# Which actions a post shows follows its account's connector (PostCard.tsx,
+# the capabilities in electron/main/connectors): Reply on every network;
+# Repost and Like only where the connector can boost and like (Bluesky,
+# Mastodon, Substack; not the X and LinkedIn web connectors); Save and Share
+# on every post.
+BOOST_AND_LIKE = ("bluesky", "mastodon", "substack")
+
+
+def glyph_08(net):
+    # The name row's platform mark (common/Badge.tsx PlatformBadge iconOnly):
+    # the line mark, its ink one cap-height tall. Substack's mark is full-bleed
+    # on its grid, so its box is smaller than the outline marks'.
+    return icon(net, "g sub" if net == "substack" else "g")
+
+
+def post_08(av, name, nets, handle, time, body="", link=None, counts=(0, 0, 0), liked=False, reshare=None,
+            photo=None, saved=False, video=None, progress=None, **_):
+    """A Timeline post at v0.8.0 (NewsWall.tsx .timeline-card, PostCard.tsx,
+    globals.css "TIMELINE CARDS"): one lifted card per post; under the header
+    everything starts at the author's name; people's text keeps a 30.75rem
+    measure; embeds are borderless --muted insets.
+
+    link: (domain, title, description, image, compact). compact is the small
+    cover layout LinkCardComponent picks for an image under 400px wide.
+    video: a poster image for the post's own video (MediaVideo: the browser's
+    video element with its controls).
+    progress: your own post while the queue sends it. None, or
+    (text, percent) for media/MediaUploadStatus.tsx; the card is dimmed and
+    has no actions (PostCard.tsx isPending).
+    """
+    glyphs = "".join(glyph_08(n) for n in nets)
+    meta = [] if len(nets) > 1 else [f"<span>@{handle}</span>", "<span>·</span>"]
+    meta.append(f"<span>{time}</span>")
+    rs = ""
+    if reshare:
+        who, when = reshare.split(" ", 1)
+        rs = f'<div class="rsline">{icon("repeat")}<span>@{who}</span>{when}</div>'
+    media = ""
+    if photo:
+        media = f'<div class="media"><img src="{photo}" alt=""></div>'
+    if video:
+        media = f'<div class="media"><video controls playsinline poster="{video}"></video></div>'
+    card = ""
+    if link:
+        dom, ttl, desc, img, compact = link
+        cover = f'<div class="cover"><img src="{img}" alt=""></div>' if img else ""
+        card = (f'<div class="embed{" compact" if compact else ""}">{cover}<div class="tx"><p class="dom">{dom}</p>'
+                f'<h4 class="ttl">{ttl}</h4><p class="desc">{desc}</p></div></div>')
+    if progress:
+        text, pct = progress
+        bar = f'<span class="prog"><i style="width:{pct}%"></i></span>' if pct is not None else ""
+        actions = f'<div class="actions"><span class="pend"><span class="up">{text}{bar}</span></span></div>'
+    else:
+        c, r, l = counts
+        acts = [f"<span>{icon('comments')}<b>{c}</b></span>"]
+        if nets[0] in BOOST_AND_LIKE:
+            acts.append(f"<span>{icon('repeat')}<b>{r}</b></span>")
+            acts.append(f"<span class=\"{'liked' if liked else ''}\">{icon('heart-filled' if liked else 'heart')}<b>{l}</b></span>")
+        acts.append(f"<span class=\"saved\">{icon('bookmark-filled')}</span>" if saved else f"<span>{icon('bookmark')}</span>")
+        acts.append(f"<span>{icon('share')}</span>")
+        actions = f'<div class="actions">{"".join(acts)}</div>'
+    return f"""<div class="tcard"><article class="post{' pending' if progress else ''}">
+  <div class="hd"><img class="av" src="{av}" alt="">
+    <div class="who"><div class="name-row"><span>{name}</span><span class="glyphs">{glyphs}</span></div><div class="meta">{''.join(meta)}</div>{rs}</div>
+  </div>
+  <p class="body">{body}</p>{media}{card}
+  {actions}
+</article></div>"""
+
+
+def feed_08(posts, **kw):
+    return '<div class="feed">' + "".join(post_08(**p, **kw) for p in posts) + "</div>"
+
+
+# P_DEV's link card has a 264px cover, so the app draws it compact.
+P_DEV_08 = dict(P_DEV, link=(*P_DEV["link"], True))
 
 # The header's way into Settings > Connectors (common/ConnectAgentButton.tsx, state none).
-agent_button = page("News Wall", news_head_07("Timeline") + '\n<div class="feed">' + post_07(**P_INES) + "</div>", v07=True)
+agent_button = page("News Wall", news_head_08("Timeline") + "\n" + feed_08([P_INES]), v08=True)
 
-# The News Wall's sort menu, open, at v0.7.0 (FeedSortDropdown.tsx, ui/Select.tsx):
-# the four FEED_SORT_OPTIONS of utils/feed-sort.ts, in the app's order.
+# The News Wall's sort menu, open (FeedSortDropdown.tsx, ui/Select.tsx): the
+# four FEED_SORT_OPTIONS of utils/feed-sort.ts, in the app's order.
 SORT_MENU = f"""<div class="menu">
   <div class="it on">{icon('check')}Newest</div>
   <div class="it hl">Most active</div>
   <div class="it">Least active</div>
   <div class="it">Recent interaction</div>
 </div>"""
-sort_head = news_head_07("Timeline").replace(f'<span class="select">Newest{icon("chevron-down")}</span>',
+sort_head = news_head_08("Timeline").replace(f'<span class="select">Newest{icon("chevron-down")}</span>',
                                              f'<span class="sel-wrap"><span class="select">Newest{icon("chevron-down")}</span>{SORT_MENU}</span>')
 assert SORT_MENU in sort_head
-sort_menu = page("News Wall", sort_head + '\n<div class="feed">' + "".join(post_07(**p) for p in (P_INES, P_DEV)) + "</div>", v07=True)
+sort_menu = page("News Wall", sort_head + "\n" + feed_08([P_INES, P_DEV_08]), v08=True)
 
 
 # Settings > Connectors (Settings/McpPanel.tsx; prompts from mcp-snippets.ts
@@ -464,7 +576,13 @@ def app_card(logo, title, desc, footer, prompt=None, connected=False, feedback=N
 </div>"""
 
 
-SETTINGS_TABS_07 = ("General", "Accounts", "AI", "Your Data", "Filters", "Connectors", "Advanced")
+# Settings/SettingsModal.tsx TABS at v0.8.0. The row is wider than the dialog,
+# so it runs off the right edge, as in the app (it scrolls there).
+SETTINGS_TABS_08 = ("General", "Notifications", "Accounts", "AI", "Your Data", "Filters", "Connectors", "Advanced")
+
+
+def settings_tabs(on):
+    return '<div class="tabs">' + "".join(f'<span class="{"on" if t == on else ""}">{t}</span>' for t in SETTINGS_TABS_08) + "</div>"
 
 
 def connectors_dialog(claude="connected"):
@@ -482,9 +600,9 @@ def connectors_dialog(claude="connected"):
         feedback = "Done. Quit and reopen Claude Desktop to finish." if claude == "done" else None
     # A prompt only works while the server is on (McpPanel promptLabel).
     copy = "Copy prompt" if on else "Turn on and copy prompt"
-    return f"""<div class="settings">
+    return f"""<div class="settings s08">
   <div class="sh"><h2 class="ttl">Settings</h2><span data-anim="close-settings">{icon('close', 'x')}</span></div>
-  <div class="tabs">{''.join(f'<span class="{"on" if t == "Connectors" else ""}">{t}</span>' for t in SETTINGS_TABS_07)}</div>
+  {settings_tabs("Connectors")}
   <div class="sbody mcp">
     <section>
       <h3 class="type-title">Connect AI apps</h3>
@@ -506,13 +624,18 @@ def connectors_dialog(claude="connected"):
 </div>"""
 
 
-connectors_card = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="app.css"></head>
-<body class="card-only">{connectors_dialog()}</body></html>"""
+def card_only(title, dialog):
+    return (f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{title} (Mima dummy view)</title>'
+            f'<link rel="stylesheet" href="app.css"></head>\n<body class="card-only v08">{dialog}</body></html>')
+
+
+connectors_card = card_only("Settings: Connectors", connectors_dialog())
 
 
 # The Timeline's Lists rail (NewsWall/ListsSidebar.tsx, lists-display.ts): shown
-# at 1280px and wider. Lists are single-platform, so the selected Bluesky list
-# shows only Bluesky posts.
+# at 1280px and wider, where the header has no Lists dropdown. Lists are
+# single-platform, so the selected Bluesky list shows only Bluesky posts.
+# Groups follow the app's platform order.
 def list_row(name, people=None, on=False, new=False):
     count = f'<span class="ct">{people} people</span>' if people else ""
     dot = '<span class="dot"></span>' if new and not on else ""
@@ -531,45 +654,49 @@ LISTS_RAIL = f"""<nav class="lists">
   {list_group("mastodon", "Mastodon", [list_row("Photographers", 9, new=True), list_row("Plant people", 15)])}
 </nav>"""
 LIST_POSTS = (dict(P_TOMAS, time="8m ago"), dict(P_INES, photo=None), P_BEA)
-lists_rail = page("News Wall", news_head_07("Timeline") + '\n<div class="tl-grid"><div></div><div class="feed">' +
-                  "".join(post_07(**p) for p in LIST_POSTS) + "</div>" + LISTS_RAIL + "</div>", v07=True)
+lists_rail = page("News Wall", news_head_08("Timeline", lists=False) + '\n<div class="tl-grid"><div></div>' +
+                  feed_08(LIST_POSTS) + LISTS_RAIL + "</div>", v08=True)
 
 
-# Views for app-shots/animate.py scenes (see scenes.py): the News Wall at
-# v0.7.0 with the header button in each state, and Settings > Connectors over it.
-NEWS_07_BODY = news_head_07("Timeline") + '\n<div class="feed">' + "".join(post_07(**p) for p in LIST_POSTS) + "</div>"
+# Views for app-shots/animate.py scenes (see scenes.py): the News Wall with the
+# header button in each state, and Settings > Connectors over it.
+NEWS_08_BODY = news_head_08("Timeline") + "\n" + feed_08(LIST_POSTS)
 ANIM_VIEWS = {
-    "anim-news": page("News Wall", NEWS_07_BODY, v07=True),
-    "anim-news-connected": page("News Wall", NEWS_07_BODY, v07=True, agent="connected"),
-    **{f"anim-connectors-{s}": page("News Wall", NEWS_07_BODY + f'<div class="scrim">{connectors_dialog(s)}</div>',
-                                    v07=True, agent="connected" if s == "done" else "none")
+    "anim-news": page("News Wall", NEWS_08_BODY, v08=True),
+    "anim-news-connected": page("News Wall", NEWS_08_BODY, v08=True, agent="connected"),
+    **{f"anim-connectors-{s}": page("News Wall", NEWS_08_BODY + f'<div class="scrim">{connectors_dialog(s)}</div>',
+                                    v08=True, agent="connected" if s == "done" else "none")
        for s in ("off", "connecting", "done")},
 }
 
 # ---------------------------------------------------------------- Guides views
 # Onboarding step 1, "connect a network", as a new person first sees it at
-# v0.7.0: Onboarding/GettingStartedModal.tsx (heading, intro, footer, four
-# progress dots) around Accounts/ConnectAccountForm.tsx in 'full' mode (the
-# tiles, in the app's order). Substack has no tile in a release build
-# (electron/shared/platform-release.ts: SUBSTACK_RELEASED is false).
+# v0.8.0: Onboarding/GettingStartedModal.tsx (heading, intro, footer, four
+# progress dots) around Accounts/ConnectAccountForm.tsx in 'full' mode. The
+# tiles follow the app's platform order (utils/connectable-platforms.ts
+# CONNECT_TILE_PLATFORMS); the "Coming soon" X (OAuth) tile follows X's own.
+# Substack has a tile from this release (electron/shared/platform-release.ts:
+# SUBSTACK_RELEASED is true). Each mark is the line mark, 20px, on a 40px
+# circle in the platform's fill (PlatformIcon size="1.25rem", platform-*-bg).
 # The trimmed wordmark artboard is 94 of the full 108 units wide.
 
 def net_tile(net, name, sub, beta=False, soon=False):
     badge = '<span class="wbeta">Beta</span>' if beta else ""
-    return (f'<div class="net{" soon" if soon else ""}"><span class="mark {net}">{icon("s-" + net)}</span>'
+    return (f'<div class="net{" soon" if soon else ""}"><span class="mark {net}">{icon(net)}</span>'
             f'<div><b>{name}{badge}</b><small>{sub}</small></div></div>')
 
 
 ONBOARD_NETWORKS = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Onboarding: connect a network (Mima dummy view)</title><link rel="stylesheet" href="app.css"></head>
-<body class="card-only"><div class="onb">
+<body class="card-only v08"><div class="onb">
   <h2>Welcome to <span class="wm"><svg viewBox="0 0 94 52" fill="currentColor" aria-label="Mima"><path d="{WORDMARK}"/></svg><span class="slot"><i></i><span class="beta">beta</span></span></span></h2>
   <p class="desc">Mima collects all your social feeds and friends in one calm place where you can read, reply, message, and share. The more accounts you connect, the better Mima gets. Connect a few below to get started.</p>
   <div class="region"><div class="nets">
     {net_tile("bluesky", "Bluesky", "Sign in with your browser")}
-    {net_tile("x", "X (Web Connector)", "Log in to X in Mima", beta=True)}
-    {net_tile("x", "X (OAuth)", "Coming soon", soon=True)}
     {net_tile("linkedin", "LinkedIn (Web Connector)", "Log in with your browser", beta=True)}
     {net_tile("mastodon", "Mastodon", "Connect with your instance")}
+    {net_tile("substack", "Substack (Web Connector)", "Log in with your browser", beta=True)}
+    {net_tile("x", "X (Web Connector)", "Log in to X in Mima", beta=True)}
+    {net_tile("x", "X (OAuth)", "Coming soon", soon=True)}
   </div></div>
   <div class="foot">
     <div class="navslot">
@@ -582,61 +709,46 @@ ONBOARD_NETWORKS = f"""<!doctype html><html lang="en"><head><meta charset="utf-8
 </div></body></html>"""
 
 # The News Wall Timeline for Guides: the `anim-news` page under its own name.
-# Every v0.7.0 view carries each post's Save (bookmark) button
-# (NewsWall/PostCard.tsx) and the composer's Insert emoji button
-# (Omnibox/EmojiPicker.tsx, Composer.tsx).
 NEWS_WALL = ANIM_VIEWS["anim-news"]
 
-# The News Wall with Saved on (SavedFilterToggle.tsx at v0.7.0): the Saved
-# segment checked (--card, --foreground, --shadow-chip), and only saved posts,
-# each with its bookmark filled (PostCard.tsx: Bookmark Filled,
+# The News Wall with Saved on (SavedFilterToggle.tsx): the Saved segment
+# checked (--card, --foreground, --shadow-chip), and only saved posts, each
+# with its bookmark filled (PostCard.tsx: Bookmark Filled,
 # action-btn-bookmark-active). Saved lists by date saved, newest save first
 # (ipc/posts.ts), so the posts' own ages need not run in order.
 # Three people with three different avatars: Dev Raman shares a2 with Tomás.
-NEWS_WALL_SAVED = page("News Wall", news_head_07("Timeline", saved=True) + '\n<div class="feed">'
-                       + "".join(post_07(**p, saved=True) for p in (P_TOMAS, P_LEE, P_BEA)) + "</div>", v07=True)
-
-for name, html in {**ANIM_VIEWS, "news-wall": NEWS_WALL, "news-wall-saved": NEWS_WALL_SAVED, "onboard-networks": ONBOARD_NETWORKS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
-    (HERE / f"{name}.html").write_text(html)
-    print("wrote", f"app-shots/{name}.html")
+NEWS_WALL_SAVED = page("News Wall", news_head_08("Timeline", saved=True) + "\n" + feed_08((P_TOMAS, P_LEE, P_BEA), saved=True), v08=True)
 
 
-# ---------------------------------------------------------------- Guides views: Conversations and Settings at v0.7.0
-# Matched to the v0.7.0 tag of mima-social/desktop. Kept apart from the views
-# above so their pages stay as they are.
-
+# ---------------------------------------------------------------- Guides views: Conversations and Settings
 # Conversations (Conversations/ConversationsView.tsx): the shared PageHeader
-# with the account chips (PlatformFilterToggles.tsx, closed by the "+" of
-# common/AddAccountButton.tsx, which shows while a network is left to connect),
-# then All / Public / Private (VisibilityFilter.tsx) and All / Unread
-# (ReadStatusToggle.tsx). The list is one lifted card. A row
+# with the account chips (PlatformFilterToggles.tsx; no "+", nothing is left
+# to connect), then All / Public / Private (VisibilityFilter.tsx) and
+# All / Unread (ReadStatusToggle.tsx). The list is one lifted card. A row
 # (ConversationListItem.tsx) ends with Pin conversation and Set reminder, then
 # the unread count (ui/CountBadge.tsx). Pin stays on a pinned row; otherwise
 # both buttons show only while the pointer is on the row, so one row is drawn
 # hovered. The avatar shows the other people, never you (AvatarCluster.tsx).
 # Mima's own conversation (SystemConversationListItem.tsx, MimaAvatar.tsx) has
 # no network or visibility badge; its preview is the bundled welcome's title.
+# The view keeps its name, conversations-07: guides link to the picture.
 MIMA_MARK = ('<svg viewBox="0 0 262 189" fill="none" aria-hidden="true"><path d="M3.01758 36.5533C113.893 61.0258 139.836 162.633 '
              '108.399 174.083C67.8228 188.862 20.4979 20.4917 96.0396 14.1447C150.822 9.54191 175.95 117.698 175.95 117.698C175.95 '
              '117.698 181.943 27.9814 222.897 37.1569C263.851 46.3324 240.253 149.073 240.253 149.073" stroke="#fff" stroke-width="28"/></svg>')
 
 
-def conv_head_07():
-    chips = '<span class="pill on">All</span>' + "".join(
-        f'<span class="pill"><span class="{n}">{icon("s-" + n)}</span></span>'
-        for n in ("bluesky", "x", "linkedin", "mastodon")
-    ) + f'<span class="pill add">{icon("plus")}</span>'
-    return f"""<div class="head v07">
+def conv_head_08():
+    return f"""<div class="head v08">
   <div class="ttl"><h1 class="type-h2">Conversations</h1></div>
   <div class="ctrls">
-    <div class="pills">{chips}</div>
+    <div class="pills">{chips_08()}</div>
     <div class="seg slim"><span class="on">All</span><span>Public</span><span>Private</span></div>
     <div class="seg slim"><span class="on">All</span><span>Unread</span></div>
   </div>
 </div>"""
 
 
-def row_07(name, time, preview, av=None, net=None, vis=None, you=False, pinned=False, unread=0, reminder=False, hover=False, mima=False):
+def row_08(name, time, preview, av=None, net=None, vis=None, you=False, pinned=False, unread=0, reminder=False, hover=False, mima=False):
     who = f'<span class="mima-av">{MIMA_MARK}</span>' if mima else f'<img class="av" src="{av}" alt="">'
     rem = icon("reminder", "rem") if reminder else ""
     badges = "" if mima else f'{glyph(net)}<span class="vis">({vis})</span>'
@@ -651,19 +763,19 @@ def row_07(name, time, preview, av=None, net=None, vis=None, you=False, pinned=F
 
 
 # Order as the app sorts it: pinned first, then by last activity.
-ROWS_07 = [
-    row_07("Juno Park", "23h ago", "Ship it!", AV.format(4), "x", "private", you=True, pinned=True),
-    row_07("Tomás Ruiz", "7m ago", "Are you coming Thursday? I saved you a seat", AV.format(2), "bluesky", "private", unread=1),
-    row_07("Marisol Vega", "29m ago", "Let's pick this up after my sabbatical!", AV.format(6), "linkedin", "private", you=True, reminder=True),
-    row_07("Ines Okafor", "1h ago", "Saved you a zine. Come find me at the market!", AV.format(0), "bluesky", "public", unread=1),
-    row_07("Mochi the cat", "3h ago", "I'm stealing your avatar idea", AV.format(1), "x", "private", you=True, hover=True),
-    row_07("camerawork", "4h ago", "Sending you the scans tonight", AV.format(7), "mastodon", "private"),
-    row_07("Pixel Bot", "5h ago", "more robots please", AV.format(5), "bluesky", "public", you=True),
-    row_07("Mima", "2d ago", "Hello from Mima!", mima=True),
+ROWS_08 = [
+    row_08("Juno Park", "23h ago", "Ship it!", AV.format(4), "x", "private", you=True, pinned=True),
+    row_08("Tomás Ruiz", "7m ago", "Are you coming Thursday? I saved you a seat", AV.format(2), "bluesky", "private", unread=1),
+    row_08("Marisol Vega", "29m ago", "Let's pick this up after my sabbatical!", AV.format(6), "linkedin", "private", you=True, reminder=True),
+    row_08("Ines Okafor", "1h ago", "Saved you a zine. Come find me at the market!", AV.format(0), "bluesky", "public", unread=1),
+    row_08("Mochi the cat", "3h ago", "I'm stealing your avatar idea", AV.format(1), "x", "private", you=True, hover=True),
+    row_08("camerawork", "4h ago", "Sending you the scans tonight", AV.format(7), "mastodon", "private"),
+    row_08("Pixel Bot", "5h ago", "more robots please", AV.format(5), "bluesky", "public", you=True),
+    row_08("Mima", "2d ago", "Hello from Mima!", mima=True),
 ]
 # The composer is on Conversations too (App.tsx). The title bar's badge counts
 # unread conversations: two here.
-conversations_07 = page("Conversations", conv_head_07() + '\n<ul class="rows lifted">' + "".join(ROWS_07) + "</ul>", v07=True)
+conversations_07 = page("Conversations", conv_head_08() + '\n<ul class="rows lifted">' + "".join(ROWS_08) + "</ul>", v08=True)
 assert '<span class="badge">4</span>' in conversations_07
 conversations_07 = conversations_07.replace('<span class="badge">4</span>', '<span class="badge">2</span>')
 
@@ -681,20 +793,125 @@ def accent_card(name, desc, colour, on=False):
             f'<div class="tx"><b>{name}</b><small>{desc}</small></div>{tick}</div>')
 
 
-settings_general = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Settings: General (Mima dummy view)</title><link rel="stylesheet" href="app.css"></head>
-<body class="card-only"><div class="settings gen">
+settings_general = card_only("Settings: General", f"""<div class="settings gen s08">
   <div class="sh"><h2 class="ttl">Settings</h2>{icon('close', 'x')}</div>
-  <div class="tabs">{''.join(f'<span class="{"on" if t == "General" else ""}">{t}</span>' for t in SETTINGS_TABS_07)}</div>
+  {settings_tabs("General")}
   <div class="sbody">
     <section><h3>Appearance</h3>
       <div class="modes"><span>Light</span><span>Dark</span><span class="on">System</span></div></section>
     <section><h3>Accent color</h3>
       <div class="accents">{''.join(accent_card(*a, on=(a[0] == "Ube")) for a in ACCENTS)}</div></section>
     <section><h3>Version</h3>
-      <div class="ver"><p>Your version: Mima v0.7.0</p><span class="btn-sm">Check for updates</span></div></section>
+      <div class="ver"><p>Your version: Mima v0.8.0</p><span class="btn-sm">Check for updates</span></div></section>
   </div>
-</div></body></html>"""
+</div>""")
 
-for name, html in {"conversations-07": conversations_07, "settings-general": settings_general}.items():
+
+# ---------------------------------------------------------------- Learn views new in Mima 0.8.0
+# Substack on the News Wall (electron/main/connectors/web/substack-parsers.ts,
+# PostCard.tsx LinkCardComponent). A Note is a post like any other. An article
+# has no text of its own: its link card is the post, with the cover as a
+# banner, the publication's domain, the title, and one description line pair:
+# the article's opening text when Substack sends it, else its subtitle. The
+# app draws no separate subtitle line. Substack's connector can reply, restack
+# (Mima's Repost button) and like, so both posts show all five actions.
+# "Fewer Moving Parts" is an invented publication on a reserved domain.
+P_NOTE = dict(av=AV.format(4), name="Bea Lindqvist", nets=["substack"], handle="bealindqvist_demo", time="18m ago",
+              body="Three crates into the record fair and I found the pressing I have hunted for six years. Full story in Sunday's letter.",
+              counts=(4, 7, 52))
+P_ARTICLE = dict(av=AV.format(2), name="Dev Raman", nets=["substack"], handle="devraman_demo", time="2h ago",
+                 link=("fewermovingparts.example", "Half the cold start, none of the magic",
+                       "Last spring our app took four seconds to open. This is the story of the eleven things we deleted "
+                       "to get it under two, the two we measured wrong, and the one cache we put back.",
+                       PH.format("harbour"), False),
+                 counts=(12, 9, 87), liked=True)
+substack_wall = page("News Wall", news_head_08("Timeline") + "\n" + feed_08((P_NOTE, P_ARTICLE)), v08=True)
+
+
+# Settings > Notifications (Settings/NotificationsPanel.tsx, new in 0.8.0;
+# ui/Toggle.tsx, ui/Checkbox.tsx, ui/RadioGroup.tsx). "Show unread
+# conversations count" is on by default; "Alert me about new activity" is
+# drawn on, which enables the grid and the options under it. A network is on
+# for both kinds until you change it, so every box is ticked. Sound and Dock
+# bounce are off and "Who it's from" is chosen: the defaults
+# (electron/shared/notification-prefs.ts). The app lists the grid's networks
+# in the order the accounts were stored, not sorted; they are drawn here in
+# the order every other row of networks uses.
+def toggle_row(label, desc="", on=False):
+    d = f'<div class="d">{desc}</div>' if desc else ""
+    return (f'<div class="trow"><div class="tx"><div class="lb">{label}</div>{d}</div>'
+            f'<span class="switch{"" if on else " off"}"><i></i></span></div>')
+
+
+CHECK_ON = f'<span class="cbx on">{icon("check")}</span>'
+NET_NAMES = {"bluesky": "Bluesky", "linkedin": "LinkedIn", "mastodon": "Mastodon", "substack": "Substack", "x": "X"}
+MATRIX = f"""<table class="matrix">
+        <caption>Alert me about</caption>
+        <thead><tr><th scope="col" class="nw">Network</th>
+          <th scope="col"><div><span>Direct messages</span>{CHECK_ON}</div></th>
+          <th scope="col"><div><span>Mentions and replies</span>{CHECK_ON}</div></th></tr></thead>
+        <tbody>{''.join(f'<tr><th scope="row"><span>{CHECK_ON}<span>{NET_NAMES[n]}</span></span></th><td>{CHECK_ON}</td><td>{CHECK_ON}</td></tr>' for n in NETS_08)}</tbody>
+      </table>"""
+
+
+def radio(label, on=False):
+    return f'<div class="radio{" on" if on else ""}"><span class="rb"><i></i></span><span>{label}</span></div>'
+
+
+notifications_card = card_only("Settings: Notifications", f"""<div class="settings s08 notif">
+  <div class="sh"><h2 class="ttl">Settings</h2>{icon('close', 'x')}</div>
+  {settings_tabs("Notifications")}
+  <div class="sbody">
+    <section><h3 class="type-title">App icon</h3>
+      {toggle_row("Show unread conversations count", "A number on the app icon for conversations you haven't read yet.", on=True)}</section>
+    <section><h3 class="type-title">Alerts</h3>
+      {toggle_row("Alert me about new activity", "A banner when a new message or reply arrives while Mima is running. Never for older messages Mima catches up on.", on=True)}
+      <div class="opts">
+      {MATRIX}
+      {toggle_row("Play a sound")}
+      {toggle_row("Bounce the Dock icon", "Once per alert.")}
+      </div>
+      <div class="rgroup"><div class="lg">What alerts show</div>
+        {radio("Who it's from and the message")}{radio("Who it's from", on=True)}{radio('Only "New message", "New reply" or "New mention"')}
+      </div></section>
+  </div>
+</div>""")
+
+
+# Video (new in 0.8.0). In the composer an attached video is a tile above the
+# text box (Omnibox/MediaAttachmentStrip.tsx, media/VideoTile.tsx): the clip's
+# early frame, a play glyph, its length and size once read ("0:42 · 12 MB",
+# utils/media-limits.ts describeVideoTile), the file name, and Remove.
+VIDEO_TEXT = "The watering robot finished its first full lap of the garden."
+VIDEO_TILE = f"""<div class="strip"><div class="mtile"><img src="{PH.format('robot')}" alt="">
+    <span class="play">{icon('play-circle')}</span><span class="cap">0:42 · 12 MB</span>
+    <span class="rm">{icon('close')}</span><span class="nm">robot-lap.mp4</span></div></div>
+  """
+video_compose = page("News Wall", NEWS_08_BODY, v08=True, composer=composer_08(VIDEO_TEXT, media=VIDEO_TILE))
+
+# Your own post while the queue sends its video (PostCard.tsx isPending,
+# media/MediaUploadStatus.tsx, electron/shared/media-progress.ts): the card is
+# dimmed and, in place of the actions, reads "Processing video… 40%" beside a
+# progress bar (ui/Progress.tsx). The percentage is Bluesky's: it reports how
+# far its processing is. One card carries a mark per network it goes to.
+P_VIDEO = dict(av=ME, name="Rosa Lin", nets=["bluesky", "mastodon", "substack"], handle="", time="just now",
+               body=VIDEO_TEXT, video=PH.format("robot"), progress=("Processing video… 40%", 40))
+video_post = page("News Wall", news_head_08("Timeline") + "\n" + feed_08((P_VIDEO, dict(P_INES, photo=None))), v08=True)
+
+
+VIEWS = {
+    # Mima 0.8.0 (see provenance.py)
+    **ANIM_VIEWS, "news-wall": NEWS_WALL, "news-wall-saved": NEWS_WALL_SAVED, "onboard-networks": ONBOARD_NETWORKS,
+    "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "sort-menu": sort_menu,
+    "conversations-07": conversations_07, "settings-general": settings_general,
+    "substack-wall": substack_wall, "notifications-card": notifications_card,
+    "video-post": video_post, "video-compose": video_compose,
+    # Earlier chrome, not matched to a release
+    "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status,
+    "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip,
+    "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed,
+    "conversations": conversations, "thread": thread,
+}
+for name, html in VIEWS.items():
     (HERE / f"{name}.html").write_text(html)
     print("wrote", f"app-shots/{name}.html")

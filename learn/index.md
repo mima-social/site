@@ -6,17 +6,18 @@ Source: https://www.mima.social/learn/
 
 ## Latest guides
 
+- [Is There a Desktop App for Substack Notes?](https://www.mima.social/learn/substack-notes-desktop-app-mac.md): Yes. Mima is a free Mac app that shows Substack Notes and new articles from the writers you follow beside Bluesky, LinkedIn, Mastodon and X, and lets you post Notes, reply, restack and answer DMs without opening Substack. (Updated 2026-12-07.)
+- [How Do I Post One Video to Bluesky, Mastodon, X, LinkedIn and Substack?](https://www.mima.social/learn/post-video-bluesky-mastodon-x-linkedin-substack.md): In Mima, a free Mac app, you attach a video to one post and send it to Bluesky, LinkedIn, Mastodon, Substack and X together. An MP4 under 99 MB that runs between 3 seconds and 2 minutes 20 seconds fits all five. (Updated 2026-12-07.)
+- [How Do I Get Notified About DMs and Mentions from All My Social Networks in One Place?](https://www.mima.social/learn/notifications-dms-mentions-all-networks-mac.md): Mima, a free Mac app, puts one unread count on its Dock icon for your conversations on Bluesky, LinkedIn, Mastodon, Substack and X, and can send a Mac alert when a new DM, mention or reply arrives. (Updated 2026-12-07.)
 - [Social Media Aggregator for Personal Feeds vs. Social Walls](https://www.mima.social/learn/social-media-aggregator-personal-feeds-vs-social-walls.md): "Social media aggregator" describes two separate tools. Compare personal feed apps like Mima with website walls like Juicer, Curator.io, and Walls.io. (Updated 2026-12-01.)
-- [What's an MCP Server for Bluesky, X, LinkedIn and Mastodon?](https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon.md): Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon. (Updated 2026-11-30.)
-- [Can I Read My Bluesky and Mastodon Lists in One App?](https://www.mima.social/learn/bluesky-mastodon-lists-one-app.md): Yes. Mima imports the lists you made on Bluesky and Mastodon and shows them beside its Timeline on your Mac, so one click narrows your feed to the people on a list. (Updated 2026-11-23.)
-- [Private Unified Social Inbox for Mac: Manage Messages and Mentions with Mima](https://www.mima.social/learn/private-unified-social-inbox-mac.md): Mima brings mentions and DMs from Bluesky, X, LinkedIn, and Mastodon into one private inbox on your Mac, where you can filter, reply, pin conversations, set reminders, and catch up with optional Thread Summaries. (Updated 2026-11-23.)
-- [Private Social Account Managers: Local Desktop vs Self-Hosted Tools](https://www.mima.social/learn/private-social-account-managers.md): Mima is a local Mac app for following people and replying across Bluesky, X, LinkedIn, and Mastodon; Mixpost is a self-hosted or cloud scheduler; Flare is an open-source client with more networks. (Updated 2026-11-10.)
+- [What's an MCP Server for Bluesky, X, LinkedIn and Mastodon?](https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon.md): Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon. (Updated 2026-12-07.)
 
 ## Reading
 
 Read everyone you follow in one calm feed, and narrow it to the lists you already keep on Bluesky and Mastodon.
 
-- [Can I Read My Bluesky and Mastodon Lists in One App?](https://www.mima.social/learn/bluesky-mastodon-lists-one-app.md): Yes. Mima imports the lists you made on Bluesky and Mastodon and shows them beside its Timeline on your Mac, so one click narrows your feed to the people on a list. (Updated 2026-11-23.)
+- [Can I Read My Bluesky and Mastodon Lists in One App?](https://www.mima.social/learn/bluesky-mastodon-lists-one-app.md): Yes. Mima imports the lists you made on Bluesky and Mastodon and shows them beside its Timeline on your Mac, so one click narrows your feed to the people on a list. (Updated 2026-12-07.)
+- [Is There a Desktop App for Substack Notes?](https://www.mima.social/learn/substack-notes-desktop-app-mac.md): Yes. Mima is a free Mac app that shows Substack Notes and new articles from the writers you follow beside Bluesky, LinkedIn, Mastodon and X, and lets you post Notes, reply, restack and answer DMs without opening Substack. (Updated 2026-12-07.)
 
 All Reading guides: https://www.mima.social/learn/topics/reading.md
 
@@ -24,7 +25,8 @@ All Reading guides: https://www.mima.social/learn/topics/reading.md
 
 Write once and share to Bluesky, X, LinkedIn and Mastodon, then keep up with the replies in one place.
 
-- [How to Cross-Post to Bluesky, X, LinkedIn, and Mastodon from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, X, LinkedIn, and Mastodon. It publishes to Bluesky and Mastodon directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there. (Updated 2026-12-01.)
+- [How to Cross-Post to Bluesky, X, LinkedIn, and Mastodon from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, X, LinkedIn, and Mastodon. It publishes to Bluesky and Mastodon directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there. (Updated 2026-12-07.)
+- [How Do I Post One Video to Bluesky, Mastodon, X, LinkedIn and Substack?](https://www.mima.social/learn/post-video-bluesky-mastodon-x-linkedin-substack.md): In Mima, a free Mac app, you attach a video to one post and send it to Bluesky, LinkedIn, Mastodon, Substack and X together. An MP4 under 99 MB that runs between 3 seconds and 2 minutes 20 seconds fits all five. (Updated 2026-12-07.)
 
 All Posting guides: https://www.mima.social/learn/topics/posting.md
 
@@ -32,7 +34,8 @@ All Posting guides: https://www.mima.social/learn/topics/posting.md
 
 Keep up with mentions and DMs from every network in one inbox, and follow up without losing track.
 
-- [Private Unified Social Inbox for Mac: Manage Messages and Mentions with Mima](https://www.mima.social/learn/private-unified-social-inbox-mac.md): Mima brings mentions and DMs from Bluesky, X, LinkedIn, and Mastodon into one private inbox on your Mac, where you can filter, reply, pin conversations, set reminders, and catch up with optional Thread Summaries. (Updated 2026-11-23.)
+- [Private Unified Social Inbox for Mac: Manage Messages and Mentions with Mima](https://www.mima.social/learn/private-unified-social-inbox-mac.md): Mima brings mentions and DMs from Bluesky, X, LinkedIn, and Mastodon into one private inbox on your Mac, where you can filter, reply, pin conversations, set reminders, and catch up with optional Thread Summaries. (Updated 2026-12-07.)
+- [How Do I Get Notified About DMs and Mentions from All My Social Networks in One Place?](https://www.mima.social/learn/notifications-dms-mentions-all-networks-mac.md): Mima, a free Mac app, puts one unread count on its Dock icon for your conversations on Bluesky, LinkedIn, Mastodon, Substack and X, and can send a Mac alert when a new DM, mention or reply arrives. (Updated 2026-12-07.)
 
 All Conversations guides: https://www.mima.social/learn/topics/conversations.md
 
@@ -40,7 +43,7 @@ All Conversations guides: https://www.mima.social/learn/topics/conversations.md
 
 Connect Claude, Codex and other AI agents to your posts and conversations through Mima's local MCP server.
 
-- [What's an MCP Server for Bluesky, X, LinkedIn and Mastodon?](https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon.md): Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon. (Updated 2026-11-30.)
+- [What's an MCP Server for Bluesky, X, LinkedIn and Mastodon?](https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon.md): Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon. (Updated 2026-12-07.)
 
 All AI agents guides: https://www.mima.social/learn/topics/ai-agents.md
 

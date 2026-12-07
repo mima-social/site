@@ -2,9 +2,9 @@
 
 > Let Claude Desktop, Codex, Claude Code, Goose or another AI app on your Mac search and read your posts, mentions and DMs through Mima.
 
-Section: AI agents · Works with Mima 0.7.0 · Updated: 2026-12-07 · Source: https://www.mima.social/guides/connect-your-agent/
+Section: AI agents · Works with Mima 0.8.0 · Updated: 2026-12-07 · Source: https://www.mima.social/guides/connect-your-agent/
 
-Mima can share what it holds with an AI app on the same Mac: your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon. The app can search and read them. It cannot post, send, like or mark anything read.
+Mima can share what it holds with an AI app on the same Mac: your posts, mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack and X. The app can search and read them. It cannot post, send, like or mark anything read.
 
 ## Before you start
 

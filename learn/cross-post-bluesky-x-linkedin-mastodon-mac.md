@@ -2,7 +2,7 @@
 
 > On an Apple Silicon Mac, Mima lets you write one post for Bluesky, X, LinkedIn, and Mastodon. It publishes to Bluesky and Mastodon directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there.
 
-Topic: Posting · Updated: 2026-12-01 · Source: https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac/
+Topic: Posting · Updated: 2026-12-07 · Source: https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac/
 
 ## TL;DR
 
@@ -15,6 +15,8 @@ Topic: Posting · Updated: 2026-12-01 · Source: https://www.mima.social/learn/c
 
 If you use Bluesky, X, LinkedIn, and Mastodon, posting the same update separately means switching between accounts and posting your draft four times. Mima's cross-platform posting lets you write an update once and send it to those networks from one composer. Bluesky and Mastodon get it directly. X and LinkedIn each open their own composer with your update filled in, and you click Post there. The composer has a searchable emoji picker.
 
+Since Mima 0.8.0, the same update can also go out as a [Substack Note](https://www.mima.social/learn/substack-notes-desktop-app-mac/), and it can carry [a video](https://www.mima.social/learn/post-video-bluesky-mastodon-x-linkedin-substack/).
+
 Mima is a private desktop app for Apple Silicon Macs, made for posting right away. It does not schedule posts or post while you are away, and it has no client-approval workflow.
 
 ![The Mima composer with a short message typed in and the Bluesky, X, Mastodon and LinkedIn toggles all switched on](https://www.mima.social/site-assets/app/compose-typed-desk.webp "Write once, with all four networks switched on. X and LinkedIn then open their own composers, where you click Post. People and posts in these pictures are made up.")
@@ -25,12 +27,13 @@ Mima also lets you reply to your own cross-posts from the same composer, which m
 
 On an Apple Silicon Mac, [Mima](https://www.mima.social) supports all four networks. You connect your existing accounts using each network’s own login, then compose once and send the post to them, confirming it in X's and LinkedIn's own composers. Mima also brings your chronological feeds and inbox into its desktop app, so you can read posts and handle replies without returning to four separate apps.
 
-| Network | How Mima publishes | What you do | Verified limits (Mima 0.7.0) |
+| Network | How Mima publishes | What you do | Verified limits (Mima 0.8.0) |
 | --- | --- | --- | --- |
-| Bluesky | Directly, through Bluesky's API | Nothing more | Up to 4 images in a post. No video. |
-| Mastodon | Directly, through Mastodon's API | Nothing more | Up to 4 images or videos in a post. |
-| X | Opens X's own composer in a Mima window, with your post filled in | Click Post in X's composer | Text, links, and up to 4 images (JPEG, PNG, WebP, GIF). |
-| LinkedIn | Opens LinkedIn's own composer in a Mima window, with your post filled in | Click Post in LinkedIn's composer | Text, links, and up to 20 images (JPEG, PNG, GIF). For a reply, you paste your text. |
+| Bluesky | Directly, through Bluesky's API | Nothing more | Up to 4 images, or 1 video (up to 3 minutes and 100 MB). |
+| Mastodon | Directly, through Mastodon's API | Nothing more | Up to 4 images, or 1 video. |
+| X | Opens X's own composer in a Mima window, with your post filled in | Click Post in X's composer | Text, links, and up to 4 images and videos (video up to 2 minutes 20 seconds). |
+| LinkedIn | Opens LinkedIn's own composer in a Mima window, with your post filled in | Click Post in LinkedIn's composer | Text, links, and up to 20 images (JPEG, PNG, GIF) or 1 MP4 video. For a reply, you paste your text. |
+| Substack | Directly, as a Note | Nothing more | Up to 4 images, or 1 video (MP4 or WebM, up to 15 minutes). |
 
 ## How Mima's compose-once workflow actually works
 

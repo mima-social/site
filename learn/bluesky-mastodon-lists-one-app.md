@@ -2,7 +2,7 @@
 
 > Yes. Mima imports the lists you made on Bluesky and Mastodon and shows them beside its Timeline on your Mac, so one click narrows your feed to the people on a list.
 
-Topic: Reading · Updated: 2026-11-23 · Source: https://www.mima.social/learn/bluesky-mastodon-lists-one-app/
+Topic: Reading · Updated: 2026-12-07 · Source: https://www.mima.social/learn/bluesky-mastodon-lists-one-app/
 
 ## TL;DR
 
@@ -36,7 +36,7 @@ The Timeline is quiet in the same way. While you are scrolled down reading, new 
 ## What lists in Mima don't do yet
 
 - **Editing.** You cannot create a list, rename one, or add and remove people in Mima. Make the change on Bluesky or Mastodon, and it shows up in Mima after the next sync. Mima never changes your lists on the network.
-- **X and LinkedIn.** Lists come from Bluesky and Mastodon. X lists are not imported yet.
+- **X, LinkedIn and Substack.** Lists come from Bluesky and Mastodon. X lists are not imported yet, and LinkedIn and Substack have no lists.
 - **Mixed lists.** A list cannot combine people from several networks.
 - **Board view.** Lists filter the Timeline, not the Board.
 

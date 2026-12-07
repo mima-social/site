@@ -18,6 +18,8 @@
     --muted: #f1f1f3; --muted-fg: #67677e; --subtle-fg: #6b6b84;
     --border: #e2e2e8; --border-strong: #b9b9c5; --surface-tint: var(--a-50);
     --warning: #d97706;
+    --a-900: #3d2952; --static-black: #010101; --static-white: #f8f8f8;
+    --substack: #ff6719; --substack-glyph: #c94a0a;
     --bluesky: #1185fe; --mastodon: #6364ff; --linkedin: #0a66c2; --x: #0f0f0f;
     --font-ui: "Gen Interface JP", Inter, -apple-system, sans-serif;
     --font-display: "Gen Interface JP Display", "Gen Interface JP", Inter, sans-serif;
@@ -76,6 +78,7 @@ main { flex: 1 1 auto; overflow: hidden; padding: 16px; position: relative; }
 .pill .mastodon, .mastodon-c { color: var(--mastodon); }
 .pill .linkedin, .linkedin-c { color: var(--linkedin); }
 .pill .x, .x-c { color: var(--x); }
+.pill .substack, .substack-c { color: var(--substack-glyph); }
 .seg { display: inline-flex; background: var(--muted); border-radius: 20px; padding: 4px; }
 .seg span { padding: 6px 12px; border-radius: 16px; font-weight: 500; color: var(--muted-fg); background: var(--card); }
 .seg span + span { margin-left: 0; }
@@ -271,8 +274,8 @@ body.card-only .dialog { width: 100%; height: auto; border: 0; border-radius: 0;
 .menu .it { position: relative; padding: 8px 12px 8px 32px; border-radius: 8px; white-space: nowrap; }
 .menu .it.hl { background: var(--muted); }
 .menu .it svg { position: absolute; left: 8px; top: 10px; width: 16px; height: 16px; }
-/* v0.7.0 header: the menu opens from the trigger's left edge (Radix Select, popper, align start). */
-.head.v07 .menu { left: 0; right: auto; }
+/* v0.8.0 header: the menu opens from the trigger's left edge (Radix Select, popper, align start). */
+.head.v08 .menu { left: 0; right: auto; }
 /* Reply context in the composer (Composer.tsx reply-context) */
 .reply-ctx { display: flex; gap: 12px; align-items: flex-start; padding: 12px; border: 1px solid var(--border); border-radius: 20px; background: var(--surface-tint); }
 .reply-ctx .tx { flex: 1 1 auto; min-width: 0; }
@@ -309,20 +312,28 @@ body.card-only .dialog { width: 100%; height: auto; border: 0; border-radius: 0;
 .btn-destr { display: inline-flex; align-items: center; height: 38px; padding: 0 16px; border-radius: 999px; background: #dc2626; color: #fff; font-weight: 500; }
 body.card-only .settings { width: 100%; height: auto; border: 0; border-radius: 0; }
 
-/* ---- Mima 0.7.0 views (values from the v0.7.0 tag) ---- */
+/* ---- Mima 0.8.0 views (values from the v0.8.0 tag) ---- */
 /* Header button into Settings > Connectors (common/ConnectAgentButton.tsx:
    Button outline + sm, on --surface-tint, sparkling icon in --primary) */
 .agent-btn { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border: 1px solid transparent; border-radius: 999px; background: var(--surface-tint); color: var(--foreground); font-weight: 500; white-space: nowrap; }
 .agent-btn svg { color: var(--primary); }
-/* Page header (common/PageHeader.tsx) with All / Saved (NewsWall/SavedFilterToggle.tsx) */
-.head.v07 { max-width: none; margin: -16px -16px 0; padding: 16px; flex-wrap: wrap; align-items: flex-start; gap: 12px 16px; }
-.head.v07 .ttl { display: flex; align-items: center; height: 36px; }
-.head.v07 .type-h2 { white-space: nowrap; }
-.head.v07 .ctrls { flex-wrap: wrap; min-height: 36px; min-width: 0; }
-.savedtg { display: inline-flex; align-items: center; gap: 4px; }
-.savedtg span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-weight: 500; color: var(--muted-fg); }
-.savedtg span.on { background: var(--card); color: var(--foreground); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
-.savedtg svg { width: 16px; height: 16px; }
+/* Page header (common/PageHeader.tsx): full width, the title pinned top-left in a 36px slot, the
+   controls wrapping under it when the row does not fit (flex-wrap, gap 12px 16px). */
+.head.v08 { max-width: none; margin: -16px -16px 0; padding: 16px; flex-wrap: wrap; align-items: flex-start; gap: 12px 16px; }
+.head.v08 .ttl { display: flex; align-items: center; height: 36px; }
+.head.v08 .type-h2 { white-space: nowrap; }
+.head.v08 .ctrls { flex-wrap: wrap; min-height: 36px; min-width: 0; }
+.head.v08 .pills { flex-wrap: wrap; align-items: center; }
+/* Timeline / Board (NewsWall/ViewToggle.tsx) and All / Saved (SavedFilterToggle.tsx): one radio
+   group each, gap 4px; a segment is px-3 py-1 with a 16px icon; the current one is a --card thumb
+   lifted by --shadow-chip. */
+.radio8 { display: inline-flex; align-items: center; gap: 4px; }
+.radio8 span { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-weight: 500; color: var(--muted-fg); }
+.radio8 span.on { background: var(--card); color: var(--foreground); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08); }
+.radio8 svg { width: 16px; height: 16px; }
+/* Sort and Lists (FeedSortDropdown.tsx, ListsPicker.tsx): Select.Trigger with the Button primitive's
+   outline + sm classes and h-9: transparent, 1px --border, pill, px-4, gap 8px, 16px chevron. */
+.head.v08 .select { background: transparent; border-radius: 999px; padding: 0 16px; white-space: nowrap; }
 /* Lists rail (NewsWall.tsx timeline grid, NewsWall/ListsSidebar.tsx) */
 .tl-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 768px) minmax(0, 1fr); gap: 24px; }
 .tl-grid .feed { width: 100%; min-width: 0; align-content: start; }
@@ -378,7 +389,7 @@ body.card-only .settings { width: 100%; height: auto; border: 0; border-radius: 
 .settings .tabs span { white-space: nowrap; }
 .scrim .settings .tabs span { padding-inline: 13px; }
 
-/* ---- onboarding, step 1 (Onboarding/GettingStartedModal.tsx, Accounts/ConnectAccountForm.tsx at v0.7.0) ---- */
+/* ---- onboarding, step 1 (Onboarding/GettingStartedModal.tsx, Accounts/ConnectAccountForm.tsx at v0.8.0) ---- */
 .onb { width: 672px; height: 640px; padding: 24px; background: var(--card); border: 1px solid var(--border); border-radius: 24px; display: flex; flex-direction: column; }
 body.card-only .onb { width: 100%; border: 0; border-radius: 0; }
 .onb h2 { margin: 0 0 16px; font: 700 32px/1.1 var(--font-display); white-space: nowrap; }
@@ -414,12 +425,12 @@ body.card-only .onb { width: 100%; border: 0; border-radius: 0; }
 .onb .dots span { width: 10px; height: 10px; border-radius: 999px; background: var(--border-strong); opacity: 0.3; }
 .onb .dots span.on { width: 32px; background: var(--primary); opacity: 1; }
 
-/* Composer: Insert emoji (Omnibox/EmojiPicker.tsx at v0.7.0), a plain emoji in a 24px box, p-2, against Attach media. */
+/* Composer: Insert emoji (Omnibox/EmojiPicker.tsx at v0.8.0), a plain emoji in a 24px box, p-2, against Attach media. */
 .composer .emo { display: inline-flex; align-items: center; justify-content: center; box-sizing: content-box; width: 24px; height: 24px; padding: 8px; margin-right: -12px; font-size: 18px; line-height: 1; }
 
-/* ---- Guides: Conversations at v0.7.0 (Conversations/ConversationsView.tsx, ConversationListItem.tsx) ---- */
+/* ---- Guides: Conversations at v0.8.0 (Conversations/ConversationsView.tsx, ConversationListItem.tsx) ---- */
 /* Title-bar unread count: ui/CountBadge.tsx sm, --count-badge (a-800) with white text. */
-.v07c .badge { background: var(--a-800); color: #fff; display: flex; align-items: center; justify-content: center; line-height: 1.33; }
+.v08 .badge { background: var(--a-800); color: #fff; display: flex; align-items: center; justify-content: center; line-height: 1.33; }
 /* "+" Add an account closes the chips (common/AddAccountButton.tsx): an unselected chip, glyph 1em. */
 .pill.add svg { width: 1em; height: 1em; }
 /* The list is one lifted card (.lifted-list: card radius, --shadow-card, 8px padding). */
@@ -443,7 +454,7 @@ body.card-only .onb { width: 100%; border: 0; border-radius: 0; }
 .mima-av { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; }
 .mima-av svg { width: 24px; height: auto; }
 
-/* ---- Guides: Settings > General at v0.7.0 (Settings/SettingsModal.tsx, PreferencesPanel.tsx) ---- */
+/* ---- Guides: Settings > General at v0.8.0 (Settings/SettingsModal.tsx, PreferencesPanel.tsx) ---- */
 .settings.gen .sh, .settings.gen .tabs { border-bottom-color: var(--muted); }
 .settings.gen section + section { margin-top: 32px; }
 .settings.gen h3 { font: 600 18px/1.35 var(--font-ui); margin: 0 0 12px; }
@@ -466,17 +477,144 @@ body.card-only .onb { width: 100%; border: 0; border-radius: 0; }
 .ver p { margin: 0; }
 .btn-sm { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 8px 16px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 500; white-space: nowrap; }
 
-/* ---- The composer at v0.7.0 (Omnibox/Composer.tsx, PlatformSelector.tsx) ---- */
+/* ---- The composer at v0.8.0 (Omnibox/Composer.tsx, PlatformSelector.tsx) ---- */
 /* Row two leads with "Post to" (type-caption, --muted-foreground); 16px between items. */
-.c07 .toggles { align-items: center; }
-.c07 .pt { font-size: 12px; line-height: 1.33; color: var(--muted-fg); }
+.c08 .toggles { align-items: center; }
+.c08 .pt { font-size: 12px; line-height: 1.33; color: var(--muted-fg); }
 /* A network button: a raised 32px disc with no border (--shadow-toggle) and a 20px solid mark.
    Unselected: grey mark on --muted. Selected: the mark in its network colour on --card, inside a
    1.5px grey ring (ui/ProgressRing.tsx with ringColor: r 10 of 24, --progress-ring-track-faint). */
-.tg7 { position: relative; width: 32px; height: 32px; flex: 0 0 auto; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--muted); color: var(--muted-fg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08); }
-.tg7 svg.i { width: 20px; height: 20px; }
-.tg7.on { background: var(--card); }
-.tg7.on.bluesky-c { color: var(--bluesky); }
-.tg7.on.mastodon-c { color: var(--mastodon); }
-.tg7 .ring { position: absolute; inset: 0; width: 100%; height: 100%; }
-.tg7 .ring circle { stroke: var(--muted-fg); }
+.tg8 { position: relative; width: 32px; height: 32px; flex: 0 0 auto; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--muted); color: var(--muted-fg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08); }
+.tg8 svg.i { width: 20px; height: 20px; }
+.tg8.on { background: var(--card); }
+.tg8.on.bluesky-c { color: var(--bluesky); }
+.tg8.on.mastodon-c { color: var(--mastodon); }
+.tg8.on.linkedin-c { color: var(--linkedin); }
+.tg8.on.substack-c { color: var(--substack-glyph); }
+.tg8.on.x-c { color: var(--x); }
+/* The ring starts at 12 o'clock; its arc is the post's length against the network's limit, 3px, in
+   the mark's colour, over the 1.5px grey track. */
+.tg8 .ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.tg8 .ring .track { stroke: var(--muted-fg); }
+.tg8 .ring .arc { stroke: currentColor; }
+
+/* ---- The v0.8.0 shell and Timeline. Every rule here is scoped to .v08, so the earlier views keep their look. ---- */
+/* Logo lockup (common/MimaLogo.tsx, ui/BetaBadge.tsx): the trimmed wordmark, 26px tall, then the beta
+   pill 4px after it, its centre on the letters' middle (45.92% of the wordmark's height). */
+.logo8 { display: inline-flex; align-items: flex-start; gap: 4px; }
+.logo8 > svg { height: 26px; width: auto; }
+.logo8 .slot { display: flex; flex-direction: column; align-self: stretch; }
+.logo8 .slot i { flex: 0 0 45.92%; }
+.v08 .beta { display: inline-flex; flex: 0 0 auto; align-items: center; padding: 0 6px; border-radius: 999px; background: var(--a-100); color: var(--a-900); font: 400 12px/1.33 var(--font-ui); text-transform: lowercase; transform: translateY(-50%); }
+/* Theme toggle (common/ThemeToggleButton.tsx): Button ghost icon-sm, a 38px circle around the 16px icon. */
+.v08 .titlebar .right .tt { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; }
+
+/* One lifted card per Timeline row (globals.css .timeline-card): 24px radius, --card, --shadow-card,
+   4px padding around the post's own 16px. Rows are 24px apart (--thread-group-gap). */
+.v08 .feed { align-content: start; }
+.tcard { padding: 4px; border-radius: 24px; background: var(--card); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.06); }
+/* Under the header, everything starts at the author's name: the 40px avatar plus the 12px gap. */
+.v08 .post > * + * { margin-left: 52px; }
+/* The action buttons' 44px hit area: the card's bottom padding absorbs 12px of it. */
+.v08 .post > :last-child { margin-bottom: -12px; }
+.v08 .post .who { flex: 1 1 auto; min-width: 0; }
+.v08 .name-row { align-items: center; }
+/* Substack's line mark is full-bleed on its 24 grid, so at one cap-height of ink its box is 0.73em. */
+.v08 svg.g.sub { width: 0.73em; height: 0.73em; vertical-align: 0; }
+/* Reshare line (PostCard.tsx): the Repeat icon in place of the words, 16px, --subtle-foreground; the handle in --muted-foreground. */
+.rsline { display: flex; align-items: center; gap: 4px; color: var(--subtle-fg); white-space: nowrap; }
+.rsline svg { width: 16px; height: 16px; flex: 0 0 auto; }
+.rsline span { color: var(--muted-fg); }
+/* People's text (--text-user): Source Sans 3, 15px / 1.6, on a 30.75rem measure. */
+.v08 .post .body { line-height: 1.6; max-width: 492px; }
+/* The post's own media (PostCard.tsx MediaGallery, one item): rounded-lg, --shadow-media, up to 320px tall. */
+.v08 .post .media { margin-top: 12px; border-radius: 20px; overflow: hidden; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.08); }
+.v08 .post .media img { display: block; width: 100%; height: auto; max-height: 320px; object-fit: cover; }
+/* A video is the browser's own player. The dummy clip is drawn as a 16:9 frame of its poster. */
+.v08 .post .media video { display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 320px; object-fit: cover; background: var(--muted); }
+/* Link card on a lifted card (LinkCardComponent, .post-embed): a borderless --muted inset. A proper
+   cover is a 160px banner; a cover under 400px wide sits small on the left (compact). */
+.embed { margin-top: 12px; border-radius: 20px; overflow: hidden; background: var(--muted); }
+.embed .cover { height: 160px; overflow: hidden; }
+.embed .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.embed .tx { padding: 12px; min-width: 0; }
+.embed p, .embed h4 { margin: 0; }
+.embed .dom { font-size: 12px; line-height: 1.33; color: var(--muted-fg); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.embed .ttl { font: 500 15px/1.45 var(--font-ui); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.embed .desc { margin-top: 4px; color: var(--muted-fg); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.embed.compact { display: flex; align-items: stretch; }
+.embed.compact .cover { flex: 0 0 auto; width: 112px; height: auto; padding: 8px; display: flex; align-items: center; justify-content: center; }
+.embed.compact .cover img { width: auto; height: auto; max-width: 100%; max-height: 96px; object-fit: contain; }
+.embed.compact .tx { display: flex; flex-direction: column; justify-content: center; }
+/* Your own post while it sends (PostCard.tsx post-pending-status): type-ui, px-3 py-2, at 60%, in the
+   row's --muted-foreground; the card itself is at 60% too. With a known fraction the line is the
+   text and a 96px ui/Progress bar: 6px tall, --muted track, --primary fill. */
+.v08 .actions .pend { min-height: 0; padding: 8px 12px; opacity: 0.6; }
+.v08 .actions .up { min-height: 0; padding: 0; gap: 8px; }
+.v08 .actions .prog { display: block; min-height: 0; width: 96px; height: 6px; padding: 0; border-radius: 999px; overflow: hidden; background: var(--muted); }
+.v08 .actions .prog i { display: block; height: 100%; border-radius: 999px; background: var(--primary); }
+
+/* Composer text box at v0.8.0: typed text is in the UI face (the textarea inherits it), border unchanged. */
+.c08 .ta.filled { font-family: var(--font-ui); border-color: var(--border); }
+/* Attached media (Omnibox/MediaAttachmentStrip.tsx, media/VideoTile.tsx): 80px tiles, 8px apart,
+   rounded-lg. A video tile: the clip's frame, a 32px Play Circle in --foreground, the length and size
+   top-left and the file name along the bottom on --sunken, and a 24px round Remove top-right. */
+.c08 .strip { display: flex; flex-wrap: wrap; gap: 8px; }
+.mtile { position: relative; width: 80px; height: 80px; border-radius: 20px; overflow: hidden; background: var(--card); }
+.mtile img { display: block; width: 80px; height: 80px; object-fit: cover; }
+.mtile .play { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--foreground); }
+.mtile .play svg { width: 32px; height: 32px; }
+.mtile .cap, .mtile .nm { position: absolute; font-size: 12px; line-height: 1.33; background: var(--muted); color: var(--foreground); white-space: nowrap; }
+.mtile .cap { top: 4px; left: 4px; padding: 0 4px; border-radius: 4px; }
+.mtile .nm { left: 0; right: 0; bottom: 0; padding: 2px 4px; overflow: hidden; text-overflow: ellipsis; }
+.mtile .rm { position: absolute; top: 4px; right: 4px; width: 24px; height: 24px; border-radius: 999px; display: flex; align-items: center; justify-content: center; background: var(--muted); color: var(--foreground); }
+.mtile .rm svg { width: 14px; height: 14px; }
+
+/* Settings at v0.8.0 (Settings/SettingsModal.tsx): eight tabs, px-4 each. The row is wider than the
+   dialog and runs off its right edge (the app scrolls it). Header and tab rules are --border-subtle. */
+.settings.s08 .sh, .settings.s08 .tabs { border-bottom-color: var(--muted); }
+.settings.s08 .sh, .settings.s08 .tabs { flex: 0 0 auto; }
+.settings.s08 .tabs { overflow: hidden; }
+.settings.s08 .tabs span { flex: 0 0 auto; padding: 12px 16px; }
+/* Settings > Notifications (Settings/NotificationsPanel.tsx). */
+.notif section + section { margin-top: 32px; }
+.notif .type-title { margin: 0 0 4px; }
+/* ToggleRow: label (type-ui-strong) and help (type-caption, --muted-foreground) beside ui/Toggle. */
+.trow { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 12px 0; }
+.trow .tx { flex: 1 1 auto; }
+.trow .lb { font-weight: 500; }
+.trow .d { margin-top: 4px; font-size: 12px; line-height: 1.33; color: var(--muted-fg); }
+.notif .opts { margin-top: 8px; display: grid; gap: 4px; }
+/* The networks x kinds grid: caption type-ui-strong; headers type-caption; rows ruled above. */
+.matrix { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
+.matrix caption { padding-bottom: 4px; text-align: left; font-weight: 500; }
+.matrix th, .matrix td { padding: 8px; text-align: center; vertical-align: middle; font-weight: 400; }
+.matrix thead th { font-size: 12px; line-height: 1.33; color: var(--muted-fg); }
+.matrix thead th.nw { text-align: left; }
+.matrix thead th div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.matrix tbody tr { border-top: 1px solid var(--border); }
+.matrix tbody th { text-align: left; }
+.matrix tbody th > span { display: flex; align-items: center; gap: 12px; }
+/* ui/Checkbox.tsx: 26px, 6px radius, 2px border; ticked: --a-400 fill, a 24px white tick. */
+.cbx { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 26px; height: 26px; border: 2px solid var(--border-strong); border-radius: 6px; }
+.cbx.on { border-color: var(--a-400); background: var(--a-400); color: var(--static-white); }
+.cbx svg { width: 24px; height: 24px; flex: 0 0 auto; fill: none; }
+/* ui/RadioGroup.tsx: legend type-ui-strong; options 12px apart; a 26px ring, 2px; chosen: a 6px
+   --a-400 ring around --a-50 with a raised 14px knob. */
+.rgroup { margin-top: 16px; display: flex; flex-direction: column; gap: 12px; }
+/* The legend is not a flex item in the app's fieldset, so only its own 4px separates it from the first option. */
+.rgroup .lg { margin-bottom: -8px; font-weight: 500; }
+.radio { display: flex; align-items: center; gap: 8px; }
+.radio .rb { display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 26px; height: 26px; border: 2px solid var(--border-strong); border-radius: 50%; }
+.radio.on .rb { border: 6px solid var(--a-400); background: var(--a-50); }
+.radio.on .rb i { width: 14px; height: 14px; border-radius: 50%; background: var(--a-50); box-shadow: inset 0 0.5px 1px 0 var(--static-white), 0 1px 3px 0 #00000066; }
+
+/* Onboarding tiles at v0.8.0 (Accounts/ConnectAccountForm.tsx): the line mark, 20px, on the platform fill. */
+.v08 .onb .net .mark svg { width: 20px; height: 20px; }
+.v08 .onb .mark.bluesky, .v08 .onb .mark.mastodon { color: var(--static-black); }
+.v08 .onb .mark.x { background: var(--static-black); color: var(--static-white); }
+.v08 .onb .mark.linkedin { color: var(--static-white); }
+.v08 .onb .mark.substack { background: var(--substack); color: var(--static-black); }
+/* The tiles' region is the dialog's one flexible row and scrolls (GettingStartedModal.tsx: flex-1
+   min-h-0 overflow-y-auto), so tiles that do not fit are cut at its lower edge, above the footer. */
+.v08 .onb .region { overflow: hidden; }
