@@ -116,6 +116,8 @@ main { flex: 1 1 auto; overflow: hidden; padding: 16px; position: relative; }
 .actions span { display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px; min-height: 44px; }
 .actions b { font-weight: 400; min-width: 24px; }
 .actions .liked { color: #e53e3e; }
+/* Saved: .action-btn-bookmark-active (globals.css at v0.7.0), --bookmark is the accent */
+.actions .saved { color: var(--accent); background: var(--surface-tint); border-radius: 999px; }
 
 /* ---- board ---- */
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: start; }
@@ -412,3 +414,67 @@ body.card-only .onb { width: 100%; border: 0; border-radius: 0; }
 
 /* Composer: Insert emoji (Omnibox/EmojiPicker.tsx at v0.7.0), a plain emoji in a 24px box, p-2, against Attach media. */
 .composer .emo { display: inline-flex; align-items: center; justify-content: center; box-sizing: content-box; width: 24px; height: 24px; padding: 8px; margin-right: -12px; font-size: 18px; line-height: 1; }
+
+/* ---- Guides: Conversations at v0.7.0 (Conversations/ConversationsView.tsx, ConversationListItem.tsx) ---- */
+/* Title-bar unread count: ui/CountBadge.tsx sm, --count-badge (a-800) with white text. */
+.v07c .badge { background: var(--a-800); color: #fff; display: flex; align-items: center; justify-content: center; line-height: 1.33; }
+/* "+" Add an account closes the chips (common/AddAccountButton.tsx): an unselected chip, glyph 1em. */
+.pill.add svg { width: 1em; height: 1em; }
+/* The list is one lifted card (.lifted-list: card radius, --shadow-card, 8px padding). */
+.rows.lifted { list-style: none; margin: 0 auto; padding: 8px; background: var(--card); border-radius: 24px; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 8px 32px rgba(0, 0, 0, 0.06); }
+.rows.lifted .row.hover { background: var(--muted); }
+.rows.lifted .row .l1 { align-items: center; column-gap: 8px; row-gap: 2px; }
+.rows.lifted .grp07 { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; }
+.rows.lifted .row .l2 b { font-weight: 500; }
+/* Reminder set (ReminderIndicator): the outline clock, 16px, in --status-warning. */
+.rows.lifted .row .l1 .rem { fill: none; }
+.rows.lifted .end { display: flex; align-items: center; gap: 4px; flex: 0 0 auto; }
+.rows.lifted .acts { display: flex; align-items: center; gap: 2px; }
+/* Pin conversation / Set reminder (PinButton.tsx, RemindButton.tsx): p-1.5, 16px icon. Hidden until the row is hovered; Pin stays on a pinned row. */
+.rows.lifted .act { display: inline-flex; padding: 6px; border-radius: 4px; color: var(--subtle-fg); opacity: 0; }
+.rows.lifted .act svg { width: 16px; height: 16px; fill: none; }
+.rows.lifted .row.hover .act { opacity: 1; }
+.rows.lifted .row.pinned .pin-b { opacity: 1; color: var(--primary); }
+/* Unread count: ui/CountBadge.tsx md. */
+.rows.lifted .count { display: flex; align-items: center; justify-content: center; background: var(--a-800); color: #fff; line-height: 1.33; }
+/* Mima's own conversation (MimaAvatar.tsx): the white mark, 24px wide, on a 40px accent circle. */
+.mima-av { width: 40px; height: 40px; flex: 0 0 auto; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; }
+.mima-av svg { width: 24px; height: auto; }
+
+/* ---- Guides: Settings > General at v0.7.0 (Settings/SettingsModal.tsx, PreferencesPanel.tsx) ---- */
+.settings.gen .sh, .settings.gen .tabs { border-bottom-color: var(--muted); }
+.settings.gen section + section { margin-top: 32px; }
+.settings.gen h3 { font: 600 18px/1.35 var(--font-ui); margin: 0 0 12px; }
+/* Theme mode: three pills sharing the row, 44px tall, 2px border. */
+.modes { display: flex; gap: 8px; }
+.modes span { flex: 1 1 0; min-height: 44px; padding: 8px 16px; display: block; text-align: center; border-radius: 999px; font-weight: 500; background: var(--card); color: var(--muted-fg); border: 2px solid var(--border); }
+.modes span.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+/* Accent cards: 88px tall, 16px radius, 2px border; the chosen one has an accent border and a 4px tint ring. */
+.accents { display: grid; gap: 12px; }
+.accent { min-height: 88px; padding: 16px; border-radius: 16px; background: var(--card); border: 2px solid var(--border); display: flex; align-items: center; gap: 12px; }
+.accent.on { border-color: var(--accent); box-shadow: 0 0 0 4px var(--surface-tint); }
+.accent .sw { width: 48px; height: 48px; flex: 0 0 auto; border-radius: 50%; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07), 0 2px 4px rgba(0, 0, 0, 0.05); }
+.accent .tx { flex: 1 1 auto; min-width: 0; }
+.accent b { display: block; font: 600 18px/1.35 var(--font-ui); }
+.accent small { display: block; font-size: 15px; color: var(--muted-fg); }
+.accent .tick { width: 24px; height: 24px; flex: 0 0 auto; border-radius: 50%; background: var(--accent); color: #fff; display: flex; align-items: center; justify-content: center; }
+.accent .tick svg { width: 16px; height: 16px; fill: none; }
+/* Version: the line, then Button default sm (38px). */
+.ver { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.ver p { margin: 0; }
+.btn-sm { display: inline-flex; align-items: center; justify-content: center; height: 38px; padding: 8px 16px; border-radius: 999px; background: var(--accent); color: #fff; font-weight: 500; white-space: nowrap; }
+
+/* ---- The composer at v0.7.0 (Omnibox/Composer.tsx, PlatformSelector.tsx) ---- */
+/* Row two leads with "Post to" (type-caption, --muted-foreground); 16px between items. */
+.c07 .toggles { align-items: center; }
+.c07 .pt { font-size: 12px; line-height: 1.33; color: var(--muted-fg); }
+/* A network button: a raised 32px disc with no border (--shadow-toggle) and a 20px solid mark.
+   Unselected: grey mark on --muted. Selected: the mark in its network colour on --card, inside a
+   1.5px grey ring (ui/ProgressRing.tsx with ringColor: r 10 of 24, --progress-ring-track-faint). */
+.tg7 { position: relative; width: 32px; height: 32px; flex: 0 0 auto; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--muted); color: var(--muted-fg); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08); }
+.tg7 svg.i { width: 20px; height: 20px; }
+.tg7.on { background: var(--card); }
+.tg7.on.bluesky-c { color: var(--bluesky); }
+.tg7.on.mastodon-c { color: var(--mastodon); }
+.tg7 .ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tg7 .ring circle { stroke: var(--muted-fg); }

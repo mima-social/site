@@ -34,14 +34,20 @@ To look at a dummy page in a browser, serve the repo root
      `ui/AiSparkle.tsx`) components, matched value by value.
 
    The Mima 0.7.0 views (`connectors-card`, `agent-button`, `lists-rail`,
-   `sort-menu`, `news-wall`, `onboard-networks` and the `anim-*` views)
+   `sort-menu`, `news-wall`, `news-wall-saved`, `onboard-networks`, `conversations-07`,
+   `settings-general` and the `anim-*` views)
    follow the `v0.7.0` tag instead: `Settings/McpPanel.tsx`,
    `common/ConnectAgentButton.tsx`, `NewsWall/ListsSidebar.tsx`,
    `NewsWall/FeedSortDropdown.tsx`, and that version's title bar and page
    header (no version label or Settings link, All / Saved after the sort).
    Their posts have the Save (bookmark) button between Like and Share
-   (`PostCard.tsx`) and their composer has the Insert emoji button
-   (`EmojiPicker.tsx`): `post_07()` and `page(v07=True)` in `build.py`. The
+   (`PostCard.tsx`): `post_07()` in `build.py`. `page(v07=True)` gives them
+   the v0.7.0 shell: the composer of `composer_07()` (`Omnibox/Composer.tsx`,
+   `PlatformSelector.tsx`, `EmojiPicker.tsx`: Insert emoji, the "Post to"
+   label, raised round network buttons with Bluesky and Mastodon selected
+   and X and LinkedIn not, and the "+" of `AddAccountButton.tsx`), the "+"
+   chip that closes the header's account chips (`PlatformFilterToggles.tsx`),
+   and the unread badge in the `ui/CountBadge.tsx` colours. The
    older views keep the earlier chrome and are recorded as unverified (see
    "Which release a picture matches").
 
@@ -79,8 +85,11 @@ To look at a dummy page in a browser, serve the repo root
 | `lists-rail.html` | News Wall Timeline at 1280px with the Lists rail: a Bluesky list selected, a Mastodon list with the new-posts dot | Learn: Mima 0.7.0, lists guide |
 | `agent-chat.html` | **Not a Mima view.** A generic, unbranded AI chat window: asked "Over the last week, which of my posts have done the best on each network?", it answers in plain text: "Checking your accounts…", what it will do, "Used Mima ›", then a table (Network, Top post, Likes, Reposts, Replies) and two bullets. Invented posts and numbers for the cast's Rosa Lin | The "Give your AI Assistant social awareness" section (still and animation) |
 | `agent-people.html` | **Not a Mima view.** The same chat window with a question about people: asked "Who's waiting on a reply from me?", it answers in plain text with two bullets (Tomás Ruiz on Bluesky, camerawork on Mastodon) and a closing note. It agrees with the Conversations picture. Labelled "Example: made-up people" | Hero tour: "Connect to your AI Assistant" |
+| `conversations-07.html` | Conversations at `v0.7.0`, the whole window: the shared page header with the account chips and their "+" (`PlatformFilterToggles.tsx`, `AddAccountButton.tsx`), All / Public / Private and All / Unread; the list as one lifted card with a pinned row, two unread rows with `CountBadge` counts, a row with a reminder, one row drawn hovered so Pin conversation and Set reminder show, and Mima's own conversation last (`ConversationsView.tsx`, `ConversationListItem.tsx`, `SystemConversationListItem.tsx`). Drawn from the source, not checked against the running app. The older `conversations.html` keeps the earlier chrome for the landing page | Guides: find your way around |
+| `settings-general.html` | Settings as Mima > Settings… opens it: the General tab with Appearance (Light / Dark / System, System selected), Accent color (Ube selected) and Version with Check for updates (dialog alone). Matched to `Settings/SettingsModal.tsx` and `Settings/PreferencesPanel.tsx` at `v0.7.0`; drawn from the source, not checked against the running app | Guides: find your way around |
 | `onboard-networks.html` | Onboarding's first step as a new person sees it: the Welcome heading and the Connect tiles (Bluesky, X Web Connector, X OAuth coming soon, LinkedIn Web Connector, Mastodon), Continue not yet available (dialog alone). Matched to `Onboarding/GettingStartedModal.tsx` and `Accounts/ConnectAccountForm.tsx` at `v0.7.0`; drawn from the source, not checked against the running app | Guides: install and connect |
 | `news-wall.html` | The News Wall Timeline at `v0.7.0`: the `anim-news` page under its own name, with each post's Save (bookmark) button and the composer's Insert emoji button | Guides: `news-wall.webp` and, cropped to the composer, `composer.webp` |
+| `news-wall-saved.html` | The News Wall Timeline at `v0.7.0` with Saved switched on (`SavedFilterToggle.tsx`: the checked segment on `--card` with `--shadow-chip`) and only saved posts, each bookmark filled (`PostCard.tsx`: Bookmark Filled, `.action-btn-bookmark-active` in `globals.css`). Saved lists by date saved, so the posts' ages need not run in order | Guides: find your way around |
 
    People and media are fictional:
    - handles use reserved `.example` domains or `_demo` suffixes so none can
@@ -132,7 +141,10 @@ To look at a dummy page in a browser, serve the repo root
 | `lists-rail` | 1280 × 800 | Learn. The rail only shows at 1280px and wider |
 | `onboard-networks` | 672 × 640 | Guides. The onboarding dialog's own size |
 | `news-wall` | 960 × 648 | Guides |
+| `news-wall-saved` | 960 × 648 | Guides |
 | `composer` | 960 × 648 from `news-wall.html`, cropped to the bottom 140 px | Guides: just the composer |
+| `conversations-07` | 960 × 866 | Guides. The height fits the eight rows and the composer: change it if the rows change |
+| `settings-general` | 720 × 808 | Guides. The height fits the General panel |
    | `<view>-m` (phones) | 390 × 520, via `phone.html` | The narrow layout in `app.css` (`max-width: 520px`) reflows the UI, then the result is cropped to 780 × 1040 |
 
    Headless Chrome won't make a window narrower than ~500px, which is why the

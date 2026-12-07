@@ -35,7 +35,7 @@ Privacy and local-first architecture are true and supporting, explained earnestl
 
 Shipped (latest release v0.7.0, 2026-11-22; only the entries marked 0.7.0 were re-checked at that tag):
 
-- **Networks:** Bluesky, Mastodon (full read, post, reply, like, repost, DMs); X and LinkedIn (Beta: read timeline, mentions and DMs; posting and replying are *assisted*: Mima opens the platform's composer pre-filled and the user clicks Post there; LinkedIn assisted posts are text and links only).
+- **Networks:** Bluesky, Mastodon (full read, post, reply, like, repost, DMs); X and LinkedIn (Beta: read timeline, mentions and DMs; posting and replying are *assisted*: Mima opens the platform's composer pre-filled and the user clicks Post there; assisted posts carry text, links and images, up to 4 images on X and up to 20 on LinkedIn; do not claim video on X or LinkedIn yet).
 - **News Wall:** unified Timeline and Board views; duplicate cross-posts collapse into one card.
 - **Omnibox:** one composer posting to several networks at once (direct to Bluesky/Mastodon; assisted to X/LinkedIn).
 - **Conversations:** messages, mentions and DMs from all connected networks, unread badge, pin, reminders to resurface, optional AI thread summaries.
@@ -45,7 +45,7 @@ Shipped (latest release v0.7.0, 2026-11-22; only the entries marked 0.7.0 were r
 - **Agent connection (0.7.0):** a local, read-only MCP server, off by default, for Claude Desktop, Codex (ChatGPT app), Claude Code, Goose and other local-MCP apps; set up from "Connect Mima to your agent" in the header or Settings > Connectors. Loopback only, token-protected. Do not claim "nothing leaves your Mac": text the agent reads goes to the agent and the company running its model. Cloud chats (claude.ai, ordinary ChatGPT) cannot reach it.
 - **AI (optional):** Thread Summaries via a local model (Llama 3.2 3B, ~2GB, offline) or the user's own OpenAI/Anthropic/Google key, or off.
 
-Copy decisions (user, 2026-10-14): X and LinkedIn may be presented alongside Bluesky and Mastodon without Beta labels or assisted-posting caveats on the website ("People care about capability, not minutiae"); "Compose once … post it to every network" stays.
+Copy decisions (user, 2026-10-14; scoped to the landing page on 2026-12-01): on the landing page (`index.html`), X and LinkedIn may be presented alongside Bluesky and Mastodon without Beta labels or assisted-posting caveats ("People care about capability, not minutiae"); "Compose once … post it to every network" stays there. `llms.txt` and the Learn guides describe assisted posting precisely, because agents repeat them as fact.
 
 Copy decisions (owner, 2026-11-25, mima-social/site#50): the website sells what AI does for you and does not reassure people who don't want AI ("They are not a customer"). No "works with no AI", "off until you turn it on" or "see what's AI and what's human" copy, and no bring-your-own-key copy (being removed, desktop#2300). The MCP server is a main feature. The Privacy facts below still bind every claim.
 

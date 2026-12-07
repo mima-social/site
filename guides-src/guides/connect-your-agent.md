@@ -4,7 +4,7 @@ slug: connect-your-agent
 summary: Let Claude Desktop, Codex, Claude Code, Goose or another AI app on your Mac search and read your posts, mentions and DMs through Mima.
 section: AI agents
 order: 1
-updated: 2026-11-30
+updated: 2026-12-07
 app_version: 0.7.0
 related: mcp-server-bluesky-x-linkedin-mastodon
 ---
@@ -33,5 +33,5 @@ The **Local MCP server** switch at the top of **Settings > Connectors** turns ev
 
 ## What this connection cannot do
 
-- Every tool is read-only. To have an agent publish or schedule posts, use a server built on a network's own API.
+- Mima's integration is read-only. AI Assistants can never accidentally publish posts on your behalf.
 - The server is local. Chats on claude.ai and ordinary ChatGPT chats run in the cloud and cannot reach it.

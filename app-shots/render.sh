@@ -88,8 +88,8 @@ for spec in "inbox-summary 960 648" "accounts-card 720 650" "post-status 960 820
   echo "rendered site-assets/app/$OUT.webp"
 done
 # Guides views (/guides/), matched to the v0.7.0 tag: onboarding's first step,
-# the News Wall Timeline, and its composer.
-for spec in "onboard-networks 672 640 onboard-networks" "news-wall 960 648 news-wall" "news-wall 960 648 composer"; do
+# the News Wall Timeline, the same with Saved on, and its composer.
+for spec in "onboard-networks 672 640 onboard-networks" "news-wall 960 648 news-wall" "news-wall-saved 960 648 news-wall-saved" "news-wall 960 648 composer"; do
   set -- $spec
   want "$4" || continue
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
@@ -101,4 +101,18 @@ for spec in "onboard-networks 672 640 onboard-networks" "news-wall 960 648 news-
   rm "site-assets/app/$4.png"
   stamp "$4.webp" "$1"
   echo "rendered site-assets/app/$4.webp"
+done
+# More Guides views at the v0.7.0 tag: Conversations (the whole window, its
+# list fully in view) and Settings > General (the dialog alone).
+# Each height fits its content: change it if the rows or the panel change.
+for spec in "conversations-07 960 866" "settings-general 720 808"; do
+  set -- $spec
+  want "$1" || continue
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
+    --virtual-time-budget=4000 --window-size="$2,$3" \
+    --screenshot="site-assets/app/$1.png" "http://localhost:$PORT/app-shots/$1.html" 2>/dev/null
+  cwebp -quiet -q 88 "site-assets/app/$1.png" -o "site-assets/app/$1.webp"
+  rm "site-assets/app/$1.png"
+  stamp "$1.webp" "$1"
+  echo "rendered site-assets/app/$1.webp"
 done
