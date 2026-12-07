@@ -18,7 +18,7 @@
 - One feed for your people: the News Wall shows everyone you follow across networks, in a timeline or a board, ordered how you want. A post cross-posted to several networks shows up once.
 - Compose once, share everywhere: write one post and share it across multiple networks.
 - Every conversation in one universal inbox: mentions and DMs from every network, with pins and reminders.
-- Ask your AI about your people: connect Claude, Codex or any local MCP app, and ask what you missed, who's waiting on you, or what a thread was about.
+- Give your AI Assistant access to your socials: connect Claude Desktop or Codex to Mima and skip the scroll entirely. Ask what you missed, who's waiting on you, or what a thread was about.
 - Lists: your lists from Bluesky and Mastodon appear beside the timeline, so you can read one group of people at a time.
 - Filters: hide reposts, mute accounts.
 

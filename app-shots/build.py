@@ -640,7 +640,7 @@ AGENT_ANSWER = f"""<p><span data-stream>{AGENT_INTRO}</span></p>
       {bullets(AGENT_NOTES)}"""
 agent_chat = chat_page(AGENT_QUESTION, AGENT_STATUS, AGENT_PLAN, AGENT_ANSWER, "made-up posts")
 
-# The hero tour's fourth tab, "Ask your AI about your people": the same window
+# The hero tour's fourth tab, "Give your AI Assistant access to your socials": the same window
 # with a question about people. v0.7.0 can answer it with list_conversations,
 # which returns each conversation's network, people, unread count, reminder and
 # last message, and says whether that message is yours.
