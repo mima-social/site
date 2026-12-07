@@ -77,8 +77,8 @@ To look at a dummy page in a browser, serve the repo root
 | `connectors-card.html` | Settings, Connectors tab: Local MCP server on, Claude Desktop connected, the other three app cards not yet connected (dialog alone) | Learn: Mima 0.7.0, AI agents guide |
 | `agent-button.html` | The top of the News Wall with the header's "Connect Mima to your agent" button | Learn: Mima 0.7.0, AI agents guide |
 | `lists-rail.html` | News Wall Timeline at 1280px with the Lists rail: a Bluesky list selected, a Mastodon list with the new-posts dot | Learn: Mima 0.7.0, lists guide |
-| `agent-chat.html` | **Not a Mima view.** A generic, unbranded AI chat window: asked "Over the last week, which of my posts have done the best on each network?", it answers in plain text: "Checking your accounts…", what it will do, "Used Mima ›", then a table (Network, Top post, Likes, Reposts, Replies) and two bullets. Invented posts and numbers for the cast's Rosa Lin | The "Give your AI Assistant access to your socials" section (still and animation) |
-| `agent-people.html` | **Not a Mima view.** The same chat window with a question about people: asked "Who's waiting on a reply from me?", it answers in plain text with two bullets (Tomás Ruiz on Bluesky, camerawork on Mastodon) and a closing note. It agrees with the Conversations picture. Labelled "Example: made-up people" | Hero tour: "Give your AI Assistant access to your socials" |
+| `agent-chat.html` | **Not a Mima view.** A generic, unbranded AI chat window: asked "Over the last week, which of my posts have done the best on each network?", it answers in plain text: "Checking your accounts…", what it will do, "Used Mima ›", then a table (Network, Top post, Likes, Reposts, Replies) and two bullets. Invented posts and numbers for the cast's Rosa Lin | The "Give your AI Assistant social awareness" section (still and animation) |
+| `agent-people.html` | **Not a Mima view.** The same chat window with a question about people: asked "Who's waiting on a reply from me?", it answers in plain text with two bullets (Tomás Ruiz on Bluesky, camerawork on Mastodon) and a closing note. It agrees with the Conversations picture. Labelled "Example: made-up people" | Hero tour: "Connect to your AI Assistant" |
 | `onboard-networks.html` | Onboarding's first step as a new person sees it: the Welcome heading and the Connect tiles (Bluesky, X Web Connector, X OAuth coming soon, LinkedIn Web Connector, Mastodon), Continue not yet available (dialog alone). Matched to `Onboarding/GettingStartedModal.tsx` and `Accounts/ConnectAccountForm.tsx` at `v0.7.0`; drawn from the source, not checked against the running app | Guides: install and connect |
 | `news-wall.html` | The News Wall Timeline at `v0.7.0`: the `anim-news` page under its own name, with each post's Save (bookmark) button and the composer's Insert emoji button | Guides: `news-wall.webp` and, cropped to the composer, `composer.webp` |
 
@@ -215,7 +215,7 @@ it themselves.
 | Scene | Window (CSS px) | Length | Used for |
 |---|---|---|---|
 | `connect-claude-desktop` | 960 × 800 | 12 s | Learn: MCP server guide |
-| `agent-chat` | 960 × 648 | 14 s | Landing page: "Give your AI Assistant access to your socials" |
+| `agent-chat` | 960 × 648 | 14 s | Landing page: "Give your AI Assistant social awareness" |
 
 ## How the site uses the images
 
@@ -230,7 +230,7 @@ it themselves.
   scrolls behind a window cut over the feed area: `top` and `height` in
   `launch.css`, with the loop distance set by `@keyframes timeline`, which
   equals the strip's height ÷ width × 100cqw.
-- **Give your AI Assistant access to your socials** (`.chat-win`): `agent-chat.webp` is the
+- **Give your AI Assistant social awareness** (`.chat-win`): `agent-chat.webp` is the
   still, and `agent-chat.mp4` plays over it while the section is on screen,
   with a pause button. Phones and reduced motion keep the still.
 - **AI section**: `summary-card.webp`.
