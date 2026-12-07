@@ -30,6 +30,7 @@ colors:
   bluesky: "#1185fe"
   linkedin: "#0a66c2"
   mastodon: "#6364ff"
+  substack: "#ff6719"
 typography:
   display:
     fontFamily: "MimaDisplay, Avenir Next, Helvetica Neue, Helvetica, Arial, sans-serif"
@@ -298,7 +299,7 @@ The palette is a single purple accent scale on lilac neutrals, with hot pink and
 - **Ink** (ink): all display and body text, ink pill buttons, and the X tile. **Onyx** (onyx) is used only for the footer.
 - **Void Slate** (void-600): secondary copy (subhead, ledes, descriptions, captions). **Void Muted** (void-500) is used for placeholder and the "or" divider. **Void Wash** (void-100) fills the input.
 - **Field Ink and Field Stroke** (field-ink, field-stroke): the Mima style guide's input-field text and 1px border, taken verbatim. Used on form fields only; everywhere else text is Ink.
-- **Network colours** (bluesky, linkedin, mastodon; X uses ink): tile fills only, in true brand colour.
+- **Network colours** (bluesky, linkedin, mastodon, substack; X uses ink): tile fills only, in true brand colour.
 - **Destructive** (destructive): form error text only.
 
 ### Named Rules

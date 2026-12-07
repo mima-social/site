@@ -84,7 +84,7 @@ Stuck? Ask in the Mima Discord: https://discord.gg/KE3utP26kG
 
 - [Install Mima and connect your first network](https://www.mima.social/guides/install-and-connect.md): Download Mima for your Mac, open it, and sign in to Bluesky, LinkedIn, Mastodon, Substack or X so Mima can start collecting your feeds.
 - [Can I Read My Bluesky and Mastodon Lists in One App?](https://www.mima.social/learn/bluesky-mastodon-lists-one-app.md): Yes. Mima imports the lists you made on Bluesky and Mastodon and shows them beside its Timeline on your Mac, so one click narrows your feed to the people on a list.
-- [Private Unified Social Inbox for Mac: Manage Messages and Mentions with Mima](https://www.mima.social/learn/private-unified-social-inbox-mac.md): Mima brings mentions and DMs from Bluesky, X, LinkedIn, and Mastodon into one private inbox on your Mac, where you can filter, reply, pin conversations, set reminders, and catch up with optional Thread Summaries.
+- [Private Unified Social Inbox for Mac: Manage Messages and Mentions with Mima](https://www.mima.social/learn/private-unified-social-inbox-mac.md): Mima brings mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack, and X into one private inbox on your Mac, where you can filter, reply, pin conversations, set reminders, and catch up with optional Thread Summaries.
 
 ---
 

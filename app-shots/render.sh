@@ -28,9 +28,10 @@ sleep 1
 for view in feed board compose conversations thread summary; do
   want "$view" || continue
   VW="$W"; VH="$H"
-  # The board is shown at a wide window, like the real app's masonry wall.
   [ "$view" = summary ] && VH=660
-  # Board: a slightly larger window so four columns fit and the UI stays legible.
+  # The hero tour's three pictures and the scroller's frame share one size.
+  # board, compose and conversations draw a 1104px window into it (html.wide
+  # in app.css), so the Board has three columns.
   { [ "$view" = board ] || [ "$view" = compose ] || [ "$view" = conversations ] || [ "$view" = feed ]; } && VW=960 && VH=648
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
     --virtual-time-budget=4000 --window-size="$VW,$VH" \
@@ -59,20 +60,22 @@ rm "site-assets/app/summary-card.png"
 stamp summary-card.webp summary-card
 echo "rendered site-assets/app/summary-card.webp"
 fi
-# Tall timeline strip, scrolled inside a window frame on the site.
+# Tall timeline strip, scrolled inside a window frame on the site. Its height is
+# the strip's own (11 posts and 12px above and below): if the posts change,
+# measure the page again and change it here and in launch.css (@keyframes timeline).
 if want timeline-strip; then
 "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
-  --virtual-time-budget=4000 --window-size=960,3400 \
+  --virtual-time-budget=4000 --window-size=960,3949 \
   --screenshot="site-assets/app/timeline-strip.png" "http://localhost:$PORT/app-shots/timeline-strip.html" 2>/dev/null
 cwebp -quiet -q 84 "site-assets/app/timeline-strip.png" -o "site-assets/app/timeline-strip.webp"
 rm "site-assets/app/timeline-strip.png"
 stamp timeline-strip.webp timeline-strip
 echo "rendered site-assets/app/timeline-strip.webp"
 fi
-# Learn guide views: the cross-posting and inbox guides (earlier chrome), then
-# the views matched to a release tag (sort-menu, connectors-card, agent-button,
-# lists-rail). provenance.py records which release.
-for spec in "inbox-summary 960 648" "accounts-card 720 650" "post-status 960 820" "sort-menu 960 420" "omni-reply 960 648" "compose-typed 960 648" "connectors-card 720 928" "agent-button 960 360" "lists-rail 1280 800"; do
+# Learn guide views: the cross-posting, inbox, AI agents and lists guides.
+# provenance.py records which release each was matched to. accounts-card and
+# post-status are as tall as their content: change the height if it changes.
+for spec in "inbox-summary 960 648" "accounts-card 720 800" "post-status 960 890" "sort-menu 960 420" "omni-reply 960 648" "compose-typed 960 648" "connectors-card 720 928" "agent-button 960 360" "lists-rail 1280 800"; do
   set -- $spec
   OUT="$1"; [ "$1" = compose-typed ] && OUT=compose-typed-desk
   want "$OUT" || continue

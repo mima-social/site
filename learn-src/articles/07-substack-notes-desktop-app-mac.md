@@ -75,7 +75,7 @@ If you run a publication, keep Substack open for writing, subscribers and stats.
 
 **Can I read full articles in Mima?** No. Mima shows a card with the cover, the title and the opening lines. The full article is on Substack.
 
-**Can my AI agent read my Substack Notes through Mima?** Yes. Mima's local MCP server reads what Mima holds for every connected account, Substack included. See [What's an MCP server for Bluesky, X, LinkedIn and Mastodon?](/learn/mcp-server-bluesky-x-linkedin-mastodon/)
+**Can my AI agent read my Substack Notes through Mima?** Yes. Mima's local MCP server reads what Mima holds for every connected account, Substack included. See [What's an MCP Server for Bluesky, LinkedIn, Mastodon, Substack and X?](/learn/mcp-server-bluesky-x-linkedin-mastodon/)
 
 **Is the Substack connection official?** No. It is a Beta connector, and Mima warns you about the risks before you sign in.
 

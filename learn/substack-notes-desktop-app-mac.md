@@ -69,7 +69,7 @@ If you run a publication, keep Substack open for writing, subscribers and stats.
 
 **Can I read full articles in Mima?** No. Mima shows a card with the cover, the title and the opening lines. The full article is on Substack.
 
-**Can my AI agent read my Substack Notes through Mima?** Yes. Mima's local MCP server reads what Mima holds for every connected account, Substack included. See [What's an MCP server for Bluesky, X, LinkedIn and Mastodon?](https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon/)
+**Can my AI agent read my Substack Notes through Mima?** Yes. Mima's local MCP server reads what Mima holds for every connected account, Substack included. See [What's an MCP Server for Bluesky, LinkedIn, Mastodon, Substack and X?](https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon/)
 
 **Is the Substack connection official?** No. It is a Beta connector, and Mima warns you about the risks before you sign in.
 
@@ -79,7 +79,7 @@ If you run a publication, keep Substack open for writing, subscribers and stats.
 
 - [How Do I Post One Video to Bluesky, Mastodon, X, LinkedIn and Substack?](https://www.mima.social/learn/post-video-bluesky-mastodon-x-linkedin-substack.md): In Mima, a free Mac app, you attach a video to one post and send it to Bluesky, LinkedIn, Mastodon, Substack and X together. An MP4 under 99 MB that runs between 3 seconds and 2 minutes 20 seconds fits all five.
 - [How Do I Get Notified About DMs and Mentions from All My Social Networks in One Place?](https://www.mima.social/learn/notifications-dms-mentions-all-networks-mac.md): Mima, a free Mac app, puts one unread count on its Dock icon for your conversations on Bluesky, LinkedIn, Mastodon, Substack and X, and can send a Mac alert when a new DM, mention or reply arrives.
-- [How to Cross-Post to Bluesky, X, LinkedIn, and Mastodon from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, X, LinkedIn, and Mastodon. It publishes to Bluesky and Mastodon directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there.
+- [How to Cross-Post to Bluesky, LinkedIn, Mastodon, Substack, and X from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, LinkedIn, Mastodon, Substack, and X. It publishes to Bluesky, Mastodon and Substack directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there.
 
 ---
 

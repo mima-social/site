@@ -39,6 +39,7 @@ colors:
   substack: "#ff6719"
   substack-glyph: "#c94a0a"
   status-warning-text: "#92400e"
+  scrim: "#00000080"
 typography:
   ui:
     fontFamily: "Gen Interface JP, Inter, -apple-system, sans-serif"
@@ -132,3 +133,23 @@ both; a value with no app token is drift in the fixture.
   link card's title an `h4` (`LinkCardComponent`), as in the app.
 - **Dialog headings:** dialog titles are `h2`, as Radix `Dialog.Title` renders them
   in the app.
+- **Dialogs:** `scrim` (`--scrim`, `--alpha-light-50`) covers the whole
+  window under a dialog, title bar and composer included. The current
+  Settings tab is underlined in `a-600` (`--accent`).
+- **Network badges:** an account card and an open conversation name the
+  network on its fill (`.platform-*-bg`): `static-black` text on `bluesky`,
+  `mastodon` and `substack`, `static-white` on `linkedin` and on X's
+  `static-black`. A web-connector account's "Experimental" pill is
+  `status-warning-text` on a 10% `warning` wash with a 20% `warning` edge.
+- **Sending states:** "Not sent" is `destructive` text with the Danger icon
+  (`UnsentPostActions.tsx`). A post that is still sending is drawn at 60%
+  opacity and its "Posting…" line at 60% again (`PostCard.tsx`), which is
+  below AA; the fixtures keep it, because it is the app's.
+- **Shortcut keys:** `kbd` uses the `code` face (the browser's monospace) at
+  the caption size, on `card`.
+- **Board:** a tile is the same lifted surface as a Timeline card
+  (`--shadow-card`, `xl` radius). "View post" is a ghost button in
+  `muted-foreground`.
+- **AI text:** the summary is `ai-voice` at 1.7 line height
+  (`--text-system`); its sparkle is `a-500` (`--primary`) and a reference
+  arrow `a-600` (`--primary-text`).

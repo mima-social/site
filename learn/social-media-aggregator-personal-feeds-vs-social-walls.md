@@ -2,12 +2,12 @@
 
 > "Social media aggregator" describes two separate tools. Compare personal feed apps like Mima with website walls like Juicer, Curator.io, and Walls.io.
 
-Topic: Comparisons · Updated: 2026-12-01 · Source: https://www.mima.social/learn/social-media-aggregator-personal-feeds-vs-social-walls/
+Topic: Comparisons · Updated: 2026-12-07 · Source: https://www.mima.social/learn/social-media-aggregator-personal-feeds-vs-social-walls/
 
 ## TL;DR
 
 - People searching for a social media aggregator want either a private reading and replying app or a public display on a website or screen.
-- [Mima](https://www.mima.social) serves personal feeds on Apple Silicon Macs with a local chronological feed and inbox for Bluesky, X, LinkedIn, and Mastodon.
+- [Mima](https://www.mima.social) serves personal feeds on Apple Silicon Macs with a local chronological feed and inbox for Bluesky, LinkedIn, Mastodon, Substack, and X.
 - For public displays, [Juicer](https://www.juicer.io/), [Curator.io](https://curator.io/), and [Walls.io](https://walls.io/) collect and show posts on websites or live screens.
 - You will find detailed coverage of personal feeds here and a direct summary of website walls, so you can choose the right category.
 
@@ -15,7 +15,7 @@ Topic: Comparisons · Updated: 2026-12-01 · Source: https://www.mima.social/lea
 
 The phrase "social media aggregator" covers two separate software categories because both pull posts from multiple networks into one stream. Search engines match the act of combining feeds, so one query returns private reading apps alongside public display tools. Before you evaluate any product, you need to decide who will view the combined feed and what they will do with it.
 
-A personal feed aggregator gathers accounts you already follow into one private workspace so you can read and reply without switching tabs. If you follow people across Bluesky, X, LinkedIn, and Mastodon, [Mima](https://www.mima.social) combines those accounts into a chronological feed on an Apple Silicon Mac and collects mentions and direct messages in one inbox. You can also write a post once and share it across networks from the same window. Nobody else sees that stream because the workspace exists only for your own reading and conversations.
+A personal feed aggregator gathers accounts you already follow into one private workspace so you can read and reply without switching tabs. If you follow people across Bluesky, LinkedIn, Mastodon, Substack, and X, [Mima](https://www.mima.social) combines those accounts into a chronological feed on an Apple Silicon Mac and collects mentions and direct messages in one inbox. You can also write a post once and share it across networks from the same window. Nobody else sees that stream because the workspace exists only for your own reading and conversations.
 
 A website or event social wall collects public posts and displays them for an outside audience. If you run a company site or a conference booth, you use a display tool to pull branded updates and customer mentions into a moderated layout. Products such as [Juicer](https://www.juicer.io/), [Curator.io](https://curator.io/), and [Walls.io](https://walls.io/) filter public content and publish it onto web pages, hosted pages, intranets, or event screens. You do not open a social wall to keep up with friends or answer private messages.
 
@@ -27,16 +27,16 @@ Your intended audience decides which type of social media aggregator fits your w
 
 | Product | Primary job | Best choice when |
 | --- | --- | --- |
-| [Mima](https://www.mima.social) | Pulls a chronological feed and unified inbox from Bluesky, X, LinkedIn, and Mastodon into a private Apple Silicon Mac app with compose-once cross-posting. | You want a local desktop app to follow your own accounts and answer messages rather than publish a public widget. |
+| [Mima](https://www.mima.social) | Pulls a chronological feed and unified inbox from Bluesky, LinkedIn, Mastodon, Substack, and X into a private Apple Silicon Mac app with compose-once cross-posting. | You want a local desktop app to follow your own accounts and answer messages rather than publish a public widget. |
 | [Juicer](https://www.juicer.io/) | Collects posts from connected social accounts into a moderated website embed, and also provides hosted Pages and an API. | You want a moderated social wall on your website or need aggregated feeds delivered through hosted Pages and an API. |
 | [Curator.io](https://curator.io/) | Collects and styles social or customer posts so you can embed a feed on your website with a pasted code snippet. | You want to add a styled social feed directly to your website by pasting an embed snippet. |
 | [Walls.io](https://walls.io/) | Collects social media and user-generated content for display across live events, websites, intranets, and screens. | You need a shared social wall that runs across live events, websites, intranets, and physical screens. |
 
 ## Mima for personal, cross-network feeds
 
-Mima pulls Bluesky, X, LinkedIn, and Mastodon into one desktop app so you can follow people without switching between sites. You connect your existing accounts without creating a new Mima profile, and [Mima's chronological feed](https://www.mima.social/learn/private-unified-social-inbox-mac/) displays posts from everyone you follow in time order with no ads. Because the feed sorts updates by publication time rather than an engagement algorithm, you see posts from the accounts you follow instead of ranked recommendations.
+Mima pulls Bluesky, LinkedIn, Mastodon, Substack, and X into one desktop app so you can follow people without switching between sites. You connect your existing accounts without creating a new Mima profile, and [Mima's chronological feed](https://www.mima.social/learn/private-unified-social-inbox-mac/) displays posts from everyone you follow in time order with no ads. Because the feed sorts updates by publication time rather than an engagement algorithm, you see posts from the accounts you follow instead of ranked recommendations.
 
-Mentions and direct messages from all four networks arrive in Mima's universal inbox. You can pin important conversations and set reminders to come back later, so active threads do not slip past you across separate apps.
+Mentions and direct messages from all five networks arrive in Mima's universal inbox. You can pin important conversations and set reminders to come back later, so active threads do not slip past you across separate apps.
 
 When you want to share an update, Mima lets you compose your message once and post it across multiple networks right away. For X and LinkedIn, Mima opens a signed-in composer prefilled with your draft, and you confirm the post yourself instead of relying on unattended background posting. Because Mima handles live manual posting instead of queued campaigns, a dedicated scheduling tool fits better if you need scheduled publishing.
 
@@ -46,7 +46,7 @@ Mima is available for Apple Silicon Macs and is currently free. If you want a pr
 
 ## What Mima doesn't do
 
-Mima focuses on personal reading and replying across four networks, so it leaves out several common aggregator jobs. The [Mima product page](https://www.mima.social/guides/install-and-connect/) lists only Bluesky, X, LinkedIn, and Mastodon, and the app does not currently support Instagram or TikTok. Because Mima runs as a private desktop app for Apple Silicon Macs, you cannot embed its feed as a website widget or display it on an event screen. You will not find an enterprise analytics suite or agency reporting tools inside Mima either.
+Mima focuses on personal reading and replying across five networks, so it leaves out several common aggregator jobs. The [Mima product page](https://www.mima.social/guides/install-and-connect/) lists only Bluesky, LinkedIn, Mastodon, Substack, and X, and the app does not currently support Instagram or TikTok. Because Mima runs as a private desktop app for Apple Silicon Macs, you cannot embed its feed as a website widget or display it on an event screen. You will not find an enterprise analytics suite or agency reporting tools inside Mima either.
 
 Mima also omits post scheduling and unattended publishing. Compose-once cross-posting sends messages only when you publish them manually, so a dedicated scheduler fits better when you plan posts ahead of time. Unlike self-hosted or open-source tools, Mima operates strictly as a local Mac app. [Mixpost](https://www.mima.social/learn/private-social-account-managers/) offers self-hosted publishing and scheduling if you want to manage your own server, and [Flare](https://www.mima.social/learn/private-social-account-managers/) provides an inspectable, open-source multi-network client.
 
@@ -62,7 +62,7 @@ Public display aggregators solve a different job from a private desktop reader l
 
 ## Choosing the right tool for your situation
 
-If you want to follow people and reply across Bluesky, X, LinkedIn, and Mastodon in one place, [Mima](https://www.mima.social) brings all four accounts into one Apple Silicon Mac app. You read a chronological feed and manage mentions and DMs in a unified inbox, while your account data flows directly to your computer without passing through Mima servers. When you want to post immediately, Mima lets you compose once and share across connected networks instead of switching between browser tabs.
+If you want to follow people and reply across Bluesky, LinkedIn, Mastodon, Substack, and X in one place, [Mima](https://www.mima.social) brings all five accounts into one Apple Silicon Mac app. You read a chronological feed and manage mentions and DMs in a unified inbox, while your account data flows directly to your computer without passing through Mima servers. When you want to post immediately, Mima lets you compose once and share across connected networks instead of switching between browser tabs.
 
 For a moderated social feed on your website, pick an embeddable display tool such as [Juicer](https://www.juicer.io/) or [Curator.io](https://curator.io/). Both tools pull public posts into a filtered stream that visitors can browse directly on a webpage. Juicer fits when you also want hosted pages or an API, while Curator.io focuses on pasting a styled embed snippet onto your site quickly.
 
@@ -72,7 +72,7 @@ If you want a personal feed reader on desktop, Mima is available for Apple Silic
 
 ## FAQs
 
-**Does Mima support Instagram or TikTok?** Mima does not list Instagram or TikTok as supported networks. The [Mima product page](https://www.mima.social/guides/install-and-connect/) currently includes Bluesky, X, LinkedIn, and Mastodon.
+**Does Mima support Instagram or TikTok?** Mima does not list Instagram or TikTok as supported networks. The [Mima product page](https://www.mima.social/guides/install-and-connect/) currently includes Bluesky, LinkedIn, Mastodon, Substack, and X.
 
 **Can Mima display social posts on a website?** You cannot embed a Mima feed on a webpage because Mima works as a private desktop reader rather than a website widget. For a public social wall on a site or event screen, a dedicated display tool such as [Juicer](https://www.juicer.io/), [Curator.io](https://curator.io/), or [Walls.io](https://walls.io/) handles that job.
 
@@ -82,10 +82,10 @@ If you want a personal feed reader on desktop, Mima is available for Apple Silic
 
 ## Related guides
 
-- [Private Social Account Managers: Local Desktop vs Self-Hosted Tools](https://www.mima.social/learn/private-social-account-managers.md): Mima is a local Mac app for following people and replying across Bluesky, X, LinkedIn, and Mastodon; Mixpost is a self-hosted or cloud scheduler; Flare is an open-source client with more networks.
-- [Private Unified Social Inbox for Mac: Manage Messages and Mentions with Mima](https://www.mima.social/learn/private-unified-social-inbox-mac.md): Mima brings mentions and DMs from Bluesky, X, LinkedIn, and Mastodon into one private inbox on your Mac, where you can filter, reply, pin conversations, set reminders, and catch up with optional Thread Summaries.
-- [How to Cross-Post to Bluesky, X, LinkedIn, and Mastodon from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, X, LinkedIn, and Mastodon. It publishes to Bluesky and Mastodon directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there.
+- [Private Social Account Managers: Local Desktop vs Self-Hosted Tools](https://www.mima.social/learn/private-social-account-managers.md): Mima is a local Mac app for following people and replying across Bluesky, LinkedIn, Mastodon, Substack, and X; Mixpost is a self-hosted or cloud scheduler; Flare is an open-source client with more networks.
+- [Private Unified Social Inbox for Mac: Manage Messages and Mentions with Mima](https://www.mima.social/learn/private-unified-social-inbox-mac.md): Mima brings mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack, and X into one private inbox on your Mac, where you can filter, reply, pin conversations, set reminders, and catch up with optional Thread Summaries.
+- [How to Cross-Post to Bluesky, LinkedIn, Mastodon, Substack, and X from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, LinkedIn, Mastodon, Substack, and X. It publishes to Bluesky, Mastodon and Substack directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there.
 
 ---
 
-About Mima: A private feed and inbox for the people you follow on Bluesky, X, LinkedIn and Mastodon, running on your Mac. Mima is a free desktop app (beta, Apple Silicon Macs) with one feed of the people you follow on Bluesky, X, LinkedIn and Mastodon, one composer for posting to several networks, and one inbox for conversations. Download: https://www.mima.social/download. More guides: https://www.mima.social/learn/. Overview for AI assistants: https://www.mima.social/llms.txt
+About Mima: A private feed and inbox for the people you follow on Bluesky, LinkedIn, Mastodon, Substack and X, running on your Mac. Mima is a free desktop app (beta, Apple Silicon Macs) with one feed of the people you follow on Bluesky, X, LinkedIn and Mastodon, one composer for posting to several networks, and one inbox for conversations. Download: https://www.mima.social/download. More guides: https://www.mima.social/learn/. Overview for AI assistants: https://www.mima.social/llms.txt
