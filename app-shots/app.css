@@ -116,6 +116,8 @@ main { flex: 1 1 auto; overflow: hidden; padding: 16px; position: relative; }
 .actions span { display: inline-flex; align-items: center; gap: 4px; padding: 8px 12px; min-height: 44px; }
 .actions b { font-weight: 400; min-width: 24px; }
 .actions .liked { color: #e53e3e; }
+/* Saved: .action-btn-bookmark-active (globals.css at v0.7.0), --bookmark is the accent */
+.actions .saved { color: var(--accent); background: var(--surface-tint); border-radius: 999px; }
 
 /* ---- board ---- */
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: start; }

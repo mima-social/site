@@ -139,7 +139,7 @@ def news_head(view="Timeline"):
 </div>"""
 
 
-def post(av, name, nets, handle, time, body, link=None, counts=(0, 0, 0), liked=False, reshare=None, wrap=True, photo=None, state=None, error=None, save=False):
+def post(av, name, nets, handle, time, body, link=None, counts=(0, 0, 0), liked=False, reshare=None, wrap=True, photo=None, state=None, error=None, save=False, saved=False):
     glyphs = "".join(glyph(n) for n in nets)
     meta = [] if len(nets) > 1 else [f"<span>@{handle}</span>", "<span>·</span>"]
     meta.append(f"<span>{time}</span>")
@@ -153,7 +153,9 @@ def post(av, name, nets, handle, time, body, link=None, counts=(0, 0, 0), liked=
     c, r, l = counts
     # save: the Save (bookmark) button between Like and Share, on every post
     # at v0.7.0 (NewsWall/PostCard.tsx).
-    bookmark = f"<span>{icon('bookmark')}</span>" if save else ""
+    # saved: the active state (action-btn-bookmark-active in globals.css):
+    # the Bookmark Filled icon in --bookmark (the accent) on --surface-tint.
+    bookmark = (f"<span class=\"saved\">{icon('bookmark-filled')}</span>" if saved else f"<span>{icon('bookmark')}</span>") if save else ""
     actions = f"""<div class="actions">
     <span>{icon('comments')}<b>{c}</b></span><span>{icon('repeat')}<b>{r}</b></span>
     <span class="{'liked' if liked else ''}">{icon('heart-filled' if liked else 'heart')}<b>{l}</b></span>{bookmark}<span>{icon('share')}</span>
@@ -388,7 +390,7 @@ inbox_summary = page("Conversations", conv_head + '\n<div class="rows">' + "".jo
 # ---------------------------------------------------------------- Mima 0.7.0 views
 # Matched to the v0.7.0 tag of mima-social/desktop.
 
-def news_head_07(view="Timeline"):
+def news_head_07(view="Timeline", saved=False):
     # PageHeader.tsx at v0.7.0: full width, title left, controls right; no
     # reload button, and All / Saved (SavedFilterToggle.tsx) after the sort.
     pills = '<span class="pill on">All</span>' + "".join(
@@ -405,7 +407,7 @@ def news_head_07(view="Timeline"):
     <div class="pills">{pills}</div>
     <div class="seg">{seg}</div>
     <span class="select">Newest{icon('chevron-down')}</span>
-    <div class="savedtg"><span class="on">All</span><span>{icon('bookmark')}Saved</span></div>
+    <div class="savedtg">{'<span>All</span><span class="on">' if saved else '<span class="on">All</span><span>'}{icon('bookmark')}Saved</span></div>
   </div>
 </div>"""
 
@@ -585,7 +587,15 @@ ONBOARD_NETWORKS = f"""<!doctype html><html lang="en"><head><meta charset="utf-8
 # (Omnibox/EmojiPicker.tsx, Composer.tsx).
 NEWS_WALL = ANIM_VIEWS["anim-news"]
 
-for name, html in {**ANIM_VIEWS, "news-wall": NEWS_WALL, "onboard-networks": ONBOARD_NETWORKS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
+# The News Wall with Saved on (SavedFilterToggle.tsx at v0.7.0): the Saved
+# segment checked (--card, --foreground, --shadow-chip), and only saved posts,
+# each with its bookmark filled (PostCard.tsx: Bookmark Filled,
+# action-btn-bookmark-active). Saved lists by date saved, newest save first
+# (ipc/posts.ts), so the posts' own ages need not run in order.
+NEWS_WALL_SAVED = page("News Wall", news_head_07("Timeline", saved=True) + '\n<div class="feed">'
+                       + "".join(post_07(**p, saved=True) for p in (P_TOMAS, P_DEV, P_BEA)) + "</div>", v07=True)
+
+for name, html in {**ANIM_VIEWS, "news-wall": NEWS_WALL, "news-wall-saved": NEWS_WALL_SAVED, "onboard-networks": ONBOARD_NETWORKS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
     (HERE / f"{name}.html").write_text(html)
     print("wrote", f"app-shots/{name}.html")
 

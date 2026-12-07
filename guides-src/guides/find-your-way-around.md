@@ -39,12 +39,13 @@ Lists are read-only in Mima. You create and edit them on Bluesky or Mastodon.
 
 ### Saved posts
 
-Save a post to come back to it later. Saved collects the posts you saved from every network you connected, so you find them in one place.
+You can save a post to come back to it later.
 
-<!-- steps -->
-1. Select a post's bookmark button to save it. The button fills in. On Bluesky and Mastodon, the save syncs with your account. On X and LinkedIn, Mima keeps the save. Point at the button to see which.
-2. Select **Saved**, next to **All** beside the sort menu. The News Wall shows only your saved posts, in Timeline and in Board. The network buttons still narrow them to one account.
-3. To unsave a post, select its bookmark button again. Under **Saved**, the post leaves the list.
+1. Click a post's bookmark button to save it.
+2. Select **Saved** in the filter menu. The News Wall shows only your saved posts.
+
+   ![Mima's News Wall with Saved selected. In the header, after the Newest sort menu, All is not selected and Saved is. Two saved posts show, from Tomás Ruiz on Bluesky and Dev Raman on Mastodon. Tomás's post has a filled bookmark button. The composer sits at the bottom.](/site-assets/app/news-wall-saved.webp "The News Wall with Saved on. People and posts in these pictures are made up.")
+3. To unsave a post, click its bookmark button again. Under **Saved**, the post leaves the list.
 4. Select **All** to see every post again.
 
 ## The composer

@@ -86,8 +86,8 @@ for spec in "inbox-summary 960 648" "accounts-card 720 650" "post-status 960 820
   echo "rendered site-assets/app/$OUT.webp"
 done
 # Guides views (/guides/), matched to the v0.7.0 tag: onboarding's first step,
-# the News Wall Timeline, and its composer.
-for spec in "onboard-networks 672 640 onboard-networks" "news-wall 960 648 news-wall" "news-wall 960 648 composer"; do
+# the News Wall Timeline, the same with Saved on, and its composer.
+for spec in "onboard-networks 672 640 onboard-networks" "news-wall 960 648 news-wall" "news-wall-saved 960 648 news-wall-saved" "news-wall 960 648 composer"; do
   set -- $spec
   want "$4" || continue
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \

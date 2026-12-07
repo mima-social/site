@@ -34,7 +34,7 @@ To look at a dummy page in a browser, serve the repo root
      `ui/AiSparkle.tsx`) components, matched value by value.
 
    The Mima 0.7.0 views (`connectors-card`, `agent-button`, `lists-rail`,
-   `sort-menu`, `news-wall`, `onboard-networks`, `conversations-07`,
+   `sort-menu`, `news-wall`, `news-wall-saved`, `onboard-networks`, `conversations-07`,
    `settings-general` and the `anim-*` views)
    follow the `v0.7.0` tag instead: `Settings/McpPanel.tsx`,
    `common/ConnectAgentButton.tsx`, `NewsWall/ListsSidebar.tsx`,
@@ -87,6 +87,7 @@ To look at a dummy page in a browser, serve the repo root
 | `settings-general.html` | Settings as Mima > Settings… opens it: the General tab with Appearance (Light / Dark / System, System selected), Accent color (Ube selected) and Version with Check for updates (dialog alone). Matched to `Settings/SettingsModal.tsx` and `Settings/PreferencesPanel.tsx` at `v0.7.0`; drawn from the source, not checked against the running app | Guides: find your way around |
 | `onboard-networks.html` | Onboarding's first step as a new person sees it: the Welcome heading and the Connect tiles (Bluesky, X Web Connector, X OAuth coming soon, LinkedIn Web Connector, Mastodon), Continue not yet available (dialog alone). Matched to `Onboarding/GettingStartedModal.tsx` and `Accounts/ConnectAccountForm.tsx` at `v0.7.0`; drawn from the source, not checked against the running app | Guides: install and connect |
 | `news-wall.html` | The News Wall Timeline at `v0.7.0`: the `anim-news` page under its own name, with each post's Save (bookmark) button and the composer's Insert emoji button | Guides: `news-wall.webp` and, cropped to the composer, `composer.webp` |
+| `news-wall-saved.html` | The News Wall Timeline at `v0.7.0` with Saved switched on (`SavedFilterToggle.tsx`: the checked segment on `--card` with `--shadow-chip`) and only saved posts, each bookmark filled (`PostCard.tsx`: Bookmark Filled, `.action-btn-bookmark-active` in `globals.css`). Saved lists by date saved, so the posts' ages need not run in order | Guides: find your way around |
 
    People and media are fictional:
    - handles use reserved `.example` domains or `_demo` suffixes so none can
@@ -116,6 +117,7 @@ To look at a dummy page in a browser, serve the repo root
 | `lists-rail` | 1280 × 800 | Learn. The rail only shows at 1280px and wider |
 | `onboard-networks` | 672 × 640 | Guides. The onboarding dialog's own size |
 | `news-wall` | 960 × 648 | Guides |
+| `news-wall-saved` | 960 × 648 | Guides |
 | `composer` | 960 × 648 from `news-wall.html`, cropped to the bottom 140 px | Guides: just the composer |
 | `conversations-07` | 960 × 866 | Guides. The height fits the eight rows and the composer: change it if the rows change |
 | `settings-general` | 720 × 808 | Guides. The height fits the General panel |
