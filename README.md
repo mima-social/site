@@ -254,8 +254,8 @@ How it works:
 - **Phones:** separate narrow renders for phone screens.
 - **On the page:** the composer zoom types real text over its screenshot, and
   the "Catch up" timeline scrolls behind its screenshot.
-- **The AI chat** in the tour's fourth tab and the "Bring your socials to your
-  AI" section is a made-up, unbranded chat window, not a Mima view and not any
+- **The AI chat** in the tour's fourth tab and the "Give your AI Assistant
+  access to your socials" section is a made-up, unbranded chat window, not a Mima view and not any
   real assistant. Never give it a real product's name, logo or look.
 
 Full details are in [`app-shots/README.md`](app-shots/README.md). Keeping the

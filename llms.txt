@@ -30,9 +30,9 @@
 - Mima collects crash reports and anonymous usage data (which features and which networks), never what you read or write. You choose what to share before anything is sent.
 - Releases are code-signed and notarized by Apple.
 
-## Bring your socials to your AI
+## Give your AI Assistant access to your socials
 
-- Mima has an MCP server built in. Connect the AI apps you already use, and they can read your feed and conversations from Mima, so you never have to paste a thing.
+- Connect the AI apps you already use (Claude Desktop, Codex, Goose) to your social networks so they can read your feed and conversations across Bluesky, LinkedIn, Mastodon, and X (Twitter). *Your agent never gets write access, so it can't post without you.*
 - Works with the apps you use: one-click setup for Claude Desktop and Codex. Claude Code, Goose and other MCP apps connect with a prompt you copy from Settings. [How to connect](https://www.mima.social/guides/connect-your-agent/).
 - Ask, don't scroll: "Who's waiting on a reply from me?" "Which of my posts did best on each network this week?" "Catch me up on what Juno has been posting." "Find that thread about the meetup."
 - Every network in one question: Bluesky, X, LinkedIn and Mastodon answer together, through one connection.
