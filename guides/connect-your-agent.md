@@ -2,7 +2,7 @@
 
 > Let Claude Desktop, Codex, Claude Code, Goose or another AI app on your Mac search and read your posts, mentions and DMs through Mima.
 
-Section: AI agents · Works with Mima 0.7.0 · Updated: 2026-11-30 · Source: https://www.mima.social/guides/connect-your-agent/
+Section: AI agents · Works with Mima 0.7.0 · Updated: 2026-12-07 · Source: https://www.mima.social/guides/connect-your-agent/
 
 Mima can share what it holds with an AI app on the same Mac: your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon. The app can search and read them. It cannot post, send, like or mark anything read.
 
@@ -49,7 +49,7 @@ The **Local MCP server** switch at the top of **Settings > Connectors** turns ev
 
 ## What this connection cannot do
 
-- Every tool is read-only. To have an agent publish or schedule posts, use a server built on a network's own API.
+- Mima's integration is read-only. AI Assistants can never accidentally publish posts on your behalf.
 - The server is local. Chats on claude.ai and ordinary ChatGPT chats run in the cloud and cannot reach it.
 
 Stuck? Ask in the Mima Discord: https://discord.gg/KE3utP26kG

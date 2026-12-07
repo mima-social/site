@@ -2,7 +2,7 @@
 
 > A tour of Mima's functionality, settings and controls.
 
-Section: Get started · Works with Mima 0.7.0 · Updated: 2026-12-01 · Source: https://www.mima.social/guides/find-your-way-around/
+Section: Get started · Works with Mima 0.7.0 · Updated: 2026-12-07 · Source: https://www.mima.social/guides/find-your-way-around/
 
 Mima has two places: the News Wall, where you read, and Conversations, where you talk with people. The composer is how you post, and it stays at the bottom of the window in both. This tour covers each of them, then Settings.
 
@@ -16,7 +16,6 @@ The News Wall is where you read. It puts the posts from the people you follow, o
 2. To see posts from one connected account, select its network button beside the **News Wall** heading. Select **All** to see every account again.
 3. Switch between **Timeline** and **Board**. They are two ways to look at the same posts: Timeline is one column in order, and Board is a grid of cards.
 4. Open the sort menu, which reads **Newest** at first. The other orders are **Most active**, **Least active** and **Recent interaction**.
-5. Select **Saved** to see only the posts you saved with a post's bookmark button. Select **All** beside it to return.
 
 While you are scrolled down in the Timeline, Mima holds new posts back. A button tells you how many are waiting, such as "3 new posts". Select it when you want them.
 
@@ -32,6 +31,16 @@ A list narrows the Timeline to the people on it, such as close friends or one in
 2. Select a list to see only posts from the people on it. Select **All posts** to return to everyone you follow.
 
 Lists are read-only in Mima. You create and edit them on Bluesky or Mastodon.
+
+### Saved posts
+
+Save a post to come back to it later. Saved collects the posts you saved from every network you connected, so you find them in one place.
+
+<!-- steps -->
+1. Select a post's bookmark button to save it. The button fills in. On Bluesky and Mastodon, the save syncs with your account. On X and LinkedIn, Mima keeps the save. Point at the button to see which.
+2. Select **Saved**, next to **All** beside the sort menu. The News Wall shows only your saved posts, in Timeline and in Board. The network buttons still narrow them to one account.
+3. To unsave a post, select its bookmark button again. Under **Saved**, the post leaves the list.
+4. Select **All** to see every post again.
 
 ## The composer
 
