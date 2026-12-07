@@ -39,7 +39,7 @@ You can save a post to come back to it later.
 1. Click a post's bookmark button to save it.
 2. Select **Saved** in the filter menu. The News Wall shows only your saved posts.
 
-   ![Mima's News Wall with Saved selected. In the header, after the Newest sort menu, All is not selected and Saved is. Two saved posts show, from Tomás Ruiz on Bluesky and Dev Raman on Mastodon. Tomás's post has a filled bookmark button. The composer sits at the bottom.](https://www.mima.social/site-assets/app/news-wall-saved.webp "The News Wall with Saved on. People and posts in these pictures are made up.")
+   ![Mima's News Wall with Saved selected. In the header, after the Newest sort menu, All is not selected and Saved is. Two saved posts show, from Tomás Ruiz on Bluesky and leafy on Mastodon. Both have a filled bookmark button. The composer sits at the bottom.](https://www.mima.social/site-assets/app/news-wall-saved.webp "The News Wall with Saved on. People and posts in these pictures are made up.")
 3. To unsave a post, click its bookmark button again. Under **Saved**, the post leaves the list.
 4. Select **All** to see every post again.
 

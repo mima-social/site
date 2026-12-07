@@ -592,8 +592,9 @@ NEWS_WALL = ANIM_VIEWS["anim-news"]
 # each with its bookmark filled (PostCard.tsx: Bookmark Filled,
 # action-btn-bookmark-active). Saved lists by date saved, newest save first
 # (ipc/posts.ts), so the posts' own ages need not run in order.
+# Three people with three different avatars: Dev Raman shares a2 with Tomás.
 NEWS_WALL_SAVED = page("News Wall", news_head_07("Timeline", saved=True) + '\n<div class="feed">'
-                       + "".join(post_07(**p, saved=True) for p in (P_TOMAS, P_DEV, P_BEA)) + "</div>", v07=True)
+                       + "".join(post_07(**p, saved=True) for p in (P_TOMAS, P_LEE, P_BEA)) + "</div>", v07=True)
 
 for name, html in {**ANIM_VIEWS, "news-wall": NEWS_WALL, "news-wall-saved": NEWS_WALL_SAVED, "onboard-networks": ONBOARD_NETWORKS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
     (HERE / f"{name}.html").write_text(html)
