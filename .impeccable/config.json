@@ -112,6 +112,267 @@
         ],
         "createdAt": "2026-12-07T02:12:39.100Z",
         "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css. Owner approved recording it, 2026-12-07."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/accounts-card.html"
+        ],
+        "createdAt": "2026-12-07T02:13:46.995Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/accounts.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.043Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/agent-button.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.092Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/anim-connectors-connecting.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.148Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/anim-connectors-done.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.190Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/anim-connectors-off.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.253Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/anim-news-connected.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.295Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/anim-news.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.338Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/board.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.377Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/compose-typed.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.416Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/compose.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.459Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/connectors-card.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.498Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/conversations-07.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.540Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/conversations.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.578Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/feed.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.620Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/inbox-summary.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.661Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/lists-rail.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.703Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/news-wall-saved.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.748Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/og-learn.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.804Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/og.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.848Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/omni-reply.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.887Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/phone.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.947Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/player.html"
+        ],
+        "createdAt": "2026-12-07T02:13:47.986Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/post-status.html"
+        ],
+        "createdAt": "2026-12-07T02:13:48.028Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/settings-general.html"
+        ],
+        "createdAt": "2026-12-07T02:13:48.065Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/summary-card.html"
+        ],
+        "createdAt": "2026-12-07T02:13:48.118Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/summary.html"
+        ],
+        "createdAt": "2026-12-07T02:13:48.158Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/thread.html"
+        ],
+        "createdAt": "2026-12-07T02:13:48.202Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          "app-shots/timeline-strip.html"
+        ],
+        "createdAt": "2026-12-07T02:13:48.257Z",
+        "reason": "Agent: app-shots/ pages are fixtures that copy the Mima desktop app's fonts to render screenshots (app-shots/README.md); they follow the app's type system, not the website's DESIGN.md. Same exception as app-shots/app.css and PR #76."
       }
     ]
   }
