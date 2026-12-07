@@ -18,7 +18,7 @@ step.
 | `netlify/functions/email-unsubscribe.mjs` | `/api/email-unsubscribe`: the desktop app calls it when someone withdraws email consent (see below) |
 | `_redirects` | Netlify redirects: `/download` → the latest .dmg |
 | `oauth/bluesky/client-metadata.json` | Bluesky OAuth client metadata for the desktop app. Must stay at this path on `www.mima.social`. |
-| `site-assets/`, `assets/` | Fonts, logo, hero art, app screenshots, fake avatars and photos |
+| `site-assets/`, `assets/` | Fonts, logo, hero art, app screenshots, AI apps' logos (`site-assets/logos/`), fake avatars and photos |
 | `content/partials/` | Shared text, written once and included in several pages with `<!-- include: name -->` (see "Shared text" below) |
 | `app-shots/` | Dummy app pages and the script that renders the app screenshots |
 | `PRODUCT.md`, `DESIGN.md` | Product facts and copy rules; the page's design system |
@@ -256,7 +256,11 @@ How it works:
   the "Catch up" timeline scrolls behind its screenshot.
 - **The AI chat** in the tour's fourth tab and the "Give your AI Assistant
   social awareness" section is a made-up, unbranded chat window, not a Mima view and not any
-  real assistant. Never give it a real product's name, logo or look.
+  real assistant. Never give it a real product's name, logo or look. The AI
+  apps' own logos sit beside the copy instead, as self-hosted files in
+  `site-assets/logos/`, each with a `.json` note of its source and licence.
+  OpenAI's Blossom is used under OpenAI's brand terms, accepted by the owner
+  (#50); if OpenAI objects, remove it.
 
 Full details are in [`app-shots/README.md`](app-shots/README.md). Keeping the
 screenshots in sync with the app is tracked in mima-social/desktop#1396.

@@ -270,6 +270,7 @@ Learn (/learn/), the knowledge base, carries the same room into reading. It is a
 - One hot-pink pill per viewport; ink pills for secondary actions
 - Product shown as raster screenshots in a soft-shadowed rounded window
 - Network logos always in their true brand colours on rounded tiles
+- AI apps' logos (Claude, OpenAI for Codex, Goose) in their own colours on white rounded tiles, the same size as the network tiles, beside the copy that names them: never inside the depicted chat window
 - Line icons from the Mima icon set (2px stroke, rounded caps), never glyphs or emoji
 - AI-written text always in MimaSerif italic, labelled as AI
 - Reading surfaces (Learn) use white 24px cards on lilac and Ube hairline entry rows, never thumbnail card grids
@@ -488,6 +489,7 @@ Learn and Guides reuse the landing page's lime band (headline left, Download rig
 ### Don't:
 - **Don't** use hard, offset or untinted heavy shadows. Lift is soft and palette-tinted.
 - **Don't** tint network logos to the palette or show them in monochrome tiles (X excepted, which is ink by its own brand).
+- **Don't** recolour, redraw or crop the AI apps' logos. OpenAI's Blossom keeps the clear space its file is supplied with.
 - **Don't** add uppercase eyebrows or kickers above headings, and don't use emoji or glyph icons.
 - **Don't** use square corners on buttons, tiles or frames.
 - **Don't** loop decorative motion. Animations play once; repeating motion is allowed only inside the product window, depicting the app, pausable, and stopped under reduced motion.
