@@ -28,7 +28,8 @@ def glyph(net):
 
 
 def page(title, body, composer=None, v07=False, agent="none"):
-    # v07: the v0.7.0 title bar (App.tsx). No version label, no "Settings" on
+    # v07: the v0.7.0 shell (App.tsx): the composer of composer_07(), the unread
+    # badge in the CountBadge colours (body class v07c), and this title bar. No version label, no "Settings" on
     # macOS; the right side is ConnectAgentButton (state none), then the theme toggle.
     version = "" if v07 else '<span class="version">v0.2.0</span>'
     # agent: ConnectAgentButton's state, "none" or "connected" (AGENT_CONNECTION_UI).
@@ -43,7 +44,7 @@ def page(title, body, composer=None, v07=False, agent="none"):
 <title>{title} (Mima dummy view)</title>
 <link rel="stylesheet" href="app.css">
 </head>
-<body>
+<body{' class="v07c"' if v07 else ""}>
 <header class="titlebar">
   <div class="lights"><span></span><span></span><span></span></div>
   <svg class="wordmark" viewBox="0 0 108 52" fill="currentColor" aria-label="Mima"><path d="{WORDMARK}"/></svg>
@@ -57,17 +58,47 @@ def page(title, body, composer=None, v07=False, agent="none"):
 <main>
 {body}
 </main>
-{composer or composer_html(emoji=v07)}
+{composer or (composer_07() if v07 else composer_html())}
 </body>
 </html>
 """
 
 
-def composer_html(text="", nets=(), reply=None, emoji=False):
+def composer_07():
+    """The composer as v0.7.0 first shows it with four networks connected
+    (Omnibox/Composer.tsx, PlatformSelector.tsx, EmojiPicker.tsx).
+
+    Row one: the text box, Insert emoji (a plain emoji), Attach media, Post
+    (dimmed until there is something to post). Row two: the "Post to" label,
+    one round button per network in the app's order, the "+" that opens
+    Settings > Accounts (common/AddAccountButton.tsx: shown while a network is
+    left to connect), and the shortcut hint. Bluesky and Mastodon start
+    selected: a white disc, the mark in its network colour, a thin grey ring.
+    X and LinkedIn post through their own composer, so they start unselected
+    (activeSelection.ts defaultPlatformSelection): a grey mark on a grey disc.
+    """
+    ring = ('<svg class="ring" viewBox="0 0 24 24" fill="none" aria-hidden="true">'
+            '<circle cx="12" cy="12" r="10" stroke-width="1.5"/></svg>')
+    toggles = "".join(
+        f'<span class="tg7{" on " + n + "-c" if n in ("bluesky", "mastodon") else ""}">'
+        f'{ring if n in ("bluesky", "mastodon") else ""}{icon("s-" + n)}</span>'
+        for n in ("bluesky", "x", "mastodon", "linkedin")
+    )
+    return f"""<footer class="composer c07">
+  <div class="in">
+    <div class="ta">What's on your mind?</div>
+    <span class="emo">\U0001F642</span><span class="img">{icon('image')}</span>
+    <span class="btn-acc post-btn">Post</span>
+  </div>
+  <div class="net">
+    <div class="toggles"><span class="pt">Post to</span>{toggles}<span class="tg7 add">{icon('plus')}</span></div>
+    <span class="hint"><kbd>⌘</kbd> + <kbd>Enter</kbd> to post</span>
+  </div>
+</footer>"""
+
+
+def composer_html(text="", nets=(), reply=None):
     filled = bool(text)
-    # emoji: the Insert emoji button, a plain emoji before Attach media
-    # (Omnibox/EmojiPicker.tsx, Composer.tsx at v0.7.0).
-    emo = '<span class="emo">\U0001F642</span>' if emoji else ""
     # Reply mode (Composer.tsx "reply-context"): who you're replying to, above the box.
     ctx = ""
     if reply:
@@ -81,7 +112,7 @@ def composer_html(text="", nets=(), reply=None, emoji=False):
     return f"""<footer class="composer">
   {ctx}<div class="in">
     <div class="ta {'filled' if filled else ''}">{text or "What's on your mind?"}</div>
-    {emo}<span class="img">{icon('image')}</span>
+    <span class="img">{icon('image')}</span>
     <span class="btn-acc post-btn {'ready' if filled else ''}">Post</span>
   </div>
   <div class="net">
@@ -108,7 +139,7 @@ def news_head(view="Timeline"):
 </div>"""
 
 
-def post(av, name, nets, handle, time, body, link=None, counts=(0, 0, 0), liked=False, reshare=None, wrap=True, photo=None, state=None, error=None, save=False):
+def post(av, name, nets, handle, time, body, link=None, counts=(0, 0, 0), liked=False, reshare=None, wrap=True, photo=None, state=None, error=None, save=False, saved=False):
     glyphs = "".join(glyph(n) for n in nets)
     meta = [] if len(nets) > 1 else [f"<span>@{handle}</span>", "<span>·</span>"]
     meta.append(f"<span>{time}</span>")
@@ -122,7 +153,9 @@ def post(av, name, nets, handle, time, body, link=None, counts=(0, 0, 0), liked=
     c, r, l = counts
     # save: the Save (bookmark) button between Like and Share, on every post
     # at v0.7.0 (NewsWall/PostCard.tsx).
-    bookmark = f"<span>{icon('bookmark')}</span>" if save else ""
+    # saved: the active state (action-btn-bookmark-active in globals.css):
+    # the Bookmark Filled icon in --bookmark (the accent) on --surface-tint.
+    bookmark = (f"<span class=\"saved\">{icon('bookmark-filled')}</span>" if saved else f"<span>{icon('bookmark')}</span>") if save else ""
     actions = f"""<div class="actions">
     <span>{icon('comments')}<b>{c}</b></span><span>{icon('repeat')}<b>{r}</b></span>
     <span class="{'liked' if liked else ''}">{icon('heart-filled' if liked else 'heart')}<b>{l}</b></span>{bookmark}<span>{icon('share')}</span>
@@ -357,13 +390,16 @@ inbox_summary = page("Conversations", conv_head + '\n<div class="rows">' + "".jo
 # ---------------------------------------------------------------- Mima 0.7.0 views
 # Matched to the v0.7.0 tag of mima-social/desktop.
 
-def news_head_07(view="Timeline"):
+def news_head_07(view="Timeline", saved=False):
     # PageHeader.tsx at v0.7.0: full width, title left, controls right; no
     # reload button, and All / Saved (SavedFilterToggle.tsx) after the sort.
     pills = '<span class="pill on">All</span>' + "".join(
         f'<span class="pill"><span class="{n}">{icon("s-" + n)}</span></span>'
         for n in ("bluesky", "x", "linkedin", "mastodon")
     )
+    # "+" Add an account closes the chips while a network is left to connect
+    # (Conversations/PlatformFilterToggles.tsx, common/AddAccountButton.tsx).
+    pills += f'<span class="pill add">{icon("plus")}</span>'
     seg = "".join(f'<span class="{"on" if v == view else ""}">{v}</span>' for v in ("Timeline", "Board"))
     return f"""<div class="head v07">
   <div class="ttl"><h1 class="type-h2">News Wall</h1></div>
@@ -371,7 +407,7 @@ def news_head_07(view="Timeline"):
     <div class="pills">{pills}</div>
     <div class="seg">{seg}</div>
     <span class="select">Newest{icon('chevron-down')}</span>
-    <div class="savedtg"><span class="on">All</span><span>{icon('bookmark')}Saved</span></div>
+    <div class="savedtg">{'<span>All</span><span class="on">' if saved else '<span class="on">All</span><span>'}{icon('bookmark')}Saved</span></div>
   </div>
 </div>"""
 
@@ -551,6 +587,114 @@ ONBOARD_NETWORKS = f"""<!doctype html><html lang="en"><head><meta charset="utf-8
 # (Omnibox/EmojiPicker.tsx, Composer.tsx).
 NEWS_WALL = ANIM_VIEWS["anim-news"]
 
-for name, html in {**ANIM_VIEWS, "news-wall": NEWS_WALL, "onboard-networks": ONBOARD_NETWORKS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
+# The News Wall with Saved on (SavedFilterToggle.tsx at v0.7.0): the Saved
+# segment checked (--card, --foreground, --shadow-chip), and only saved posts,
+# each with its bookmark filled (PostCard.tsx: Bookmark Filled,
+# action-btn-bookmark-active). Saved lists by date saved, newest save first
+# (ipc/posts.ts), so the posts' own ages need not run in order.
+# Three people with three different avatars: Dev Raman shares a2 with Tomás.
+NEWS_WALL_SAVED = page("News Wall", news_head_07("Timeline", saved=True) + '\n<div class="feed">'
+                       + "".join(post_07(**p, saved=True) for p in (P_TOMAS, P_LEE, P_BEA)) + "</div>", v07=True)
+
+for name, html in {**ANIM_VIEWS, "news-wall": NEWS_WALL, "news-wall-saved": NEWS_WALL_SAVED, "onboard-networks": ONBOARD_NETWORKS, "connectors-card": connectors_card, "agent-button": agent_button, "lists-rail": lists_rail, "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status, "sort-menu": sort_menu, "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip, "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed, "conversations": conversations, "thread": thread}.items():
+    (HERE / f"{name}.html").write_text(html)
+    print("wrote", f"app-shots/{name}.html")
+
+
+# ---------------------------------------------------------------- Guides views: Conversations and Settings at v0.7.0
+# Matched to the v0.7.0 tag of mima-social/desktop. Kept apart from the views
+# above so their pages stay as they are.
+
+# Conversations (Conversations/ConversationsView.tsx): the shared PageHeader
+# with the account chips (PlatformFilterToggles.tsx, closed by the "+" of
+# common/AddAccountButton.tsx, which shows while a network is left to connect),
+# then All / Public / Private (VisibilityFilter.tsx) and All / Unread
+# (ReadStatusToggle.tsx). The list is one lifted card. A row
+# (ConversationListItem.tsx) ends with Pin conversation and Set reminder, then
+# the unread count (ui/CountBadge.tsx). Pin stays on a pinned row; otherwise
+# both buttons show only while the pointer is on the row, so one row is drawn
+# hovered. The avatar shows the other people, never you (AvatarCluster.tsx).
+# Mima's own conversation (SystemConversationListItem.tsx, MimaAvatar.tsx) has
+# no network or visibility badge; its preview is the bundled welcome's title.
+MIMA_MARK = ('<svg viewBox="0 0 262 189" fill="none" aria-hidden="true"><path d="M3.01758 36.5533C113.893 61.0258 139.836 162.633 '
+             '108.399 174.083C67.8228 188.862 20.4979 20.4917 96.0396 14.1447C150.822 9.54191 175.95 117.698 175.95 117.698C175.95 '
+             '117.698 181.943 27.9814 222.897 37.1569C263.851 46.3324 240.253 149.073 240.253 149.073" stroke="#fff" stroke-width="28"/></svg>')
+
+
+def conv_head_07():
+    chips = '<span class="pill on">All</span>' + "".join(
+        f'<span class="pill"><span class="{n}">{icon("s-" + n)}</span></span>'
+        for n in ("bluesky", "x", "linkedin", "mastodon")
+    ) + f'<span class="pill add">{icon("plus")}</span>'
+    return f"""<div class="head v07">
+  <div class="ttl"><h1 class="type-h2">Conversations</h1></div>
+  <div class="ctrls">
+    <div class="pills">{chips}</div>
+    <div class="seg slim"><span class="on">All</span><span>Public</span><span>Private</span></div>
+    <div class="seg slim"><span class="on">All</span><span>Unread</span></div>
+  </div>
+</div>"""
+
+
+def row_07(name, time, preview, av=None, net=None, vis=None, you=False, pinned=False, unread=0, reminder=False, hover=False, mima=False):
+    who = f'<span class="mima-av">{MIMA_MARK}</span>' if mima else f'<img class="av" src="{av}" alt="">'
+    rem = icon("reminder", "rem") if reminder else ""
+    badges = "" if mima else f'{glyph(net)}<span class="vis">({vis})</span>'
+    pv = f"<b>You: </b>{preview}" if you else preview
+    cls = " ".join(c for c, on in (("pinned", pinned), ("unread", unread and not pinned), ("hover", hover)) if on)
+    count = f'<span class="count">{unread}</span>' if unread else ""
+    return f"""<li class="row {cls}">{who}
+  <div class="tx"><div class="l1">{rem}<span class="nm">{name}</span><span class="grp07">{badges}<span class="t">{time}</span></span></div>
+  <div class="l2">{pv}</div></div>
+  <div class="end"><span class="acts"><span class="act pin-b">{icon("pin")}</span><span class="act rem-b">{icon("reminder")}</span></span>{count}</div>
+</li>"""
+
+
+# Order as the app sorts it: pinned first, then by last activity.
+ROWS_07 = [
+    row_07("Juno Park", "23h ago", "Ship it!", AV.format(4), "x", "private", you=True, pinned=True),
+    row_07("Tomás Ruiz", "7m ago", "Are you coming Thursday? I saved you a seat", AV.format(2), "bluesky", "private", unread=1),
+    row_07("Marisol Vega", "29m ago", "Let's pick this up after my sabbatical!", AV.format(6), "linkedin", "private", you=True, reminder=True),
+    row_07("Ines Okafor", "1h ago", "Saved you a zine. Come find me at the market!", AV.format(0), "bluesky", "public", unread=1),
+    row_07("Mochi the cat", "3h ago", "I'm stealing your avatar idea", AV.format(1), "x", "private", you=True, hover=True),
+    row_07("camerawork", "4h ago", "Sending you the scans tonight", AV.format(7), "mastodon", "private"),
+    row_07("Pixel Bot", "5h ago", "more robots please", AV.format(5), "bluesky", "public", you=True),
+    row_07("Mima", "2d ago", "Hello from Mima!", mima=True),
+]
+# The composer is on Conversations too (App.tsx). The title bar's badge counts
+# unread conversations: two here.
+conversations_07 = page("Conversations", conv_head_07() + '\n<ul class="rows lifted">' + "".join(ROWS_07) + "</ul>", v07=True)
+assert '<span class="badge">4</span>' in conversations_07
+conversations_07 = conversations_07.replace('<span class="badge">4</span>', '<span class="badge">2</span>')
+
+# Settings as Mima > Settings… opens it: the General tab
+# (Settings/SettingsModal.tsx, Settings/PreferencesPanel.tsx). Appearance
+# follows the system until you choose (contexts/ThemeContext.tsx), and the
+# accent is Ube. Each swatch is that theme's --a-500 (styles/globals.css).
+ACCENTS = (("Ube", "Purple (brand default)", "#9b6fc4"), ("Matcha", "Green", "#72A880"),
+           ("Soda", "Blue", "#3d7eb8"), ("Persimmon", "Orange", "#fd5a35"))
+
+
+def accent_card(name, desc, colour, on=False):
+    tick = f'<span class="tick">{icon("check")}</span>' if on else ""
+    return (f'<div class="accent{" on" if on else ""}"><span class="sw" style="background:{colour}"></span>'
+            f'<div class="tx"><b>{name}</b><small>{desc}</small></div>{tick}</div>')
+
+
+settings_general = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Settings: General (Mima dummy view)</title><link rel="stylesheet" href="app.css"></head>
+<body class="card-only"><div class="settings gen">
+  <div class="sh"><span class="ttl">Settings</span>{icon('close', 'x')}</div>
+  <div class="tabs">{''.join(f'<span class="{"on" if t == "General" else ""}">{t}</span>' for t in SETTINGS_TABS_07)}</div>
+  <div class="sbody">
+    <section><h3>Appearance</h3>
+      <div class="modes"><span>Light</span><span>Dark</span><span class="on">System</span></div></section>
+    <section><h3>Accent color</h3>
+      <div class="accents">{''.join(accent_card(*a, on=(a[0] == "Ube")) for a in ACCENTS)}</div></section>
+    <section><h3>Version</h3>
+      <div class="ver"><p>Your version: Mima v0.7.0</p><span class="btn-sm">Check for updates</span></div></section>
+  </div>
+</div></body></html>"""
+
+for name, html in {"conversations-07": conversations_07, "settings-general": settings_general}.items():
     (HERE / f"{name}.html").write_text(html)
     print("wrote", f"app-shots/{name}.html")
