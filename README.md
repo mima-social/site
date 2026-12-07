@@ -18,7 +18,7 @@ step.
 | `netlify/functions/email-unsubscribe.mjs` | `/api/email-unsubscribe`: the desktop app calls it when someone withdraws email consent (see below) |
 | `_redirects` | Netlify redirects: `/download` → the latest .dmg |
 | `oauth/bluesky/client-metadata.json` | Bluesky OAuth client metadata for the desktop app. Must stay at this path on `www.mima.social`. |
-| `site-assets/`, `assets/` | Fonts, logo, hero art, app screenshots, AI apps' logos (`site-assets/logos/`), fake avatars and photos |
+| `site-assets/`, `assets/` | Fonts, logo, hero art, app screenshots, fake avatars and photos |
 | `content/partials/` | Shared text, written once and included in several pages with `<!-- include: name -->` (see "Shared text" below) |
 | `app-shots/` | Dummy app pages and the script that renders the app screenshots |
 | `PRODUCT.md`, `DESIGN.md` | Product facts and copy rules; the page's design system |
