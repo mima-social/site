@@ -143,8 +143,11 @@
           <li role="presentation"><button class="feature" role="tab" id="tab-conversations" aria-controls="shot" aria-selected="false" tabindex="-1" data-shot="conversations">
             <span class="ic"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-inbox"></use></svg></span><span><b>Every conversation in one universal inbox</b><span class="d">Mentions and DMs from every network, with pins and reminders so nobody gets left on read.</span></span>
           </button></li>
+          <li role="presentation"><button class="feature" role="tab" id="tab-agent" aria-controls="shot" aria-selected="false" tabindex="-1" data-shot="agent">
+            <span class="ic"><svg class="i" aria-hidden="true" focusable="false"><use href="#sparkle"></use></svg></span><span><b>Connect to your AI Assistant</b><span class="d">Connect Claude Desktop or Codex to Mima and skip the scroll entirely. Ask what you missed, who’s waiting on you, or what a thread was about.</span><span class="apps"><span class="tile app"><img src="site-assets/logos/claude.svg" alt="Claude Desktop" width="24" height="24"></span><span class="tile app openai"><img src="site-assets/logos/openai-blossom-black.svg" alt="Codex" width="24" height="24"></span></span></span>
+          </button></li>
         </ul>
-        <div class="tab-ctrl"><button class="pause" type="button" aria-pressed="false" aria-label="Pause the feature tour"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="p-pause" d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="p-play" d="M8 5.5 18 12 8 18.5Z" fill="currentColor"/></svg></button><div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span></div></div>
+        <div class="tab-ctrl"><button class="pause" type="button" aria-pressed="false" aria-label="Pause the feature tour"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="p-pause" d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="p-play" d="M8 5.5 18 12 8 18.5Z" fill="currentColor"/></svg></button><div class="dots" aria-hidden="true"><span class="on"></span><span></span><span></span><span></span></div></div>
       </div>
       <figure class="window" id="shot" role="tabpanel" aria-labelledby="tab-feed">
           <picture data-shot="feed" class="on"><source media="(max-width: 600px)" srcset="site-assets/app/board-m.webp" width="780" height="1040"><img src="site-assets/app/board.webp" alt="News Wall board: posts and photos from friends on Bluesky, X, LinkedIn and Mastodon in one wall" width="960" height="648" class="on" data-shot="feed" fetchpriority="high"></picture>
@@ -153,6 +156,7 @@
             <span class="typing" aria-hidden="true"><span class="typed"></span><span class="caret"></span></span>
           </div>
           <picture data-shot="conversations"><source media="(max-width: 600px)" srcset="site-assets/app/conversations-m.webp" width="780" height="1040"><img src="site-assets/app/conversations.webp" alt="Conversations: DMs and mentions from every network, with a pinned chat, an unread chat and a reminder" width="960" height="648" class="" data-shot="conversations" loading="lazy" fetchpriority="low"></picture>
+          <picture data-shot="agent"><source media="(max-width: 600px)" srcset="site-assets/app/agent-people-m.webp" width="780" height="1040"><img src="site-assets/app/agent-people.webp" alt="An example chat with an AI assistant. Asked who is waiting on a reply, it answers in plain text: two people, each with their network, how long ago they wrote and what they said, then a note that your message is the last one everywhere else. The people are made up." width="960" height="648" class="" data-shot="agent" loading="lazy" fetchpriority="low"></picture>
       </figure>
     </div>
   </div>
@@ -207,6 +211,33 @@
     </div>
   </section>
 
+  <section class="agent" aria-labelledby="agent-title">
+    <div class="wrap">
+      <h2 id="agent-title">Give your AI Assistant social awareness</h2>
+      <div class="grid">
+        <p class="lede">Connect the AI apps you already use (Claude Desktop, Codex, Goose) to your social networks so they can read your feed and conversations across Bluesky, LinkedIn, Mastodon, and X (Twitter). <em>Your agent never gets write access, so it can’t post without you.</em></p>
+        <div class="agent-body">
+          <ul class="outcomes">
+            <li><b>Works with the apps you use.</b><span>One-click setup for Claude Desktop and Codex. Claude Code, Goose and other MCP apps connect with a prompt you copy from Settings.</span><span class="apps"><span class="tile app"><img src="site-assets/logos/claude.svg" alt="Claude Desktop" width="24" height="24"></span><span class="tile app openai"><img src="site-assets/logos/openai-blossom-black.svg" alt="Codex" width="24" height="24"></span><span class="tile app"><img src="site-assets/logos/goose.svg" alt="Goose" width="24" height="24"></span></span></li>
+            <li><b>Ask, don’t scroll.</b><span>“Who’s waiting on a reply from me?” “Which of my posts did best on each network this week?” “Catch me up on what Juno has been posting.” “Find that thread about the meetup.”</span></li>
+            <li><b>Every network in one question.</b><span>Bluesky, X, LinkedIn and Mastodon answer together, through one connection.</span></li>
+          </ul>
+          <a class="btn-ink" href="/guides/connect-your-agent/">See how to connect <svg class="i" aria-hidden="true" focusable="false"><use href="#arrow-right"></use></svg></a>
+        </div>
+        <div class="chat-fig">
+          <figure class="window chat-win">
+            <picture><source media="(max-width: 600px)" srcset="site-assets/app/agent-chat-m.webp" width="780" height="1040"><img class="on" src="site-assets/app/agent-chat.webp" alt="An example chat with an AI assistant. Asked which posts did best on each network over the last week, it answers in plain text: a table of the top post on Bluesky, X, LinkedIn and Mastodon with likes, reposts and replies, then two short notes. The posts and numbers are made up." width="780" height="600" loading="lazy"></picture>
+            <video src="site-assets/app/agent-chat.mp4" poster="site-assets/app/agent-chat.webp" width="780" height="600" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+          </figure>
+          <div class="chat-cap">
+            <button class="pause chat-pause" type="button" aria-pressed="false" aria-label="Pause the chat animation"><svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="p-pause" d="M9 6v12M15 6v12" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path class="p-play" d="M8 5.5 18 12 8 18.5Z" fill="currentColor"/></svg></button>
+            <p class="chat-note">Mima lets you ask your AI assistant to analyze your posts, catch you up on the day’s news, and more! This example’s posts and numbers are made up.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Demo video hidden until the video exists: remove `hidden` to show it. -->
   <section class="demo-sec" aria-labelledby="demo-title" hidden>
     <div class="wrap">
@@ -244,14 +275,11 @@
     <div class="wrap">
       <div class="ai-grid">
         <div>
-          <h2 id="ai-title">AI you can trust… or turn off</h2>
-          <p class="lede">Mima works fully with no AI at all. If you want to activate Mima’s superpowers, like thread summaries, you decide to turn them on and what model to use.</p>
+          <h2 id="ai-title">Catch up faster with AI</h2>
+          <p class="lede">Turn on thread summaries, and Mima tells you what a long conversation was about, so you can jump back in.</p>
           <ul class="ai-points">
-            <li><b>Off until you turn it on</b><span>AI features are opt-in. The feed, composer, and inbox work fine with or without AI-using features enabled.</span></li>
-            <li><b>A small model on your computer</b><span>AI features use an SLM, a small language model: <a href="https://huggingface.co/meta-llama/Llama-3.2-3B">Llama&nbsp;3.2&nbsp;3B</a>, an open-weight model (about 2&nbsp;GB) that you download once and that runs entirely on your computer, even offline.</span></li>
-            <li><b>Your content stays off other companies’ AI</b><span>With the built-in model, your posts and messages never touch large language models on anyone else’s servers.</span></li>
-            <li><b>Your keys, only if you want them</b><span>Prefer a bigger cloud model? Add your own OpenAI, Anthropic or Google API key. Only then will your content be shared with a third-party provider. (But seriously, try the SLM! It uses fewer resources.)</span></li>
-            <li><b>See what’s AI and what’s human</b><span>All AI-generated content in Mima is shown in a distinct style, so you can see what was written by a human and what was generated by a model.</span></li>
+            <li><b>Thread summaries</b><span>A busy conversation comes down to a few lines, with arrows to the messages each one came from.</span></li>
+            <li><b>Runs on your computer</b><span>Summaries come from a small model that runs on your computer, even offline.</span></li>
           </ul>
         </div>
         <figure class="ai-shot"><img src="site-assets/app/summary-card.webp" alt="A group conversation in Mima with the catch-up panel open: an AI summary, set in serif italic and led by a sparkle, with arrows linking to the messages it cites" width="720" height="542" loading="lazy"></figure>

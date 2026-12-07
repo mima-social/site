@@ -270,6 +270,7 @@ Learn (/learn/), the knowledge base, carries the same room into reading. It is a
 - One hot-pink pill per viewport; ink pills for secondary actions
 - Product shown as raster screenshots in a soft-shadowed rounded window
 - Network logos always in their true brand colours on rounded tiles
+- AI apps' logos (Claude, OpenAI for Codex, Goose) in their own colours on white rounded tiles, the same size as the network tiles, as one unlabelled group (16px apart) under the copy that names them, each with its app's name as alt text: the tour's fourth tab and the agent section's first outcome, never inside the depicted chat window
 - Line icons from the Mima icon set (2px stroke, rounded caps), never glyphs or emoji
 - AI-written text always in MimaSerif italic, labelled as AI
 - Reading surfaces (Learn) use white 24px cards on lilac and Ube hairline entry rows, never thumbnail card grids
@@ -346,13 +347,13 @@ The palette is a single purple accent scale on lilac neutrals, with hot pink and
 
 ## Layout
 
-The page is a centred column with a max width of 1180px (wrap) and fluid gutters of 20–48px. Sections stack full-bleed with alternating grounds: lilac hero with a painted plate, then lilac-soft (how it helps), lilac (demo), Ube Night (privacy), Ube Lavender (AI), a lime band, lilac (keep up), and onyx footer. Vertical rhythm is section padding of clamp(64px, 9vw, 120px). The closing band is tighter, at clamp(48px, 6vw, 80px).
+The page is a centred column with a max width of 1180px (wrap) and fluid gutters of 20–48px. Sections stack full-bleed with alternating grounds: lilac hero with a painted plate, then lilac-soft (how it helps), lilac (agent, then demo), Ube Night (privacy), Ube Lavender (AI), a lime band, lilac (keep up), and onyx footer. Vertical rhythm is section padding of clamp(64px, 9vw, 120px). The closing band is tighter, at clamp(48px, 6vw, 80px).
 
-The hero is centred and symmetrical: logo top-left, headline, subhead, CTA flanked by sparks, then the network row. Below it, the showcase breaks out of the wrap by up to 80px per side as a two-column grid, with the tab list at 0.8fr and the window at 1.45fr. "How it helps" mirrors this with the window first at 1.25fr and outcomes at 1fr. Privacy points sit in two columns. The AI section is a 1.1fr/1fr grid with copy and hairline points left, the example card right.
+The hero is centred and symmetrical: logo top-left, headline, subhead, CTA flanked by sparks, then the network row. Below it, the showcase breaks out of the wrap by up to 80px per side as a two-column grid, with the tab list at 0.8fr and the window at 1.45fr, top-aligned so the window stays in the first viewport. "How it helps" mirrors this with the window first at 1.25fr and outcomes at 1fr. The agent section flips it: its heading runs across, then the lede, outcomes and an ink pill at 1fr beside the chat window at 1.25fr, which starts level with the lede, breaks out to the right like the showcase, and stays beside the copy while it scrolls (sticky, 24px from the top, like Learn's margin column). Privacy points sit in two columns. The AI section is a 1.1fr/1fr grid with copy and hairline points left, the example card right.
 
 Responsive behaviour:
 - At ≤900px all grids become a single column, and the product window moves above the tabs.
-- At ≤600px the window switches to a portrait 780×1040 phone render (max 420px), and the compose zoom, typing and scrolling timeline are dropped.
+- At ≤600px the window switches to a portrait 780×1040 phone render (max 420px), and the compose zoom, typing, scrolling timeline and agent chat video are dropped.
 - At ≤560px sparks hide and the Download and ink pills go full width.
 
 Internal gaps step through 8, 14–16 and 22–24px.
@@ -401,7 +402,7 @@ There are no square corners and no visible borders, except the window's hairline
 ### Buttons
 - **Shape:** full pill (999px).
 - **Download (primary):** hot-pink pill with a two-row grid: download icon, a 600 title, and a smaller "Free · for Apple Silicon Macs" line. It carries the CTA glow. On hover it turns deep pink, lifts 1px and the glow grows. On press it scales to 0.99. It is the only primary button, repeated once in the lime closing band.
-- **Ink (secondary):** ink pill, 3.375rem tall, 600 1rem white label with an optional 20px trailing or leading icon. On hover it drops to 88% opacity, and it scales to 0.98 on press. Used for "Get updates" and "Join the Discord".
+- **Ink (secondary):** ink pill, 3.375rem tall, 600 1rem white label with an optional 20px trailing or leading icon. On hover it drops to 88% opacity, and it scales to 0.98 on press. Used for "Get updates", "Join the Discord" and "See how to connect".
 - **Retry (tertiary):** Ube Mist pill with a 1.5px Wisteria border and Deep Ube text.
 - **Small Download (Learn bar):** a hot-pink pill at 600 0.9375rem with an 18px download icon and the small CTA glow; it rises 1px and deepens on hover. Below 560px it reads "Download".
 - **Calm Download (Learn band):** the full two-row Download pill in Ube Night with a Ube Night glow, darkening to Ube Plum. It is used where the bar's pink pill already holds the page's pink.
@@ -419,6 +420,7 @@ A vertical tablist next to the product window. Each tab has a 52px white icon di
 A 16px-radius frame on lilac ground with the window-lift shadow and hairline, at an 800/540 aspect ratio. It shows product rasters that cross-fade over 0.5s. Views can act out the feature they show:
 - **Feed:** the News Wall board raster.
 - **Compose:** the raster zooms 1.65× from its bottom-left corner over 0.9s, the upper part fades to the app ground, and a post types itself over the composer (55ms per character) behind an Ube Purple caret.
+- **Agent chat:** the tour's fourth view and the agent section show a generic, unbranded AI chat window (white ground, neutral greys) answering a question from Mima (the tour asks who is waiting on a reply; the section asks which posts did best) in plain text (a sentence, a table, bullets; no avatars, icons, chips or cards, which would read as MCP Apps). Its title bar reads "Example: made-up posts" (or "made-up people"), and a small note under the section's window (the owner's caption) ends by saying the posts and numbers are made up. It is not Mima and not any real assistant: no product name, logo or look. Its text is in that window's own plain sans: the AI Voice Rule covers AI text in Mima and on this site, not text inside a depicted third-party app. The agent section's chat is rendered at 780×600, so its text reads at about 13px at 1280 and the finished answer fills the window. A video of the same chat (opening as the question is sent, then "Checking your accounts…", "Used Mima ›" and the answer streamed, which then holds) plays over the still while on screen. Its round pause control (Ube Mist, control lift) sits under the window, left of the caption, like the tour's controls, never over the chat. At ≤600px and under reduced motion only the still shows.
 - **Catch up:** in "How it helps", a timeline strip scrolls behind the window chrome on a 160s linear loop. It pauses on hover, focus or its round pause control (which carries the control lift), and stays still under reduced motion.
 
 Values inside the window (the typing overlay's Source Sans 3, the #f8f8f8 app ground) belong to the depicted app, not to the site system. The rasters come from `app-shots/`: hand-recreated Mima app pages (real Ube app styles from the desktop repo, fictional people and posts) built by `build.py` and rendered by `render.sh` to `site-assets/app/*.webp`, at 2x 800×540 plus a 780×1040 phone variant, each with a provenance `.json`. Those dummy pages document the app's look. They are not part of this site's system.
@@ -496,6 +498,7 @@ Learn and Guides reuse the landing page's lime band (headline left, Download rig
 ### Don't:
 - **Don't** use hard, offset or untinted heavy shadows. Lift is soft and palette-tinted.
 - **Don't** tint network logos to the palette or show them in monochrome tiles (X excepted, which is ink by its own brand).
+- **Don't** recolour, redraw or crop the AI apps' logos. OpenAI's Blossom keeps the clear space its file is supplied with.
 - **Don't** add uppercase eyebrows or kickers above headings, and don't use emoji or glyph icons.
 - **Don't** use square corners on buttons, tiles or frames.
 - **Don't** loop decorative motion. Animations play once; repeating motion is allowed only inside the product window, depicting the app, pausable, and stopped under reduced motion.

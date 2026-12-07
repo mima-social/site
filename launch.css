@@ -151,6 +151,14 @@ h1 > span[aria-hidden] { display: block; }
 .tile.x { background: var(--x); }
 .tile.linkedin { background: var(--linkedin); }
 .tile.mastodon { background: var(--mastodon); }
+/* AI apps' own marks, in their own colours, on a white tile (site#50), in a
+   row under the copy that names them (the tour's fourth tab, the agent section's
+   first outcome). OpenAI's
+   file keeps its built-in clear space, so it fills the tile. */
+.tile.app { background: var(--card); }
+.tile.app img { width: 64%; height: 64%; }
+.tile.app.openai img { width: 100%; height: 100%; }
+.apps { display: flex; gap: 16px; margin-top: 16px; }
 .networks p { margin: 10px 0 0; text-align: center; color: var(--void-600); text-wrap: balance; }
 
 /* feature showcase */
@@ -159,7 +167,9 @@ h1 > span[aria-hidden] { display: block; }
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr);
     gap: clamp(24px, 3.5vw, 48px);
-    align-items: center;
+    /* Top-aligned: four tabs are taller than the window, and centring them
+       pushed the window down out of the first viewport. */
+    align-items: start;
 }
 .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .feature {
@@ -249,7 +259,7 @@ h2 { font: 800 clamp(2rem, 3.6vw, 3rem)/1.08 var(--font-display); letter-spacing
 .outcomes li { padding-bottom: 20px; border-bottom: 1px solid var(--a-100); }
 .outcomes li:last-child { border-bottom: 0; padding-bottom: 0; }
 .outcomes b { display: block; font: 600 1.25rem/1.3 var(--font-ui); }
-.outcomes span { display: block; color: var(--void-600); text-wrap: pretty; }
+.outcomes li > span:not(.apps) { display: block; color: var(--void-600); text-wrap: pretty; }
 
 /* demo video */
 .demo-sec { background: var(--bg); }
@@ -496,6 +506,50 @@ footer.site .byline svg { width: 17px; height: 17px; }
 .ai-shot { margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--card); box-shadow: 0 24px 60px rgba(61, 41, 82, 0.16); }
 .ai-shot img { width: 100%; height: auto; }
 .ai-points a { color: var(--a-800); }
+
+/* ---- agent (MCP): heading across; lede and outcomes left, a chat window right ---- */
+.agent { background: var(--bg); }
+.agent .lede b { font-weight: 600; color: var(--ink); }
+/* The window starts level with the lede and breaks out to the right like the
+   showcase. The copy runs longer than the window, so the window stays beside
+   it while you read (sticky, like Learn's margin column). */
+.agent .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "lede visual" "body visual";
+    column-gap: clamp(32px, 5vw, 72px);
+    row-gap: clamp(32px, 4vw, 48px);
+    margin: 14px calc(-1 * clamp(0px, (100vw - var(--wrap)) / 2, 80px)) 0 0;
+}
+.agent .grid > .lede { grid-area: lede; margin: 0; }
+.agent-body { grid-area: body; }
+.agent .chat-fig { grid-area: visual; align-self: start; position: sticky; top: 24px; }
+.agent .btn-ink { margin-top: 28px; }
+/* The chat is a made-up AI app, not Mima, so its ground is that window's white.
+   The still sits under a video of the same chat being asked and answered. */
+.chat-win { background: var(--card); aspect-ratio: 780 / 600; }
+.chat-win picture { opacity: 1; }
+.chat-win video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Under the window, like the tour's controls: the pause, then the caption,
+   which says the answer is an illustration, not real data. */
+.chat-cap { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.chat-pause { flex: 0 0 auto; background: var(--a-50); box-shadow: 0 2px 10px rgba(61, 41, 82, 0.18); }
+.chat-pause:hover { background: var(--a-100); }
+.chat-pause:focus-visible { box-shadow: 0 0 0 3px var(--ring), 0 2px 10px rgba(61, 41, 82, 0.18); }
+.chat-note { margin: 0; font-size: 0.875rem; color: var(--void-600); text-wrap: pretty; }
+html:not(.js) .chat-pause, .chat-win.still video, .chat-win.still + .chat-cap .chat-pause { display: none; }
+@media (max-width: 900px) {
+    .agent .grid { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "lede" "visual" "body"; margin-right: 0; }
+    .agent .chat-fig { position: static; }
+}
+@media (max-width: 600px) {
+    .chat-win { aspect-ratio: 780 / 1040; }
+    .chat-cap { max-width: 420px; margin-inline: auto; }
+    .chat-win video, .chat-pause { display: none; }
+}
+@media (max-width: 560px) { .agent .btn-ink { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .chat-win video, .chat-pause { display: none; } }
 
 /* ---- doodles: brand squiggles that draw themselves now and then ---- */
 .doodles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }

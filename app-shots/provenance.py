@@ -45,6 +45,16 @@ VIEW_VERSIONS = {
 }
 
 
+# Views that are not the Mima UI: what they show instead. No release vouches
+# for them, so their appVersion is null.
+NOT_MIMA = {
+    "agent-chat": "a generic, unbranded AI chat window that answers in plain text, with invented posts and "
+                  "numbers from app-shots/build.py; it is not the Mima UI and not any real assistant product",
+    "agent-people": "a generic, unbranded AI chat window that answers in plain text, about fictional people from "
+                    "app-shots/build.py; it is not the Mima UI and not any real assistant product",
+}
+
+
 def view_version(view):
     """The release `view` was matched against, or None (unverified)."""
     return VIEW_VERSIONS.get(view)
@@ -54,6 +64,12 @@ def scene_version(views):
     """An animation's release: the one all its views share, else None."""
     versions = {view_version(v) for v in views}
     return versions.pop() if len(versions) == 1 else None
+
+
+def _shows(views, version):
+    """What the pages show, for the sidecar's note."""
+    other = [NOT_MIMA[v] for v in views if v in NOT_MIMA]
+    return other[0] if other else f"fictional content from app-shots/build.py; {_styles(version)}"
 
 
 def _styles(version):
@@ -71,7 +87,7 @@ def still(view, now=None):
     version = view_version(view)
     return {
         "prompt": f"Origin: rendered by app-shots/render.sh from the dummy page app-shots/{view}.html "
-                  f"(fictional content from app-shots/build.py; {_styles(version)}).",
+                  f"({_shows([view], version)}).",
         "appVersion": version,
         "createdAt": _now(now),
     }
@@ -82,7 +98,7 @@ def scene(name, views, alt, width, height, seconds, now=None):
     version = scene_version(views)
     return {
         "prompt": f"Origin: rendered by app-shots/animate.py from the scene `{name}` in app-shots/scenes.py, "
-                  f"played over dummy pages from app-shots/build.py (fictional content; {_styles(version)}).",
+                  f"played over dummy pages from app-shots/build.py ({_shows(views, version)}).",
         "alt": alt,
         "width": width, "height": height, "seconds": seconds,
         "appVersion": version,

@@ -1,0 +1,81 @@
+/* A generic, unbranded AI chat window (see build.py, "AI agent chat"). It is
+   not a Mima view and copies no real assistant: neutral greys, a plain sans,
+   no product mark. The assistant answers in plain text (a sentence, a table,
+   bullets): no avatars, icons, chips or cards. "Mima" appears only as a word.
+   Rendered to site-assets/app/agent-chat*.webp and agent-chat.mp4. */
+@font-face { font-family: "Gen Interface JP"; src: url("fonts/GenInterfaceJP-Regular.latin.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Gen Interface JP"; src: url("fonts/GenInterfaceJP-SemiBold.latin.woff2") format("woff2"); font-weight: 600; }
+
+:root {
+    --paper: #ffffff; --bar: #f4f4f6; --line: #e3e3e8; --ink: #1d1d24; --quiet: #5b5b68; --faint: #67677e;
+    --bubble: #f1f1f3;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+    background: var(--paper); color: var(--ink);
+    font: 400 17px/1.4 "Gen Interface JP", Inter, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex; flex-direction: column; overflow: hidden;
+}
+[hidden] { display: none !important; }
+
+.bar { position: relative; flex: 0 0 46px; display: grid; place-items: center; background: var(--bar); border-bottom: 1px solid var(--line); }
+.bar .dots { position: absolute; left: 18px; top: 17px; display: flex; gap: 8px; }
+.bar .dots span { width: 12px; height: 12px; border-radius: 50%; background: #cdcdd6; }
+.bar .name { font-size: 14px; font-weight: 600; color: var(--quiet); }
+/* Says the content is illustrative, on every render. */
+.bar .example { position: absolute; right: 18px; top: 13px; font-size: 14px; color: var(--faint); }
+
+/* A long chat keeps its newest lines in view, like a scrolled chat: the
+   column sits at the top while it fits, and clips at the top when it does not. */
+main { flex: 1 1 auto; min-height: 0; padding: 22px 32px 0; display: flex; flex-direction: column-reverse; overflow: hidden; }
+main::before { content: ""; flex: 1 1 0; }
+.col { flex: 0 0 auto; width: 100%; max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; }
+p { margin: 0; }
+
+.ask { align-self: flex-end; max-width: 92%; padding: 9px 16px; border-radius: 18px 18px 6px 18px; background: var(--bubble); }
+.status, .used { color: var(--faint); }
+.status { margin-top: 14px; }
+.plan, .used, .answer { margin-top: 9px; }
+.chev { margin-left: 2px; }
+
+table { width: 100%; margin-top: 8px; border-spacing: 0; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.c-net { width: 104px; }
+.c-n { width: 78px; }
+th, td { padding: 6px 12px 6px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; }
+tbody tr:last-child td { border-bottom: 0; }
+ul { margin: 8px 0 0; padding-left: 22px; }
+li + li { margin-top: 2px; }
+.outro { margin-top: 9px; }
+b { font-weight: 600; }
+
+.composer { flex: 0 0 auto; padding: 12px 32px 20px; }
+.box { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; border: 1px solid #cdcdd6; border-radius: 16px; background: var(--paper); }
+.field { flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; }
+.ph { color: var(--faint); }
+.caret { display: inline-block; width: 2px; height: 1.15em; margin-left: 1px; vertical-align: -0.2em; background: var(--ink); }
+.send { flex: 0 0 auto; padding: 7px 16px; border-radius: 10px; background: #3b3b4a; color: #fff; font-size: 15px; font-weight: 600; line-height: 1.3; }
+
+/* Phone render (phone.html, 390px wide) */
+@media (max-width: 520px) {
+    body { font-size: 13px; line-height: 1.35; }
+    .bar .example { right: 12px; top: 15px; font-size: 12px; }
+    .bar .more { display: none; }
+    main { padding: 12px 14px 0; }
+    .ask { max-width: 94%; padding: 7px 12px; }
+    .status { margin-top: 10px; }
+    .plan, .day { display: none; }
+    .used, .answer { margin-top: 6px; }
+    table { margin-top: 4px; }
+    .c-net { width: 72px; }
+    .c-n { width: 48px; }
+    .c-n.c-r { width: 60px; }
+    th, td { padding: 4px 6px 4px 0; }
+    ul { margin-top: 5px; padding-left: 18px; }
+    .outro { margin-top: 6px; }
+    .composer { padding: 8px 14px 12px; }
+    .box { padding: 6px 6px 6px 14px; }
+    .send { font-size: 13px; padding: 6px 12px; }
+}
