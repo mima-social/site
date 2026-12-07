@@ -520,6 +520,7 @@ html:not(.js) .chat-pause, .chat-win.still video, .chat-win.still + .chat-cap .c
 }
 @media (max-width: 600px) {
     .chat-win { aspect-ratio: 780 / 1040; }
+    .chat-cap { max-width: 420px; margin-inline: auto; }
     .chat-win video, .chat-pause { display: none; }
 }
 @media (max-width: 560px) { .agent .btn-ink { width: 100%; } }
