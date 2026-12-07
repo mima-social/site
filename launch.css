@@ -151,6 +151,14 @@ h1 > span[aria-hidden] { display: block; }
 .tile.x { background: var(--x); }
 .tile.linkedin { background: var(--linkedin); }
 .tile.mastodon { background: var(--mastodon); }
+/* AI apps' own marks, in their own colours, on a white tile (site#50), in a
+   row under the copy that names them (the tour's fourth tab, the agent section's
+   first outcome). OpenAI's
+   file keeps its built-in clear space, so it fills the tile. */
+.tile.app { background: var(--card); }
+.tile.app img { width: 64%; height: 64%; }
+.tile.app.openai img { width: 100%; height: 100%; }
+.apps { display: flex; gap: 16px; margin-top: 16px; }
 .networks p { margin: 10px 0 0; text-align: center; color: var(--void-600); text-wrap: balance; }
 
 /* feature showcase */
@@ -159,7 +167,9 @@ h1 > span[aria-hidden] { display: block; }
     display: grid;
     grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.45fr);
     gap: clamp(24px, 3.5vw, 48px);
-    align-items: center;
+    /* Top-aligned: four tabs are taller than the window, and centring them
+       pushed the window down out of the first viewport. */
+    align-items: start;
 }
 .features { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .feature {
@@ -216,6 +226,31 @@ section { padding-block: clamp(64px, 9vw, 120px); }
 h2 { font: 800 clamp(2rem, 3.6vw, 3rem)/1.08 var(--font-display); letter-spacing: -0.015em; margin: 0; text-wrap: balance; }
 .lede { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); color: var(--void-600); margin: 14px 0 0; max-width: 40rem; text-wrap: pretty; }
 
+/* testimonials (#20): real quotes as small post cards, like posts on the News Wall, on Ube Lavender.
+   Quotes stay in the UI sans (a person wrote them, so never the AI serif). */
+.voices { position: relative; overflow: hidden; background: var(--a-100); padding-block: clamp(48px, 5vw, 72px); }
+/* The brand's stamp and postmark (Mima style guide, marketing backgrounds), tucked behind the cards' top right corner.
+   The picture's ground is a-100 and its postmark is cut at its right edge, so it stays flush right on this ground. */
+.voices::before { content: ""; position: absolute; right: 0; top: 12px; width: clamp(120px, 19vw, 240px); aspect-ratio: 1310 / 1360; background: url("assets/plates/stamp-postmark.webp") right top / contain no-repeat; -webkit-mask-image: linear-gradient(90deg, transparent, var(--ink) 16%); mask-image: linear-gradient(90deg, transparent, var(--ink) 16%); pointer-events: none; }
+.voices .wrap { position: relative; }
+.voices h2 { font-size: clamp(1.625rem, 2.6vw, 2rem); line-height: 1.12; }
+.voice-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: start; gap: 20px; margin-top: 44px; }
+.voice { margin: 0; padding: 20px; border-radius: var(--radius); background: var(--card); box-shadow: 0 1px 0 rgba(17, 17, 17, 0.03), 0 18px 44px rgba(61, 41, 82, 0.08); }
+.voice figcaption { display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center; }
+.voice .face { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.voice cite { display: block; font-style: normal; font-weight: 600; line-height: 1.3; }
+.voice cite a { position: relative; }
+.voice cite a::after { content: ""; position: absolute; inset: -12px 0; } /* 44px tap height; the focus ring still hugs the name */
+.voice .role { display: block; margin-top: 2px; font-size: 0.875rem; line-height: 1.4; color: var(--void-600); }
+.voice blockquote { margin: 14px 0 0; }
+.voice blockquote p { margin: 0; text-wrap: pretty; }
+@media (max-width: 1000px) { .voice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+    .voice-grid { grid-template-columns: 1fr; }
+    .voices::before { top: 18px; }
+    .voices h2 { max-width: 11ch; }
+}
+
 /* how it helps */
 .helps { background: var(--bg-soft); }
 .helps .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: center; margin-top: clamp(32px, 4vw, 48px); }
@@ -224,7 +259,7 @@ h2 { font: 800 clamp(2rem, 3.6vw, 3rem)/1.08 var(--font-display); letter-spacing
 .outcomes li { padding-bottom: 20px; border-bottom: 1px solid var(--a-100); }
 .outcomes li:last-child { border-bottom: 0; padding-bottom: 0; }
 .outcomes b { display: block; font: 600 1.25rem/1.3 var(--font-ui); }
-.outcomes span { display: block; color: var(--void-600); text-wrap: pretty; }
+.outcomes li > span:not(.apps) { display: block; color: var(--void-600); text-wrap: pretty; }
 
 /* demo video */
 .demo-sec { background: var(--bg); }
@@ -471,6 +506,50 @@ footer.site .byline svg { width: 17px; height: 17px; }
 .ai-shot { margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--card); box-shadow: 0 24px 60px rgba(61, 41, 82, 0.16); }
 .ai-shot img { width: 100%; height: auto; }
 .ai-points a { color: var(--a-800); }
+
+/* ---- agent (MCP): heading across; lede and outcomes left, a chat window right ---- */
+.agent { background: var(--bg); }
+.agent .lede b { font-weight: 600; color: var(--ink); }
+/* The window starts level with the lede and breaks out to the right like the
+   showcase. The copy runs longer than the window, so the window stays beside
+   it while you read (sticky, like Learn's margin column). */
+.agent .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "lede visual" "body visual";
+    column-gap: clamp(32px, 5vw, 72px);
+    row-gap: clamp(32px, 4vw, 48px);
+    margin: 14px calc(-1 * clamp(0px, (100vw - var(--wrap)) / 2, 80px)) 0 0;
+}
+.agent .grid > .lede { grid-area: lede; margin: 0; }
+.agent-body { grid-area: body; }
+.agent .chat-fig { grid-area: visual; align-self: start; position: sticky; top: 24px; }
+.agent .btn-ink { margin-top: 28px; }
+/* The chat is a made-up AI app, not Mima, so its ground is that window's white.
+   The still sits under a video of the same chat being asked and answered. */
+.chat-win { background: var(--card); aspect-ratio: 780 / 600; }
+.chat-win picture { opacity: 1; }
+.chat-win video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* Under the window, like the tour's controls: the pause, then the caption,
+   which says the answer is an illustration, not real data. */
+.chat-cap { display: flex; align-items: center; gap: 14px; margin-top: 14px; }
+.chat-pause { flex: 0 0 auto; background: var(--a-50); box-shadow: 0 2px 10px rgba(61, 41, 82, 0.18); }
+.chat-pause:hover { background: var(--a-100); }
+.chat-pause:focus-visible { box-shadow: 0 0 0 3px var(--ring), 0 2px 10px rgba(61, 41, 82, 0.18); }
+.chat-note { margin: 0; font-size: 0.875rem; color: var(--void-600); text-wrap: pretty; }
+html:not(.js) .chat-pause, .chat-win.still video, .chat-win.still + .chat-cap .chat-pause { display: none; }
+@media (max-width: 900px) {
+    .agent .grid { grid-template-columns: 1fr; grid-template-rows: auto; grid-template-areas: "lede" "visual" "body"; margin-right: 0; }
+    .agent .chat-fig { position: static; }
+}
+@media (max-width: 600px) {
+    .chat-win { aspect-ratio: 780 / 1040; }
+    .chat-cap { max-width: 420px; margin-inline: auto; }
+    .chat-win video, .chat-pause { display: none; }
+}
+@media (max-width: 560px) { .agent .btn-ink { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .chat-win video, .chat-pause { display: none; } }
 
 /* ---- doodles: brand squiggles that draw themselves now and then ---- */
 .doodles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }

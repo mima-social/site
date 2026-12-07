@@ -1,0 +1,6 @@
+{
+  "prompt": "Origin: a crop of MarketingBackgrounds-9.png from the Mima style guide's marketing backgrounds (MimaStyleGuide/assets/marketing/), the binding brand source: the 'mima.social / where your people are' postage stamp and the round postmark over it, on the guide's Ube Lavender ground (#ecdcf5, the site's a-100). Not generated. Edits: the hot-pink squiggle beside the postmark was painted over with the ground colour (One Pink Rule), then the picture was cropped to x=130, y=600, 1310 x 1360 of the 1440 x 1960 original and resized to 480px wide with cwebp -q 84. The postmark is cut off at the original's right edge, so the picture must sit against the page's right edge.",
+  "source": "MimaStyleGuide/assets/marketing/MarketingBackgrounds-9.png",
+  "use": "Decoration behind the testimonials on the landing page (index.html, .voices::before), mima-social/site#20.",
+  "createdAt": "2026-12-02T07:20:00.000Z"
+}
