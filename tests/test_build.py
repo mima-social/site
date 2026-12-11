@@ -322,6 +322,10 @@ class DownloadPage(unittest.TestCase):
         # headline offer the download; download.js swaps in the thanks.
         self.assertIn("<title>Download Mima</title>", self.page)
         self.assertIn('<h1><span class="for-nojs">Download Mima for Mac</span>', self.page)
+        # <noscript> shows nothing when scripts are on but download.js failed to
+        # load, so the page as written links the file outside it too.
+        outside = re.sub(r"<noscript>.*?</noscript>", "", self.page, flags=re.S)
+        self.assertIn('<p class="lede for-nojs"><a href="/download/mima.dmg">Download Mima</a>', outside)
 
     def test_its_scripts_load_before_the_page_paints_and_the_build_writes_it(self):
         head = self.page.split("</head>")[0]

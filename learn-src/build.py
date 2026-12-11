@@ -773,7 +773,7 @@ def download_page():
     <div class="dl-top">
       <p class="dl-status for-mac" role="status"><span class="dl-chip" id="dl-chip" hidden><span class="dl-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="{symbol_path('check')}"/></svg></span><span id="dl-chip-text"></span></span></p>
       <h1><span class="for-nojs">Download Mima for Mac</span><span class="for-mac">Thanks for downloading Mima</span><span class="for-other">Mima is for Macs with Apple Silicon</span></h1>
-      <p class="lede for-nojs">Download Mima, then three quick steps and you're in.</p>
+      <p class="lede for-nojs"><a href="{DMG}">Download Mima</a>, then three quick steps and you're in.</p>
       <p class="lede for-mac">Three quick steps and you're in. If the download didn't start, <a href="{DMG}" data-retry>download Mima again</a>.</p>
       <p class="lede for-touch">Open this page on your Mac to download Mima. Or enter your email, and we'll send you the link.</p>
       <p class="lede for-emailed">This link is for your Mac. Open it there to download Mima.</p>
