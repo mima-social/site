@@ -10,6 +10,7 @@ learn-src/articles/*.md and the topics in learn-src/topics.json, then writes:
 - learn/<slug>.md                   each article as plain Markdown, for agents
 - sitemap.xml, robots.txt           for crawlers
 - llms.txt                          its "## Learn" and "## Guides" sections are regenerated
+- 404.html                          the "Page not found" page, in no crawler file
 
 It also builds Guides, the step-by-step help, from guides-src/guides/*.md:
 
@@ -180,19 +181,15 @@ def nav_link(href, label, path):
     return f'<a href="{href}"{current}>{label}</a>'
 
 
-def head(title, description, path, jsonld, extra=""):
+def head(title, description, path, jsonld, extra="", listed=True):
+    """The page's <head> and the bar. `listed=False` is for a page search
+    engines must not keep (the 404 page): noindex, and no canonical URL, share
+    tags or structured data."""
     url = SITE + path
     og = og_image(path)
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="referrer" content="no-referrer" />
-    <title>{esc(title)}</title>
-    <meta name="description" content="{esc(description)}" />
-    <link rel="canonical" href="{url}" />
-    <link rel="me" href="https://mastodon.social/@mimalabs" />
+    if listed:
+        first = f'<link rel="canonical" href="{url}" />'
+        share = f"""
     {extra}
     <meta property="og:type" content="{'article' if path.count('/') == 3 and '/topics/' not in path else 'website'}" />
     <meta property="og:url" content="{url}" />
@@ -206,7 +203,20 @@ def head(title, description, path, jsonld, extra=""):
     <meta name="twitter:image" content="{SITE}{og}" />
     <script type="application/ld+json">
 {json.dumps(jsonld, indent=2, ensure_ascii=False)}
-    </script>
+    </script>"""
+    else:
+        first = '<meta name="robots" content="noindex" />'
+        share = ""
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{esc(title)}</title>
+    <meta name="description" content="{esc(description)}" />
+    {first}
+    <link rel="me" href="https://mastodon.social/@mimalabs" />{share}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -663,6 +673,91 @@ def llms_guides_section(guides):
     return "\n".join(out)
 
 
+# ---------------------------------------------------------------- not found (#64)
+
+def squiggle(name):
+    """One brand squiggle's path from the landing page, for a page that draws it once."""
+    m = re.search(rf'<symbol id="sq-{name}" viewBox="([^"]+)"><path pathLength="1" d="([^"]+)"', (ROOT / "index.html").read_text())
+    if not m:
+        return ""
+    return (f'<svg class="lost-loop" viewBox="{m.group(1)}" aria-hidden="true" focusable="false">'
+            f'<path pathLength="1" d="{m.group(2)}"/></svg>')
+
+
+# "Did you mean": if the last part of the missing address is nearly the name of
+# a real Learn or Guides page, offer that page. The link is only ever one from
+# the list built into the page; the address itself is never written into it.
+DID_YOU_MEAN_JS = """(function () {
+    var tip = document.getElementById("did-you-mean"), list = document.getElementById("known-pages"), last;
+    if (!tip || !list) return;
+    try {
+        last = decodeURIComponent(location.pathname).toLowerCase().replace(/\\.(html|md)$/, "").split("/").filter(Boolean).pop();
+    } catch (e) { return; }
+    if (!last || last.length < 4) return;
+    function edits(a, b) {
+        var row = [], i, j, diagonal, kept;
+        for (j = 0; j <= b.length; j++) row[j] = j;
+        for (i = 1; i <= a.length; i++) {
+            diagonal = row[0];
+            row[0] = i;
+            for (j = 1; j <= b.length; j++) {
+                kept = row[j];
+                row[j] = Math.min(row[j] + 1, row[j - 1] + 1, diagonal + (a.charAt(i - 1) === b.charAt(j - 1) ? 0 : 1));
+                diagonal = kept;
+            }
+        }
+        return row[b.length];
+    }
+    var best = null, fewest = Math.min(3, Math.floor(last.length / 4)) + 1;
+    JSON.parse(list.textContent).forEach(function (page) {
+        var n = edits(last, page[0].split("/")[2]);
+        if (n < fewest) { fewest = n; best = page; }
+    });
+    if (!best) return;
+    var link = tip.querySelector("a");
+    link.href = best[0];
+    link.textContent = best[1];
+    tip.hidden = false;
+})();"""
+
+
+def not_found_page(pages):
+    """404.html. Netlify serves it, with a 404 status, for any address that
+    doesn't exist, at any depth, so every URL in it starts at the root. `pages`
+    are the Learn articles and Guides that "Did you mean" may suggest."""
+    known = json.dumps([[p["url"], p["title"]] for p in pages], ensure_ascii=False).replace("<", "\\u003c")
+    way = lambda href, label, says: (  # noqa: E731
+        f'<li class="entry"><a href="{href}">{label}{icon("arrow-right")}</a><p>{says}</p></li>')
+    return head("Page not found · Mima", "This page isn't on mima.social. It may have moved, or the link may be wrong.",
+                "/404.html", {}, listed=False) + f"""
+<main id="content">
+  <section class="lost">
+    <div class="wrap">
+      {squiggle("MLoop")}
+      <h1>This page isn't here</h1>
+      <p class="lede">It may have moved, or the link may be wrong.</p>
+      <p class="lost-hint" id="did-you-mean" hidden>Did you mean <a></a>?</p>
+      <nav aria-label="Ways forward">
+        <ul class="entries lost-ways">
+          {way("/", "Home", "What Mima is, and where to get it.")}
+          {way("/guides/", "Guides", "How to use Mima, step by step.")}
+          {way(DISCORD, "Join the Discord", "Ask us, and we'll point you the right way.")}
+        </ul>
+      </nav>
+      <p class="lost-report">Did a link bring you here? Tell us at <a href="mailto:aloha@mima.social">aloha@mima.social</a> and we'll fix it.</p>
+    </div>
+  </section>
+</main>
+<script>
+    gtag("event", "page_not_found", {{ page_path: location.pathname, page_referrer: document.referrer }});
+</script>
+<script type="application/json" id="known-pages">{known}</script>
+<script>
+{DID_YOU_MEAN_JS}
+</script>
+{foot()}"""
+
+
 def md_link(path, title):
     """The <head> pointer from a page to its Markdown version, for agents and crawlers."""
     return f'<link rel="alternate" type="text/markdown" href="{SITE}{path}" title="{esc(title)}" />'
@@ -816,6 +911,7 @@ def main():
     for g in guides:
         write(GUIDES_OUT / g["slug"] / "index.html", guide_page(g, any_slug))
         write(GUIDES_OUT / f"{g['slug']}.md", guide_md(g, any_slug))
+    write(ROOT / "404.html", not_found_page(articles + guides))
     write(ROOT / "sitemap.xml", sitemap(topics, articles, guides))
     write(ROOT / "robots.txt", ROBOTS)
     update_llms(topics, guides)

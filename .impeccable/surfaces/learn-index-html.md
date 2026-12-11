@@ -31,6 +31,10 @@ FORM: Field guide shelves, position 5 on the ordered list; seed:f40533d57939158c
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 
+## Extension: Not found page (404.html, mima-social/site#64, 2026-12-01)
+
+The 404 page is this surface, extended, with no design round: the same bar and footer, built by `not_found_page()` in `learn-src/build.py`. One centred block: the M loop squiggle drawn once, the title, one no-blame line, three ways forward as hairline rows in a white 24px card, and the address for reporting the link. No lime band and no second Download. DESIGN.md → Components → Not Found Page records it.
+
 ## Extension: Guides (/guides/, mima-social/site#52, owner decision 2026-11-27)
 
 Guides are step-by-step help for people who already have Mima, built by the same `learn-src/build.py` from `guides-src/guides/`. No design round: they are this surface, extended. Same bar, article grid, margin fact sheet, band and footer. The one new component is numbered steps (Ube Night discs, lime numerals, a figure under a step); the fact sheet gains a "Works with Mima X.Y.Z" row; the index groups guides by section on shelves. No Try card: the reader has the app. DESIGN.md → Components → Guides records it.
