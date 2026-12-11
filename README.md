@@ -16,7 +16,7 @@ step.
 | `_headers` | Netlify headers: serves the Markdown copies of Learn and Guides pages as `text/markdown` |
 | `netlify/functions/email-download.mjs` | `/api/email-download`: on phones and tablets, Download opens a sheet that emails the Mac link through Loops (see below) |
 | `netlify/functions/email-unsubscribe.mjs` | `/api/email-unsubscribe`: the desktop app calls it when someone withdraws email consent (see below) |
-| `_redirects` | Netlify redirects: `/download` → the latest .dmg |
+| `_redirects` | Netlify redirects: `/download` → the latest .dmg, and the forced 404s that keep the repo's own files off the site (see "What's served" below) |
 | `oauth/bluesky/client-metadata.json` | Bluesky OAuth client metadata for the desktop app. Must stay at this path on `www.mima.social`. |
 | `site-assets/`, `assets/` | Fonts, logo, hero art, app screenshots, fake avatars and photos |
 | `site-assets/people/` | Real profile pictures for the landing page's testimonials, used with each person's permission. Each has a `.json` sidecar with its source, the date fetched and the permission (#20). Never load these from another site. |
@@ -25,6 +25,18 @@ step.
 | `PRODUCT.md`, `DESIGN.md` | Product facts and copy rules; the page's design system |
 | `tools/guides_drift.py` | Lists the guides and app pictures that are behind a Mima release (see "Keeping Guides in step with the app") |
 | `tests/`, `.github/workflows/checks.yml` | Unit tests for the build scripts and Netlify function, and the PR check workflow that runs them (see Tests) |
+
+**What's served:** Netlify publishes the whole repo root, so every file here
+would be live on www.mima.social. The pages, `site-assets/`, `assets/`,
+`oauth/`, `llms.txt` and the crawler files are meant to be. The repo's own
+files are not: `app-shots/` (dummy pages full of fictional people and posts,
+which a search engine could index as real Mima content), `learn-src/`,
+`guides-src/`, `content/`, `tools/`, `tests/`, `netlify/` and the three
+top-level docs. `_redirects` answers those with a forced 404 and `robots.txt`
+disallows them. The list is `INTERNAL` in `learn-src/build.py`; add a new
+internal folder there and in `_redirects`, and `tests/test_build.py` checks the
+two match. The local preview below still serves everything, which is how the
+app-shots scripts read their pages.
 
 Preview locally from the repo root:
 
