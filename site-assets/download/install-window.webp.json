@@ -1,0 +1,8 @@
+{
+  "prompt": "Origin: the Mima install window's own background, resources/dmg/background.tiff in mima-social/desktop@v0.7.0 (commit 0c3341ff, blob 19825f33df6d2b263d99884ce997442a9784fdcb). The file's 2x page (1280 x 960) was extracted with `tiffutil -extract 1`, converted to PNG with `sips`, then to WebP with `cwebp -lossless`. Not generated and not redrawn: it is the picture the .dmg shows, 'Install Mima / Drag Mima into your Applications folder'.",
+  "source": "mima-social/desktop@v0.7.0:resources/dmg/background.tiff",
+  "size": "1280 x 960 WebP (2x of the 640 x 480 window)",
+  "appVersion": "0.7.0",
+  "createdAt": "2026-12-11T17:00:00.000Z",
+  "use": "Step 2 picture on the download page (download/index.html), mima-social/site#81. Replace both files when the desktop app changes its install window or icon."
+}

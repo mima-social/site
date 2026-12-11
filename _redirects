@@ -1,4 +1,7 @@
 # Public download: always the latest full release. The desktop release pipeline
 # keeps Mima-latest-arm64.dmg current in R2 (mima-social/desktop#1406), so this
-# never needs editing per release.
-/download  https://pub-f7141bd96095491bab8797067970afc0.r2.dev/Mima-latest-arm64.dmg  302
+# never needs editing per release. /download itself is a page
+# (download/index.html, #81) that starts this file on a Mac; the page, its
+# manual link and llms.txt all use /download/mima.dmg, so the file's host is
+# named in this one line.
+/download/mima.dmg  https://pub-f7141bd96095491bab8797067970afc0.r2.dev/Mima-latest-arm64.dmg  302

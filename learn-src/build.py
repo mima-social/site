@@ -10,6 +10,7 @@ learn-src/articles/*.md and the topics in learn-src/topics.json, then writes:
 - learn/<slug>.md                   each article as plain Markdown, for agents
 - sitemap.xml, robots.txt           for crawlers
 - llms.txt                          its "## Learn" and "## Guides" sections are regenerated
+- download/index.html               the page Download leads to, in no crawler file
 
 It also builds Guides, the step-by-step help, from guides-src/guides/*.md:
 
@@ -180,19 +181,16 @@ def nav_link(href, label, path):
     return f'<a href="{href}"{current}>{label}</a>'
 
 
-def head(title, description, path, jsonld, extra=""):
+def head(title, description, path, jsonld, extra="", listed=True, pill=True):
+    """The page's <head> and the bar. `listed=False` is for a page search
+    engines must not keep (the download page): noindex, and no canonical URL,
+    share tags or structured data. `pill=False` leaves the Download pill out
+    of the bar, for the page where the download is already happening."""
     url = SITE + path
     og = og_image(path)
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="referrer" content="no-referrer" />
-    <title>{esc(title)}</title>
-    <meta name="description" content="{esc(description)}" />
-    <link rel="canonical" href="{url}" />
-    <link rel="me" href="https://mastodon.social/@mimalabs" />
+    if listed:
+        first = f'<link rel="canonical" href="{url}" />'
+        share = f"""
     {extra}
     <meta property="og:type" content="{'article' if path.count('/') == 3 and '/topics/' not in path else 'website'}" />
     <meta property="og:url" content="{url}" />
@@ -206,7 +204,24 @@ def head(title, description, path, jsonld, extra=""):
     <meta name="twitter:image" content="{SITE}{og}" />
     <script type="application/ld+json">
 {json.dumps(jsonld, indent=2, ensure_ascii=False)}
-    </script>
+    </script>"""
+    else:
+        first = '<meta name="robots" content="noindex" />'
+        share = f"""
+    {extra}""" if extra else ""
+    download = (f"""
+    <a class="pill" href="{DOWNLOAD}" data-download>{icon('i-download')}<span>Download<span class="wide"> for Mac</span></span></a>"""
+                if pill else "")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{esc(title)}</title>
+    <meta name="description" content="{esc(description)}" />
+    {first}
+    <link rel="me" href="https://mastodon.social/@mimalabs" />{share}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -233,8 +248,7 @@ def head(title, description, path, jsonld, extra=""):
     <nav class="bar-nav" aria-label="Site">
       <a href="/">Home</a>
       {nav_link('/guides/', 'Guides', path)}
-    </nav>
-    <a class="pill" href="{DOWNLOAD}" data-download>{icon('i-download')}<span>Download<span class="wide"> for Mac</span></span></a>
+    </nav>{download}
   </div>
 </header>
 """
@@ -712,6 +726,79 @@ def article_md(a, by_slug):
     return "\n".join(lines)
 
 
+# ---------------------------------------------------------------- download (#81)
+
+DMG = "/download/mima.dmg"  # _redirects sends it to the latest .dmg; the only link to the file
+DMG_NAME = "Mima-latest-arm64.dmg"  # what the browser saves (mima-social/desktop#1406)
+APPLE_SILICON = "https://support.apple.com/en-us/116943"  # Apple: "Mac computers with Apple silicon"
+MIMA_ICON = "/site-assets/download/mima-icon.webp"
+
+
+def symbol_path(name):
+    """One icon's path data from the landing page's sprite, for drawing it inline."""
+    m = re.search(rf'<symbol id="{name}"[^>]*>\s*<path d="([^"]+)"', (ROOT / "index.html").read_text())
+    return m.group(1) if m else ""
+
+
+def download_page():
+    """The page every Download button leads to. On a Mac desktop browser
+    download/download.js starts the .dmg; everyone else is told Mima is for
+    Macs and offered the link by email (phones and tablets) or the newsletter.
+    The three steps are the install as the .dmg itself words it at
+    mima-social/desktop@v0.7.0 ("Install Mima / Drag Mima into your
+    Applications folder"); their pictures are decoration, hidden from screen
+    readers, because the captions carry the steps."""
+    app = f'<img src="{MIMA_ICON}" alt="" width="256" height="256" />'
+    folder = ('<svg class="folder" viewBox="0 0 80 80" focusable="false"><path class="folder-back" d="M6 24a8 8 0 0 1 8-8h15.6a8 8 0 0 1 5.9 2.6l2.8 3.1a4 4 0 0 0 3 1.3H66a8 8 0 0 1 8 8v6H6z"/>'
+              '<rect class="folder-front" x="6" y="29" width="68" height="37" rx="8"/></svg>')
+    extra = ('<link rel="stylesheet" href="/download/download.css" />\n'
+             '    <script src="/download/download.js"></script>')
+    return head("Thanks for downloading Mima", "Your Mima download, and three steps to install it on your Mac.",
+                "/download", {}, extra, listed=False, pill=False) + f"""
+<main id="content">
+  <div class="wrap dl">
+    <div class="dl-top">
+      <p class="dl-status" role="status"><span class="dl-chip" id="dl-chip" hidden><span class="dl-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="{symbol_path('check')}"/></svg></span><span id="dl-chip-text"></span></span></p>
+      <h1><span class="for-mac">Thanks for downloading Mima</span><span class="for-other">Mima is for Macs with Apple silicon</span></h1>
+      <p class="lede for-mac">Three quick steps and you're in. If the download didn't start, <a href="{DMG}" data-retry>download Mima again</a>.</p>
+      <p class="lede for-touch">Open this page on your Mac to download Mima. Or enter your email, and we'll send you the link.</p>
+      <p class="lede for-desk">Open this page on a Mac with Apple silicon (M1 or later) to download Mima.</p>
+      <p class="dl-fine for-mac">Free beta · for <a href="{APPLE_SILICON}">Macs with Apple silicon</a> (M1 or later)</p>
+      <noscript><p class="dl-act"><a class="btn-ink" href="{DMG}">{icon('i-download')}Download Mima for Mac</a></p></noscript>
+      <form class="dl-form for-touch" id="dl-form" novalidate>
+        <label class="sr-only" for="dl-email">Email</label>
+        <input id="dl-email" name="email" type="email" autocomplete="email" required placeholder="you@wherever.com" aria-describedby="dl-error" />
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label class="dl-optin"><input type="checkbox" id="dl-updates" /> Also send me occasional Mima updates</label>
+        <button class="btn-ink" type="submit">{icon('i-email')}Email me the link</button>
+        <p class="dl-error" id="dl-error" role="alert"></p>
+      </form>
+      <p class="dl-done for-touch" id="dl-done" role="status" tabindex="-1" hidden><strong>Check your email!</strong> Your Mima download is waiting for you.</p>
+      <p class="dl-act for-desk"><a class="btn-ink" href="/#keep-up-title">Get updates{icon('arrow-right')}</a></p>
+      <p class="dl-fine for-other">On a Mac already? <a href="{DMG}" data-retry>Download Mima</a>. It needs <a href="{APPLE_SILICON}">Apple silicon</a>.</p>
+    </div>
+    <h2 class="install-title"><span class="for-mac">Install Mima</span><span class="for-other">Then, on your Mac</span></h2>
+    <ol class="install">
+      <li>
+        <div class="shot shot-open" aria-hidden="true"><div class="finder"><p class="finder-title">Downloads</p><p class="finder-row"><span class="file">{app}</span><span class="file-name"><b>{DMG_NAME}</b><small>Disk Image</small></span></p></div></div>
+        <p>Open <strong>{DMG_NAME}</strong> from your Downloads folder.</p>
+      </li>
+      <li>
+        <div class="shot shot-drag" aria-hidden="true"><span class="drag-app">{app}<small>Mima</small></span><span class="drag-apps">{folder}<small>Applications</small></span></div>
+        <p>Drag <strong>Mima</strong> into your <strong>Applications</strong> folder.</p>
+      </li>
+      <li>
+        <div class="shot shot-first" aria-hidden="true"><div class="prompt">{app}<p><b>“Mima” is an app downloaded from the Internet. Are you sure you want to open it?</b><small>Apple checked it for malicious software and none was detected.</small></p><p class="prompt-buttons"><span>Cancel</span><span class="go">Open</span></p></div></div>
+        <p>Open <strong>Mima</strong> from Applications, then select <strong>Open</strong>.</p>
+      </li>
+    </ol>
+    <a class="dl-next" href="/guides/install-and-connect/">{app}<span><strong>Next: connect your first network</strong><small>Sign in with the accounts you already have. Our guide shows each step.</small></span>{icon('arrow-right')}</a>
+    <p class="dl-help">Stuck? Ask us on <a href="{DISCORD}">Discord</a> or write to <a href="mailto:aloha@mima.social">aloha@mima.social</a>.</p>
+  </div>
+</main>
+{foot()}"""
+
+
 # ---------------------------------------------------------------- crawler files
 
 def sitemap(topics, articles, guides=()):
@@ -816,6 +903,7 @@ def main():
     for g in guides:
         write(GUIDES_OUT / g["slug"] / "index.html", guide_page(g, any_slug))
         write(GUIDES_OUT / f"{g['slug']}.md", guide_md(g, any_slug))
+    write(ROOT / "download" / "index.html", download_page())
     write(ROOT / "sitemap.xml", sitemap(topics, articles, guides))
     write(ROOT / "robots.txt", ROBOTS)
     update_llms(topics, guides)

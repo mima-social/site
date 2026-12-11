@@ -255,3 +255,74 @@ class Guides(unittest.TestCase):
         self.assertIn("Stuck? Ask in the Mima Discord: https://discord.gg/", text)
         self.assertNotIn("<!-- include", text)
 
+
+
+# ---------------------------------------------------------------- the download page (#81)
+
+class DownloadPage(unittest.TestCase):
+    def setUp(self):
+        build.SPRITE, build.WORDMARK = build.sprite(), build.wordmark()
+        self.page = build.download_page()
+
+    def test_it_is_kept_out_of_search_and_the_crawler_files(self):
+        self.assertIn('<meta name="robots" content="noindex" />', self.page)
+        self.assertNotIn('rel="canonical"', self.page)
+        self.assertNotIn("/download", (_paths.ROOT / "sitemap.xml").read_text())
+        topics = build.load_topics()
+        articles = build.load_articles(topics)
+        self.assertNotIn("/download", build.sitemap(topics, articles, build.load_guides()))
+
+    def test_the_bar_has_no_download_pill_and_the_page_no_pink(self):
+        bar = re.search(r'<header class="bar">(.*?)</header>', self.page, re.S).group(1)
+        self.assertNotIn("data-download", bar)
+        self.assertNotIn('class="pill"', bar)
+        self.assertIn('<a href="/">Home</a>', bar)
+        self.assertIn('<a href="/guides/">Guides</a>', bar)
+        # No lime band either: its Download pill would offer what is already happening.
+        self.assertNotIn('class="band"', self.page)
+        self.assertNotIn("data-download", self.page)
+        # Every other page keeps its pill.
+        self.assertIn('class="pill"', build.head("T", "D", "/guides/", {}))
+
+    def test_the_install_steps_are_the_dmg_windows_own(self):
+        # mima-social/desktop@v0.7.0 resources/dmg/generate-background.mjs draws
+        # "Install Mima / Drag Mima into your Applications folder".
+        steps = re.findall(r"</div>\s*<p>([^\n]*?)</p>\s*</li>", re.search(r'<ol class="install">(.*?)</ol>', self.page, re.S).group(1), re.S)
+        self.assertEqual([re.sub(r"<[^>]+>", "", s) for s in steps], [
+            "Open Mima-latest-arm64.dmg from your Downloads folder.",
+            "Drag Mima into your Applications folder.",
+            "Open Mima from Applications, then select Open.",
+        ])
+        # The pictures are decoration: the captions carry the steps.
+        self.assertEqual(self.page.count('<div class="shot'), 3)
+        for shot in re.findall(r'<div class="shot[^>]*>', self.page):
+            self.assertIn('aria-hidden="true"', shot)
+        for img in re.findall(r"<img [^>]*>", self.page):
+            self.assertIn('alt=""', img)
+
+    def test_the_file_link_is_the_one_redirect_and_nothing_points_at_r2(self):
+        self.assertNotIn("r2.dev", self.page)
+        self.assertGreaterEqual(self.page.count('href="/download/mima.dmg" data-retry'), 2)
+        noscript = re.search(r"<noscript>(.*?)</noscript>", self.page, re.S).group(1)
+        self.assertIn('href="/download/mima.dmg"', noscript)
+        rules = [line.split() for line in (_paths.ROOT / "_redirects").read_text().splitlines()
+                 if line.strip() and not line.startswith("#")]
+        dmg = [r for r in rules if r[0] == "/download/mima.dmg"]
+        self.assertEqual(dmg, [["/download/mima.dmg",
+                                "https://pub-f7141bd96095491bab8797067970afc0.r2.dev/Mima-latest-arm64.dmg", "302"]])
+        # /download itself is the page now, not a redirect.
+        self.assertEqual([r for r in rules if r[0] in ("/download", "/download/")], [])
+
+    def test_the_status_chip_is_a_live_region_that_starts_empty(self):
+        self.assertRegex(self.page, r'<p class="dl-status" role="status"><span class="dl-chip" id="dl-chip" hidden>')
+
+    def test_its_scripts_load_before_the_page_paints_and_the_build_writes_it(self):
+        head = self.page.split("</head>")[0]
+        self.assertIn('<script src="/download/download.js"></script>', head)
+        self.assertIn('<link rel="stylesheet" href="/download/download.css" />', head)
+        self.assertEqual((_paths.ROOT / "download" / "index.html").read_text(), self.page)
+
+    def test_the_headers_file_marks_the_page_noindex(self):
+        text = (_paths.ROOT / "_headers").read_text()
+        for path in ("/download", "/download/"):
+            self.assertRegex(text, rf"(?m)^{path}\n  X-Robots-Tag: noindex$")
