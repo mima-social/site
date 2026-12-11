@@ -1,18 +1,18 @@
 ---
 title: "Private Unified Social Inbox for Mac: Manage Messages and Mentions with Mima"
 slug: private-unified-social-inbox-mac
-summary: Mima brings mentions and DMs from Bluesky, X, LinkedIn, and Mastodon into one private inbox on your Mac, where you can filter, reply, pin conversations, set reminders, and catch up with optional Thread Summaries.
+summary: Mima brings mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack, and X into one private inbox on your Mac, where you can filter, reply, pin conversations, set reminders, and catch up with optional Thread Summaries.
 topic: Conversations
 order: 1
-updated: 2026-11-23
+updated: 2026-12-07
 published: 2026-11-11
 related: private-social-account-managers, cross-post-bluesky-x-linkedin-mastodon-mac
-mima: One private inbox for your mentions and DMs from Bluesky, X, LinkedIn and Mastodon.
+mima: One private inbox for your mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack and X.
 ---
 
 ## TL;DR
 
-- Mima brings mentions and DMs from Bluesky, X, LinkedIn, and Mastodon into one local unified inbox. You can read them and reply to them across all four networks.
+- Mima brings mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack, and X into one local unified inbox. You can read them and reply to them across all five networks.
 - Filter by network or public versus private conversation, spot unread items, and follow up with pins and reminders. Optional Thread Summaries help you catch up when a conversation has too many unreads.
 - Mima runs on your Mac, and all your content goes directly to the app without passing through Mima servers.
 
@@ -20,19 +20,21 @@ mima: One private inbox for your mentions and DMs from Bluesky, X, LinkedIn and 
 
 A unified inbox brings messages and mentions from separate social accounts into one view. [Mima](https://www.mima.social) gives Apple Silicon Mac users a place to keep up with conversations across networks, then reply or return to a thread later. For a developer advocate answering a technical question, an influencer manager staying close to creator relationships, or a professional expanding a network, the value is the connection built through follow-up, not a larger pile of posts to scan.
 
-![Mima Conversations: DMs and mentions from Bluesky, X, LinkedIn and Mastodon in one list, with a pinned conversation, an unread count and a reminder](/site-assets/app/conversations.webp "Conversations: mentions and DMs from every network in one list, with a pinned conversation at the top and a reminder on another. People and messages in these pictures are made up.")
+![Mima Conversations: DMs and mentions from Bluesky, LinkedIn, Mastodon, Substack and X in one list, with a pinned conversation, an unread count and a reminder](/site-assets/app/conversations.webp "Conversations: mentions and DMs from every network in one list, with a pinned conversation at the top and a reminder on another. People and messages in these pictures are made up.")
 
 ## A day in Mima's unified inbox: read, reply, pin, remind
 
-Open Mima’s unified inbox and see what is unread across Bluesky, X, LinkedIn, and Mastodon. Filter by network or switch between public conversations, such as mentions and quotes, and private DMs to decide where to engage first. A developer advocate might answer a LinkedIn question from someone evaluating a product, then reply to a Bluesky DM from a developer they met at a conference. Pin an X thread that needs a thoughtful response, and set a reminder to return to a Mastodon discussion. Reading, replying, and following up helps people recognize a responsive voice over time, whether you represent a brand or build your own professional network.
+Open Mima’s unified inbox and see what is unread across Bluesky, LinkedIn, Mastodon, Substack, and X. Filter by network or switch between public conversations, such as mentions and quotes, and private DMs to decide where to engage first. A developer advocate might answer a LinkedIn question from someone evaluating a product, then reply to a Bluesky DM from a developer they met at a conference. Pin an X thread that needs a thoughtful response, and set a reminder to return to a Mastodon discussion. Reading, replying, and following up helps people recognize a responsive voice over time, whether you represent a brand or build your own professional network.
 
 ![An open DM conversation in Mima, with the messages in order and a reply box at the bottom](/site-assets/app/thread.webp "Open a conversation to read the whole thread and reply without leaving Mima.")
 
 When a conversation has too many unread messages, enable Thread Summaries to catch up before replying. Mima uses a small language model (SLM) on your Mac to offer a summary in the inbox and at the top of the conversation itself, so you can see the context before you respond.
 
-![The Conversations list with a busy group chat showing an AI summary, in italic serif type, in place of its latest message, above the network, Public and Private, and Unread filters](/site-assets/app/inbox-summary.webp "In the inbox, a busy conversation shows its summary in place of the latest message. AI-written text is set in its own style.")
+![The Conversations list. Its first row, a conversation with 26 unread messages, shows a one-sentence AI summary in italic serif type in place of its latest message](/site-assets/app/inbox-summary.webp "In the inbox, a busy conversation shows its summary in place of the latest message. AI-written text is set in its own style.")
 
-![The same group conversation open, with a “Catch up on this conversation” summary at the top](/site-assets/app/summary-card.webp "Open the conversation and the summary is waiting at the top.")
+![A conversation between two people open in a dialog, with a “Catch up on this conversation” summary at the top, above the messages](/site-assets/app/summary-card.webp "Open the conversation and the summary is waiting at the top.")
+
+Since Mima 0.8.0, replies, mentions and one-to-one DMs from [Substack](/learn/substack-notes-desktop-app-mac/) arrive in the same inbox. Mima's Dock icon shows how many conversations are unread, and you can turn on [alerts for new DMs and mentions](/learn/notifications-dms-mentions-all-networks-mac/).
 
 ## How Mima keeps your conversations private
 
@@ -42,7 +44,7 @@ Mima does not store your account passwords. You sign in through each network’s
 
 AI features are off by default. If you enable Mima’s downloadable local model, it runs on your Mac, including when you are offline. If you instead add your own OpenAI, Anthropic, or Google API key, content you use with that provider goes to its servers.
 
-You can also let an AI agent you already use, such as Claude Desktop or Codex, read your conversations through Mima's local MCP server. It is off until you turn it on. See [What's an MCP Server for Bluesky, X, LinkedIn and Mastodon?](/learn/mcp-server-bluesky-x-linkedin-mastodon/)
+You can also let an AI agent you already use, such as Claude Desktop or Codex, read your conversations through Mima's local MCP server. It is off until you turn it on. See [What's an MCP Server for Bluesky, LinkedIn, Mastodon, Substack and X?](/learn/mcp-server-bluesky-x-linkedin-mastodon/)
 
 Every Mima release is code-signed and checked by Apple before it reaches your Mac. Those checks provide a way to verify the app’s developer and screen the software.
 
@@ -64,11 +66,11 @@ Mixpost serves a different job again. Its self-hosted option lets you run a soci
 
 ## FAQs
 
-**Which networks does Mima support?** Mima connects Bluesky, X, LinkedIn, and Mastodon accounts. Its social media inbox brings their mentions and DMs into one place.
+**Which networks does Mima support?** Mima connects Bluesky, LinkedIn, Mastodon, Substack, and X accounts. Its social media inbox brings their mentions and DMs into one place.
 
 **Can I connect Instagram, Facebook, or TikTok?** No. Mima does not support those networks.
 
-**Can I read and reply to DMs on all four supported networks?** Yes. You can read and reply to mentions and DMs from Bluesky, X, LinkedIn, and Mastodon in Mima.
+**Can I read and reply to DMs on all five supported networks?** Yes. You can read and reply to mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack, and X in Mima.
 
 **Does my account content leave my Mac?** Account content comes directly to the desktop app and never passes through Mima servers. Crash reports and anonymous usage data, which you choose whether to share, never include what you read or write. Using a third-party AI provider sends the content you use with it to that provider.
 

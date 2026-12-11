@@ -4,7 +4,8 @@
 
 Source: https://www.mima.social/learn/topics/reading/ · Part of https://www.mima.social/learn/index.md
 
-- [Can I Read My Bluesky and Mastodon Lists in One App?](https://www.mima.social/learn/bluesky-mastodon-lists-one-app.md): Yes. Mima imports the lists you made on Bluesky and Mastodon and shows them beside its Timeline on your Mac, so one click narrows your feed to the people on a list. (Updated 2026-11-23.)
+- [Can I Read My Bluesky and Mastodon Lists in One App?](https://www.mima.social/learn/bluesky-mastodon-lists-one-app.md): Yes. Mima imports the lists you made on Bluesky and Mastodon and shows them beside its Timeline on your Mac, so one click narrows your feed to the people on a list. (Updated 2026-12-07.)
+- [Is There a Desktop App for Substack Notes?](https://www.mima.social/learn/substack-notes-desktop-app-mac.md): Yes. Mima is a free Mac app that shows Substack Notes and new articles from the writers you follow beside Bluesky, LinkedIn, Mastodon and X, and lets you post Notes, reply, restack and answer DMs without opening Substack. (Updated 2026-12-07.)
 
 ---
 

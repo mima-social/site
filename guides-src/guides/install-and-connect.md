@@ -1,11 +1,11 @@
 ---
 title: Install Mima and connect your first network
 slug: install-and-connect
-summary: Download Mima for your Mac, open it, and sign in to Bluesky, Mastodon, X or LinkedIn so Mima can start collecting your feeds.
+summary: Download Mima for your Mac, open it, and sign in to Bluesky, LinkedIn, Mastodon, Substack or X so Mima can start collecting your feeds.
 section: Get started
 order: 1
-updated: 2026-11-30
-app_version: 0.7.0
+updated: 2026-12-07
+app_version: 0.8.0
 related: find-your-way-around, connect-your-agent
 ---
 
@@ -25,7 +25,7 @@ Mima now asks you to connect an account. You need one to continue, and you can a
 
 1. Select the network you use most.
 
-   ![Mima's first setup screen, titled Welcome to Mima. Five tiles: Bluesky, sign in with your browser. X (Web Connector), marked Beta, log in to X in Mima. X (OAuth), coming soon and greyed out. LinkedIn (Web Connector), marked Beta. Mastodon, connect with your instance. Below them, a Continue button that is not yet available.](/site-assets/app/onboard-networks.webp "Pick a network to connect. Continue becomes available once one account is connected. This picture is a recreation of the screen, not a screenshot.")
+   ![Mima's first setup screen, titled Welcome to Mima. Six tiles: Bluesky, sign in with your browser. LinkedIn (Web Connector), marked Beta. Mastodon, connect with your instance. Substack (Web Connector), marked Beta. X (Web Connector), marked Beta, and X (OAuth), greyed out; these last two are partly hidden at the bottom of the list, which scrolls. Below them, a Continue button that is not yet available.](/site-assets/app/onboard-networks.webp "Pick a network to connect. Continue becomes available once one account is connected. This picture is a recreation of the screen, not a screenshot.")
 2. Follow the steps for that network below.
 
 ### Bluesky
@@ -42,16 +42,16 @@ Mima now asks you to connect an account. You need one to continue, and you can a
 2. Type your Mastodon address, such as `@you@mastodon.social`, or only your server, such as `mastodon.social`.
 3. Select **Connect Mastodon**. Your browser opens so you can authorize Mima. Your password is not shared with Mima.
 
-### X or LinkedIn
+### LinkedIn, Substack or X
 
-X and LinkedIn connect through a Beta feature that Mima calls a Web Connector.
+LinkedIn, Substack and X connect through a Beta feature that Mima calls a Web Connector.
 
 <!-- steps -->
-1. Select **X (Web Connector)** or **LinkedIn (Web Connector)**.
+1. Select **LinkedIn (Web Connector)**, **Substack (Web Connector)** or **X (Web Connector)**.
 2. Read the warning, **Experimental Feature - Use with Caution**. Using this connector may violate the platform's Terms of Service, and your account could be suspended or banned. To go on, select **I Understand, Continue**.
-3. Sign in on the platform's own login page when Mima opens it. Mima does not store your password.
+3. Sign in on the platform's own login page, which Mima opens in a window of its own. Use your password: passkeys and security keys do not work in that window. If you are asked how to verify, choose your authenticator app or a text message code. Mima does not store your password.
 
-Posting works differently on these two networks: Mima opens the platform's own composer with your text filled in, and you post it there yourself.
+Posting works differently on LinkedIn and X: Mima opens the platform's own composer with your text filled in, and you post it there yourself. Substack Notes post directly from Mima.
 
 ## Finish setting up
 

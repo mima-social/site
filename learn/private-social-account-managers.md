@@ -1,8 +1,8 @@
 # Private Social Account Managers: Local Desktop vs Self-Hosted Tools
 
-> Mima is a local Mac app for following people and replying across Bluesky, X, LinkedIn, and Mastodon; Mixpost is a self-hosted or cloud scheduler; Flare is an open-source client with more networks.
+> Mima is a local Mac app for following people and replying across Bluesky, LinkedIn, Mastodon, Substack, and X; Mixpost is a self-hosted or cloud scheduler; Flare is an open-source client with more networks.
 
-Topic: Comparisons · Updated: 2026-11-10 · Source: https://www.mima.social/learn/private-social-account-managers/
+Topic: Comparisons · Updated: 2026-12-07 · Source: https://www.mima.social/learn/private-social-account-managers/
 
 ## TL;DR
 
@@ -33,7 +33,7 @@ Mima and Flare run as clients on your device, while self-hosted Mixpost holds ac
 | **Data flow and hosting** | Account content goes directly to the app and stays on your Mac, without Mima servers. Asks before sending crash reports or usage data. | Self-hosted editions keep data on your server. Cloud keeps it on Mixpost's infrastructure. | Client runs on your device. Optional AI can use a configured provider. |
 | **How it reaches X** | Signed-in X website. Opt-in beta, not the official API. | Official X API. Self-hosted requires your X developer app and usage-based X billing. | Signed-in web session and X's private web interface, not the official API. |
 | **Setup and upkeep** | Install on an Apple Silicon Mac. Works while the Mac and app run. | Maintain your server and register developer apps. Cloud handles both. | Install the app; check platform and version. |
-| **Networks** | Bluesky, X, LinkedIn, and Mastodon. | [Lite](https://mixpost.app/pricing): Facebook Pages, X, and Mastodon. Pro: 12 networks, including LinkedIn, Bluesky, Instagram, and TikTok. | Mastodon, Misskey, Bluesky, X, Nostr, Pixiv, Fanbox, and RSS. [Web Beta](https://flareapp.moe/) supports only Mastodon, Misskey, and Bluesky. |
+| **Networks** | Bluesky, LinkedIn, Mastodon, Substack, and X. | [Lite](https://mixpost.app/pricing): Facebook Pages, X, and Mastodon. Pro: 12 networks, including LinkedIn, Bluesky, Instagram, and TikTok. | Mastodon, Misskey, Bluesky, X, Nostr, Pixiv, Fanbox, and RSS. [Web Beta](https://flareapp.moe/) supports only Mastodon, Misskey, and Bluesky. |
 | **Feeds and inboxes** | Unified feed and inbox. X shows the Following feed. | No documented unified reading feed. Pro offers an Engagement Inbox for mentions and comments. | Mixed timeline and DMs; features vary by network. |
 | **Publishing** | Compose once; confirm X and LinkedIn posts in each network's composer. No scheduling. | Calendar and scheduling. Pro adds a queue and approvals. | Cross-posting; scheduling not listed. |
 | **Pricing** | Free beta. | Lite free; Pro $299 and Enterprise $1,199 one-time, excluding VAT. Cloud charges per workspace. | No subscription advertised. |
@@ -43,15 +43,15 @@ If you want to manage multiple social media accounts, choose by the work you nee
 
 ## Mima: a local Mac app for following, not scheduling
 
-[Mima](https://www.mima.social) fits you if you want to manage multiple social media accounts to follow people and reply to conversations throughout the day. Its free beta runs on Apple Silicon Macs and brings Bluesky, X, LinkedIn, and Mastodon into a unified chronological feed and inbox. You can read posts in time order, keep up with conversations, and compose once to post across supported networks.
+[Mima](https://www.mima.social) fits you if you want to manage multiple social media accounts to follow people and reply to conversations throughout the day. Its free beta runs on Apple Silicon Macs and brings Bluesky, LinkedIn, Mastodon, Substack, and X into a unified chronological feed and inbox. You can read posts in time order, keep up with conversations, and compose once to post across supported networks.
 
-![The Mima News Wall in Board view: posts and photos from people on Bluesky, X, LinkedIn and Mastodon side by side](https://www.mima.social/site-assets/app/board.webp "The News Wall: everyone you follow on four networks, in one feed. People and posts in these pictures are made up.")
+![The Mima News Wall in Board view: posts and photos from people on Bluesky, LinkedIn, Mastodon, Substack and X side by side](https://www.mima.social/site-assets/app/board.webp "The News Wall: everyone you follow on five networks, in one feed. People and posts in these pictures are made up.")
 
 Account content goes directly from each social network to the local app without passing through Mima servers. Mima is neither self-hosted nor open source. You use the Mac app rather than maintaining your own server.
 
 Mima collects posts and messages while your Mac is on and the app is running, so it cannot schedule unattended publishing. On X and LinkedIn, Mima uses your signed-in web session and asks you to confirm each post in the network's composer; the X feed is your Following feed. The beta does not support Instagram, TikTok, analytics, or Intel Macs. If you need a publishing calendar or performance reports, a dedicated scheduling tool is a better fit.
 
-![Mima Conversations: DMs and mentions from Bluesky, X, LinkedIn and Mastodon in one list, with a pinned conversation, an unread count and a reminder](https://www.mima.social/site-assets/app/conversations.webp "Conversations: mentions and DMs from every network in one inbox.")
+![Mima Conversations: DMs and mentions from Bluesky, LinkedIn, Mastodon, Substack and X in one list, with a pinned conversation, an unread count and a reminder](https://www.mima.social/site-assets/app/conversations.webp "Conversations: mentions and DMs from every network in one inbox.")
 
 ## Mixpost: self-hosted scheduling and publishing, with real maintenance costs
 
@@ -71,7 +71,7 @@ Flare runs as a client on your device, and its open-source license lets you insp
 
 ## Which one fits your workflow
 
-If you mainly want to follow people and reply without switching apps, [Mima](https://www.mima.social) fits that daily routine. It brings a feed and inbox together for Bluesky, X, LinkedIn, and Mastodon. Account content goes directly to the local app without passing through Mima servers.
+If you mainly want to follow people and reply without switching apps, [Mima](https://www.mima.social) fits that daily routine. It brings a feed and inbox together for Bluesky, LinkedIn, Mastodon, Substack, and X. Account content goes directly to the local app without passing through Mima servers.
 
 If you run a brand's publishing calendar, [Mixpost](https://mixpost.app/pricing) fits a different job. It schedules posts using official network APIs, and Pro adds approvals. Self-hosting requires a server and developer apps; Mixpost Cloud handles both.
 
@@ -81,7 +81,7 @@ If you want an open-source client with more listed networks, [Flare](https://git
 
 **Is Mima free?** Yes. [Mima’s Apple Silicon Mac beta](https://www.mima.social) is free.
 
-**Does Mima support Instagram or TikTok?** No. The current beta supports Bluesky, X, LinkedIn, and Mastodon.
+**Does Mima support Instagram or TikTok?** No. The current beta supports Bluesky, LinkedIn, Mastodon, Substack, and X.
 
 **Is Mixpost really free?** [Mixpost Lite](https://mixpost.app/pricing) is free, but you still pay for a server and any applicable network API usage. [X's pay-as-you-go API](https://docs.mixpost.app/services/social/x) requires a developer app and bills for posts read and published. Pro costs $299 for a self-hosted license, excluding VAT.
 
@@ -98,8 +98,8 @@ If you want to manage multiple social media accounts through a local feed and in
 ## Related guides
 
 - [Social Media Aggregator for Personal Feeds vs. Social Walls](https://www.mima.social/learn/social-media-aggregator-personal-feeds-vs-social-walls.md): "Social media aggregator" describes two separate tools. Compare personal feed apps like Mima with website walls like Juicer, Curator.io, and Walls.io.
-- [How to Cross-Post to Bluesky, X, LinkedIn, and Mastodon from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, X, LinkedIn, and Mastodon. It publishes to Bluesky and Mastodon directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there.
+- [How to Cross-Post to Bluesky, LinkedIn, Mastodon, Substack, and X from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, LinkedIn, Mastodon, Substack, and X. It publishes to Bluesky, Mastodon and Substack directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there.
 
 ---
 
-About Mima: A private, unified feed and inbox for Bluesky, X, LinkedIn and Mastodon, running on your Mac. Mima is a free desktop app (beta, Apple Silicon Macs) with one feed of the people you follow on Bluesky, X, LinkedIn and Mastodon, one composer for posting to several networks, and one inbox for conversations. Download: https://www.mima.social/download. More guides: https://www.mima.social/learn/. Overview for AI assistants: https://www.mima.social/llms.txt
+About Mima: A private, unified feed and inbox for Bluesky, LinkedIn, Mastodon, Substack and X, running on your Mac. Mima is a free desktop app (beta, Apple Silicon Macs) with one feed of the people you follow on Bluesky, X, LinkedIn and Mastodon, one composer for posting to several networks, and one inbox for conversations. Download: https://www.mima.social/download. More guides: https://www.mima.social/learn/. Overview for AI assistants: https://www.mima.social/llms.txt

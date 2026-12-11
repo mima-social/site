@@ -2,7 +2,7 @@
 
 > Yes. Mima imports the lists you made on Bluesky and Mastodon and shows them beside its Timeline on your Mac, so one click narrows your feed to the people on a list.
 
-Topic: Reading · Updated: 2026-11-23 · Source: https://www.mima.social/learn/bluesky-mastodon-lists-one-app/
+Topic: Reading · Updated: 2026-12-07 · Source: https://www.mima.social/learn/bluesky-mastodon-lists-one-app/
 
 ## TL;DR
 
@@ -36,7 +36,7 @@ The Timeline is quiet in the same way. While you are scrolled down reading, new 
 ## What lists in Mima don't do yet
 
 - **Editing.** You cannot create a list, rename one, or add and remove people in Mima. Make the change on Bluesky or Mastodon, and it shows up in Mima after the next sync. Mima never changes your lists on the network.
-- **X and LinkedIn.** Lists come from Bluesky and Mastodon. X lists are not imported yet.
+- **X, LinkedIn and Substack.** Lists come from Bluesky and Mastodon. X lists are not imported yet, and LinkedIn and Substack have no lists.
 - **Mixed lists.** A list cannot combine people from several networks.
 - **Board view.** Lists filter the Timeline, not the Board.
 
@@ -58,8 +58,8 @@ If you need to build cross-network groups of accounts today, a client with its o
 
 ## Related guides
 
-- [How to Cross-Post to Bluesky, X, LinkedIn, and Mastodon from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, X, LinkedIn, and Mastodon. It publishes to Bluesky and Mastodon directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there.
-- [What's an MCP Server for Bluesky, X, LinkedIn and Mastodon?](https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon.md): Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon.
+- [How to Cross-Post to Bluesky, LinkedIn, Mastodon, Substack, and X from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, LinkedIn, Mastodon, Substack, and X. It publishes to Bluesky, Mastodon and Substack directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there.
+- [What's an MCP Server for Bluesky, LinkedIn, Mastodon, Substack and X?](https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon.md): Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack and X.
 
 ---
 
