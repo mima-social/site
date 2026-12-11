@@ -4,7 +4,7 @@ slug: install-and-connect
 summary: Download Mima for your Mac, open it, and sign in to Bluesky, Mastodon, X or LinkedIn so Mima can start collecting your feeds.
 section: Get started
 order: 1
-updated: 2026-11-30
+updated: 2026-12-11
 app_version: 0.7.0
 related: find-your-way-around, connect-your-agent
 ---
@@ -14,7 +14,7 @@ Mima is a free beta for Apple Silicon Macs. Setting it up takes a few minutes: i
 ## Install and open Mima
 
 <!-- steps -->
-1. Download Mima from [mima.social/download](https://www.mima.social/download). You get a .dmg file.
+1. On your Mac, go to [mima.social/download](https://www.mima.social/download?from=guide). The download starts by itself, and you get a .dmg file.
 2. Open the .dmg and drag **Mima** onto **Applications**.
 3. Open Mima from your Applications folder.
 4. On the welcome screen, read the **Terms of Use** and the **Privacy Notice**. Tick **I am 18 or over and I agree to the Terms of Use and Privacy Notice.**, then select **Get started**.

@@ -1,0 +1,8 @@
+{
+  "prompt": "Origin: the Mima app icon, resources/icons/icon.png in mima-social/desktop@v0.7.0 (commit 0c3341ff, blob 509ef14ede75fe6fa2e2885779c6360351553f13), 512 x 512. Resized to 256 x 256 with `sips -Z 256`, then converted to WebP with `cwebp -q 92 -alpha_q 100`. Not generated and not redrawn.",
+  "source": "mima-social/desktop@v0.7.0:resources/icons/icon.png",
+  "size": "256 x 256 WebP",
+  "appVersion": "0.7.0",
+  "createdAt": "2026-12-11T17:00:00.000Z",
+  "use": "The app icon in the step pictures and the Next card on the download page (download/index.html), mima-social/site#81. Replace it when the desktop app changes its icon."
+}

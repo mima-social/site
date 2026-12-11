@@ -10,6 +10,7 @@ learn-src/articles/*.md and the topics in learn-src/topics.json, then writes:
 - learn/<slug>.md                   each article as plain Markdown, for agents
 - sitemap.xml, robots.txt           for crawlers
 - llms.txt                          its "## Learn" and "## Guides" sections are regenerated
+- download/index.html               the page Download leads to, in no crawler file
 
 It also builds Guides, the step-by-step help, from guides-src/guides/*.md:
 
@@ -174,25 +175,28 @@ def og_image(path):
     return f"/site-assets/og/{key}.jpg" if (ROOT / "site-assets" / "og" / f"{key}.jpg").exists() else "/site-assets/og-image.jpg"
 
 
+def download_from(place):
+    """The Download link for one button. /download reads `from` to count
+    downloads by where the visitor clicked (#81)."""
+    return f"{DOWNLOAD}?from={place}"
+
+
 def nav_link(href, label, path):
     """A bar link, marked when `path` is that section or a page inside it."""
     current = f' aria-current="{"page" if path == href else "true"}"' if path.startswith(href) else ""
     return f'<a href="{href}"{current}>{label}</a>'
 
 
-def head(title, description, path, jsonld, extra=""):
+def head(title, description, path, jsonld, extra="", listed=True, pill=True):
+    """The page's <head> and the bar. `listed=False` is for a page search
+    engines must not keep (the download page): noindex, and no canonical URL,
+    share tags or structured data. `pill=False` leaves the Download pill out
+    of the bar, for the page where the download is already happening."""
     url = SITE + path
     og = og_image(path)
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="referrer" content="no-referrer" />
-    <title>{esc(title)}</title>
-    <meta name="description" content="{esc(description)}" />
-    <link rel="canonical" href="{url}" />
-    <link rel="me" href="https://mastodon.social/@mimalabs" />
+    if listed:
+        first = f'<link rel="canonical" href="{url}" />'
+        share = f"""
     {extra}
     <meta property="og:type" content="{'article' if path.count('/') == 3 and '/topics/' not in path else 'website'}" />
     <meta property="og:url" content="{url}" />
@@ -206,7 +210,24 @@ def head(title, description, path, jsonld, extra=""):
     <meta name="twitter:image" content="{SITE}{og}" />
     <script type="application/ld+json">
 {json.dumps(jsonld, indent=2, ensure_ascii=False)}
-    </script>
+    </script>"""
+    else:
+        first = '<meta name="robots" content="noindex" />'
+        share = f"""
+    {extra}""" if extra else ""
+    download = (f"""
+    <a class="pill" href="{download_from('learn_bar')}" data-download>{icon('i-download')}<span>Download<span class="wide"> for Mac</span></span></a>"""
+                if pill else "")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{esc(title)}</title>
+    <meta name="description" content="{esc(description)}" />
+    {first}
+    <link rel="me" href="https://mastodon.social/@mimalabs" />{share}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -233,8 +254,7 @@ def head(title, description, path, jsonld, extra=""):
     <nav class="bar-nav" aria-label="Site">
       <a href="/">Home</a>
       {nav_link('/guides/', 'Guides', path)}
-    </nav>
-    <a class="pill" href="{DOWNLOAD}" data-download>{icon('i-download')}<span>Download<span class="wide"> for Mac</span></span></a>
+    </nav>{download}
   </div>
 </header>
 """
@@ -244,13 +264,16 @@ def band():
     return f"""<div class="band">
   <div class="wrap">
     <h2>Your people, without the noise.</h2>
-    <a class="download calm" href="{DOWNLOAD}" data-download>{icon('i-download')}<b>Download for Mac</b><small>Free beta · for Apple Silicon Macs</small></a>
+    <a class="download calm" href="{download_from('learn_band')}" data-download>{icon('i-download')}<b>Download for Mac</b><small>Free beta · for Apple Silicon Macs</small></a>
   </div>
 </div>
 """
 
 
-def foot():
+def foot(track=True):
+    """The footer and the page's scripts. `track=False` is for a page that has
+    already loaded track.js in its <head> (the download page)."""
+    tracker = '<script src="/track.js" defer></script>\n' if track else ""
     return f"""<footer class="site">
   <div class="wrap">
     <p class="legal"><strong>Mima Labs LTD</strong>&nbsp;is registered in England and Wales, company number 17376227<br />
@@ -260,7 +283,7 @@ def foot():
     <p class="byline"><span>Made with</span>{icon('heart-filled')}<span>and</span>{icon('sparkle')}<span>by <a href="https://dressedforspace.com">Dressed for Space</a></span></p>
   </div>
 </footer>
-<script src="/learn/learn.js" defer></script>
+{tracker}<script src="/learn/learn.js" defer></script>
 </body>
 </html>
 """
@@ -387,7 +410,7 @@ def topic_page(t, topics):
       <nav class="topic-nav" aria-labelledby="topics-nav-title"><h2 id="topics-nav-title">All topics</h2><ul>{others}</ul></nav>
       <div class="mini-try">
         <p><strong>Try it in Mima.</strong> {esc(MIMA_LINE)}</p>
-        <a class="btn-ink" href="{DOWNLOAD}" data-download>{icon('i-download')}Download</a>
+        <a class="btn-ink" href="{download_from('learn_margin')}" data-download>{icon('i-download')}Download</a>
       </div>
     </aside>
   </div>
@@ -451,7 +474,7 @@ def article_page(a, by_slug):
     <section class="try" aria-labelledby="try-title">
       <h2 id="try-title">Try it in Mima</h2>
       <p>{esc(note)} One feed of the people you follow, one composer for every network, and one inbox for your conversations.</p>
-      <a class="download" href="{DOWNLOAD}" data-download>{icon('i-download')}<b>Download for Mac</b><small>Free beta · for Apple Silicon Macs</small></a>
+      <a class="download" href="{download_from('learn_try')}" data-download>{icon('i-download')}<b>Download for Mac</b><small>Free beta · for Apple Silicon Macs</small></a>
       <figure class="try-shot"><img src="/site-assets/app/feed.webp" alt="The Mima News Wall: posts from friends on Bluesky, X, LinkedIn and Mastodon in one timeline" width="1600" height="1080" loading="lazy"></figure>
     </section>
     <div class="after">{rel_html}</div>
@@ -712,6 +735,97 @@ def article_md(a, by_slug):
     return "\n".join(lines)
 
 
+# ---------------------------------------------------------------- download (#81)
+
+DMG = "/download/mima.dmg"  # _redirects sends it to the latest .dmg; the only link to the file
+DMG_NAME = "Mima-latest-arm64.dmg"  # what the browser saves (mima-social/desktop#1406)
+APPLE_SILICON = "https://support.apple.com/en-us/116943"  # Apple: "Mac computers with Apple silicon"
+MIMA_ICON = "/site-assets/download/mima-icon.webp"
+
+
+def symbol_path(name):
+    """One icon's path data from the landing page's sprite, for drawing it inline."""
+    m = re.search(rf'<symbol id="{name}"[^>]*>\s*<path d="([^"]+)"', (ROOT / "index.html").read_text())
+    return m.group(1) if m else ""
+
+
+def download_page():
+    """The page every Download button leads to. On a Mac desktop browser
+    download/download.js starts the .dmg; everyone else is told Mima is for
+    Macs and offered the link by email (phones and tablets) or the newsletter.
+    The three steps are the install as the .dmg itself words it at
+    mima-social/desktop@v0.7.0 ("Install Mima / Drag Mima into your
+    Applications folder"); their pictures are decoration, hidden from screen
+    readers, because the captions carry the steps. The bar and the footer are
+    exactly the ones every Guides page has (tests/test_build.py compares them),
+    apart from the bar's Download pill."""
+    app = f'<img src="{MIMA_ICON}" alt="" width="256" height="256" />'
+    # Apple's own icons, cropped from the owner's screenshots of her Mac (see the
+    # .json beside each file); Mima's art is from mima-social/desktop@v0.7.0.
+    dmg = '<img src="/site-assets/download/dmg-file-icon.webp" alt="" width="184" height="244" />'
+    apps = '<img src="/site-assets/download/applications-folder.webp" alt="" width="100" height="88" />'
+    pointer = ('<svg class="pointer" viewBox="0 0 24 24" focusable="false"><path d="M5 2.5v17l4.6-4.3 3 6.6 2.9-1.3-3-6.5h6.3z"/></svg>')
+    extra = ('<link rel="stylesheet" href="/download/download.css" />\n'
+             '    <script src="/track.js"></script>\n'
+             '    <script src="/download/download.js"></script>')
+    # The page as written is the one a browser without JavaScript shows: a
+    # Download button and no thanks. download.js sets html[data-dl] before the
+    # page paints, and download.css shows the parts for that visitor.
+    return head("Download Mima", "Download Mima for your Mac, and install it in three steps.",
+                "/download", {}, extra, listed=False, pill=False) + f"""
+<main id="content">
+  <div class="wrap dl">
+    <div class="dl-top">
+      <p class="dl-status for-mac" role="status"><span class="dl-chip" id="dl-chip" hidden><span class="dl-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="{symbol_path('check')}"/></svg></span><span id="dl-chip-text"></span></span></p>
+      <h1><span class="for-nojs">Download Mima for Mac</span><span class="for-mac">Thanks for downloading Mima</span><span class="for-other">Mima is for Macs with Apple Silicon</span></h1>
+      <p class="lede for-nojs"><a href="{DMG}">Download Mima</a>, then three quick steps and you're in.</p>
+      <p class="lede for-mac">Three quick steps and you're in. If the download didn't start, <a href="{DMG}" data-retry>download Mima again</a>.</p>
+      <p class="lede for-touch">Open this page on your Mac to download Mima. Or enter your email, and we'll send you the link.</p>
+      <p class="lede for-emailed">This link is for your Mac. Open it there to download Mima.</p>
+      <p class="lede for-desk">Open this page on a Mac with Apple Silicon (M1&nbsp;or&nbsp;later) to download Mima.</p>
+      <noscript><p class="dl-act"><a class="btn-ink" href="{DMG}">{icon('i-download')}Download Mima for Mac</a></p></noscript>
+      <p class="dl-fine for-nojs for-mac">Free beta · for <a href="{APPLE_SILICON}">Macs with Apple Silicon</a> (M1&nbsp;or&nbsp;later)</p>
+      <form class="dl-form for-touch" id="dl-form" novalidate>
+        <label for="dl-email">Email</label>
+        <input id="dl-email" name="email" type="email" autocomplete="email" required placeholder="you@wherever.com" aria-describedby="dl-error" />
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label class="dl-optin"><input type="checkbox" id="dl-updates" /> Also send me occasional Mima updates</label>
+        <button class="btn-ink" type="submit">{icon('i-email')}Email me the link</button>
+        <p class="dl-error" id="dl-error" role="alert"></p>
+      </form>
+      <p class="dl-done for-touch" id="dl-done" role="status" tabindex="-1" hidden><strong>Check your email!</strong> Your Mima download is waiting for you.<span id="dl-confirm" hidden> To get updates, confirm your subscription in the second email.</span></p>
+      <p class="dl-act for-desk"><a class="btn-ink" href="/#keep-up-title">Get updates{icon('arrow-right')}</a></p>
+      <p class="dl-fine dl-anyway for-other">On a Mac already? <a href="{DMG}" data-retry>Download Mima</a>.</p>
+    </div>
+  </div>
+  <section class="dl-steps" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 class="install-title" id="install-title"><span class="for-nojs for-mac">Install Mima</span><span class="for-other">Then, on your Mac</span></h2>
+      <ol class="install" role="list">
+        <li>
+          <p>Open <strong>{DMG_NAME}</strong> from your Downloads folder.</p>
+          <div class="shot shot-dock" aria-hidden="true"><div class="dock"><span class="dock-app"></span><span class="dock-app"></span><span class="dock-sep"></span><span class="dock-stack"><span class="dock-tip">Downloads</span>{dmg}{dmg}{dmg}{pointer}</span></div></div>
+        </li>
+        <li>
+          <p>Drag <strong>Mima</strong> into your <strong>Applications</strong> folder.</p>
+          <div class="shot shot-drag" aria-hidden="true"><span class="drag-app">{app}<small>Mima</small></span><span class="drag-apps">{apps}<small>Applications</small></span></div>
+        </li>
+        <li>
+          <p>Open <strong>Mima</strong> from Applications, then select <strong>Open</strong>.</p>
+          <div class="shot shot-first" aria-hidden="true"><div class="alert">{app}<p><b>“Mima” is an app downloaded from the Internet. Are you sure you want to open it?</b><small>Apple checked it for malicious software and none was detected.</small></p><p class="alert-buttons"><span>Cancel</span><span class="go">Open</span></p></div></div>
+        </li>
+      </ol>
+      <p class="dl-drawn">The pictures show macOS 26. Your Mac may look a little different.</p>
+    </div>
+  </section>
+  <div class="wrap dl-after">
+    <a class="dl-next for-nojs for-mac" href="/guides/install-and-connect/#choose-a-network"><span><strong>Next: connect your first network</strong><small>Sign in with the accounts you already have. Our guide shows each step.</small></span>{icon('arrow-right')}</a>
+    <p class="dl-stuck"><strong>Stuck?</strong> Ask us on <a href="{DISCORD}">Discord</a> or write to <a href="mailto:aloha@mima.social">aloha@mima.social</a>.</p>
+  </div>
+</main>
+{foot(track=False)}"""
+
+
 # ---------------------------------------------------------------- crawler files
 
 def sitemap(topics, articles, guides=()):
@@ -816,6 +930,7 @@ def main():
     for g in guides:
         write(GUIDES_OUT / g["slug"] / "index.html", guide_page(g, any_slug))
         write(GUIDES_OUT / f"{g['slug']}.md", guide_md(g, any_slug))
+    write(ROOT / "download" / "index.html", download_page())
     write(ROOT / "sitemap.xml", sitemap(topics, articles, guides))
     write(ROOT / "robots.txt", ROBOTS)
     update_llms(topics, guides)

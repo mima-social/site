@@ -255,3 +255,171 @@ class Guides(unittest.TestCase):
         self.assertIn("Stuck? Ask in the Mima Discord: https://discord.gg/", text)
         self.assertNotIn("<!-- include", text)
 
+
+
+# ---------------------------------------------------------------- the download page (#81)
+
+class DownloadPage(unittest.TestCase):
+    def setUp(self):
+        build.SPRITE, build.WORDMARK = build.sprite(), build.wordmark()
+        self.page = build.download_page()
+
+    def test_it_is_kept_out_of_search_and_the_crawler_files(self):
+        self.assertIn('<meta name="robots" content="noindex" />', self.page)
+        self.assertNotIn('rel="canonical"', self.page)
+        self.assertNotIn("/download", (_paths.ROOT / "sitemap.xml").read_text())
+        topics = build.load_topics()
+        articles = build.load_articles(topics)
+        self.assertNotIn("/download", build.sitemap(topics, articles, build.load_guides()))
+
+    def test_the_bar_has_no_download_pill_and_the_page_no_pink(self):
+        bar = re.search(r'<header class="bar">(.*?)</header>', self.page, re.S).group(1)
+        self.assertNotIn("data-download", bar)
+        self.assertNotIn('class="pill"', bar)
+        self.assertIn('<a href="/">Home</a>', bar)
+        self.assertIn('<a href="/guides/">Guides</a>', bar)
+        # No lime band either: its Download pill would offer what is already happening.
+        self.assertNotIn('class="band"', self.page)
+        self.assertNotIn("data-download", self.page)
+        # Every other page keeps its pill.
+        self.assertIn('class="pill"', build.head("T", "D", "/guides/", {}))
+
+    def test_its_bar_and_footer_are_exactly_a_guides_pages(self):
+        # Owner, 2026-12-11: no custom footer, logo or fonts. The page is built
+        # with the same head() and foot() as Guides; the one difference is that
+        # its bar has no Download pill.
+        guide = (_paths.ROOT / "guides" / "find-your-way-around" / "index.html").read_text()
+
+        def part(page, pattern):
+            return re.search(pattern, page, re.S).group(0)
+
+        pill = re.compile(r'\s*<a class="pill".*?</a>(?=\s*</div>\s*</header>)', re.S)
+        current = re.compile(r' aria-current="[a-z]+"')
+        bar = r'<header class="bar">.*?</header>'
+        self.assertEqual(part(self.page, bar), current.sub("", pill.sub("", part(guide, bar))))
+        self.assertIn('class="pill"', part(guide, bar))
+        footer = r'<footer class="site">.*?</footer>'
+        self.assertEqual(part(self.page, footer), part(guide, footer))
+        for face in ("MimaDisplay-ExtraBold.subset.woff2", "MimaUI-Regular.subset.woff2", '<link rel="stylesheet" href="/learn/learn.css" />',
+                     '<link rel="icon" type="image/svg+xml" href="/favicon.svg" />'):
+            self.assertIn(face, self.page.split("</head>")[0])
+            self.assertIn(face, guide.split("</head>")[0])
+        self.assertNotIn("@font-face", (_paths.ROOT / "download" / "download.css").read_text())
+
+    def test_the_step_pictures_use_real_art_with_its_provenance(self):
+        import json
+        folder = _paths.ROOT / "site-assets" / "download"
+        for name in ("install-window.webp", "mima-icon.webp", "dmg-file-icon.webp", "applications-folder.webp"):
+            self.assertIn(f"/site-assets/download/{name}", self.page + (_paths.ROOT / "download" / "download.css").read_text(), name)
+            note = json.loads((folder / f"{name}.json").read_text())
+            self.assertTrue(note["prompt"].startswith("Origin: "), name)
+        # Apple's icons come only from the owner's own screenshots.
+        for name in ("dmg-file-icon.webp", "applications-folder.webp"):
+            note = json.loads((folder / f"{name}.json").read_text())
+            self.assertIn("owner's own screenshot", note["prompt"])
+            self.assertTrue(note["artwork"].startswith("Apple"))
+
+    def test_the_install_steps_are_the_dmg_windows_own(self):
+        # mima-social/desktop@v0.7.0 resources/dmg/generate-background.mjs draws
+        # "Install Mima / Drag Mima into your Applications folder".
+        steps = re.findall(r"<li>\s*<p>([^\n]*?)</p>", re.search(r'<ol class="install" role="list">(.*?)</ol>', self.page, re.S).group(1), re.S)
+        self.assertEqual([re.sub(r"<[^>]+>", "", s) for s in steps], [
+            "Open Mima-latest-arm64.dmg from your Downloads folder.",
+            "Drag Mima into your Applications folder.",
+            "Open Mima from Applications, then select Open.",
+        ])
+        # The pictures are decoration: the captions carry the steps.
+        self.assertEqual(self.page.count('<div class="shot'), 3)
+        for shot in re.findall(r'<div class="shot[^>]*>', self.page):
+            self.assertIn('aria-hidden="true"', shot)
+        for img in re.findall(r"<img [^>]*>", self.page):
+            self.assertIn('alt=""', img)
+
+    def test_the_file_link_is_the_one_redirect_and_nothing_points_at_r2(self):
+        self.assertNotIn("r2.dev", self.page)
+        self.assertGreaterEqual(self.page.count('href="/download/mima.dmg" data-retry'), 2)
+        noscript = re.search(r"<noscript>(.*?)</noscript>", self.page, re.S).group(1)
+        self.assertIn('href="/download/mima.dmg"', noscript)
+        rules = [line.split() for line in (_paths.ROOT / "_redirects").read_text().splitlines()
+                 if line.strip() and not line.startswith("#")]
+        dmg = [r for r in rules if r[0] == "/download/mima.dmg"]
+        self.assertEqual(dmg, [["/download/mima.dmg",
+                                "https://pub-f7141bd96095491bab8797067970afc0.r2.dev/Mima-latest-arm64.dmg", "302"]])
+        # /download itself is the page now: a rewrite to it (a 200), never a redirect away.
+        self.assertEqual([r for r in rules if r[0] in ("/download", "/download/")],
+                         [["/download", "/download/index.html", "200!"]])
+
+    def test_the_status_chip_is_a_live_region_that_starts_empty(self):
+        self.assertRegex(self.page, r'<p class="dl-status for-mac" role="status"><span class="dl-chip" id="dl-chip" hidden>')
+        self.assertIn('<span id="dl-chip-text"></span>', self.page)
+
+    def test_as_written_it_thanks_nobody_for_a_download_that_has_not_started(self):
+        # Without JavaScript nothing starts, so the title and the first
+        # headline offer the download; download.js swaps in the thanks.
+        self.assertIn("<title>Download Mima</title>", self.page)
+        self.assertIn('<h1><span class="for-nojs">Download Mima for Mac</span>', self.page)
+        # <noscript> shows nothing when scripts are on but download.js failed to
+        # load, so the page as written links the file outside it too.
+        outside = re.sub(r"<noscript>.*?</noscript>", "", self.page, flags=re.S)
+        self.assertIn('<p class="lede for-nojs"><a href="/download/mima.dmg">Download Mima</a>', outside)
+
+    def test_its_scripts_load_before_the_page_paints_and_the_build_writes_it(self):
+        head = self.page.split("</head>")[0]
+        self.assertIn('<script src="/track.js"></script>\n    <script src="/download/download.js"></script>', head)
+        self.assertIn('<link rel="stylesheet" href="/download/download.css" />', head)
+        self.assertEqual((_paths.ROOT / "download" / "index.html").read_text(), self.page)
+
+    def test_the_updates_tick_is_double_opt_in(self):
+        # As in #23: the tick goes to the Loops signup form from the browser,
+        # and the page says a second email needs confirming.
+        self.assertIn('<span id="dl-confirm" hidden> To get updates, confirm your subscription in the second email.</span>', self.page)
+        script = (_paths.ROOT / "download" / "download.js").read_text()
+        self.assertNotIn("updates: updates.checked", script)
+        self.assertNotRegex(script, r"JSON\.stringify\(\{[^}]*updates")
+
+    def test_the_headers_file_marks_the_page_noindex(self):
+        text = (_paths.ROOT / "_headers").read_text()
+        for path in ("/download", "/download/"):
+            self.assertRegex(text, rf"(?m)^{path}\n  X-Robots-Tag: noindex$")
+
+
+class DownloadPlacements(unittest.TestCase):
+    """#81: every Download button says where it is, so /download can count
+    downloads by placement. The file's host stays out of every page."""
+    PLACES = {"hero", "closing_band", "learn_bar", "learn_band", "learn_try", "learn_margin"}
+
+    def pages(self):
+        yield _paths.ROOT / "index.html"
+        for folder in ("learn", "guides"):
+            yield from sorted((_paths.ROOT / folder).rglob("*.html"))
+
+    def test_every_download_button_names_its_placement(self):
+        seen = set()
+        for path in self.pages():
+            links = re.findall(r'<a [^>]*data-download[^>]*>', path.read_text())
+            self.assertTrue(links, f"{path} has a Download button")
+            for link in links:
+                m = re.search(r'href="https://www\.mima\.social/download\?from=([a-z_]+)"', link)
+                self.assertIsNotNone(m, f"{path}: {link}")
+                self.assertIn(m.group(1), self.PLACES, str(path))
+                seen.add(m.group(1))
+        self.assertEqual(seen, self.PLACES)
+
+    def test_the_landing_page_names_each_button_once(self):
+        page = (_paths.ROOT / "index.html").read_text()
+        self.assertEqual(re.findall(r'download\?from=([a-z_]+)" data-download', page), ["hero", "closing_band"])
+
+    def test_no_page_links_the_r2_host(self):
+        for path in list(self.pages()) + [_paths.ROOT / "llms.txt", _paths.ROOT / "download" / "index.html"]:
+            self.assertNotIn("r2.dev", path.read_text(), str(path))
+
+    def test_learn_and_guides_load_the_shared_tracker_and_download_does_not_load_it_twice(self):
+        self.assertIn('<script src="/track.js" defer></script>', build.foot())
+        build.SPRITE, build.WORDMARK = build.sprite(), build.wordmark()
+        self.assertEqual(build.download_page().count("/track.js"), 1)
+
+    def test_the_guide_and_the_email_say_where_they_came_from(self):
+        guide = (_paths.ROOT / "guides-src" / "guides" / "install-and-connect.md").read_text()
+        self.assertIn("(https://www.mima.social/download?from=guide)", guide)
+        mailer = (_paths.ROOT / "netlify" / "functions" / "email-download.mjs").read_text()
+        self.assertIn('const DOWNLOAD_URL = "https://www.mima.social/download?from=email";', mailer)
