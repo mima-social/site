@@ -95,3 +95,32 @@ test("the placement comes from ?from=, and only a plain word is kept", () => {
   assert.equal(dl.placement("?from=%3Cscript%3E"), "direct");
   assert.equal(dl.placement("?from=" + "a".repeat(80)), "direct");
 });
+
+// Double opt-in (#23): the updates tick never reaches /api/email-download.
+// The browser sends the address to the Loops form the landing page's signup
+// uses, so Loops emails a confirmation before anyone joins the list.
+test("the download email request carries the address and the honeypot, never the updates tick", () => {
+  assert.deepEqual(JSON.parse(dl.emailRequest("someone@example.com", "").body), { email: "someone@example.com", website: "" });
+  assert.equal("updates" in JSON.parse(dl.emailRequest("someone@example.com", "x").body), false);
+  assert.equal(dl.emailRequest("a@b.co", "").headers["Content-Type"], "application/json");
+});
+
+test("a ticked address goes to the Loops signup form, with the Updates list and this page as the source", () => {
+  const r = dl.updatesRequest("some one+tag@example.com");
+  assert.equal(r.url, "https://app.loops.so/api/newsletter-form/cmqbfegi407730j0m5jakbstp");
+  assert.equal(r.options.method, "POST");
+  assert.equal(r.options.headers["Content-Type"], "application/x-www-form-urlencoded");
+  assert.equal(r.options.keepalive, true);
+  const sent = new URLSearchParams(r.options.body);
+  assert.deepEqual([...sent.keys()], ["email", "source", "mailingLists"]);
+  assert.equal(sent.get("email"), "some one+tag@example.com");
+  assert.equal(sent.get("mailingLists"), "cmqydyxrc4l7d0jy7drbq25ig");
+  assert.equal(sent.get("source"), "Download page at mima.social 2026.q4");
+});
+
+test("updates are asked for only when the box is ticked, the email went, and no bot filled the honeypot", () => {
+  assert.equal(dl.wantsUpdates({ ticked: true, sent: true, website: "" }), true);
+  assert.equal(dl.wantsUpdates({ ticked: false, sent: true, website: "" }), false);
+  assert.equal(dl.wantsUpdates({ ticked: true, sent: false, website: "" }), false);
+  assert.equal(dl.wantsUpdates({ ticked: true, sent: true, website: "http://spam" }), false);
+});

@@ -350,7 +350,12 @@ download leaves the page. Use `?nodl=1`, or a Netlify deploy preview.
 
 On touch devices, Download opens a sheet instead of starting a .dmg download that
 can't be used there. The download page shows the same form to a phone or tablet
-that reaches it directly. The link that is emailed is the download page, with
+that reaches it directly. There, a ticked "send me updates" box never reaches
+the function: after the download email goes, the browser sends the address to
+the same Loops form as the landing-page signup (source `Download page at
+mima.social 2026.q4`, the Updates list), so Loops sends a confirmation email
+first (double opt-in, as #23 does for the sheet). The Updates list must be
+Public in Loops for that form to accept it. The link that is emailed is the download page, with
 `?from=email`. The Netlify function at `netlify/functions/email-download.mjs`
 sends a Loops transactional email with the link. If the person ticks "Also send me
 occasional Mima updates" (unticked by default), it also adds them to the mailing

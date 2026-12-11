@@ -788,7 +788,7 @@ def download_page():
         <button class="btn-ink" type="submit">{icon('i-email')}Email me the link</button>
         <p class="dl-error" id="dl-error" role="alert"></p>
       </form>
-      <p class="dl-done for-touch" id="dl-done" role="status" tabindex="-1" hidden><strong>Check your email!</strong> Your Mima download is waiting for you.</p>
+      <p class="dl-done for-touch" id="dl-done" role="status" tabindex="-1" hidden><strong>Check your email!</strong> Your Mima download is waiting for you.<span id="dl-confirm" hidden> To get updates, confirm your subscription in the second email.</span></p>
       <p class="dl-act for-desk"><a class="btn-ink" href="/#keep-up-title">Get updates{icon('arrow-right')}</a></p>
       <p class="dl-fine dl-anyway for-other">On a Mac already? <a href="{DMG}" data-retry>Download Mima</a>.</p>
     </div>

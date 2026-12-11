@@ -58,7 +58,44 @@
     return m && /^[a-z0-9_-]{1,40}$/.test(m[1]) ? m[1] : "direct";
   }
 
-  var api = { platform: platform, plan: plan, placement: placement, FILE: FILE };
+  // The email-me-the-link form. Two requests, kept apart on purpose:
+  //   1. /api/email-download sends the download link. It is never told about
+  //      the "send me updates" tick.
+  //   2. A ticked address then goes to the same Loops form as the landing
+  //      page's signup, so Loops sends a confirmation email (double opt-in)
+  //      before anyone joins the list. A stranger's address can't be signed up.
+  //      The Updates list must be Public in Loops for the form to accept it.
+  var LOOPS_FORM = "https://app.loops.so/api/newsletter-form/cmqbfegi407730j0m5jakbstp";
+  var UPDATES_LIST = "cmqydyxrc4l7d0jy7drbq25ig";
+  var SOURCE = "Download page at mima.social 2026.q4";
+
+  function emailRequest(email, website) {
+    return {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, website: website })
+    };
+  }
+  function updatesRequest(email) {
+    return {
+      url: LOOPS_FORM,
+      options: {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "email=" + encodeURIComponent(email) +
+          "&source=" + encodeURIComponent(SOURCE) +
+          "&mailingLists=" + encodeURIComponent(UPDATES_LIST),
+        keepalive: true
+      }
+    };
+  }
+  // Only with the box ticked, after the download email went, and never for a
+  // bot that filled the honeypot (the function pretends those worked).
+  function wantsUpdates(state) {
+    return !!(state && state.ticked && state.sent && !state.website);
+  }
+
+  var api = { platform: platform, plan: plan, placement: placement, emailRequest: emailRequest, updatesRequest: updatesRequest, wantsUpdates: wantsUpdates, FILE: FILE };
   if (typeof module === "object" && module.exports) module.exports = api;
   root.MimaDownload = api;
   if (typeof document === "undefined") return;
@@ -156,15 +193,17 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail("Enter a valid email address."); input.focus(); return; }
       submit.disabled = true;
       submit.setAttribute("aria-busy", "true");
-      fetch("/api/email-download", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email, updates: updates.checked, website: form.elements.website.value })
-      })
+      var website = form.elements.website.value;
+      fetch("/api/email-download", emailRequest(email, website))
         .then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data, status: res.status }; }); })
         .then(function (r) {
           if (r.ok && r.data.ok) {
             track("download_link_emailed", { os: os });
+            if (wantsUpdates({ ticked: updates.checked, sent: true, website: website })) {
+              var ask = updatesRequest(email);
+              fetch(ask.url, ask.options).catch(function () { /* the download email already went; updates are optional */ });
+              document.getElementById("dl-confirm").hidden = false;
+            }
             form.hidden = true;
             done.hidden = false;
             done.focus();

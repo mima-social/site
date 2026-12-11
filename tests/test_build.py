@@ -333,6 +333,14 @@ class DownloadPage(unittest.TestCase):
         self.assertIn('<link rel="stylesheet" href="/download/download.css" />', head)
         self.assertEqual((_paths.ROOT / "download" / "index.html").read_text(), self.page)
 
+    def test_the_updates_tick_is_double_opt_in(self):
+        # As in #23: the tick goes to the Loops signup form from the browser,
+        # and the page says a second email needs confirming.
+        self.assertIn('<span id="dl-confirm" hidden> To get updates, confirm your subscription in the second email.</span>', self.page)
+        script = (_paths.ROOT / "download" / "download.js").read_text()
+        self.assertNotIn("updates: updates.checked", script)
+        self.assertNotRegex(script, r"JSON\.stringify\(\{[^}]*updates")
+
     def test_the_headers_file_marks_the_page_noindex(self):
         text = (_paths.ROOT / "_headers").read_text()
         for path in ("/download", "/download/"):
