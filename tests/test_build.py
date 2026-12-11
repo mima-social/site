@@ -312,7 +312,7 @@ class DownloadPage(unittest.TestCase):
                                 "https://pub-f7141bd96095491bab8797067970afc0.r2.dev/Mima-latest-arm64.dmg", "302"]])
         # /download itself is the page now: a rewrite to it (a 200), never a redirect away.
         self.assertEqual([r for r in rules if r[0] in ("/download", "/download/")],
-                         [["/download", "/download/index.html", "200"]])
+                         [["/download", "/download/index.html", "200!"]])
 
     def test_the_status_chip_is_a_live_region_that_starts_empty(self):
         self.assertRegex(self.page, r'<p class="dl-status for-mac" role="status"><span class="dl-chip" id="dl-chip" hidden>')
