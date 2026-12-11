@@ -467,20 +467,21 @@ AGENT_PLAN = "I’ll get your accounts and last week’s posts from Mima, then r
 AGENT_INTRO = "Your best post on each network in the last seven days, by likes + reposts + replies:"
 # Rosa Lin's (P_ME) invented posts: (network, top post, day, likes, reposts, replies).
 # The phone render drops the day and the plan sentence so the answer fits.
-# Each one must beat the runner-up named below on likes + reposts + replies.
+# Five networks since Mima 0.8.0, in the app's alphabetical order.
 AGENT_TOP = [
     ("Bluesky", "The garden map is live", "Tue", 48, 11, 6),
-    ("X", "Seed swap this Sunday", "Wed", 31, 9, 4),
     ("LinkedIn", "A year of mapping: what I learned", "Fri", 27, 3, 8),
     ("Mastodon", "Compost bin photos", "Sat", 19, 14, 5),
+    ("Substack", "Seed library notes", "Thu", 24, 6, 7),
+    ("X", "Seed swap this Sunday", "Wed", 31, 9, 4),
 ]
 # The title bar says "Example: made-up posts" on every render, so the picture
 # always says its content is illustrative, wherever the site puts it. The phone
 # render keeps only the first word, for room.
 # (bold lead, the rest)
+# One note, so the five-row table and the note still fit the 780 x 600 window.
 AGENT_NOTES = [
-    ("Runner-up:", "your tomato question on Bluesky (22 likes, 9 replies)."),
-    ("Pattern:", "posts with photos did best on three of the four networks."),
+    ("Pattern:", "posts with photos did best on three of the five networks."),
 ]
 
 
