@@ -63,3 +63,24 @@ test("Google Analytics keeps download_click and takes the new events by their ow
   }]);
   assert.equal(t.gaEvent("download_link_emailed", click)[0], "download_link_emailed");
 });
+
+test("campaign tags on the page ride along to /download, and nothing else does", () => {
+  const search = "?utm_source=bsky&utm_campaign=launch&secret=1&from=x";
+  assert.equal(t.forward("https://www.mima.social/download?from=hero", search),
+    "https://www.mima.social/download?from=hero&utm_source=bsky&utm_campaign=launch");
+  // A page with no campaign tags leaves the link exactly as written.
+  assert.equal(t.forward("https://www.mima.social/download?from=hero", ""), "https://www.mima.social/download?from=hero");
+  assert.equal(t.forward("https://www.mima.social/download?from=hero", "?x=1"), "https://www.mima.social/download?from=hero");
+  // A tag the link already has is kept.
+  assert.equal(t.forward("https://www.mima.social/download?utm_source=email", "?utm_source=bsky"),
+    "https://www.mima.social/download?utm_source=email");
+});
+
+test("only links to /download are touched", () => {
+  const search = "?utm_source=bsky";
+  for (const href of ["https://www.mima.social/#get-mima", "/#get-mima", "https://www.mima.social/download/mima.dmg",
+    "https://example.com/download", "https://www.mima.social/guides/", "not a url at all ://"]) {
+    assert.equal(t.forward(href, search), href, href);
+  }
+  assert.equal(t.forward("/download/?from=guide", search), "https://www.mima.social/download/?from=guide&utm_source=bsky");
+});

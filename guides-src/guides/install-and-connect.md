@@ -14,7 +14,7 @@ Mima is a free beta for Apple Silicon Macs. Setting it up takes a few minutes: i
 ## Install and open Mima
 
 <!-- steps -->
-1. On your Mac, go to [mima.social/download](https://www.mima.social/download). The download starts by itself, and you get a .dmg file.
+1. On your Mac, go to [mima.social/download](https://www.mima.social/download?from=guide). The download starts by itself, and you get a .dmg file.
 2. Open the .dmg and drag **Mima** onto **Applications**.
 3. Open Mima from your Applications folder.
 4. On the welcome screen, read the **Terms of Use** and the **Privacy Notice**. Tick **I am 18 or over and I agree to the Terms of Use and Privacy Notice.**, then select **Get started**.

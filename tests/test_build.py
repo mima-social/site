@@ -326,3 +326,45 @@ class DownloadPage(unittest.TestCase):
         text = (_paths.ROOT / "_headers").read_text()
         for path in ("/download", "/download/"):
             self.assertRegex(text, rf"(?m)^{path}\n  X-Robots-Tag: noindex$")
+
+
+class DownloadPlacements(unittest.TestCase):
+    """#81: every Download button says where it is, so /download can count
+    downloads by placement. The file's host stays out of every page."""
+    PLACES = {"hero", "closing_band", "learn_bar", "learn_band", "learn_try", "learn_margin"}
+
+    def pages(self):
+        yield _paths.ROOT / "index.html"
+        for folder in ("learn", "guides"):
+            yield from sorted((_paths.ROOT / folder).rglob("*.html"))
+
+    def test_every_download_button_names_its_placement(self):
+        seen = set()
+        for path in self.pages():
+            links = re.findall(r'<a [^>]*data-download[^>]*>', path.read_text())
+            self.assertTrue(links, f"{path} has a Download button")
+            for link in links:
+                m = re.search(r'href="https://www\.mima\.social/download\?from=([a-z_]+)"', link)
+                self.assertIsNotNone(m, f"{path}: {link}")
+                self.assertIn(m.group(1), self.PLACES, str(path))
+                seen.add(m.group(1))
+        self.assertEqual(seen, self.PLACES)
+
+    def test_the_landing_page_names_each_button_once(self):
+        page = (_paths.ROOT / "index.html").read_text()
+        self.assertEqual(re.findall(r'download\?from=([a-z_]+)" data-download', page), ["hero", "closing_band"])
+
+    def test_no_page_links_the_r2_host(self):
+        for path in list(self.pages()) + [_paths.ROOT / "llms.txt", _paths.ROOT / "download" / "index.html"]:
+            self.assertNotIn("r2.dev", path.read_text(), str(path))
+
+    def test_learn_and_guides_load_the_shared_tracker_and_download_does_not_load_it_twice(self):
+        self.assertIn('<script src="/track.js" defer></script>', build.foot())
+        build.SPRITE, build.WORDMARK = build.sprite(), build.wordmark()
+        self.assertEqual(build.download_page().count("/track.js"), 1)
+
+    def test_the_guide_and_the_email_say_where_they_came_from(self):
+        guide = (_paths.ROOT / "guides-src" / "guides" / "install-and-connect.md").read_text()
+        self.assertIn("(https://www.mima.social/download?from=guide)", guide)
+        mailer = (_paths.ROOT / "netlify" / "functions" / "email-download.mjs").read_text()
+        self.assertIn('const DOWNLOAD_URL = "https://www.mima.social/download?from=email";', mailer)

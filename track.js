@@ -11,7 +11,11 @@
 //   download_page_unsupported  /download seen on something that isn't a Mac
 //   download_link_emailed      the email-me-the-link form was sent
 //
-// payload() and gaEvent() are pure and tested in tests/track.test.mjs.
+// Every Download button links to /download?from=<placement>. On load this
+// also copies the page's campaign tags (utm_*) onto those links, so the
+// download page can report them.
+//
+// payload(), gaEvent() and forward() are pure and tested in tests/track.test.mjs.
 (function (root) {
   "use strict";
   var POSTHOG_KEY = "phc_ArqsTR3VWXKrFuV3Pv3uV69QuvHAS2xwWjFqDYyVEdE9";
@@ -71,7 +75,32 @@
     }
   }
 
-  var api = { track: track, payload: payload, gaEvent: gaEvent, POSTHOG_URL: POSTHOG_URL };
+  // `href` with the utm_* tags from `search` (the page's own query) added, if
+  // it is a link to the download page. Anything else comes back untouched.
+  function forward(href, search) {
+    var page = new URLSearchParams(search || "");
+    var url;
+    try { url = new URL(href, "https://www.mima.social"); } catch (e) { return href; }
+    if (!/(^|\.)mima\.social$/.test(url.hostname) || url.pathname.replace(/\/$/, "") !== "/download") return href;
+    var changed = false;
+    UTM.forEach(function (name) {
+      if (page.get(name) && !url.searchParams.has(name)) { url.searchParams.set(name, page.get(name)); changed = true; }
+    });
+    return changed ? url.href : href;
+  }
+
+  var api = { track: track, payload: payload, gaEvent: gaEvent, forward: forward, POSTHOG_URL: POSTHOG_URL };
   if (typeof module === "object" && module.exports) module.exports = api;
   root.MimaTrack = api;
+  if (!root.document) return;
+
+  function decorate() {
+    Array.prototype.forEach.call(root.document.querySelectorAll("a[data-download]"), function (link) {
+      var href = link.getAttribute("href");
+      var next = forward(href, root.location.search);
+      if (next !== href) link.setAttribute("href", next);
+    });
+  }
+  if (root.document.readyState === "loading") root.document.addEventListener("DOMContentLoaded", decorate);
+  else decorate();
 })(typeof window !== "undefined" ? window : globalThis);

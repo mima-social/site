@@ -175,6 +175,12 @@ def og_image(path):
     return f"/site-assets/og/{key}.jpg" if (ROOT / "site-assets" / "og" / f"{key}.jpg").exists() else "/site-assets/og-image.jpg"
 
 
+def download_from(place):
+    """The Download link for one button. /download reads `from` to count
+    downloads by where the visitor clicked (#81)."""
+    return f"{DOWNLOAD}?from={place}"
+
+
 def nav_link(href, label, path):
     """A bar link, marked when `path` is that section or a page inside it."""
     current = f' aria-current="{"page" if path == href else "true"}"' if path.startswith(href) else ""
@@ -210,7 +216,7 @@ def head(title, description, path, jsonld, extra="", listed=True, pill=True):
         share = f"""
     {extra}""" if extra else ""
     download = (f"""
-    <a class="pill" href="{DOWNLOAD}" data-download>{icon('i-download')}<span>Download<span class="wide"> for Mac</span></span></a>"""
+    <a class="pill" href="{download_from('learn_bar')}" data-download>{icon('i-download')}<span>Download<span class="wide"> for Mac</span></span></a>"""
                 if pill else "")
     return f"""<!doctype html>
 <html lang="en">
@@ -258,13 +264,16 @@ def band():
     return f"""<div class="band">
   <div class="wrap">
     <h2>Your people, without the noise.</h2>
-    <a class="download calm" href="{DOWNLOAD}" data-download>{icon('i-download')}<b>Download for Mac</b><small>Free beta · for Apple Silicon Macs</small></a>
+    <a class="download calm" href="{download_from('learn_band')}" data-download>{icon('i-download')}<b>Download for Mac</b><small>Free beta · for Apple Silicon Macs</small></a>
   </div>
 </div>
 """
 
 
-def foot():
+def foot(track=True):
+    """The footer and the page's scripts. `track=False` is for a page that has
+    already loaded track.js in its <head> (the download page)."""
+    tracker = '<script src="/track.js" defer></script>\n' if track else ""
     return f"""<footer class="site">
   <div class="wrap">
     <p class="legal"><strong>Mima Labs LTD</strong>&nbsp;is registered in England and Wales, company number 17376227<br />
@@ -274,7 +283,7 @@ def foot():
     <p class="byline"><span>Made with</span>{icon('heart-filled')}<span>and</span>{icon('sparkle')}<span>by <a href="https://dressedforspace.com">Dressed for Space</a></span></p>
   </div>
 </footer>
-<script src="/learn/learn.js" defer></script>
+{tracker}<script src="/learn/learn.js" defer></script>
 </body>
 </html>
 """
@@ -401,7 +410,7 @@ def topic_page(t, topics):
       <nav class="topic-nav" aria-labelledby="topics-nav-title"><h2 id="topics-nav-title">All topics</h2><ul>{others}</ul></nav>
       <div class="mini-try">
         <p><strong>Try it in Mima.</strong> {esc(MIMA_LINE)}</p>
-        <a class="btn-ink" href="{DOWNLOAD}" data-download>{icon('i-download')}Download</a>
+        <a class="btn-ink" href="{download_from('learn_margin')}" data-download>{icon('i-download')}Download</a>
       </div>
     </aside>
   </div>
@@ -465,7 +474,7 @@ def article_page(a, by_slug):
     <section class="try" aria-labelledby="try-title">
       <h2 id="try-title">Try it in Mima</h2>
       <p>{esc(note)} One feed of the people you follow, one composer for every network, and one inbox for your conversations.</p>
-      <a class="download" href="{DOWNLOAD}" data-download>{icon('i-download')}<b>Download for Mac</b><small>Free beta · for Apple Silicon Macs</small></a>
+      <a class="download" href="{download_from('learn_try')}" data-download>{icon('i-download')}<b>Download for Mac</b><small>Free beta · for Apple Silicon Macs</small></a>
       <figure class="try-shot"><img src="/site-assets/app/feed.webp" alt="The Mima News Wall: posts from friends on Bluesky, X, LinkedIn and Mastodon in one timeline" width="1600" height="1080" loading="lazy"></figure>
     </section>
     <div class="after">{rel_html}</div>
@@ -797,7 +806,7 @@ def download_page():
     <p class="dl-help">Stuck? Ask us on <a href="{DISCORD}">Discord</a> or write to <a href="mailto:aloha@mima.social">aloha@mima.social</a>.</p>
   </div>
 </main>
-{foot()}"""
+{foot(track=False)}"""
 
 
 # ---------------------------------------------------------------- crawler files
