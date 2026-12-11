@@ -18,7 +18,7 @@ step.
 | `_headers` | Netlify headers: serves the Markdown copies of Learn and Guides pages as `text/markdown`, and marks the download page `noindex` |
 | `netlify/functions/email-download.mjs` | `/api/email-download`: on phones and tablets, Download opens a sheet that emails the Mac link through Loops (see below) |
 | `netlify/functions/email-unsubscribe.mjs` | `/api/email-unsubscribe`: the desktop app calls it when someone withdraws email consent (see below) |
-| `_redirects` | Netlify redirects: `/download/mima.dmg` → the latest .dmg in R2. The only place the file's host is written. |
+| `_redirects` | Netlify redirects: `/download/mima.dmg` → the latest .dmg in R2 (the only place the file's host is written), and a forced rewrite that serves the download page at `/download` itself. Without it Netlify answers `/download` with a 301 to `/download/` first. |
 | `oauth/bluesky/client-metadata.json` | Bluesky OAuth client metadata for the desktop app. Must stay at this path on `www.mima.social`. |
 | `site-assets/`, `assets/` | Fonts, logo, hero art, app screenshots, fake avatars and photos |
 | `site-assets/download/` | The install window's background and the app icon for the download page's step pictures, copied from mima-social/desktop at the release named in each `.json` sidecar |
