@@ -365,6 +365,7 @@ Learn pages share the 1180px wrap and gutters, under a compact bar (20px block p
 - **Topic:** the same two-column grid, with the entry list (max 52rem) left and a margin holding the topic pills and the Mima note.
 - Pages open at clamp(24px, 4vw, 48px) and close at clamp(64px, 9vw, 112px). Prose flows at 1.1em between blocks, 2.2em above h2 and 1.8em above h3.
 - At ≤960px Learn grids collapse to one column, the article margin moves above the prose and stops being sticky, and "On this page" is hidden. At ≤560px the bar drops its Home link and the "for Mac" words, and full Download pills go full width.
+- **Download** (`/download`) is the same world in one centred column: no margin, no band. See "Download Page" under Components.
 - **Guides** (`/guides/`) are an extension of Learn, not a new world: the same bar, wrap, article grid, margin, band and footer. See "Guides" under Components for the two things they add.
 
 ## Elevation & Depth
@@ -477,6 +478,17 @@ Guides are step-by-step help for people who already have Mima. A guide page is a
 - **Fact sheet "Works with" row:** the margin fact sheet reads Section, Updated, **Works with** (value "Mima 0.7.0", the release the steps were checked against, in 600 with tabular numerals), Plain text. It replaces Learn's Topic and Reading time rows.
 - **Stuck line:** every guide ends with an Ube Mist callout (16px radius, no stripe): a Deep Ube "Stuck?" run-in and a link to the Discord.
 - **Index:** a single-column intro (headline max 16ch, lede, the Markdown note), then one white 24px shelf per section in an auto-fill grid (columns at least 420px). A shelf head is the section name (display face, 1.5rem) over a Void Muted count; each guide is a hairline row with a 600 1.0625rem title and its one-sentence summary in Void Slate. Shelves never show thumbnails.
+
+### Download Page
+`/download` is the Learn surface again, not a new one: the page every Download button leads to, where the download is already happening. It is one centred column on the Learn bar and footer, and it is the one page with **no pink at all**: the bar has no Download pill and there is no lime band, because both would offer what the visitor just did.
+- **Status chip:** a white pill (40px, the shelf-style lift at 0 12px 32px) with a 24px Ube Lavender disc and a Deep Ube check, and a sentence-case 600 0.9375rem label in Ube Plum: "Download started". It arrives when the download does, rising 6px while the check draws on once, and sits still under reduced motion. Its row keeps its height, so nothing below it moves. It is a live region (`role="status"`), never an eyebrow: it reports a state and is absent when there is none.
+- **Title and lead:** the Page title, centred, max 15ch, then a centred Lead (max 36rem) that holds the manual download link, then a Small Void Slate line for the price and the Mac it needs.
+- **Install steps** (`ol.install`): three columns, 24px apart, one column (max 26rem, centred, 40px apart) at ≤900px. Each step is a **picture card** over the Guides step: the same 36px Ube Night disc with a lime numeral, beside the instruction in body text with the exact names in 600. The number sits with its instruction, under the picture, so the pictures share a top edge.
+- **Picture cards:** 4:3 (the install window's own shape), 24px radius, shelf lift. They are drawn in CSS around real art and sized in container units, so each scales as one piece. Step 1 is a white 16px panel on Ube Lavender showing the file by name. Step 2 is the .dmg's own background with the app icon and a folder in Ube Haze and Orchid (never Finder's blue: the folder is ours to draw, the window is not). Step 3 is a white 16px panel on Ube Lavender carrying macOS's own question, with its confirming button in Deep Ube. The pictures are decoration and hidden from screen readers; the instructions carry the steps.
+- **Next card:** one white 24px card with the sheet lift (max 40rem, centred): the app icon, a 600 1.1875rem title, a Small Void Slate line and a trailing Deep Ube arrow that slides 3px on hover. The whole card is the link, and its focus ring goes on the card.
+- **Help line:** a centred Small Void Slate line with the Discord and email links.
+- **Not on a Mac:** the title becomes "Mima is for Macs with Apple silicon", the chip row is removed, and the lead offers what that visitor can use: the email-me-the-link form on phones and tablets (a white 16px field with the field stroke, the opt-in checkbox with a Deep Ube tick, a full-width ink pill, and an Ube Mist confirmation block), or one ink pill to the newsletter on Windows and Linux. The steps stay, under a Section heading, "Then, on your Mac".
+- Secondary actions on this page are ink pills (3.375rem), never pink.
 
 ### Closing Band and Footer
 Learn and Guides reuse the landing page's lime band (headline left, Download right, wrapping) and onyx footer unchanged. The band's Download is the Calm (Ube Night) variant there. The footer links Learn and Guides after the email address.
