@@ -752,6 +752,7 @@ def download_page():
     folder = ('<svg class="folder" viewBox="0 0 80 80" focusable="false"><path class="folder-back" d="M6 24a8 8 0 0 1 8-8h15.6a8 8 0 0 1 5.9 2.6l2.8 3.1a4 4 0 0 0 3 1.3H66a8 8 0 0 1 8 8v6H6z"/>'
               '<rect class="folder-front" x="6" y="29" width="68" height="37" rx="8"/></svg>')
     extra = ('<link rel="stylesheet" href="/download/download.css" />\n'
+             '    <script src="/track.js"></script>\n'
              '    <script src="/download/download.js"></script>')
     return head("Thanks for downloading Mima", "Your Mima download, and three steps to install it on your Mac.",
                 "/download", {}, extra, listed=False, pill=False) + f"""

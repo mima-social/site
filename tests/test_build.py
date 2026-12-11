@@ -318,7 +318,7 @@ class DownloadPage(unittest.TestCase):
 
     def test_its_scripts_load_before_the_page_paints_and_the_build_writes_it(self):
         head = self.page.split("</head>")[0]
-        self.assertIn('<script src="/download/download.js"></script>', head)
+        self.assertIn('<script src="/track.js"></script>\n    <script src="/download/download.js"></script>', head)
         self.assertIn('<link rel="stylesheet" href="/download/download.css" />', head)
         self.assertEqual((_paths.ROOT / "download" / "index.html").read_text(), self.page)
 

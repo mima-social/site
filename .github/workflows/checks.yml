@@ -38,7 +38,7 @@ jobs:
 
       - name: JavaScript parses
         run: |
-          for f in launch.js app.js learn/learn.js download/download.js netlify/functions/*.mjs; do
+          for f in launch.js app.js track.js learn/learn.js download/download.js netlify/functions/*.mjs; do
             node --check "$f"
           done
 
