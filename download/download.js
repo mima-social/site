@@ -75,7 +75,13 @@
   var remembered = false;
   // This runs in <head>, so the right headline is in place before the page
   // paints: download.css shows the parts for html[data-dl].
-  document.documentElement.setAttribute("data-dl", os === "mac" ? "mac" : (os === "ios" || os === "android") ? "touch" : "other");
+  var html = document.documentElement;
+  html.setAttribute("data-dl", os === "mac" ? "mac" : (os === "ios" || os === "android") ? "touch" : "other");
+  // A phone that followed the emailed link already has the link: no form again.
+  if (from === "email") html.setAttribute("data-dl-from", "email");
+  // A real phone is not a Mac the page failed to recognise, so it gets no
+  // "On a Mac already?" link. An iPad that calls itself a Macintosh keeps it.
+  if (/iPhone|iPod|Android/.test(nav.userAgent)) html.setAttribute("data-dl-phone", "");
 
   function started() {
     try { return sessionStorage.getItem(STARTED) === "1"; } catch (e) { return remembered; }
@@ -92,15 +98,18 @@
   function show(text) {
     var chip = document.getElementById("dl-chip");
     if (!chip) return;
-    document.getElementById("dl-chip-text").textContent = text;
     chip.hidden = false;
+    // The text goes in a frame after the chip appears, so screen readers
+    // announce it as a change to the live region.
+    var say = function () { document.getElementById("dl-chip-text").textContent = text; };
+    if (root.requestAnimationFrame) root.requestAnimationFrame(say); else say();
   }
   function decide() {
     return plan({ os: os, nodl: nodl, started: started(), prerendering: !!document.prerendering, visible: document.visibilityState === "visible" });
   }
   function act() {
     var next = decide();
-    if (next === "already") { show("Your download"); return; }
+    if (next === "already") { show("Download already started"); return; }
     if (next === "wait") {
       var again = function () {
         document.removeEventListener("prerenderingchange", again);
@@ -118,6 +127,7 @@
       if (decide() !== "start") { act(); return; }
       remember();
       show("Download started");
+      document.title = "Thanks for downloading Mima";
       track("download_started");
       // The file isn't a page, so the browser downloads it and stays here.
       location.assign(FILE);

@@ -763,20 +763,25 @@ def download_page():
     extra = ('<link rel="stylesheet" href="/download/download.css" />\n'
              '    <script src="/track.js"></script>\n'
              '    <script src="/download/download.js"></script>')
-    return head("Thanks for downloading Mima", "Your Mima download, and three steps to install it on your Mac.",
+    # The page as written is the one a browser without JavaScript shows: a
+    # Download button and no thanks. download.js sets html[data-dl] before the
+    # page paints, and download.css shows the parts for that visitor.
+    return head("Download Mima", "Download Mima for your Mac, and install it in three steps.",
                 "/download", {}, extra, listed=False, pill=False) + f"""
 <main id="content">
   <div class="wrap dl">
     <div class="dl-top">
-      <p class="dl-status" role="status"><span class="dl-chip" id="dl-chip" hidden><span class="dl-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="{symbol_path('check')}"/></svg></span><span id="dl-chip-text"></span></span></p>
-      <h1><span class="for-mac">Thanks for downloading Mima</span><span class="for-other">Mima is for Macs with Apple silicon</span></h1>
+      <p class="dl-status for-mac" role="status"><span class="dl-chip" id="dl-chip" hidden><span class="dl-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="{symbol_path('check')}"/></svg></span><span id="dl-chip-text"></span></span></p>
+      <h1><span class="for-nojs">Download Mima for Mac</span><span class="for-mac">Thanks for downloading Mima</span><span class="for-other">Mima is for Macs with Apple Silicon</span></h1>
+      <p class="lede for-nojs">Download Mima, then three quick steps and you're in.</p>
       <p class="lede for-mac">Three quick steps and you're in. If the download didn't start, <a href="{DMG}" data-retry>download Mima again</a>.</p>
       <p class="lede for-touch">Open this page on your Mac to download Mima. Or enter your email, and we'll send you the link.</p>
-      <p class="lede for-desk">Open this page on a Mac with Apple silicon (M1 or later) to download Mima.</p>
-      <p class="dl-fine for-mac">Free beta · for <a href="{APPLE_SILICON}">Macs with Apple silicon</a> (M1 or later)</p>
+      <p class="lede for-emailed">This link is for your Mac. Open it there to download Mima.</p>
+      <p class="lede for-desk">Open this page on a Mac with Apple Silicon (M1&nbsp;or&nbsp;later) to download Mima.</p>
       <noscript><p class="dl-act"><a class="btn-ink" href="{DMG}">{icon('i-download')}Download Mima for Mac</a></p></noscript>
+      <p class="dl-fine for-nojs for-mac">Free beta · for <a href="{APPLE_SILICON}">Macs with Apple Silicon</a> (M1&nbsp;or&nbsp;later)</p>
       <form class="dl-form for-touch" id="dl-form" novalidate>
-        <label class="sr-only" for="dl-email">Email</label>
+        <label for="dl-email">Email</label>
         <input id="dl-email" name="email" type="email" autocomplete="email" required placeholder="you@wherever.com" aria-describedby="dl-error" />
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <label class="dl-optin"><input type="checkbox" id="dl-updates" /> Also send me occasional Mima updates</label>
@@ -785,25 +790,26 @@ def download_page():
       </form>
       <p class="dl-done for-touch" id="dl-done" role="status" tabindex="-1" hidden><strong>Check your email!</strong> Your Mima download is waiting for you.</p>
       <p class="dl-act for-desk"><a class="btn-ink" href="/#keep-up-title">Get updates{icon('arrow-right')}</a></p>
-      <p class="dl-fine for-other">On a Mac already? <a href="{DMG}" data-retry>Download Mima</a>. It needs <a href="{APPLE_SILICON}">Apple silicon</a>.</p>
+      <p class="dl-fine dl-anyway for-other">On a Mac already? <a href="{DMG}" data-retry>Download Mima</a>.</p>
     </div>
-    <h2 class="install-title"><span class="for-mac">Install Mima</span><span class="for-other">Then, on your Mac</span></h2>
-    <ol class="install">
+    <h2 class="install-title"><span class="for-nojs for-mac">Install Mima</span><span class="for-other">Then, on your Mac</span></h2>
+    <ol class="install" role="list">
       <li>
-        <div class="shot shot-open" aria-hidden="true"><div class="finder"><p class="finder-title">Downloads</p><p class="finder-row"><span class="file">{app}</span><span class="file-name"><b>{DMG_NAME}</b><small>Disk Image</small></span></p></div></div>
         <p>Open <strong>{DMG_NAME}</strong> from your Downloads folder.</p>
+        <div class="shot shot-open" aria-hidden="true"><p class="finder-title">Downloads</p><p class="finder-row"><span class="file">{app}</span><span class="file-name"><b>{DMG_NAME}</b><small>Disk Image</small></span></p></div>
       </li>
       <li>
-        <div class="shot shot-drag" aria-hidden="true"><span class="drag-app">{app}<small>Mima</small></span><span class="drag-apps">{folder}<small>Applications</small></span></div>
         <p>Drag <strong>Mima</strong> into your <strong>Applications</strong> folder.</p>
+        <div class="shot shot-drag" aria-hidden="true"><span class="drag-app">{app}<small>Mima</small></span><span class="drag-apps">{folder}<small>Applications</small></span></div>
       </li>
       <li>
-        <div class="shot shot-first" aria-hidden="true"><div class="prompt">{app}<p><b>“Mima” is an app downloaded from the Internet. Are you sure you want to open it?</b><small>Apple checked it for malicious software and none was detected.</small></p><p class="prompt-buttons"><span>Cancel</span><span class="go">Open</span></p></div></div>
         <p>Open <strong>Mima</strong> from Applications, then select <strong>Open</strong>.</p>
+        <div class="shot shot-first" aria-hidden="true">{app}<p><b>“Mima” is an app downloaded from the Internet. Are you sure you want to open it?</b><small>Apple checked it for malicious software and none was detected.</small></p><p class="prompt-buttons"><span>Cancel</span><span class="go">Open</span></p></div>
       </li>
     </ol>
-    <a class="dl-next" href="/guides/install-and-connect/">{app}<span><strong>Next: connect your first network</strong><small>Sign in with the accounts you already have. Our guide shows each step.</small></span>{icon('arrow-right')}</a>
-    <p class="dl-help">Stuck? Ask us on <a href="{DISCORD}">Discord</a> or write to <a href="mailto:aloha@mima.social">aloha@mima.social</a>.</p>
+    <p class="dl-fine dl-drawn">The pictures are drawings of what you'll see, not screenshots.</p>
+    <a class="dl-next for-nojs for-mac" href="/guides/install-and-connect/#choose-a-network"><span><strong>Next: connect your first network</strong><small>Sign in with the accounts you already have. Our guide shows each step.</small></span>{icon('arrow-right')}</a>
+    <p class="dl-stuck"><strong>Stuck?</strong> Ask us on <a href="{DISCORD}">Discord</a> or write to <a href="mailto:aloha@mima.social">aloha@mima.social</a>.</p>
   </div>
 </main>
 {foot(track=False)}"""

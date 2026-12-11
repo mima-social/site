@@ -293,9 +293,13 @@ Every Download button, the install guide and the emailed link go to
 - **Everywhere else it never downloads.** Phones and tablets, including an iPad
   that calls itself a Macintosh (it reports touch points, a Mac doesn't), get
   the email-me-the-link form, posting to `/api/email-download` like the landing
-  page's sheet. Windows and Linux get a link to the newsletter. Both keep a
-  plain "Download Mima" link for a Mac the page didn't recognise.
-- **Without JavaScript** it shows a Download button.
+  page's sheet. A phone that arrived from the emailed link (`?from=email`) is
+  told to open it on the Mac instead of being shown the form again. Windows
+  and Linux get a link to the newsletter. Anything that might be a Mac the
+  page didn't recognise keeps a plain "Download Mima" link.
+- **Without JavaScript** nothing starts, so the page as written is titled
+  "Download Mima for Mac" and shows a Download button. `download.js` swaps in
+  the thanks (and the tab title) only when it starts the download.
 
 The file itself is `https://www.mima.social/download/mima.dmg`, which
 `_redirects` sends (302) to the stable `Mima-latest-arm64.dmg` alias in R2. The

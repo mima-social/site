@@ -287,7 +287,7 @@ class DownloadPage(unittest.TestCase):
     def test_the_install_steps_are_the_dmg_windows_own(self):
         # mima-social/desktop@v0.7.0 resources/dmg/generate-background.mjs draws
         # "Install Mima / Drag Mima into your Applications folder".
-        steps = re.findall(r"</div>\s*<p>([^\n]*?)</p>\s*</li>", re.search(r'<ol class="install">(.*?)</ol>', self.page, re.S).group(1), re.S)
+        steps = re.findall(r"<li>\s*<p>([^\n]*?)</p>", re.search(r'<ol class="install" role="list">(.*?)</ol>', self.page, re.S).group(1), re.S)
         self.assertEqual([re.sub(r"<[^>]+>", "", s) for s in steps], [
             "Open Mima-latest-arm64.dmg from your Downloads folder.",
             "Drag Mima into your Applications folder.",
@@ -314,7 +314,14 @@ class DownloadPage(unittest.TestCase):
         self.assertEqual([r for r in rules if r[0] in ("/download", "/download/")], [])
 
     def test_the_status_chip_is_a_live_region_that_starts_empty(self):
-        self.assertRegex(self.page, r'<p class="dl-status" role="status"><span class="dl-chip" id="dl-chip" hidden>')
+        self.assertRegex(self.page, r'<p class="dl-status for-mac" role="status"><span class="dl-chip" id="dl-chip" hidden>')
+        self.assertIn('<span id="dl-chip-text"></span>', self.page)
+
+    def test_as_written_it_thanks_nobody_for_a_download_that_has_not_started(self):
+        # Without JavaScript nothing starts, so the title and the first
+        # headline offer the download; download.js swaps in the thanks.
+        self.assertIn("<title>Download Mima</title>", self.page)
+        self.assertIn('<h1><span class="for-nojs">Download Mima for Mac</span>', self.page)
 
     def test_its_scripts_load_before_the_page_paints_and_the_build_writes_it(self):
         head = self.page.split("</head>")[0]
