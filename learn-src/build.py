@@ -756,10 +756,15 @@ def download_page():
     The three steps are the install as the .dmg itself words it at
     mima-social/desktop@v0.7.0 ("Install Mima / Drag Mima into your
     Applications folder"); their pictures are decoration, hidden from screen
-    readers, because the captions carry the steps."""
+    readers, because the captions carry the steps. The bar and the footer are
+    exactly the ones every Guides page has (tests/test_build.py compares them),
+    apart from the bar's Download pill."""
     app = f'<img src="{MIMA_ICON}" alt="" width="256" height="256" />'
-    folder = ('<svg class="folder" viewBox="0 0 80 80" focusable="false"><path class="folder-back" d="M6 24a8 8 0 0 1 8-8h15.6a8 8 0 0 1 5.9 2.6l2.8 3.1a4 4 0 0 0 3 1.3H66a8 8 0 0 1 8 8v6H6z"/>'
-              '<rect class="folder-front" x="6" y="29" width="68" height="37" rx="8"/></svg>')
+    # Apple's own icons, cropped from the owner's screenshots of her Mac (see the
+    # .json beside each file); Mima's art is from mima-social/desktop@v0.7.0.
+    dmg = '<img src="/site-assets/download/dmg-file-icon.webp" alt="" width="184" height="244" />'
+    apps = '<img src="/site-assets/download/applications-folder.webp" alt="" width="100" height="88" />'
+    pointer = ('<svg class="pointer" viewBox="0 0 24 24" focusable="false"><path d="M5 2.5v17l4.6-4.3 3 6.6 2.9-1.3-3-6.5h6.3z"/></svg>')
     extra = ('<link rel="stylesheet" href="/download/download.css" />\n'
              '    <script src="/track.js"></script>\n'
              '    <script src="/download/download.js"></script>')
@@ -792,22 +797,28 @@ def download_page():
       <p class="dl-act for-desk"><a class="btn-ink" href="/#keep-up-title">Get updates{icon('arrow-right')}</a></p>
       <p class="dl-fine dl-anyway for-other">On a Mac already? <a href="{DMG}" data-retry>Download Mima</a>.</p>
     </div>
-    <h2 class="install-title"><span class="for-nojs for-mac">Install Mima</span><span class="for-other">Then, on your Mac</span></h2>
-    <ol class="install" role="list">
-      <li>
-        <p>Open <strong>{DMG_NAME}</strong> from your Downloads folder.</p>
-        <div class="shot shot-open" aria-hidden="true"><p class="finder-title">Downloads</p><p class="finder-row"><span class="file">{app}</span><span class="file-name"><b>{DMG_NAME}</b><small>Disk Image</small></span></p></div>
-      </li>
-      <li>
-        <p>Drag <strong>Mima</strong> into your <strong>Applications</strong> folder.</p>
-        <div class="shot shot-drag" aria-hidden="true"><span class="drag-app">{app}<small>Mima</small></span><span class="drag-apps">{folder}<small>Applications</small></span></div>
-      </li>
-      <li>
-        <p>Open <strong>Mima</strong> from Applications, then select <strong>Open</strong>.</p>
-        <div class="shot shot-first" aria-hidden="true">{app}<p><b>“Mima” is an app downloaded from the Internet. Are you sure you want to open it?</b><small>Apple checked it for malicious software and none was detected.</small></p><p class="prompt-buttons"><span>Cancel</span><span class="go">Open</span></p></div>
-      </li>
-    </ol>
-    <p class="dl-fine dl-drawn">The pictures are drawings of what you'll see, not screenshots.</p>
+  </div>
+  <section class="dl-steps" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 class="install-title" id="install-title"><span class="for-nojs for-mac">Install Mima</span><span class="for-other">Then, on your Mac</span></h2>
+      <ol class="install" role="list">
+        <li>
+          <p>Open <strong>{DMG_NAME}</strong> from your Downloads folder.</p>
+          <div class="shot shot-dock" aria-hidden="true"><div class="dock"><span class="dock-app"></span><span class="dock-app"></span><span class="dock-sep"></span><span class="dock-stack"><span class="dock-tip">Downloads</span>{dmg}{dmg}{dmg}{pointer}</span></div></div>
+        </li>
+        <li>
+          <p>Drag <strong>Mima</strong> into your <strong>Applications</strong> folder.</p>
+          <div class="shot shot-drag" aria-hidden="true"><span class="drag-app">{app}<small>Mima</small></span><span class="drag-apps">{apps}<small>Applications</small></span></div>
+        </li>
+        <li>
+          <p>Open <strong>Mima</strong> from Applications, then select <strong>Open</strong>.</p>
+          <div class="shot shot-first" aria-hidden="true"><div class="alert">{app}<p><b>“Mima” is an app downloaded from the Internet. Are you sure you want to open it?</b><small>Apple checked it for malicious software and none was detected.</small></p><p class="alert-buttons"><span>Cancel</span><span class="go">Open</span></p></div></div>
+        </li>
+      </ol>
+      <p class="dl-drawn">The pictures show macOS 26. Your Mac may look a little different.</p>
+    </div>
+  </section>
+  <div class="wrap dl-after">
     <a class="dl-next for-nojs for-mac" href="/guides/install-and-connect/#choose-a-network"><span><strong>Next: connect your first network</strong><small>Sign in with the accounts you already have. Our guide shows each step.</small></span>{icon('arrow-right')}</a>
     <p class="dl-stuck"><strong>Stuck?</strong> Ask us on <a href="{DISCORD}">Discord</a> or write to <a href="mailto:aloha@mima.social">aloha@mima.social</a>.</p>
   </div>

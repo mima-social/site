@@ -21,7 +21,7 @@ step.
 | `_redirects` | Netlify redirects: `/download/mima.dmg` → the latest .dmg in R2 (the only place the file's host is written), and a forced rewrite that serves the download page at `/download` itself. Without it Netlify answers `/download` with a 301 to `/download/` first. |
 | `oauth/bluesky/client-metadata.json` | Bluesky OAuth client metadata for the desktop app. Must stay at this path on `www.mima.social`. |
 | `site-assets/`, `assets/` | Fonts, logo, hero art, app screenshots, fake avatars and photos |
-| `site-assets/download/` | The install window's background and the app icon for the download page's step pictures, copied from mima-social/desktop at the release named in each `.json` sidecar |
+| `site-assets/download/` | Art for the download page's step pictures, each with a `.json` sidecar: the install window's background and the app icon from mima-social/desktop, and two macOS icons (the .dmg file icon, the Applications folder) cropped from the owner's own screenshots. Those two are Apple's artwork; don't replace them with icons downloaded from elsewhere. |
 | `site-assets/people/` | Real profile pictures for the landing page's testimonials, used with each person's permission. Each has a `.json` sidecar with its source, the date fetched and the permission (#20). Never load these from another site. |
 | `content/partials/` | Shared text, written once and included in several pages with `<!-- include: name -->` (see "Shared text" below) |
 | `app-shots/` | Dummy app pages and the script that renders the app screenshots |
@@ -318,7 +318,10 @@ is in neither `sitemap.xml` nor the page lists in `llms.txt`.
 **The three steps** must match what the .dmg shows. Its window says "Install
 Mima / Drag Mima into your Applications folder" (mima-social/desktop
 `resources/dmg/generate-background.mjs`); step 2's picture is that window's own
-background with the app icon, from `site-assets/download/`. When the desktop
+background with the app icon, from `site-assets/download/`, and the
+Applications folder as Finder shows it. Step 1's picture is the Dock's
+Downloads stack with the .dmg's file icon. Both macOS icons are cropped from
+the owner's screenshots of her own Mac. When the desktop
 app changes its install window, its icon, or the name of the downloaded file
 (`DMG_NAME` in `build.py`), update the page and the pictures' `.json` sidecars.
 

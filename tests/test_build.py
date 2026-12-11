@@ -284,6 +284,41 @@ class DownloadPage(unittest.TestCase):
         # Every other page keeps its pill.
         self.assertIn('class="pill"', build.head("T", "D", "/guides/", {}))
 
+    def test_its_bar_and_footer_are_exactly_a_guides_pages(self):
+        # Owner, 2026-12-11: no custom footer, logo or fonts. The page is built
+        # with the same head() and foot() as Guides; the one difference is that
+        # its bar has no Download pill.
+        guide = (_paths.ROOT / "guides" / "find-your-way-around" / "index.html").read_text()
+
+        def part(page, pattern):
+            return re.search(pattern, page, re.S).group(0)
+
+        pill = re.compile(r'\s*<a class="pill".*?</a>(?=\s*</div>\s*</header>)', re.S)
+        current = re.compile(r' aria-current="[a-z]+"')
+        bar = r'<header class="bar">.*?</header>'
+        self.assertEqual(part(self.page, bar), current.sub("", pill.sub("", part(guide, bar))))
+        self.assertIn('class="pill"', part(guide, bar))
+        footer = r'<footer class="site">.*?</footer>'
+        self.assertEqual(part(self.page, footer), part(guide, footer))
+        for face in ("MimaDisplay-ExtraBold.subset.woff2", "MimaUI-Regular.subset.woff2", '<link rel="stylesheet" href="/learn/learn.css" />',
+                     '<link rel="icon" type="image/svg+xml" href="/favicon.svg" />'):
+            self.assertIn(face, self.page.split("</head>")[0])
+            self.assertIn(face, guide.split("</head>")[0])
+        self.assertNotIn("@font-face", (_paths.ROOT / "download" / "download.css").read_text())
+
+    def test_the_step_pictures_use_real_art_with_its_provenance(self):
+        import json
+        folder = _paths.ROOT / "site-assets" / "download"
+        for name in ("install-window.webp", "mima-icon.webp", "dmg-file-icon.webp", "applications-folder.webp"):
+            self.assertIn(f"/site-assets/download/{name}", self.page + (_paths.ROOT / "download" / "download.css").read_text(), name)
+            note = json.loads((folder / f"{name}.json").read_text())
+            self.assertTrue(note["prompt"].startswith("Origin: "), name)
+        # Apple's icons come only from the owner's own screenshots.
+        for name in ("dmg-file-icon.webp", "applications-folder.webp"):
+            note = json.loads((folder / f"{name}.json").read_text())
+            self.assertIn("owner's own screenshot", note["prompt"])
+            self.assertTrue(note["artwork"].startswith("Apple"))
+
     def test_the_install_steps_are_the_dmg_windows_own(self):
         # mima-social/desktop@v0.7.0 resources/dmg/generate-background.mjs draws
         # "Install Mima / Drag Mima into your Applications folder".
