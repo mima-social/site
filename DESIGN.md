@@ -479,6 +479,9 @@ Guides are step-by-step help for people who already have Mima. A guide page is a
 - **Stuck line:** every guide ends with an Ube Mist callout (16px radius, no stripe): a Deep Ube "Stuck?" run-in and a link to the Discord.
 - **Index:** a single-column intro (headline max 16ch, lede, the Markdown note), then one white 24px shelf per section in an auto-fill grid (columns at least 420px). A shelf head is the section name (display face, 1.5rem) over a Void Muted count; each guide is a hairline row with a 600 1.0625rem title and its one-sentence summary in Void Slate. Shelves never show thumbnails.
 
+### Welcome Emails
+The emails Loops sends (`emails/`) carry the room into the inbox: Lilac Ground behind a white card 600px wide with 24px corners, everything centred in one column. A banner of the painted plate holds the wordmark. Headings are MimaDisplay 800 at 38px (32px on phones), band headings at 26px, text MimaUI at 17px/1.55 in Void Slate, titles 600 at 20px in Ink; each stack ends in Helvetica and Arial for mail apps that load no web fonts. Sections inside the card are parted by Ube Lavender hairlines. The card closes on the lime band with an ink pill, and the legal lines sit below it on the lilac. The One Pink Rule holds: the site welcome has one pink Download pill, and an email with no download action has no pink. Network tiles are 48px PNGs in true colours with their names as Label text (on phones the tiles alone, named in their alt text). App pictures are rounded 16px with an Ube Lavender hairline and a caption that says the people are made up. No shadows: mail apps drop them.
+
 ### Closing Band and Footer
 Learn and Guides reuse the landing page's lime band (headline left, Download right, wrapping) and onyx footer unchanged. The band's Download is the Calm (Ube Night) variant there. The footer links Learn and Guides after the email address.
 

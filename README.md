@@ -20,9 +20,11 @@ step.
 | `oauth/bluesky/client-metadata.json` | Bluesky OAuth client metadata for the desktop app. Must stay at this path on `www.mima.social`. |
 | `site-assets/`, `assets/` | Fonts, logo, hero art, app screenshots, fake avatars and photos |
 | `site-assets/people/` | Real profile pictures for the landing page's testimonials, used with each person's permission. Each has a `.json` sidecar with its source, the date fetched and the permission (#20). Never load these from another site. |
+| `emails/`, `site-assets/email/` | The welcome emails Loops sends: MJML templates, their pictures, and the Loops checklist in [`emails/README.md`](emails/README.md). Loops holds the live copies |
 | `content/partials/` | Shared text, written once and included in several pages with `<!-- include: name -->` (see "Shared text" below) |
 | `app-shots/` | Dummy app pages and the script that renders the app screenshots |
 | `PRODUCT.md`, `DESIGN.md` | Product facts and copy rules; the page's design system |
+| `tools/email_assets.py` | Draws the email pictures, the zips Loops imports and the previews (see `emails/README.md`) |
 | `tools/guides_drift.py` | Lists the guides and app pictures that are behind a Mima release (see "Keeping Guides in step with the app") |
 | `tests/`, `.github/workflows/checks.yml` | Unit tests for the build scripts and Netlify function, and the PR check workflow that runs them (see Tests) |
 

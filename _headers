@@ -10,3 +10,7 @@
 /guides/*.md
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
+# The welcome emails (emails/) load the site's fonts. A mail app is another
+# origin, and a font from another origin loads only with this header.
+/site-assets/*.woff2
+  Access-Control-Allow-Origin: *
