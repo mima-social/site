@@ -144,8 +144,9 @@ def pictures():
                              if name == "linkedin" else f"the mark in white on {brand}'s colour, {colour}."),
                 "license": f"CC0-1.0 (simple-icons {icons}). The licence covers the SVG file, not the {brand} "
                            "trademark, which belongs to its owner."
-                           + (" simple-icons removed this icon in version 14 at LinkedIn's request, so 13.21.0 "
-                              "is the last release that has it." if name == "linkedin" else ""),
+                           + (" simple-icons 14.0.0 removed this icon (its release notes list LinkedIn under "
+                              "'removed icons', #11380), so the file comes from 13.21.0. Whether to keep showing "
+                              "the mark is the site owner's decision." if name == "linkedin" else ""),
                 "retrievedAt": "2026-12-13",
             })
 
@@ -270,7 +271,8 @@ def preview_html(mjml, base=""):
             return f'<div class="{a.get("css-class", "")}"><div style="{style}">{_inner(el)}</div></div>'
         if el.tag == "mj-image":
             img = (f'<img src="{a["src"]}" alt="{a.get("alt", "")}" style="display:block;margin:0 auto;height:auto;'
-                   f'width:{a["width"]};max-width:100%;border-radius:{a.get("border-radius", "0")}">')
+                   f'width:{a["width"]};max-width:100%;box-sizing:border-box;border:{a.get("border", "0")};'
+                   f'border-radius:{a.get("border-radius", "0")}">')
             if a.get("href"):
                 img = f'<a href="{a["href"]}">{img}</a>'
             return f'<div class="{a.get("css-class", "")}" style="padding:{pad}">{img}</div>'

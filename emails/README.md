@@ -122,9 +122,11 @@ group only. People who tick the box on a phone have just been emailed the
 download link and have not installed Mima yet.
 
 Recommended: in step 4, add an **Audience filter** so the app welcome goes only
-to contacts whose **Source** is the app's. The phone sheet's source is
-`Mobile download sheet at mima.social 2026.q4`; the app's value is set by
-mima-social/desktop#2318. The others get no welcome: they already have the
+to contacts whose **Source** is the app's. At Mima 0.8.0 the app sends the
+source `onboarding` (`src/lib/loops.ts`). mima-social/desktop#2318 rewrites
+that screen, so check the value again when it ships. The phone sheet's source
+is `Mobile download sheet at mima.social 2026.q4`. People who come from the
+phone sheet or the `/download` page get no welcome: they already have the
 download-link email.
 
 ## Decisions in these templates
@@ -147,12 +149,17 @@ download-link email.
   load the font files, which mail apps need.
 - **Layout.** One column, 600px wide, everything centred.
 - **Colour.** The site's `DESIGN.md`: lilac ground, a white card, Ube
-  hairlines, the lime band to close. Pink is the Download button and nothing
+  hairlines, the lime band to close. Colours and sizes are written on each
+  element, not in a style block, because some mail apps drop style blocks. Pink is the Download button and nothing
   else, so the app welcome has no pink. The emails ask mail apps for the light
   theme only.
 - **Pictures.** PNG, JPEG and GIF only. Gmail and Outlook do not show SVG or
   WebP. The tour's first frame makes sense alone, because Outlook on Windows
   shows only that frame.
+- **LinkedIn's mark, for the owner to confirm.** simple-icons dropped LinkedIn
+  in version 14, so that tile's mark comes from 13.21.0 (CC0-1.0 for the file;
+  the trademark is LinkedIn's). The landing page already shows LinkedIn's mark
+  beside the others. Say on #86 if the email should not.
 - **Networks.** Five, in the app's order. Substack shipped in Mima 0.8.0: the
   release notes and `PRODUCT.md` list it, and the connector is in
   mima-social/desktop at the `v0.8.0` tag.

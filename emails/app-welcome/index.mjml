@@ -30,11 +30,6 @@
       @font-face { font-family: "MimaDisplay"; src: url("https://www.mima.social/site-assets/MimaDisplay-ExtraBold.subset.woff2") format("woff2"); font-weight: 800; font-style: normal; }
       @font-face { font-family: "MimaUI"; src: url("https://www.mima.social/site-assets/MimaUI-Regular.subset.woff2") format("woff2"); font-weight: 400; font-style: normal; }
       @font-face { font-family: "MimaUI"; src: url("https://www.mima.social/site-assets/MimaUI-SemiBold.subset.woff2") format("woff2"); font-weight: 600; font-style: normal; }
-      a { color: #6b4394; }
-      .footer a { color: #6b4394; text-decoration: underline; }
-      .nets td { padding: 0 7px; font-size: 14px; line-height: 1.3; font-weight: 600; color: #5b5b70; text-align: center; }
-      .nets img { display: block; width: 48px; height: 48px; margin: 0 auto 6px; border: 0; }
-      .shot img { border: 1px solid #ecdcf5; }
       @media only screen and (max-width: 480px) {
         .display div { font-size: 32px !important; }
         .nets td { padding: 0 5px !important; }
@@ -66,11 +61,11 @@
         <mj-text css-class="nets">
           <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
             <tr>
-              <td><img src="https://www.mima.social/site-assets/email/net-bluesky.png" width="48" height="48" alt="Bluesky" /><span aria-hidden="true">Bluesky</span></td>
-              <td><img src="https://www.mima.social/site-assets/email/net-linkedin.png" width="48" height="48" alt="LinkedIn" /><span aria-hidden="true">LinkedIn</span></td>
-              <td><img src="https://www.mima.social/site-assets/email/net-mastodon.png" width="48" height="48" alt="Mastodon" /><span aria-hidden="true">Mastodon</span></td>
-              <td><img src="https://www.mima.social/site-assets/email/net-substack.png" width="48" height="48" alt="Substack" /><span aria-hidden="true">Substack</span></td>
-              <td><img src="https://www.mima.social/site-assets/email/net-x.png" width="48" height="48" alt="X" /><span aria-hidden="true">X</span></td>
+              <td style="padding:0 7px;font-size:14px;line-height:1.3;font-weight:600;color:#5b5b70;text-align:center;"><img src="https://www.mima.social/site-assets/email/net-bluesky.png" width="48" height="48" alt="Bluesky" style="display:block;width:48px;height:48px;margin:0 auto 6px;border:0;" /><span aria-hidden="true">Bluesky</span></td>
+              <td style="padding:0 7px;font-size:14px;line-height:1.3;font-weight:600;color:#5b5b70;text-align:center;"><img src="https://www.mima.social/site-assets/email/net-linkedin.png" width="48" height="48" alt="LinkedIn" style="display:block;width:48px;height:48px;margin:0 auto 6px;border:0;" /><span aria-hidden="true">LinkedIn</span></td>
+              <td style="padding:0 7px;font-size:14px;line-height:1.3;font-weight:600;color:#5b5b70;text-align:center;"><img src="https://www.mima.social/site-assets/email/net-mastodon.png" width="48" height="48" alt="Mastodon" style="display:block;width:48px;height:48px;margin:0 auto 6px;border:0;" /><span aria-hidden="true">Mastodon</span></td>
+              <td style="padding:0 7px;font-size:14px;line-height:1.3;font-weight:600;color:#5b5b70;text-align:center;"><img src="https://www.mima.social/site-assets/email/net-substack.png" width="48" height="48" alt="Substack" style="display:block;width:48px;height:48px;margin:0 auto 6px;border:0;" /><span aria-hidden="true">Substack</span></td>
+              <td style="padding:0 7px;font-size:14px;line-height:1.3;font-weight:600;color:#5b5b70;text-align:center;"><img src="https://www.mima.social/site-assets/email/net-x.png" width="48" height="48" alt="X" style="display:block;width:48px;height:48px;margin:0 auto 6px;border:0;" /><span aria-hidden="true">X</span></td>
             </tr>
           </table>
         </mj-text>
@@ -78,7 +73,7 @@
         <mj-divider />
         <mj-text mj-class="title" padding="22px 0 0">2. Switch the News Wall to Board</mj-text>
         <mj-text padding="6px 0 20px">Timeline shows posts in one column. Board lays them out as tiles, so you see more people at a glance. Then open the sort menu and try Most active.</mj-text>
-        <mj-image css-class="shot" src="https://www.mima.social/site-assets/email/news-wall-board.jpg" width="536px" border-radius="16px" alt="Mima's News Wall in Board view: three columns of posts from Bluesky, LinkedIn, Mastodon, Substack and X, with the composer under them. The people and posts are made up." />
+        <mj-image border="1px solid #ecdcf5" src="https://www.mima.social/site-assets/email/news-wall-board.jpg" width="536px" border-radius="16px" alt="Mima's News Wall in Board view: three columns of posts from Bluesky, LinkedIn, Mastodon, Substack and X, with the composer under them. The people and posts are made up." />
         <mj-text mj-class="small" padding="12px 0 22px">The News Wall in Board view. The people and posts are made up.</mj-text>
         <mj-divider />
         <mj-text mj-class="title" padding="22px 0 0">3. Post to several networks at once</mj-text>
@@ -110,8 +105,8 @@
 
     <mj-section background-color="#f8f4fa" padding="24px 32px 40px">
       <mj-column>
-        <mj-text mj-class="small" css-class="footer">You are getting this email because you signed up for product updates from Mima. <a href="{unsubscribe_link}">Unsubscribe</a></mj-text>
-        <mj-text mj-class="small" css-class="footer" padding="12px 0 0">Mima Labs LTD is registered in England and Wales, company number 17376227. 36 East Stockwell Street, Colchester, Essex, CO1 1ST, England, United Kingdom.</mj-text>
+        <mj-text mj-class="small">You are getting this email because you signed up for product updates from Mima. <a href="{unsubscribe_link}" style="color:#6b4394;text-decoration:underline;">Unsubscribe</a></mj-text>
+        <mj-text mj-class="small" padding="12px 0 0">Mima Labs LTD is registered in England and Wales, company number 17376227. 36 East Stockwell Street, Colchester, Essex, CO1 1ST, England, United Kingdom.</mj-text>
       </mj-column>
     </mj-section>
   </mj-body>
