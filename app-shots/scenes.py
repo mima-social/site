@@ -50,13 +50,13 @@ SCENES = {
         "alt": "In a chat with an AI assistant, the question has just been sent: Over the last week, which of my posts "
                "have done the best on each network? The assistant shows Checking your accounts, says it will get the "
                "accounts and last week's posts from Mima, and shows Used Mima. Its answer streams in as plain text: "
-               "a table of the top post on Bluesky, X, LinkedIn and Mastodon with likes, reposts and replies, then "
-               "two short notes. The posts and numbers are made up.",
+               "a table of the top post on Bluesky, LinkedIn, Mastodon, Substack and X with likes, reposts and replies, "
+               "then one short note. The posts and numbers are made up.",
         "steps": [
             # Opens as the question is sent (3.8 s into the page's clock), so no
-            # frame is an empty chat. The answer ends at 11.6 s on that clock
-            # (window.mimaEnd in agent-chat.html), 7.8 s into the video; the
-            # last 4.7 s hold the finished answer, which is also the poster.
+            # frame is an empty chat. The answer ends at 11.3 s on that clock
+            # (window.mimaEnd in agent-chat.html), 7.5 s into the video; the
+            # last 5.0 s hold the finished answer, which is also the poster.
             {"view": "agent-chat", "ms": 12500, "clock": True, "from": 3800},
         ],
     },

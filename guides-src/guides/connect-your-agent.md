@@ -5,11 +5,11 @@ summary: Let Claude Desktop, Codex, Claude Code, Goose or another AI app on your
 section: AI agents
 order: 1
 updated: 2026-12-07
-app_version: 0.7.0
+app_version: 0.8.0
 related: mcp-server-bluesky-x-linkedin-mastodon
 ---
 
-Mima can share what it holds with an AI app on the same Mac: your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon. The app can search and read them. It cannot post, send, like or mark anything read.
+Mima can share what it holds with an AI app on the same Mac: your posts, mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack and X. The app can search and read them. It cannot post, send, like or mark anything read.
 
 ## Before you start
 

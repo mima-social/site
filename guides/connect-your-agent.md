@@ -2,9 +2,9 @@
 
 > Let Claude Desktop, Codex, Claude Code, Goose or another AI app on your Mac search and read your posts, mentions and DMs through Mima.
 
-Section: AI agents · Works with Mima 0.7.0 · Updated: 2026-12-07 · Source: https://www.mima.social/guides/connect-your-agent/
+Section: AI agents · Works with Mima 0.8.0 · Updated: 2026-12-07 · Source: https://www.mima.social/guides/connect-your-agent/
 
-Mima can share what it holds with an AI app on the same Mac: your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon. The app can search and read them. It cannot post, send, like or mark anything read.
+Mima can share what it holds with an AI app on the same Mac: your posts, mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack and X. The app can search and read them. It cannot post, send, like or mark anything read.
 
 ## Before you start
 
@@ -56,7 +56,7 @@ Stuck? Ask in the Mima Discord: https://discord.gg/KE3utP26kG
 
 ## Related
 
-- [What's an MCP Server for Bluesky, X, LinkedIn and Mastodon?](https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon.md): Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon.
+- [What's an MCP Server for Bluesky, LinkedIn, Mastodon, Substack and X?](https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon.md): Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack and X.
 
 ---
 

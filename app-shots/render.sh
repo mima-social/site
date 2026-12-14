@@ -30,9 +30,10 @@ sleep 1
 for view in feed board compose conversations thread summary agent-chat agent-people; do
   want "$view" || continue
   VW="$W"; VH="$H"
-  # The board is shown at a wide window, like the real app's masonry wall.
   [ "$view" = summary ] && VH=660
-  # Board: a slightly larger window so four columns fit and the UI stays legible.
+  # The hero tour's pictures and the scroller's frame share one size.
+  # board, compose and conversations draw a 1104px window into it (html.wide
+  # in app.css), so the Board has three columns.
   { [ "$view" = board ] || [ "$view" = compose ] || [ "$view" = conversations ] || [ "$view" = feed ] || [ "$view" = agent-people ]; } && VW=960 && VH=648
   # The agent section's chat: a narrower, shorter canvas, so its text is larger
   # on the page and the finished answer fills the window.
@@ -64,19 +65,22 @@ rm "site-assets/app/summary-card.png"
 stamp summary-card.webp summary-card
 echo "rendered site-assets/app/summary-card.webp"
 fi
-# Tall timeline strip, scrolled inside a window frame on the site.
+# Tall timeline strip, scrolled inside a window frame on the site. Its height is
+# the strip's own (11 posts and 12px above and below): if the posts change,
+# measure the page again and change it here and in launch.css (@keyframes timeline).
 if want timeline-strip; then
 "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
-  --virtual-time-budget=4000 --window-size=960,3400 \
+  --virtual-time-budget=4000 --window-size=960,3949 \
   --screenshot="site-assets/app/timeline-strip.png" "http://localhost:$PORT/app-shots/timeline-strip.html" 2>/dev/null
 cwebp -quiet -q 84 "site-assets/app/timeline-strip.png" -o "site-assets/app/timeline-strip.webp"
 rm "site-assets/app/timeline-strip.png"
 stamp timeline-strip.webp timeline-strip
 echo "rendered site-assets/app/timeline-strip.webp"
 fi
-# Learn guide views: the cross-posting and inbox guides, then the Mima 0.7.0
-# guides (connectors-card, agent-button, lists-rail). sort-menu is 0.7.0 too.
-for spec in "inbox-summary 960 648" "accounts-card 720 650" "post-status 960 820" "sort-menu 960 420" "omni-reply 960 648" "compose-typed 960 648" "connectors-card 720 928" "agent-button 960 360" "lists-rail 1280 800"; do
+# Learn guide views: the cross-posting, inbox, AI agents and lists guides.
+# provenance.py records which release each was matched to. accounts-card and
+# post-status are as tall as their content: change the height if it changes.
+for spec in "inbox-summary 960 648" "accounts-card 720 800" "post-status 960 890" "sort-menu 960 420" "omni-reply 960 648" "compose-typed 960 648" "connectors-card 720 928" "agent-button 960 360" "lists-rail 1280 800"; do
   set -- $spec
   OUT="$1"; [ "$1" = compose-typed ] && OUT=compose-typed-desk
   want "$OUT" || continue
@@ -90,23 +94,25 @@ for spec in "inbox-summary 960 648" "accounts-card 720 650" "post-status 960 820
   stamp "$OUT.webp" "$1"
   echo "rendered site-assets/app/$OUT.webp"
 done
-# Guides views (/guides/), matched to the v0.7.0 tag: onboarding's first step,
+# Guides views (/guides/), matched to a release tag: onboarding's first step,
 # the News Wall Timeline, the same with Saved on, and its composer.
-for spec in "onboard-networks 672 640 onboard-networks" "news-wall 960 648 news-wall" "news-wall-saved 960 648 news-wall-saved" "news-wall 960 648 composer"; do
+for spec in "onboard-networks 672 640 onboard-networks" "news-wall 960 648 news-wall" "news-wall-saved 960 648 news-wall-saved" "conversations-07 960 900 composer"; do
   set -- $spec
   want "$4" || continue
   "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
     --virtual-time-budget=4000 --window-size="$2,$3" \
     --screenshot="site-assets/app/$4.png" "http://localhost:$PORT/app-shots/$1.html" 2>/dev/null
   # The composer shot keeps only the bottom of the window, so the composer reads.
-  CROP=""; [ "$4" = composer ] && CROP="-crop 0 1016 1920 280"
+  # Its page is Conversations (the same composer) in a taller window: the list
+  # ends above the crop, so nothing shows in the band over the composer.
+  CROP=""; [ "$4" = composer ] && CROP="-crop 0 1520 1920 280"
   cwebp -quiet -q 88 $CROP "site-assets/app/$4.png" -o "site-assets/app/$4.webp"
   rm "site-assets/app/$4.png"
   stamp "$4.webp" "$1"
   echo "rendered site-assets/app/$4.webp"
 done
-# More Guides views at the v0.7.0 tag: Conversations (the whole window, its
-# list fully in view) and Settings > General (the dialog alone).
+# More Guides views matched to a release tag: Conversations (the whole window,
+# its list fully in view) and Settings > General (the dialog alone).
 # Each height fits its content: change it if the rows or the panel change.
 for spec in "conversations-07 960 866" "settings-general 720 808"; do
   set -- $spec
@@ -115,6 +121,23 @@ for spec in "conversations-07 960 866" "settings-general 720 808"; do
     --virtual-time-budget=4000 --window-size="$2,$3" \
     --screenshot="site-assets/app/$1.png" "http://localhost:$PORT/app-shots/$1.html" 2>/dev/null
   cwebp -quiet -q 88 "site-assets/app/$1.png" -o "site-assets/app/$1.webp"
+  rm "site-assets/app/$1.png"
+  stamp "$1.webp" "$1"
+  echo "rendered site-assets/app/$1.webp"
+done
+# Learn views new in Mima 0.8.0: Substack on the News Wall (a Note and an
+# article), Settings > Notifications (the dialog alone), your own post while
+# its video uploads, and the composer with a video attached.
+# Each height fits its content: change it if the posts or the panel change.
+for spec in "substack-wall 960 928" "notifications-card 720 1014" "video-post 960 1002" "video-compose 960 648"; do
+  set -- $spec
+  want "$1" || continue
+  "$CHROME" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=2 \
+    --virtual-time-budget=4000 --window-size="$2,$3" \
+    --screenshot="site-assets/app/$1.png" "http://localhost:$PORT/app-shots/$1.html" 2>/dev/null
+  # The composer shot keeps only the bottom of the window, so the composer reads.
+  CROP=""; [ "$1" = video-compose ] && CROP="-crop 0 720 1920 576"
+  cwebp -quiet -q 88 $CROP "site-assets/app/$1.png" -o "site-assets/app/$1.webp"
   rm "site-assets/app/$1.png"
   stamp "$1.webp" "$1"
   echo "rendered site-assets/app/$1.webp"

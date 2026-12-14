@@ -33,13 +33,16 @@ Privacy and local-first architecture are true and supporting, explained earnestl
 
 ## Capabilities and Constraints
 
-Shipped (latest release v0.7.0, 2026-11-22; only the entries marked 0.7.0 were re-checked at that tag):
+Shipped (latest release v0.8.0, 2026-12-07; only the entries marked 0.7.0 or 0.8.0 were checked at those tags):
 
-- **Networks:** Bluesky, Mastodon (full read, post, reply, like, repost, DMs); X and LinkedIn (Beta: read timeline, mentions and DMs; posting and replying are *assisted*: Mima opens the platform's composer pre-filled and the user clicks Post there; assisted posts carry text, links and images, up to 4 images on X and up to 20 on LinkedIn; do not claim video on X or LinkedIn yet).
+- **Networks:** Bluesky, Mastodon (full read, post, reply, like, repost, DMs); X and LinkedIn (Beta: read timeline, mentions and DMs; posting and replying are *assisted*: Mima opens the platform's composer pre-filled and the user clicks Post there; assisted posts carry text, links and media: up to 4 images and videos on X, up to 20 images or 1 MP4 video on LinkedIn). Networks appear in alphabetical order in the app (0.8.0): Bluesky, LinkedIn, Mastodon, Substack, X.
+- **Substack (0.8.0):** a Beta web connector, connected in Settings > Accounts after an "Experimental Feature - Use with Caution" warning (may violate Substack's terms; the account could be suspended). Reads Notes and article cards from subscriptions into the News Wall, and replies, mentions and one-to-one DMs into Conversations. Posts Notes directly (up to 4 images, or 1 MP4/WebM video up to 15 minutes), replies, likes, restacks (Mima's button says "Repost"), deletes own Notes, answers existing DMs (images only). Do not claim: starting a new DM, message requests, group chats, restack with a note, media in article comment threads, publishing articles, reading full articles in Mima, Substack lists.
+- **Video (0.8.0):** one video per post on Bluesky (100 MB, 3 minutes), Mastodon (99 MB), Substack and LinkedIn (MP4); X takes up to 4 images and videos (2 minutes 20 seconds). Direct on Bluesky, Mastodon and Substack; assisted on X and LinkedIn. Mima does not trim, compress or convert. Upload progress shows on the pending post in the News Wall; do not claim a progress line inside Conversations.
+- **Notifications (0.8.0):** a Dock badge with the unread conversation count (on by default; "Show unread conversations count"), and optional Mac alerts for new DMs, mentions and replies ("Alert me about new activity", off by default, per network). Only while Mima is running. No quiet-hours setting. Do not promise instant alerts: new X DMs can take 1 to 2 minutes to appear.
 - **News Wall:** unified Timeline and Board views; duplicate cross-posts collapse into one card.
 - **Omnibox:** one composer posting to several networks at once (direct to Bluesky/Mastodon; assisted to X/LinkedIn).
 - **Conversations:** messages, mentions and DMs from all connected networks, unread badge, pin, reminders to resurface, optional AI thread summaries.
-- **Filters:** hide reposts, mute accounts (local-only unless synced to platforms); respects Bluesky/Mastodon mute and block lists.
+- **Filters:** hide reposts; respects Bluesky/Mastodon mute and block lists. The local Muted Accounts feature was removed in 0.8.0: do not claim muting in Mima.
 - **Lists (0.7.0):** lists from Bluesky and Mastodon, imported read-only, filter the Timeline (not the Board). No editing in Mima, no X lists yet.
 - **Composer polish (0.7.0):** searchable emoji picker. The Timeline holds new posts behind an "N new posts" button while the reader is scrolled down.
 - **Agent connection (0.7.0):** a local, read-only MCP server, off by default, for Claude Desktop, Codex (ChatGPT app), Claude Code, Goose and other local-MCP apps; set up from "Connect Mima to your agent" in the header or Settings > Connectors. Loopback only, token-protected. Do not claim "nothing leaves your Mac": text the agent reads goes to the agent and the company running its model. Cloud chats (claude.ai, ordinary ChatGPT) cannot reach it.
@@ -49,7 +52,7 @@ Copy decisions (user, 2026-10-14; scoped to the landing page on 2026-12-01): on 
 
 Copy decisions (owner, 2026-11-25, mima-social/site#50): the website sells what AI does for you and does not reassure people who don't want AI ("They are not a customer"). No "works with no AI", "off until you turn it on" or "see what's AI and what's human" copy, and no bring-your-own-key copy (being removed, desktop#2300). The MCP server is a main feature. The Privacy facts below still bind every claim.
 
-Not shipped (do not claim): Windows/Linux/Intel builds, Telegram, RSS, newsletters, WhatsApp, Signal, topic clustering, hate/toxicity screening, multiple accounts per network, direct posting or DMing on X/LinkedIn, open source.
+Not shipped (do not claim): Windows/Linux/Intel builds, Telegram, RSS, newsletters other than Substack (and no publishing of Substack articles), WhatsApp, Signal, topic clustering, hate/toxicity screening, multiple accounts per network, direct posting or DMing on X/LinkedIn, open source.
 
 Undecided: public download URL (repo is private; placeholder until hosted), demo video, future pricing ("free at launch", paid features possible later).
 
