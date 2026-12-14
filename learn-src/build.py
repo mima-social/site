@@ -187,8 +187,8 @@ def nav_link(href, label, path):
     return f'<a href="{href}"{current}>{label}</a>'
 
 
-def head(title, description, path, jsonld, extra="", canonical=None):
-    url = canonical or SITE + path
+def head(title, description, path, jsonld, extra=""):
+    url = SITE + path
     og = og_image(path)
     return f"""<!doctype html>
 <html lang="en">
@@ -728,7 +728,6 @@ def article_md(a, by_slug):
 # (tests/test_legal.py compares every word).
 LEGAL = [{"slug": "privacy", "file": "privacy-notice.md"},
          {"slug": "terms", "file": "terms-of-use.md"}]
-LEGAL_SITE = "https://mima.social"  # the address the documents give for themselves (`canonicalUrl`)
 
 
 def long_date(d):
@@ -763,9 +762,10 @@ def legal_doc(text, doc):
         updated = datetime.date.fromisoformat(meta["lastUpdated"])
     except ValueError:
         raise ValueError(f"`lastUpdated` must be a date like 2026-09-01, not `{meta['lastUpdated']}`")
-    canonical = f"{LEGAL_SITE}/{doc['slug']}"
-    if meta["canonicalUrl"] != canonical:
-        raise ValueError(f"`canonicalUrl` is `{meta['canonicalUrl']}`, but this page is published at {canonical}")
+    # The documents name mima.social/<slug>; that address redirects to the page's
+    # canonical one, on www like every other page. Either host is the same page.
+    if not re.fullmatch(rf"https://(www\.)?mima\.social/{doc['slug']}/?", meta["canonicalUrl"]):
+        raise ValueError(f"`canonicalUrl` is `{meta['canonicalUrl']}`, but this page is published at {SITE}/{doc['slug']}/")
     # The document opens with its own title and date. The page prints both from
     # the front matter, so they must be the same words.
     opening = f"# {meta['title']}\n\n**Last updated: {long_date(updated)}**\n"
@@ -774,7 +774,7 @@ def legal_doc(text, doc):
                          "(the Last updated line has to name the day in `lastUpdated`)")
     html_body, headings = md.to_html(legal_links(body[len(opening):]))
     return {**doc, "title": meta["title"], "revision": int(meta["revision"]), "lastUpdated": meta["lastUpdated"],
-            "updated_d": updated, "canonical": canonical, "body_md": body, "html": html_body, "headings": headings,
+            "updated_d": updated, "body_md": body, "html": html_body, "headings": headings,
             "url": f"/{doc['slug']}/", "md_url": f"/{doc['slug']}.md"}
 
 
@@ -801,12 +801,12 @@ def legal_page(d, docs):
                      for o in docs if o is not d)
     ld = {"@context": "https://schema.org", "@graph": [
         ORG,
-        {"@type": "WebPage", "@id": f"{d['canonical']}#page", "name": d["title"], "url": d["canonical"],
+        {"@type": "WebPage", "@id": f"{SITE}{d['url']}#page", "name": d["title"], "url": SITE + d["url"],
          "dateModified": d["lastUpdated"], "inLanguage": "en", "publisher": {"@id": ORG["@id"]},
          "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": SITE + d["md_url"]}},
     ]}
     return head(f"{d['title']} · Mima", legal_description(d), d["url"], ld,
-                md_link(d["md_url"], f"{d['title']} as Markdown"), canonical=d["canonical"]) + f"""
+                md_link(d["md_url"], f"{d['title']} as Markdown")) + f"""
 <main id="content">
   <article class="wrap art legal">
     <div class="art-top">

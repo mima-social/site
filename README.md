@@ -215,8 +215,9 @@ the desktop repo, then sync.
 - `learn-src/build.py` makes the pages from the copies, with the same bar and
   footer as Guides, plus `privacy.md` and `terms.md` (the same text as
   Markdown, served as `text/markdown` by `_headers`). The title and "Last
-  updated" come from the front matter. `canonical` is the address the
-  documents give for themselves, `https://mima.social/privacy` and `/terms`.
+  updated" come from the front matter. `canonical` is on `www.mima.social`
+  like every other page; the documents give `https://mima.social/privacy` and
+  `/terms`, which redirect there.
   The pages are in `sitemap.xml` and in the `## Legal` section of `llms.txt`.
 - Every footer links both pages: `foot()` in `build.py` and the footer in
   `index.html`.

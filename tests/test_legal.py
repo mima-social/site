@@ -172,11 +172,13 @@ class PageChrome(unittest.TestCase):
                 self.assertIn(f'Last updated: <time datetime="{meta["lastUpdated"]}">{day}</time>', built(slug))
         self.assertEqual(build.long_date(build.datetime.date(2026, 9, 1)), "1 September 2026")
 
-    def test_canonical_is_the_address_the_documents_give(self):
+    def test_canonical_is_on_www_like_every_other_page(self):
+        # The documents give mima.social/<slug>, which redirects to www (#89).
         for slug in DOCS:
             with self.subTest(slug):
                 page = built(slug)
-                self.assertIn(f'<link rel="canonical" href="https://mima.social/{slug}" />', page)
+                self.assertIn(f'<link rel="canonical" href="https://www.mima.social/{slug}/" />', page)
+                self.assertIn(f'<meta property="og:url" content="https://www.mima.social/{slug}/" />', page)
                 self.assertEqual(page.count('rel="canonical"'), 1)
                 self.assertNotIn("noindex", page)
 
@@ -328,6 +330,12 @@ class Sync(unittest.TestCase):
 
     def test_it_refuses_a_document_with_no_front_matter(self):
         self.refused(GOOD.split("\n---\n", 1)[1], "front matter is missing")
+
+    def test_it_takes_a_canonical_url_on_either_host_but_not_another_page(self):
+        out, result = self.run_sync(self.texts(**{"legal/privacy-notice.md":
+                                                 GOOD.replace("https://mima.social/privacy", "https://www.mima.social/privacy/")}))
+        self.assertNotIsInstance(result, Exception, result)
+        self.refused(GOOD.replace("https://mima.social/privacy", "https://mima.social/terms"), "canonicalUrl")
 
     def test_it_refuses_a_last_updated_line_that_disagrees_with_the_front_matter(self):
         self.refused(GOOD.replace("14 December 2026", "19 November 2026"), "Last updated")
