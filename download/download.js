@@ -110,7 +110,17 @@
     return frame;
   }
 
-  var api = { platform: platform, plan: plan, placement: placement, startDownload: startDownload, emailRequest: emailRequest, updatesRequest: updatesRequest, wantsUpdates: wantsUpdates, FILE: FILE };
+  // What the status chip says for a plan(). The page can't know whether a
+  // download in the background worked, so the chip says what the page did,
+  // never that the file arrived; "Didn't start? Download Mima again" sits
+  // right under it.
+  function chipText(next) {
+    if (next === "start") return "Your download is starting…";
+    if (next === "already") return "Your download was started earlier";
+    return "";
+  }
+
+  var api = { platform: platform, plan: plan, placement: placement, chipText: chipText, startDownload: startDownload, emailRequest: emailRequest, updatesRequest: updatesRequest, wantsUpdates: wantsUpdates, FILE: FILE };
   if (typeof module === "object" && module.exports) module.exports = api;
   root.MimaDownload = api;
   if (typeof document === "undefined") return;
@@ -161,7 +171,7 @@
   }
   function act() {
     var next = decide();
-    if (next === "already") { show("Download already started"); return; }
+    if (next === "already") { show(chipText(next)); return; }
     if (next === "wait") {
       var again = function () {
         document.removeEventListener("prerenderingchange", again);
@@ -178,7 +188,7 @@
       // run got here first), so ask again before sending 220 MB.
       if (decide() !== "start") { act(); return; }
       remember();
-      show("Download started");
+      show(chipText("start"));
       document.title = "Thanks for downloading Mima";
       track("download_started");
       startDownload(document, FILE);

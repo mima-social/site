@@ -159,3 +159,14 @@ test("download.js never sends the tab itself to the file", async () => {
   assert.doesNotMatch(code, /location(\s*\.\s*href)?\s*=[^=]/);
   assert.doesNotMatch(code, /window\s*\.\s*open\s*\(/);
 });
+
+// Owner, 2026-12-14: the page can't know whether a background download
+// succeeded, so the chip says what the page did, never that the file arrived.
+test("the chip says the download is starting, and never claims it started or finished", () => {
+  assert.equal(dl.chipText("start"), "Your download is starting…");
+  assert.equal(dl.chipText("already"), "Your download was started earlier");
+  for (const state of ["off", "wait", "unsupported", undefined]) assert.equal(dl.chipText(state), "");
+  for (const state of ["start", "already"]) {
+    assert.doesNotMatch(dl.chipText(state), /^Download (already )?started$|downloaded|complete|finished|done/i);
+  }
+});

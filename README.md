@@ -286,7 +286,9 @@ Every Download button, the install guide and the emailed link go to
 `https://www.mima.social/download` (#81). It is a page, not the file:
 
 - **On a Mac desktop browser** it starts the .dmg by itself about half a second
-  after the page is seen, shows a "Download started" chip, and gives three
+  after the page is seen, shows a "Your download is starting…" chip with
+  "Didn't start? Download Mima again" under it (the page can't know whether
+  the download worked, so it never says it did), and gives three
   install steps. It starts once: a reload, a prerendered page or a background
   tab doesn't download again (a `sessionStorage` flag), and `?nodl=1` shows the
   page without downloading, for testing.

@@ -361,7 +361,17 @@ class DownloadPage(unittest.TestCase):
                          [["/download", "/download/index.html", "200!"]])
 
     def test_the_status_chip_is_a_live_region_that_starts_empty(self):
-        self.assertRegex(self.page, r'<p class="dl-status for-mac" role="status"><span class="dl-chip" id="dl-chip" hidden>')
+        self.assertRegex(self.page, r'<p class="dl-status" role="status"><span class="dl-chip" id="dl-chip" hidden>')
+
+    def test_the_way_to_download_again_sits_right_under_the_chip(self):
+        # Owner, 2026-12-14: the page can't know a background download worked,
+        # so "Didn't start?" and the retry link are next to the chip, where a
+        # failed download can never contradict the page.
+        block = re.search(r'<div class="dl-started for-mac">(.*?)</div>', self.page, re.S).group(1)
+        self.assertRegex(block, r'(?s)role="status".*</p>\s*<p class="dl-retry">Didn\'t start\? '
+                                r'<a href="/download/mima\.dmg" data-retry>Download Mima again</a>\.</p>\s*$')
+        self.assertNotIn("Download started", self.page)
+        self.assertNotIn("If the download didn't start", self.page)
         self.assertIn('<span id="dl-chip-text"></span>', self.page)
 
     def test_as_written_it_thanks_nobody_for_a_download_that_has_not_started(self):
