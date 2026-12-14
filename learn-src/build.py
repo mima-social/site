@@ -17,6 +17,12 @@ It also builds Guides, the step-by-step help, from guides-src/guides/*.md:
 - guides/<slug>/index.html          each guide
 - guides/<slug>.md, guides/index.md the same as plain Markdown, for agents
 
+And the legal pages, from the copies of the desktop repo's documents in
+legal-src/ (tools/sync_legal.py makes the copies; nothing here edits them):
+
+- privacy/index.html, terms/index.html   the Privacy Notice and the Terms of Use
+- privacy.md, terms.md                   the same text as Markdown
+
 Output is committed, so Netlify serves it with no build step. Standard
 library only, like app-shots/build.py.
 """
@@ -37,6 +43,7 @@ ROOT = HERE.parent
 OUT = ROOT / "learn"
 GUIDES_SRC = ROOT / "guides-src" / "guides"
 GUIDES_OUT = ROOT / "guides"
+LEGAL_SRC = ROOT / "legal-src"  # copies of the desktop repo's legal/*.md (tools/sync_legal.py)
 # The shelves on the Guides index, in order. A guide's `section` must be one of them.
 GUIDE_SECTIONS = ["Get started", "Reading", "Posting", "Conversations", "AI agents", "Settings"]
 DISCORD = "https://discord.gg/KE3utP26kG"
@@ -180,8 +187,8 @@ def nav_link(href, label, path):
     return f'<a href="{href}"{current}>{label}</a>'
 
 
-def head(title, description, path, jsonld, extra=""):
-    url = SITE + path
+def head(title, description, path, jsonld, extra="", canonical=None):
+    url = canonical or SITE + path
     og = og_image(path)
     return f"""<!doctype html>
 <html lang="en">
@@ -255,7 +262,7 @@ def foot():
   <div class="wrap">
     <p class="legal"><strong>Mima Labs LTD</strong>&nbsp;is registered in England and Wales, company number 17376227<br />
       <i>36 East Stockwell Street, Colchester, Essex, CO1 1ST, England, United Kingdom</i><br />
-      <a href="mailto:aloha@mima.social">aloha@mima.social</a> · <a href="/learn/">Learn</a> · <a href="/guides/">Guides</a></p>
+      <a href="mailto:aloha@mima.social">aloha@mima.social</a> · <a href="/learn/">Learn</a> · <a href="/guides/">Guides</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></p>
     <div class="foot-follow"><span>Follow Mima</span><ul class="socials" aria-label="Mima on social media">{"".join(f'<li><a class="soc {n}" href="{u}" rel="me noopener" aria-label="Mima on {name}" title="Mima on {name}">{icon("s-" + n)}</a></li>' for n, name, u in SOCIALS)}</ul></div>
     <p class="byline"><span>Made with</span>{icon('heart-filled')}<span>and</span>{icon('sparkle')}<span>by <a href="https://dressedforspace.com">Dressed for Space</a></span></p>
   </div>
@@ -712,9 +719,126 @@ def article_md(a, by_slug):
     return "\n".join(lines)
 
 
+# ---------------------------------------------------------------- legal pages
+
+# The Privacy Notice and the Terms of Use. Their wording belongs to
+# mima-social/desktop (legal/*.md); legal-src/ holds copies made by
+# tools/sync_legal.py at the commit in legal-src/source.json. The pages show
+# that text whole: nothing here adds to it, drops from it or rewords it
+# (tests/test_legal.py compares every word).
+LEGAL = [{"slug": "privacy", "file": "privacy-notice.md"},
+         {"slug": "terms", "file": "terms-of-use.md"}]
+LEGAL_SITE = "https://mima.social"  # the address the documents give for themselves (`canonicalUrl`)
+
+
+def long_date(d):
+    """A date as the legal documents write it: 1 September 2026."""
+    return f"{d.day} {d.strftime('%B %Y')}"
+
+
+def legal_links(body):
+    """Make the web and email addresses written in the text into links. The
+    words on the page stay the same."""
+    def web(m):
+        url = m.group(0).rstrip(".,;:")
+        return f"[{url}]({url})" + m.group(0)[len(url):]
+
+    body = re.sub(r"https?://[^\s<>()\[\]]+", web, body)
+    return re.sub(r"(?<![\w/@.])[\w.+-]+@[\w-]+(?:\.[\w-]+)+", lambda m: f"[{m.group(0)}](mailto:{m.group(0)})", body)
+
+
+def legal_doc(text, doc):
+    """Read one legal document: `doc` (an entry of LEGAL) plus its front
+    matter, its body and the page HTML. Raises ValueError when the front
+    matter lacks a field the page needs, or when the document does not open
+    with its title and the "Last updated" line for `lastUpdated`. The sync
+    runs this before it writes anything; the build runs it again."""
+    meta, body = md.front_matter(text)
+    for key in ("title", "revision", "lastUpdated", "canonicalUrl"):
+        if not meta.get(key):
+            raise ValueError(f"front matter is missing `{key}`")
+    if not re.fullmatch(r"\d+", meta["revision"]):
+        raise ValueError(f"`revision` must be a whole number, not `{meta['revision']}`")
+    try:
+        updated = datetime.date.fromisoformat(meta["lastUpdated"])
+    except ValueError:
+        raise ValueError(f"`lastUpdated` must be a date like 2026-09-01, not `{meta['lastUpdated']}`")
+    canonical = f"{LEGAL_SITE}/{doc['slug']}"
+    if meta["canonicalUrl"] != canonical:
+        raise ValueError(f"`canonicalUrl` is `{meta['canonicalUrl']}`, but this page is published at {canonical}")
+    # The document opens with its own title and date. The page prints both from
+    # the front matter, so they must be the same words.
+    opening = f"# {meta['title']}\n\n**Last updated: {long_date(updated)}**\n"
+    if not body.startswith(opening):
+        raise ValueError(f"the text must open with `# {meta['title']}` and then `**Last updated: {long_date(updated)}**` "
+                         "(the Last updated line has to name the day in `lastUpdated`)")
+    html_body, headings = md.to_html(legal_links(body[len(opening):]))
+    return {**doc, "title": meta["title"], "revision": int(meta["revision"]), "lastUpdated": meta["lastUpdated"],
+            "updated_d": updated, "canonical": canonical, "body_md": body, "html": html_body, "headings": headings,
+            "url": f"/{doc['slug']}/", "md_url": f"/{doc['slug']}.md"}
+
+
+def load_legal(folder=LEGAL_SRC):
+    docs = []
+    for doc in LEGAL:
+        path = folder / doc["file"]
+        if not path.exists():
+            sys.exit(f"legal-src/{path.name} is missing. Run python3 tools/sync_legal.py")
+        try:
+            docs.append(legal_doc(path.read_text(), doc))
+        except ValueError as e:
+            sys.exit(f"{path.name}: {e}")
+    return docs
+
+
+def legal_description(d):
+    return f"The {d['title']} for Mima, the desktop app from Mima Labs Ltd. Last updated {long_date(d['updated_d'])}."
+
+
+def legal_page(d, docs):
+    toc = "".join(f'<li class="l{lvl}"><a href="#{hid}">{text}</a></li>' for lvl, hid, text in d["headings"] if lvl == 2)
+    others = "".join(f'<div><dt>See also</dt><dd><a href="{o["url"]}">{esc(o["title"])}</a></dd></div>'
+                     for o in docs if o is not d)
+    ld = {"@context": "https://schema.org", "@graph": [
+        ORG,
+        {"@type": "WebPage", "@id": f"{d['canonical']}#page", "name": d["title"], "url": d["canonical"],
+         "dateModified": d["lastUpdated"], "inLanguage": "en", "publisher": {"@id": ORG["@id"]},
+         "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": SITE + d["md_url"]}},
+    ]}
+    return head(f"{d['title']} · Mima", legal_description(d), d["url"], ld,
+                md_link(d["md_url"], f"{d['title']} as Markdown"), canonical=d["canonical"]) + f"""
+<main id="content">
+  <article class="wrap art legal">
+    <div class="art-top">
+      <h1>{esc(d['title'])}</h1>
+    </div>
+    <aside class="margin" aria-label="About this document">
+      <dl class="facts">
+        <div><dt>Plain text</dt><dd><a href="{d['md_url']}" type="text/markdown">Markdown version</a></dd></div>
+        {others}
+      </dl>
+      <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ol>{toc}</ol></nav>
+    </aside>
+    <div class="prose">
+<p><strong>Last updated: <time datetime="{d['lastUpdated']}">{long_date(d['updated_d'])}</time></strong></p>
+{d['html']}
+    </div>
+  </article>
+</main>
+{foot()}"""
+
+
+def llms_legal_section(docs):
+    out = ["## Legal", "",
+           "The documents that apply to Mima, from Mima Labs Ltd. Each is Markdown at the link below; "
+           "the HTML version is at the same path without `.md`.", ""]
+    out += [f"- [{d['title']}]({SITE}{d['md_url']}): last updated {long_date(d['updated_d'])}." for d in docs]
+    return "\n".join(out + [""])
+
+
 # ---------------------------------------------------------------- crawler files
 
-def sitemap(topics, articles, guides=()):
+def sitemap(topics, articles, guides=(), legal=()):
     today = max(a["updated_d"] for a in articles)
     urls = [("/", None), ("/learn/", today)]
     urls += [(t["url"], max(a["updated_d"] for a in t["articles"])) for t in topics if t["articles"]]
@@ -722,6 +846,7 @@ def sitemap(topics, articles, guides=()):
     if guides:
         urls += [("/guides/", max(g["updated_d"] for g in guides))]
         urls += [(g["url"], g["updated_d"]) for g in guides]
+    urls += [(d["url"], d["updated_d"]) for d in legal]
     rows = []
     for path, d in urls:
         lastmod = f"<lastmod>{d}</lastmod>" if d else ""
@@ -766,11 +891,13 @@ def put_section(text, name, section):
     return text.rstrip() + "\n\n" + section
 
 
-def update_llms(topics, guides=()):
+def update_llms(topics, guides=(), legal=()):
     path = ROOT / "llms.txt"
     text = put_section(path.read_text(), "Learn", llms_section(topics))
     if guides:
         text = put_section(text, "Guides", llms_guides_section(guides))
+    if legal:
+        text = put_section(text, "Legal", llms_legal_section(legal))
     path.write_text(text)
 
 
@@ -788,6 +915,7 @@ def main():
     articles = load_articles(topics)
     by_slug = {a["slug"]: a for a in articles}
     guides = load_guides()
+    legal = load_legal()
     # A guide's `related` may name guides or Learn articles; a guide wins a shared slug.
     any_slug = {**by_slug, **{g["slug"]: g for g in guides}}
 
@@ -816,11 +944,14 @@ def main():
     for g in guides:
         write(GUIDES_OUT / g["slug"] / "index.html", guide_page(g, any_slug))
         write(GUIDES_OUT / f"{g['slug']}.md", guide_md(g, any_slug))
-    write(ROOT / "sitemap.xml", sitemap(topics, articles, guides))
+    for d in legal:
+        write(ROOT / d["slug"] / "index.html", legal_page(d, legal))
+        write(ROOT / f"{d['slug']}.md", d["body_md"])
+    write(ROOT / "sitemap.xml", sitemap(topics, articles, guides, legal))
     write(ROOT / "robots.txt", ROBOTS)
-    update_llms(topics, guides)
+    update_llms(topics, guides, legal)
     print(f"Built {len(articles)} Learn guides in {sum(1 for t in topics if t['articles'])} topics, "
-          f"and {len(guides)} step-by-step Guides.")
+          f"and {len(guides)} step-by-step Guides, and {len(legal)} legal pages.")
 
 
 if __name__ == "__main__":

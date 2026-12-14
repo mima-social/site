@@ -10,3 +10,10 @@
 /guides/*.md
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
+# And for the legal pages, /privacy/ and /terms/.
+/privacy.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+/terms.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex

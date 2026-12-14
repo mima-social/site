@@ -1,0 +1,22 @@
+{
+  "repo": "mima-social/desktop",
+  "ref": "main",
+  "commit": "b3564680dac14584bfce145613466a999847fc49",
+  "committedAt": "2026-12-13T22:11:13Z",
+  "documents": {
+    "privacy-notice.md": {
+      "path": "legal/privacy-notice.md",
+      "title": "Mima Labs Privacy Notice",
+      "revision": 7,
+      "lastUpdated": "2026-11-19",
+      "sha256": "926e59a7700b6af62609eccc57529fd786e6f34a3b62375e65dd1f7d471917a8"
+    },
+    "terms-of-use.md": {
+      "path": "legal/terms-of-use.md",
+      "title": "Platform Terms of Use",
+      "revision": 1,
+      "lastUpdated": "2026-09-01",
+      "sha256": "f85c713da97b2e617d6bb61137c60edb445f901d0c806b060183762de8102e2e"
+    }
+  }
+}
