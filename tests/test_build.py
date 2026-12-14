@@ -259,6 +259,13 @@ class Guides(unittest.TestCase):
 
 # ---------------------------------------------------------------- the download page (#81)
 
+# Where _redirects sends /download/mima.dmg. This and that one line are the only
+# places the file's host is written; the host may still change (desktop#2933).
+DMG_TARGET = "https://downloads.mima.social/Mima-latest-arm64.dmg"
+# No page may link the file's host directly, whichever host it is or was.
+FILE_HOSTS = ("r2.dev", DMG_TARGET.split("/")[2])
+
+
 class DownloadPage(unittest.TestCase):
     def setUp(self):
         build.SPRITE, build.WORDMARK = build.sprite(), build.wordmark()
@@ -336,7 +343,7 @@ class DownloadPage(unittest.TestCase):
             self.assertIn('alt=""', img)
 
     def test_the_file_link_is_the_one_redirect_and_nothing_points_at_r2(self):
-        for host in ("r2.dev", "downloads.mima.social"):
+        for host in FILE_HOSTS:
             self.assertNotIn(host, self.page)
         self.assertGreaterEqual(self.page.count('href="/download/mima.dmg" data-retry'), 2)
         noscript = re.search(r"<noscript>(.*?)</noscript>", self.page, re.S).group(1)
@@ -345,7 +352,7 @@ class DownloadPage(unittest.TestCase):
                  if line.strip() and not line.startswith("#")]
         dmg = [r for r in rules if r[0] == "/download/mima.dmg"]
         self.assertEqual(dmg, [["/download/mima.dmg",
-                                "https://downloads.mima.social/Mima-latest-arm64.dmg", "302"]])
+                                DMG_TARGET, "302"]])
         # Owner, 2026-12-14 (mima-social/desktop#2933): the bucket's custom
         # domain, not Cloudflare's shared r2.dev one, which some networks block.
         self.assertNotIn("r2.dev", "".join(r[1] for r in rules if len(r) > 1))
@@ -415,7 +422,7 @@ class DownloadPlacements(unittest.TestCase):
 
     def test_no_page_links_the_r2_host(self):
         for path in list(self.pages()) + [_paths.ROOT / "llms.txt", _paths.ROOT / "download" / "index.html"]:
-            for host in ("r2.dev", "downloads.mima.social"):
+            for host in FILE_HOSTS:
                 self.assertNotIn(host, path.read_text(), f"{path}: {host}")
 
     def test_learn_and_guides_load_the_shared_tracker_and_download_does_not_load_it_twice(self):

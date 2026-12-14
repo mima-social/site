@@ -18,7 +18,7 @@ step.
 | `_headers` | Netlify headers: serves the Markdown copies of Learn and Guides pages as `text/markdown`, and marks the download page `noindex` |
 | `netlify/functions/email-download.mjs` | `/api/email-download`: on phones and tablets, Download opens a sheet that emails the Mac link through Loops (see below) |
 | `netlify/functions/email-unsubscribe.mjs` | `/api/email-unsubscribe`: the desktop app calls it when someone withdraws email consent (see below) |
-| `_redirects` | Netlify redirects: `/download/mima.dmg` → the latest .dmg at `downloads.mima.social`, the R2 bucket's custom domain (the only place the file's host is written), and a forced rewrite that serves the download page at `/download` itself. Without it Netlify answers `/download` with a 301 to `/download/` first. |
+| `_redirects` | Netlify redirects: `/download/mima.dmg` → the latest .dmg in the R2 bucket (the only place the file's host is written), and a forced rewrite that serves the download page at `/download` itself. Without it Netlify answers `/download` with a 301 to `/download/` first. |
 | `oauth/bluesky/client-metadata.json` | Bluesky OAuth client metadata for the desktop app. Must stay at this path on `www.mima.social`. |
 | `site-assets/`, `assets/` | Fonts, logo, hero art, app screenshots, fake avatars and photos |
 | `site-assets/download/` | Art for the download page's step pictures, each with a `.json` sidecar: the install window's background and the app icon from mima-social/desktop, and two macOS icons (the .dmg file icon, the Applications folder) cropped from the owner's own screenshots. Those two are Apple's artwork; don't replace them with icons downloaded from elsewhere. |
@@ -302,12 +302,13 @@ Every Download button, the install guide and the emailed link go to
   the thanks (and the tab title) only when it starts the download.
 
 The file itself is `https://www.mima.social/download/mima.dmg`, which
-`_redirects` sends (302) to `https://downloads.mima.social/Mima-latest-arm64.dmg`,
-the stable alias in the R2 bucket, served from the bucket's custom domain. The
-desktop release pipeline keeps that alias current (mima-social/desktop#1406),
-so `_redirects` never changes per release. That line is the only place the
-file's host is written. Downloads use the custom domain because some company
-networks block Cloudflare's shared `r2.dev` domain (mima-social/desktop#2933).
+`_redirects` sends (302) to the stable `Mima-latest-arm64.dmg` alias in the R2
+bucket. The desktop release pipeline keeps that alias current
+(mima-social/desktop#1406), so `_redirects` never changes per release. That
+line is the only place the file's host is written (`DMG_TARGET` in
+`tests/test_build.py` pins it), so changing the host is those two lines.
+Downloads don't use Cloudflare's shared `r2.dev` domain, because some company
+networks block it (mima-social/desktop#2933).
 **Don't turn off the bucket's `r2.dev` address**, though: the desktop app's
 updater and announcements still read from it.
 
