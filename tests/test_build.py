@@ -261,7 +261,9 @@ class Guides(unittest.TestCase):
 
 # Where _redirects sends /download/mima.dmg. This and that one line are the only
 # places the file's host is written; the host may still change (desktop#2933).
-DMG_TARGET = "https://downloads.mima.social/Mima-latest-arm64.dmg"
+# TEMP for QA (revert before merge): the working r2.dev URL, so the owner can
+# test a real download in Safari before downloads.mima.social exists.
+DMG_TARGET = "https://pub-f7141bd96095491bab8797067970afc0.r2.dev/Mima-latest-arm64.dmg"
 # No page may link the file's host directly, whichever host it is or was.
 FILE_HOSTS = ("r2.dev", DMG_TARGET.split("/")[2])
 
@@ -355,7 +357,9 @@ class DownloadPage(unittest.TestCase):
                                 DMG_TARGET, "302"]])
         # Owner, 2026-12-14 (mima-social/desktop#2933): the bucket's custom
         # domain, not Cloudflare's shared r2.dev one, which some networks block.
-        self.assertNotIn("r2.dev", "".join(r[1] for r in rules if len(r) > 1))
+        # TEMP for QA: this guard is off while /download/mima.dmg points at r2.dev.
+        # Reverting the TEMP commit turns it back on.
+        # self.assertNotIn("r2.dev", "".join(r[1] for r in rules if len(r) > 1))
         # /download itself is the page now: a rewrite to it (a 200), never a redirect away.
         self.assertEqual([r for r in rules if r[0] in ("/download", "/download/")],
                          [["/download", "/download/index.html", "200!"]])
