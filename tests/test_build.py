@@ -336,7 +336,8 @@ class DownloadPage(unittest.TestCase):
             self.assertIn('alt=""', img)
 
     def test_the_file_link_is_the_one_redirect_and_nothing_points_at_r2(self):
-        self.assertNotIn("r2.dev", self.page)
+        for host in ("r2.dev", "downloads.mima.social"):
+            self.assertNotIn(host, self.page)
         self.assertGreaterEqual(self.page.count('href="/download/mima.dmg" data-retry'), 2)
         noscript = re.search(r"<noscript>(.*?)</noscript>", self.page, re.S).group(1)
         self.assertIn('href="/download/mima.dmg"', noscript)
@@ -344,7 +345,10 @@ class DownloadPage(unittest.TestCase):
                  if line.strip() and not line.startswith("#")]
         dmg = [r for r in rules if r[0] == "/download/mima.dmg"]
         self.assertEqual(dmg, [["/download/mima.dmg",
-                                "https://pub-f7141bd96095491bab8797067970afc0.r2.dev/Mima-latest-arm64.dmg", "302"]])
+                                "https://downloads.mima.social/Mima-latest-arm64.dmg", "302"]])
+        # Owner, 2026-12-14 (mima-social/desktop#2933): the bucket's custom
+        # domain, not Cloudflare's shared r2.dev one, which some networks block.
+        self.assertNotIn("r2.dev", "".join(r[1] for r in rules if len(r) > 1))
         # /download itself is the page now: a rewrite to it (a 200), never a redirect away.
         self.assertEqual([r for r in rules if r[0] in ("/download", "/download/")],
                          [["/download", "/download/index.html", "200!"]])
@@ -411,7 +415,8 @@ class DownloadPlacements(unittest.TestCase):
 
     def test_no_page_links_the_r2_host(self):
         for path in list(self.pages()) + [_paths.ROOT / "llms.txt", _paths.ROOT / "download" / "index.html"]:
-            self.assertNotIn("r2.dev", path.read_text(), str(path))
+            for host in ("r2.dev", "downloads.mima.social"):
+                self.assertNotIn(host, path.read_text(), f"{path}: {host}")
 
     def test_learn_and_guides_load_the_shared_tracker_and_download_does_not_load_it_twice(self):
         self.assertIn('<script src="/track.js" defer></script>', build.foot())
