@@ -124,3 +124,38 @@ test("updates are asked for only when the box is ticked, the email went, and no 
   assert.equal(dl.wantsUpdates({ ticked: true, sent: false, website: "" }), false);
   assert.equal(dl.wantsUpdates({ ticked: true, sent: true, website: "http://spam" }), false);
 });
+
+// The owner's bug on PR #83: the download was started with location.assign(),
+// which navigates the tab. When the file's host is down or blocked, the browser
+// replaced the thanks page with its own error page. The file now loads in a
+// hidden frame, so whatever happens to it, the page stays.
+function fakeDocument() {
+  const made = [];
+  const doc = {
+    made,
+    body: { children: [], appendChild(el) { this.children.push(el); return el; } },
+    createElement(tag) { const el = { tag, attrs: {}, style: {}, setAttribute(k, v) { this.attrs[k] = v; } }; made.push(el); return el; }
+  };
+  return doc;
+}
+
+test("the file is started in a hidden frame, once, and the tab is never navigated", () => {
+  const doc = fakeDocument();
+  const frame = dl.startDownload(doc, "/download/mima.dmg");
+  assert.equal(doc.made.length, 1);
+  assert.equal(frame.tag, "iframe");
+  assert.equal(frame.src, "/download/mima.dmg");
+  assert.deepEqual(doc.body.children, [frame]);
+  // Out of sight, and out of the way of keyboards and screen readers.
+  assert.equal(frame.style.display, "none");
+  assert.equal(frame.attrs["aria-hidden"], "true");
+  assert.equal(frame.tabIndex, -1);
+});
+
+test("download.js never sends the tab itself to the file", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const code = (await readFile(new URL("../download/download.js", import.meta.url), "utf8")).replace(/\/\/.*$/gm, "");
+  assert.doesNotMatch(code, /location\s*\.\s*(assign|replace)\s*\(/);
+  assert.doesNotMatch(code, /location(\s*\.\s*href)?\s*=[^=]/);
+  assert.doesNotMatch(code, /window\s*\.\s*open\s*\(/);
+});

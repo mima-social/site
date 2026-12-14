@@ -348,9 +348,17 @@ links, so a campaign visit is still tagged when it reaches the download page.
 A new Download button needs a `from` of its own; `tests/test_build.py` fails
 without one.
 
+The page starts the file in a hidden frame, never by sending the tab to it.
+If the file's host is down or blocked (some company networks block download
+hosts), the page, its steps and its "download Mima again" link stay where
+they are; only the frame gets the browser's error. Keep it that way: don't
+start the download with `location.assign()` or a plain navigation
+(`tests/download.test.mjs` refuses both).
+
 To try it locally, note that `python3 -m http.server` doesn't read
-`_redirects`, so `/download/mima.dmg` is a 404 there and the page's own
-download leaves the page. Use `?nodl=1`, or a Netlify deploy preview.
+`_redirects`, so `/download/mima.dmg` is a 404 there and nothing downloads.
+Use a Netlify deploy preview to see a real download, or `?nodl=1` to look at
+the page without one.
 
 ## Emailing the download link (phones and tablets)
 

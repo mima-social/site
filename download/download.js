@@ -95,7 +95,22 @@
     return !!(state && state.ticked && state.sent && !state.website);
   }
 
-  var api = { platform: platform, plan: plan, placement: placement, emailRequest: emailRequest, updatesRequest: updatesRequest, wantsUpdates: wantsUpdates, FILE: FILE };
+  // Start the file without navigating this tab: it loads in a hidden frame.
+  // If the file's host is down or blocked (a company network, say), the frame
+  // gets the browser's error page and this page, its steps and its "download
+  // Mima again" link all stay. location.assign() used to put that error page in
+  // place of the whole tab.
+  function startDownload(doc, file) {
+    var frame = doc.createElement("iframe");
+    frame.setAttribute("aria-hidden", "true");
+    frame.tabIndex = -1;
+    frame.style.display = "none";
+    frame.src = file;
+    doc.body.appendChild(frame);
+    return frame;
+  }
+
+  var api = { platform: platform, plan: plan, placement: placement, startDownload: startDownload, emailRequest: emailRequest, updatesRequest: updatesRequest, wantsUpdates: wantsUpdates, FILE: FILE };
   if (typeof module === "object" && module.exports) module.exports = api;
   root.MimaDownload = api;
   if (typeof document === "undefined") return;
@@ -166,8 +181,7 @@
       show("Download started");
       document.title = "Thanks for downloading Mima";
       track("download_started");
-      // The file isn't a page, so the browser downloads it and stays here.
-      location.assign(FILE);
+      startDownload(document, FILE);
     }, DELAY);
   }
 
@@ -217,7 +231,15 @@
 
   function ready() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-retry]"), function (link) {
-      link.addEventListener("click", function () { track("download_retry_clicked", { os: os }); });
+      link.addEventListener("click", function (e) {
+        track("download_retry_clicked", { os: os });
+        // A plain click downloads in the hidden frame too, so a host that is
+        // down can't take the page away. Anything else (a new tab, "Download
+        // Linked File") is left to the browser.
+        if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        startDownload(document, FILE);
+      });
     });
     if (os !== "mac") {
       track("download_page_unsupported", { os: os });
