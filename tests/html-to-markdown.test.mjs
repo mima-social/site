@@ -2,9 +2,9 @@
 //
 // netlify/lib/html-to-markdown.mjs imports Turndown and deno-dom by URL, which
 // only Deno can resolve. So each test hands the snippet to the real converter
-// in a Deno child process. Without Deno on the PATH the tests are skipped
-// (the `checks` workflow has no Deno); run them locally after any change to
-// the converter.
+// in a Deno child process. On a computer without Deno the tests are skipped.
+// In CI (the CI environment variable is set) they are never skipped: the
+// `checks` workflow installs Deno, and a missing Deno fails the tests.
 import test from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
@@ -12,7 +12,7 @@ import { spawnSync } from "node:child_process";
 const LIB = new URL("../netlify/lib/html-to-markdown.mjs", import.meta.url).href;
 const BASE = "https://www.mima.social/";
 const hasDeno = spawnSync("deno", ["--version"]).status === 0;
-const skip = hasDeno ? false : "Deno is not installed";
+const skip = hasDeno || process.env.CI ? false : "Deno is not installed";
 
 function convert(body) {
   const script = `
@@ -24,6 +24,7 @@ function convert(body) {
     input: `<!doctype html><html><head><title>Mima</title></head><body><h1>Mima</h1>${body}</body></html>`,
     encoding: "utf8",
   });
+  assert.equal(run.error, undefined, `could not start Deno: ${run.error?.message}`);
   assert.equal(run.status, 0, run.stderr);
   return run.stdout;
 }

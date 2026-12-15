@@ -72,8 +72,9 @@ rules (which paths, which `Accept` headers, which Markdown copy) are in
 `tests/markdown-for-agents.test.mjs`. The conversion is in
 `netlify/lib/html-to-markdown.mjs`, tested by
 `tests/html-to-markdown.test.mjs`. That test needs Deno, because the
-conversion's imports only resolve there; without Deno it is skipped, as it is
-in the `checks` workflow.
+conversion's imports only resolve there. On a computer without Deno it is
+skipped; the `checks` workflow installs Deno, and there a missing Deno fails
+it.
 
 - **To add a section with Markdown copies:** add its line to `SECTIONS` in
   `netlify/lib/markdown-for-agents.mjs`, an `[[edge_functions]]` entry for
@@ -260,7 +261,7 @@ node --test "tests/**/*.test.mjs"   # Node 24 needs the glob; `tests/` alone fai
 
 The **Checks** GitHub Action (`.github/workflows/checks.yml`) runs both on every
 pull request and push to `main`, along with the JS syntax check (add any new
-script to its list), Python compile,
+script to its list), the edge function's type check (`deno check`), Python compile,
 the `index.html` JSON-LD parse, and a Learn rebuild that fails if the generated
 files differ from what's committed. Its last step prints the Guides drift
 report in the job summary and never fails the job.

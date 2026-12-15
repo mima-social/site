@@ -112,6 +112,7 @@ run them locally first:
 python3 -m unittest discover -s tests        # Python unit tests
 node --test "tests/**/*.test.mjs"            # Node unit tests (Node 24 needs the glob; `tests/` alone fails)
 for f in launch.js app.js track.js learn/learn.js download/download.js netlify/functions/*.mjs netlify/lib/*.mjs; do node --check "$f"; done   # JS parses (one file per call)
+deno check netlify/edge-functions/*.ts        # edge function type-checks (needs Deno; so do the converter tests above)
 python3 -m py_compile learn-src/*.py tools/*.py app-shots/*.py tests/*.py
 python3 learn-src/build.py && git status --short   # generated files in step: no unexpected diff
 python3 -c "import json,re,sys; [json.loads(m) for m in re.findall(r'<script type=\"application/ld\+json\">(.*?)</script>', open('index.html').read(), re.S)]"
