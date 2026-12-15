@@ -199,7 +199,8 @@ h1 { font: 800 clamp(2.5rem, 5vw, 4rem)/1.04 var(--font-display); letter-spacing
 .prose hr { border: 0; border-top: 1px solid var(--a-100); margin-block: 2em; }
 .prose figure { margin: 1.6em 0; }
 .prose figcaption { margin-top: 12px; font-size: 0.9375rem; color: var(--void-600); text-wrap: pretty; }
-.prose img { border-radius: 16px; box-shadow: 0 1px 0 rgba(17, 17, 17, 0.04), 0 30px 70px rgba(61, 41, 82, 0.22); }
+.prose video { display: block; width: 100%; height: auto; background: var(--card); }
+.prose img, .prose video { border-radius: 16px; box-shadow: 0 1px 0 rgba(17, 17, 17, 0.04), 0 30px 70px rgba(61, 41, 82, 0.22); }
 .table-wrap { overflow-x: auto; background: var(--card); border-radius: 16px; box-shadow: 0 1px 0 rgba(17, 17, 17, 0.03), 0 12px 32px rgba(61, 41, 82, 0.08); }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .prose th, .prose td { text-align: left; padding: 12px 16px; vertical-align: top; }
@@ -210,6 +211,28 @@ h1 { font: 800 clamp(2.5rem, 5vw, 4rem)/1.04 var(--font-display); letter-spacing
 .table-wrap.wide th, .table-wrap.wide td { min-width: 9rem; }
 .table-wrap.wide th:first-child, .table-wrap.wide td:first-child { position: sticky; left: 0; min-width: 7rem; background: var(--card); font-weight: 600; box-shadow: 1px 0 0 var(--a-100); }
 .table-wrap.wide th:first-child { background: var(--bg-soft); }
+
+/* Guides: numbered steps. A step is an Ube Night disc with a lime numeral, its
+   instruction, and at most one picture under it. */
+.prose ol.steps { list-style: none; padding-left: 0; counter-reset: step; }
+.steps > li { counter-increment: step; position: relative; padding-left: 52px; min-height: 36px; }
+.steps > li + li { margin-top: 28px; }
+.steps > li::before { content: counter(step); position: absolute; left: 0; top: -4px; width: 36px; height: 36px; border-radius: 50%; background: var(--a-950); color: var(--lime-band); font: 800 1.0625rem/36px var(--font-display); text-align: center; font-variant-numeric: tabular-nums; }
+.steps > li > p { margin: 0; }
+.steps > li > ul, .steps > li > ol { margin-top: 0.45em; }
+.steps figure { margin: 16px 0 0; }
+.steps > li:target::before { box-shadow: 0 0 0 3px var(--bg), 0 0 0 6px var(--a-600); }
+.prose .stuck { margin-top: 2.2em; background: var(--a-50); color: var(--a-950); border-radius: 16px; padding: 16px 20px; }
+.prose .stuck strong { color: var(--a-700); }
+
+/* Guides index: one shelf per section, each guide a hairline row with its summary. */
+.guides-intro h1 { max-width: 16ch; }
+.guide-shelves .shelf-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); align-items: start; }
+.shelf h2 { font: 800 1.5rem/1.1 var(--font-display); letter-spacing: -0.015em; margin: 0; }
+.guide-shelves .entry:first-child { border-top: 1px solid var(--a-100); }
+.guide-shelves .entry:last-child { padding-bottom: 6px; }
+.guide-shelves .entry h3 { font: 600 1.0625rem/1.35 var(--font-ui); letter-spacing: 0; }
+.guide-shelves .entry a { display: inline; padding: 0; font-size: inherit; }
 
 /* Mima close */
 .try { grid-area: try; margin-top: clamp(48px, 6vw, 72px); background: var(--a-950); color: var(--a-100); border-radius: 24px; padding: clamp(24px, 3.5vw, 40px) clamp(24px, 3.5vw, 40px) 0; overflow: hidden; }
@@ -270,11 +293,18 @@ footer.site .soc:focus-visible { box-shadow: 0 0 0 3px var(--onyx), 0 0 0 6px va
 @media (max-width: 560px) {
     .wide { display: none; }
     .bar-nav a:first-child { display: none; }
-    .pill { padding: 10px 16px 10px 13px; }
+    /* Three things share a phone-width bar: the wordmark (the home link), the section links, and Download. */
+    .bar-row { gap: 10px; }
+    .wordmark { width: 80px; }
+    .bar-nav a { padding: 8px 9px; }
+    .pill { padding: 10px 13px 10px 11px; gap: 6px; }
+    .bar-nav { gap: 0; }
     .download { width: 100%; justify-content: center; padding-inline: 22px; }
     .entries.big { padding: 4px 20px; }
     .latest { padding: 18px 20px 6px; }
     .shelf { padding: 20px 20px 16px; }
+    /* Phones: a step's picture runs the full column width, under its number. */
+    .steps figure { margin-left: -52px; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

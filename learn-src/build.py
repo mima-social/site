@@ -9,7 +9,14 @@ learn-src/articles/*.md and the topics in learn-src/topics.json, then writes:
 - learn/<slug>/index.html           each article
 - learn/<slug>.md                   each article as plain Markdown, for agents
 - sitemap.xml, robots.txt           for crawlers
-- llms.txt                          its "## Learn" section is regenerated
+- llms.txt                          its "## Learn" and "## Guides" sections are regenerated
+- download/index.html               the page Download leads to, in no crawler file
+
+It also builds Guides, the step-by-step help, from guides-src/guides/*.md:
+
+- guides/index.html                 the index, grouped by section
+- guides/<slug>/index.html          each guide
+- guides/<slug>.md, guides/index.md the same as plain Markdown, for agents
 
 Output is committed, so Netlify serves it with no build step. Standard
 library only, like app-shots/build.py.
@@ -23,11 +30,18 @@ import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import includes  # noqa: E402
 import md  # noqa: E402
 
 HERE = pathlib.Path(__file__).parent
 ROOT = HERE.parent
 OUT = ROOT / "learn"
+GUIDES_SRC = ROOT / "guides-src" / "guides"
+GUIDES_OUT = ROOT / "guides"
+# The shelves on the Guides index, in order. A guide's `section` must be one of them.
+GUIDE_SECTIONS = ["Get started", "Reading", "Posting", "Conversations", "AI agents", "Settings"]
+DISCORD = "https://discord.gg/KE3utP26kG"
+PARTIALS = ROOT / "content" / "partials"  # shared text: `<!-- include: name -->` (see includes.py)
 SITE = "https://www.mima.social"
 SHELF_LIMIT = 5   # entries a topic shelf shows before "All N guides"
 LATEST_COUNT = 5  # entries in the index's Latest list
@@ -52,6 +66,10 @@ def load_articles(topics):
     articles, slugs = [], set()
     for path in sorted((HERE / "articles").glob("*.md")):
         meta, body = md.front_matter(path.read_text())
+        try:
+            body = includes.expand(body, PARTIALS)
+        except includes.IncludeError as e:
+            sys.exit(f"{path.name}: {e}")
         for key in ("title", "slug", "summary", "topic", "updated"):
             if not meta.get(key):
                 sys.exit(f"{path.name}: front matter is missing `{key}`")
@@ -92,15 +110,17 @@ def faq_pairs(body):
     if not m:
         return []
     section = m.group(1)
+    # One pass, in page order. An ### answer ends at the next question of
+    # either form, so a section may mix them (#38).
+    question = re.compile(
+        r"^### (?P<h>.+?)\s*$(?P<ha>.*?)(?=^### |^\*\*|\Z)"
+        r"|^\*\*(?P<b>.+?)\*\*\s*(?P<ba>.+?)(?=\n\s*\n|\Z)", re.M | re.S)
     pairs = []
-    for q in re.finditer(r"^### (.+?)\s*$(.*?)(?=^### |\Z)", section, re.M | re.S):
-        answer = " ".join(q.group(2).split())
+    for q in question.finditer(section):
+        asked, said = (q["h"], q["ha"]) if q["h"] is not None else (q["b"], q["ba"])
+        answer = " ".join(said.split())
         if answer:
-            pairs.append((q.group(1).strip(), re.sub(r"[*`]", "", answer)))
-    for q in re.finditer(r"^\*\*(.+?)\*\*\s*(.+?)(?=\n\s*\n|\Z)", section, re.M | re.S):
-        answer = " ".join(q.group(2).split())
-        if answer:
-            pairs.append((q.group(1).strip(), re.sub(r"[*`]", "", answer)))
+            pairs.append((asked.strip(), re.sub(r"[*`]", "", answer)))
     return pairs
 
 
@@ -137,10 +157,13 @@ def icon(name):
 
 
 def og_key(path):
-    """The share-image name for a Learn page (see learn-src/og.py)."""
+    """The share-image name for a Learn or Guides page (see learn-src/og.py).
+    Guides get a `guide-` prefix, so a guide and a Learn page can share a slug."""
     parts = path.strip("/").split("/")
     if parts == ["learn"]:
         return "learn"
+    if parts[0] == "guides":
+        return "guides" if len(parts) == 1 else f"guide-{parts[-1]}"
     if len(parts) == 3 and parts[1] == "topics":
         return f"topic-{parts[2]}"
     return parts[-1]
@@ -152,19 +175,28 @@ def og_image(path):
     return f"/site-assets/og/{key}.jpg" if (ROOT / "site-assets" / "og" / f"{key}.jpg").exists() else "/site-assets/og-image.jpg"
 
 
-def head(title, description, path, jsonld, extra=""):
+def download_from(place):
+    """The Download link for one button. /download reads `from` to count
+    downloads by where the visitor clicked (#81)."""
+    return f"{DOWNLOAD}?from={place}"
+
+
+def nav_link(href, label, path):
+    """A bar link, marked when `path` is that section or a page inside it."""
+    current = f' aria-current="{"page" if path == href else "true"}"' if path.startswith(href) else ""
+    return f'<a href="{href}"{current}>{label}</a>'
+
+
+def head(title, description, path, jsonld, extra="", listed=True, pill=True):
+    """The page's <head> and the bar. `listed=False` is for a page search
+    engines must not keep (the download page): noindex, and no canonical URL,
+    share tags or structured data. `pill=False` leaves the Download pill out
+    of the bar, for the page where the download is already happening."""
     url = SITE + path
     og = og_image(path)
-    return f"""<!doctype html>
-<html lang="en">
-<head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="referrer" content="no-referrer" />
-    <title>{esc(title)}</title>
-    <meta name="description" content="{esc(description)}" />
-    <link rel="canonical" href="{url}" />
-    <link rel="me" href="https://mastodon.social/@mimalabs" />
+    if listed:
+        first = f'<link rel="canonical" href="{url}" />'
+        share = f"""
     {extra}
     <meta property="og:type" content="{'article' if path.count('/') == 3 and '/topics/' not in path else 'website'}" />
     <meta property="og:url" content="{url}" />
@@ -178,7 +210,24 @@ def head(title, description, path, jsonld, extra=""):
     <meta name="twitter:image" content="{SITE}{og}" />
     <script type="application/ld+json">
 {json.dumps(jsonld, indent=2, ensure_ascii=False)}
-    </script>
+    </script>"""
+    else:
+        first = '<meta name="robots" content="noindex" />'
+        share = f"""
+    {extra}""" if extra else ""
+    download = (f"""
+    <a class="pill" href="{download_from('learn_bar')}" data-download>{icon('i-download')}<span>Download<span class="wide"> for Mac</span></span></a>"""
+                if pill else "")
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>{esc(title)}</title>
+    <meta name="description" content="{esc(description)}" />
+    {first}
+    <link rel="me" href="https://mastodon.social/@mimalabs" />{share}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <script>
         window.dataLayer = window.dataLayer || [];
@@ -204,9 +253,8 @@ def head(title, description, path, jsonld, extra=""):
     <a class="logo" href="/" aria-label="Mima home">{WORDMARK}</a>
     <nav class="bar-nav" aria-label="Site">
       <a href="/">Home</a>
-      <a href="/learn/" aria-current="{'page' if path == '/learn/' else 'true'}">Learn</a>
-    </nav>
-    <a class="pill" href="{DOWNLOAD}" data-download>{icon('i-download')}<span>Download<span class="wide"> for Mac</span></span></a>
+      {nav_link('/guides/', 'Guides', path)}
+    </nav>{download}
   </div>
 </header>
 """
@@ -216,23 +264,26 @@ def band():
     return f"""<div class="band">
   <div class="wrap">
     <h2>Your people, without the noise.</h2>
-    <a class="download calm" href="{DOWNLOAD}" data-download>{icon('i-download')}<b>Download for Mac</b><small>Free beta · for Apple Silicon Macs</small></a>
+    <a class="download calm" href="{download_from('learn_band')}" data-download>{icon('i-download')}<b>Download for Mac</b><small>Free beta · for Apple Silicon Macs</small></a>
   </div>
 </div>
 """
 
 
-def foot():
+def foot(track=True):
+    """The footer and the page's scripts. `track=False` is for a page that has
+    already loaded track.js in its <head> (the download page)."""
+    tracker = '<script src="/track.js" defer></script>\n' if track else ""
     return f"""<footer class="site">
   <div class="wrap">
     <p class="legal"><strong>Mima Labs LTD</strong>&nbsp;is registered in England and Wales, company number 17376227<br />
       <i>36 East Stockwell Street, Colchester, Essex, CO1 1ST, England, United Kingdom</i><br />
-      <a href="mailto:aloha@mima.social">aloha@mima.social</a> · <a href="/learn/">Learn</a></p>
+      <a href="mailto:aloha@mima.social">aloha@mima.social</a> · <a href="/learn/">Learn</a> · <a href="/guides/">Guides</a></p>
     <div class="foot-follow"><span>Follow Mima</span><ul class="socials" aria-label="Mima on social media">{"".join(f'<li><a class="soc {n}" href="{u}" rel="me noopener" aria-label="Mima on {name}" title="Mima on {name}">{icon("s-" + n)}</a></li>' for n, name, u in SOCIALS)}</ul></div>
     <p class="byline"><span>Made with</span>{icon('heart-filled')}<span>and</span>{icon('sparkle')}<span>by <a href="https://dressedforspace.com">Dressed for Space</a></span></p>
   </div>
 </footer>
-<script src="/learn/learn.js" defer></script>
+{tracker}<script src="/learn/learn.js" defer></script>
 </body>
 </html>
 """
@@ -359,7 +410,7 @@ def topic_page(t, topics):
       <nav class="topic-nav" aria-labelledby="topics-nav-title"><h2 id="topics-nav-title">All topics</h2><ul>{others}</ul></nav>
       <div class="mini-try">
         <p><strong>Try it in Mima.</strong> {esc(MIMA_LINE)}</p>
-        <a class="btn-ink" href="{DOWNLOAD}" data-download>{icon('i-download')}Download</a>
+        <a class="btn-ink" href="{download_from('learn_margin')}" data-download>{icon('i-download')}Download</a>
       </div>
     </aside>
   </div>
@@ -423,13 +474,216 @@ def article_page(a, by_slug):
     <section class="try" aria-labelledby="try-title">
       <h2 id="try-title">Try it in Mima</h2>
       <p>{esc(note)} One feed of the people you follow, one composer for every network, and one inbox for your conversations.</p>
-      <a class="download" href="{DOWNLOAD}" data-download>{icon('i-download')}<b>Download for Mac</b><small>Free beta · for Apple Silicon Macs</small></a>
+      <a class="download" href="{download_from('learn_try')}" data-download>{icon('i-download')}<b>Download for Mac</b><small>Free beta · for Apple Silicon Macs</small></a>
       <figure class="try-shot"><img src="/site-assets/app/feed.webp" alt="The Mima News Wall: posts from friends on Bluesky, X, LinkedIn and Mastodon in one timeline" width="1600" height="1080" loading="lazy"></figure>
     </section>
     <div class="after">{rel_html}</div>
   </article>
 </main>
 {foot()}"""
+
+
+# ---------------------------------------------------------------- guides
+
+def load_guides(folder=GUIDES_SRC, partials=PARTIALS):
+    """Read the guides in `folder`. A guide is step-by-step help for people who
+    already have Mima; `app_version` records the Mima release its steps and
+    pictures were checked against, so a later release can find stale guides."""
+    guides, slugs = [], set()
+    for path in sorted(folder.glob("*.md")):
+        meta, body = md.front_matter(path.read_text())
+        try:
+            body = includes.expand(body, partials)
+        except includes.IncludeError as e:
+            sys.exit(f"{path.name}: {e}")
+        for key in ("title", "slug", "summary", "section", "updated", "app_version"):
+            if not meta.get(key):
+                sys.exit(f"{path.name}: front matter is missing `{key}`")
+        if not re.fullmatch(r"\d+\.\d+\.\d+", meta["app_version"]):
+            sys.exit(f"{path.name}: `app_version` must be a Mima release like 0.7.0, not `{meta['app_version']}`")
+        if meta["section"] not in GUIDE_SECTIONS:
+            sys.exit(f"{path.name}: section `{meta['section']}` is not one of: {', '.join(GUIDE_SECTIONS)}")
+        if meta["slug"] in slugs:
+            sys.exit(f"{path.name}: slug `{meta['slug']}` is used twice")
+        slugs.add(meta["slug"])
+        g = dict(meta)
+        g["body_md"] = body
+        g["html"], g["headings"] = md.to_html(body)
+        g["steps"] = md.steps(body)
+        if not g["steps"]:
+            sys.exit(f"{path.name}: a guide needs numbered steps (an ordered list with a picture under a step)")
+        g["updated_d"] = datetime.date.fromisoformat(meta["updated"])
+        g["order"] = int(meta.get("order") or 999)
+        g["related"] = [s.strip() for s in meta.get("related", "").split(",") if s.strip()]
+        g["url"] = f"/guides/{g['slug']}/"
+        g["md_url"] = f"/guides/{g['slug']}.md"
+        g["kind"] = "Guide"
+        guides.append(g)
+    guides.sort(key=lambda g: (GUIDE_SECTIONS.index(g["section"]), g["order"]))
+    return guides
+
+
+def related_pages(g, by_slug):
+    """A guide's `related` entries: other guides first, then Learn articles."""
+    missing = [s for s in g["related"] if s not in by_slug]
+    if missing:
+        sys.exit(f"{g['slug']}: related slugs not found: {', '.join(missing)}")
+    return [by_slug[s] for s in g["related"]]
+
+
+def related_row(r):
+    kind = r.get("kind") or f"Learn · {r['topic']}"
+    return (f'<li class="entry"><h3><a href="{r["url"]}">{esc(r["title"])}</a></h3>'
+            f'<p>{esc(r["summary"])}</p><p class="meta">{esc(kind)}</p></li>')
+
+
+def howto_ld(g):
+    """HowTo data: one HowToStep per numbered step, from the same parse as the page."""
+    steps = []
+    for n, step in enumerate(g["steps"], 1):
+        item = {"@type": "HowToStep", "position": n, "text": step["text"],
+                "url": f"{SITE}{g['url']}#{step['id']}"}
+        if step["image"]:
+            item["image"] = SITE + step["image"]
+        steps.append(item)
+    return {"@type": "HowTo", "@id": f"{SITE}{g['url']}#howto", "name": g["title"],
+            "description": g["summary"], "url": SITE + g["url"], "mainEntityOfPage": SITE + g["url"],
+            "dateModified": str(g["updated_d"]), "inLanguage": "en",
+            "author": {"@id": ORG["@id"]}, "publisher": {"@id": ORG["@id"]},
+            "isPartOf": {"@id": f"{SITE}/guides/#page"},
+            "tool": {**APP, "softwareVersion": g["app_version"]},
+            "step": steps,
+            "encoding": {"@type": "MediaObject", "encodingFormat": "text/markdown", "contentUrl": SITE + g["md_url"]}}
+
+
+def guide_page(g, by_slug):
+    toc = "".join(
+        f'<li class="l{lvl}"><a href="#{hid}">{text}</a></li>' for lvl, hid, text in g["headings"])
+    # "On this page" only when the guide has more than one part.
+    toc_html = (f'<nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ol>{toc}</ol></nav>'
+                if len(g["headings"]) > 1 else "")
+    related = related_pages(g, by_slug)
+    rel_html = (f'<section aria-labelledby="related-title"><h2 id="related-title">Related</h2>'
+                f'<ul class="entries">{"".join(related_row(r) for r in related)}</ul></section>') if related else ""
+    graph = [ORG, howto_ld(g),
+             crumbs_ld([("Home", "/"), ("Guides", "/guides/"), (g["title"], g["url"])])]
+    return head(f"{g['title']} · Guides · Mima", g["summary"], g["url"],
+                {"@context": "https://schema.org", "@graph": graph},
+                md_link(g["md_url"], "This guide as Markdown")) + f"""
+<main id="content">
+  <article class="wrap art guide">
+    <div class="art-top">
+      {crumbs_html([("Guides", "/guides/")])}
+      <h1>{esc(g['title'])}</h1>
+      <p class="answer">{esc(g['summary'])}</p>
+    </div>
+    <aside class="margin" aria-label="About this guide">
+      <dl class="facts">
+        <div><dt>Section</dt><dd><a href="/guides/#{md.slugify(g['section'])}">{esc(g['section'])}</a></dd></div>
+        <div><dt>Updated</dt><dd><time datetime="{g['updated_d']}">{nice_date(g['updated_d'])}</time></dd></div>
+        <div><dt>Works with</dt><dd>Mima {esc(g['app_version'])}</dd></div>
+        <div><dt>Plain text</dt><dd><a href="{g['md_url']}" type="text/markdown">Markdown version</a></dd></div>
+      </dl>
+      {toc_html}
+    </aside>
+    <div class="prose">
+{g['html']}
+<p class="stuck"><strong>Stuck?</strong> Ask in <a href="{DISCORD}">the Mima Discord</a>.</p>
+    </div>
+    <div class="after">{rel_html}</div>
+  </article>
+</main>
+{band()}{foot()}"""
+
+
+GUIDES_DESC = ("Step-by-step help for Mima, with pictures of the app: set it up, connect your networks "
+               "and your AI agent, and find your way around.")
+
+
+def by_section(guides):
+    return [(name, [g for g in guides if g["section"] == name]) for name in GUIDE_SECTIONS
+            if any(g["section"] == name for g in guides)]
+
+
+def guides_index_page(guides):
+    shelves = []
+    for name, items in by_section(guides):
+        sid = md.slugify(name)
+        rows = "".join(
+            f'<li class="entry"><h3><a href="{g["url"]}">{esc(g["title"])}</a></h3><p>{esc(g["summary"])}</p></li>'
+            for g in items)
+        shelves.append(f"""<section class="shelf" aria-labelledby="{sid}">
+      <div class="shelf-head">
+        <h2 id="{sid}">{esc(name)}</h2>
+        <p class="count">{len(items)} guide{'s' if len(items) != 1 else ''}</p>
+      </div>
+      <ul class="entries">{rows}</ul>
+    </section>""")
+    ld = {"@context": "https://schema.org", "@graph": [
+        ORG,
+        {"@type": "CollectionPage", "@id": f"{SITE}/guides/#page", "name": "Guides", "url": f"{SITE}/guides/",
+         "description": GUIDES_DESC, "publisher": {"@id": ORG["@id"]},
+         "mainEntity": {"@type": "ItemList", "numberOfItems": len(guides), "itemListElement": [
+             {"@type": "ListItem", "position": i + 1, "url": SITE + g["url"], "name": g["title"]}
+             for i, g in enumerate(guides)]}},
+        crumbs_ld([("Home", "/"), ("Guides", "/guides/")]),
+    ]}
+    return head("Guides: step-by-step help for Mima", GUIDES_DESC, "/guides/", ld,
+                md_link("/guides/index.md", "Guides as Markdown")) + f"""
+<main id="content">
+  <section class="intro guides-intro">
+    <div class="wrap">
+      <h1>How to do things in Mima</h1>
+      <p class="lede">Step-by-step help, with pictures of the app. Every guide says which version of Mima it was checked against.</p>
+      <p class="agents">For AI assistants, every guide is also published as Markdown and listed in <a href="/llms.txt">llms.txt</a>. Wondering whether Mima is for you? Start with <a href="/learn/">Learn</a>.</p>
+    </div>
+  </section>
+  <section class="shelves guide-shelves" aria-label="Guides by section">
+    <div class="wrap">
+      <div class="shelf-grid">
+    {"".join(shelves)}
+      </div>
+    </div>
+  </section>
+</main>
+{band()}{foot()}"""
+
+
+def step_guide_line(g):
+    return f"- [{g['title']}]({SITE}{g['md_url']}): {g['summary']} (Works with Mima {g['app_version']}.)"
+
+
+def guides_index_md(guides):
+    lines = ["# Guides: how to do things in Mima", "",
+             "> Step-by-step help for people who use Mima. Each guide links to its Markdown version and says "
+             "which Mima release its steps were checked against.", "",
+             f"Source: {SITE}/guides/", ""]
+    for name, items in by_section(guides):
+        lines += [f"## {name}", ""] + [step_guide_line(g) for g in items] + [""]
+    lines += ["---", "", f"About Mima: {ABOUT_MIMA}", ""]
+    return "\n".join(lines)
+
+
+def guide_md(g, by_slug):
+    lines = [f"# {g['title']}", "", f"> {g['summary']}", "",
+             f"Section: {g['section']} · Works with Mima {g['app_version']} · Updated: {g['updated_d']} · "
+             f"Source: {SITE}{g['url']}", "",
+             re.sub(r"\]\(/", f"]({SITE}/", g["body_md"].strip()), "",
+             f"Stuck? Ask in the Mima Discord: {DISCORD}", ""]
+    related = related_pages(g, by_slug)
+    if related:
+        lines += ["## Related", ""] + [f"- [{r['title']}]({SITE}{r['md_url']}): {r['summary']}" for r in related] + [""]
+    lines += ["---", "", f"About Mima: {ABOUT_MIMA} More guides: {SITE}/guides/index.md", ""]
+    return "\n".join(lines)
+
+
+def llms_guides_section(guides):
+    out = ["## Guides", "",
+           "Step-by-step help for people who use Mima, with the Mima release each was checked against. "
+           f"Each is Markdown at the link below; the HTML version is at the same path without `.md`. Index: {SITE}/guides/index.md", ""]
+    for name, items in by_section(guides):
+        out += [f"### {name}", ""] + [step_guide_line(g) for g in items] + [""]
+    return "\n".join(out)
 
 
 def md_link(path, title):
@@ -481,13 +735,110 @@ def article_md(a, by_slug):
     return "\n".join(lines)
 
 
+# ---------------------------------------------------------------- download (#81)
+
+DMG = "/download/mima.dmg"  # _redirects sends it to the latest .dmg; the only link to the file
+DMG_NAME = "Mima-latest-arm64.dmg"  # what the browser saves (mima-social/desktop#1406)
+APPLE_SILICON = "https://support.apple.com/en-us/116943"  # Apple: "Mac computers with Apple silicon"
+MIMA_ICON = "/site-assets/download/mima-icon.webp"
+
+
+def symbol_path(name):
+    """One icon's path data from the landing page's sprite, for drawing it inline."""
+    m = re.search(rf'<symbol id="{name}"[^>]*>\s*<path d="([^"]+)"', (ROOT / "index.html").read_text())
+    return m.group(1) if m else ""
+
+
+def download_page():
+    """The page every Download button leads to. On a Mac desktop browser
+    download/download.js starts the .dmg; everyone else is told Mima is for
+    Macs and offered the link by email (phones and tablets) or the newsletter.
+    The three steps are the install as the .dmg itself words it at
+    mima-social/desktop@v0.7.0 ("Install Mima / Drag Mima into your
+    Applications folder"); their pictures are decoration, hidden from screen
+    readers, because the captions carry the steps. The bar and the footer are
+    exactly the ones every Guides page has (tests/test_build.py compares them),
+    apart from the bar's Download pill."""
+    app = f'<img src="{MIMA_ICON}" alt="" width="256" height="256" />'
+    # Apple's own icons, cropped from the owner's screenshots of her Mac (see the
+    # .json beside each file); Mima's art is from mima-social/desktop@v0.7.0.
+    dmg = '<img src="/site-assets/download/dmg-file-icon.webp" alt="" width="184" height="244" />'
+    apps = '<img src="/site-assets/download/applications-folder.webp" alt="" width="100" height="88" />'
+    pointer = ('<svg class="pointer" viewBox="0 0 24 24" focusable="false"><path d="M5 2.5v17l4.6-4.3 3 6.6 2.9-1.3-3-6.5h6.3z"/></svg>')
+    extra = ('<link rel="stylesheet" href="/download/download.css" />\n'
+             '    <script src="/track.js"></script>\n'
+             '    <script src="/download/download.js"></script>')
+    # The page as written is the one a browser without JavaScript shows: a
+    # Download button and no thanks. download.js sets html[data-dl] before the
+    # page paints, and download.css shows the parts for that visitor.
+    return head("Download Mima", "Download Mima for your Mac, and install it in three steps.",
+                "/download", {}, extra, listed=False, pill=False) + f"""
+<main id="content">
+  <div class="wrap dl">
+    <div class="dl-top">
+      <div class="dl-started for-mac">
+        <p class="dl-status" role="status"><span class="dl-chip" id="dl-chip" hidden><span class="dl-check"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path pathLength="1" d="{symbol_path('check')}"/></svg></span><span id="dl-chip-text"></span></span></p>
+        <p class="dl-retry">Didn't start? <a href="{DMG}" data-retry>Download Mima again</a>.</p>
+      </div>
+      <h1><span class="for-nojs">Download Mima for Mac</span><span class="for-mac">Thanks for downloading Mima</span><span class="for-other">Mima is for Macs with Apple Silicon</span></h1>
+      <p class="lede for-nojs"><a href="{DMG}">Download Mima</a>, then three quick steps and you're in.</p>
+      <p class="lede for-mac">Three quick steps and you're in.</p>
+      <p class="lede for-touch">Open this page on your Mac to download Mima. Or enter your email, and we'll send you the link.</p>
+      <p class="lede for-emailed">This link is for your Mac. Open it there to download Mima.</p>
+      <p class="lede for-desk">Open this page on a Mac with Apple Silicon (M1&nbsp;or&nbsp;later) to download Mima.</p>
+      <noscript><p class="dl-act"><a class="btn-ink" href="{DMG}">{icon('i-download')}Download Mima for Mac</a></p></noscript>
+      <p class="dl-fine for-nojs for-mac">Free beta · for <a href="{APPLE_SILICON}">Macs with Apple Silicon</a> (M1&nbsp;or&nbsp;later)</p>
+      <form class="dl-form for-touch" id="dl-form" novalidate>
+        <label for="dl-email">Email</label>
+        <input id="dl-email" name="email" type="email" autocomplete="email" required placeholder="you@wherever.com" aria-describedby="dl-error" />
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <label class="dl-optin"><input type="checkbox" id="dl-updates" /> Also send me occasional Mima updates</label>
+        <button class="btn-ink" type="submit">{icon('i-email')}Email me the link</button>
+        <p class="dl-error" id="dl-error" role="alert"></p>
+      </form>
+      <p class="dl-done for-touch" id="dl-done" role="status" tabindex="-1" hidden><strong>Check your email!</strong> Your Mima download is waiting for you.<span id="dl-confirm" hidden> To get updates, confirm your subscription in the second email.</span></p>
+      <p class="dl-act for-desk"><a class="btn-ink" href="/#keep-up-title">Get updates{icon('arrow-right')}</a></p>
+      <p class="dl-fine dl-anyway for-other">On a Mac already? <a href="{DMG}" data-retry>Download Mima</a>.</p>
+    </div>
+  </div>
+  <section class="dl-steps" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 class="install-title" id="install-title"><span class="for-nojs for-mac">Install Mima</span><span class="for-other">Then, on your Mac</span></h2>
+      <ol class="install" role="list">
+        <li>
+          <p>Open <strong>{DMG_NAME}</strong> from your Downloads folder.</p>
+          <div class="shot shot-dock" aria-hidden="true"><div class="dock"><span class="dock-app"></span><span class="dock-app"></span><span class="dock-sep"></span><span class="dock-stack"><span class="dock-tip">Downloads</span>{dmg}{dmg}{dmg}{pointer}</span></div></div>
+        </li>
+        <li>
+          <p>Drag <strong>Mima</strong> into your <strong>Applications</strong> folder.</p>
+          <div class="shot shot-drag" aria-hidden="true"><span class="drag-app">{app}<small>Mima</small></span><span class="drag-apps">{apps}<small>Applications</small></span></div>
+        </li>
+        <li>
+          <p>Open <strong>Mima</strong> from Applications, then select <strong>Open</strong>.</p>
+          <div class="shot shot-first" aria-hidden="true"><div class="alert">{app}<p><b>“Mima” is an app downloaded from the Internet. Are you sure you want to open it?</b><small>Apple checked it for malicious software and none was detected.</small></p><p class="alert-buttons"><span>Cancel</span><span class="go">Open</span></p></div></div>
+        </li>
+      </ol>
+      <p class="dl-drawn">The pictures show macOS 26. Your Mac may look a little different.</p>
+    </div>
+  </section>
+  <div class="wrap dl-after">
+    <a class="dl-next for-nojs for-mac" href="/guides/install-and-connect/#choose-a-network"><span><strong>Next: connect your first network</strong><small>Sign in with the accounts you already have. Our guide shows each step.</small></span>{icon('arrow-right')}</a>
+    <p class="dl-stuck"><strong>Stuck?</strong> Ask us on <a href="{DISCORD}">Discord</a> or write to <a href="mailto:aloha@mima.social">aloha@mima.social</a>.</p>
+  </div>
+</main>
+{foot(track=False)}"""
+
+
 # ---------------------------------------------------------------- crawler files
 
-def sitemap(topics, articles):
+def sitemap(topics, articles, guides=()):
     today = max(a["updated_d"] for a in articles)
     urls = [("/", None), ("/learn/", today)]
     urls += [(t["url"], max(a["updated_d"] for a in t["articles"])) for t in topics if t["articles"]]
     urls += [(a["url"], a["updated_d"]) for a in articles]
+    if guides:
+        urls += [("/guides/", max(g["updated_d"] for g in guides))]
+        urls += [(g["url"], g["updated_d"]) for g in guides]
     rows = []
     for path, d in urls:
         lastmod = f"<lastmod>{d}</lastmod>" if d else ""
@@ -498,7 +849,8 @@ def sitemap(topics, articles):
 
 ROBOTS = f"""# mima.social: everything is public. Crawlers and AI agents are welcome.
 # Guides for agents live at /learn/. Every Learn page has a Markdown version,
-# linked from its <head>; start at /learn/index.md.
+# linked from its <head>; start at /learn/index.md. Step-by-step help for
+# Mima is at /guides/, with Markdown versions too; start at /guides/index.md.
 User-agent: *
 Allow: /
 Disallow: /api/
@@ -520,18 +872,22 @@ def llms_section(topics):
     return "\n".join(out)
 
 
-def update_llms(topics):
+def put_section(text, name, section):
+    """Replace the generated `## name` section of llms.txt (up to the next
+    "## " heading), otherwise insert it before "## Optional", which
+    llmstxt.org keeps last."""
+    if re.search(rf"^## {name}\s*$", text, re.M):
+        return re.sub(rf"^## {name}\s*$.*?(?=^## (?!#)|\Z)", lambda _: section + "\n", text, flags=re.M | re.S)
+    if "\n## Optional" in text:
+        return text.replace("\n## Optional", "\n" + section + "\n## Optional", 1)
+    return text.rstrip() + "\n\n" + section
+
+
+def update_llms(topics, guides=()):
     path = ROOT / "llms.txt"
-    text = path.read_text()
-    section = llms_section(topics)
-    # Replace an existing "## Learn" section (up to the next "## " heading),
-    # otherwise insert it before "## Optional", which llmstxt.org keeps last.
-    if re.search(r"^## Learn\s*$", text, re.M):
-        text = re.sub(r"^## Learn\s*$.*?(?=^## (?!#)|\Z)", section + "\n", text, flags=re.M | re.S)
-    elif "\n## Optional" in text:
-        text = text.replace("\n## Optional", "\n" + section + "\n## Optional", 1)
-    else:
-        text = text.rstrip() + "\n\n" + section
+    text = put_section(path.read_text(), "Learn", llms_section(topics))
+    if guides:
+        text = put_section(text, "Guides", llms_guides_section(guides))
     path.write_text(text)
 
 
@@ -548,15 +904,19 @@ def main():
     topics = load_topics()
     articles = load_articles(topics)
     by_slug = {a["slug"]: a for a in articles}
+    guides = load_guides()
+    # A guide's `related` may name guides or Learn articles; a guide wins a shared slug.
+    any_slug = {**by_slug, **{g["slug"]: g for g in guides}}
 
     # Clear previously generated pages so renamed or deleted guides don't linger.
     keep = {"learn.css", "learn.js"}
-    if OUT.exists():
-        for p in sorted(OUT.rglob("*"), reverse=True):
-            if p.is_file() and p.name not in keep:
-                p.unlink()
-            elif p.is_dir() and not any(p.iterdir()):
-                p.rmdir()
+    for folder in (OUT, GUIDES_OUT):
+        if folder.exists():
+            for p in sorted(folder.rglob("*"), reverse=True):
+                if p.is_file() and p.name not in keep:
+                    p.unlink()
+                elif p.is_dir() and not any(p.iterdir()):
+                    p.rmdir()
 
     write(OUT / "index.html", index_page(topics, articles))
     write(OUT / "index.md", index_md(topics, articles))
@@ -567,11 +927,20 @@ def main():
     for a in articles:
         write(OUT / a["slug"] / "index.html", article_page(a, by_slug))
         write(OUT / f"{a['slug']}.md", article_md(a, by_slug))
-    write(ROOT / "sitemap.xml", sitemap(topics, articles))
+    if guides:
+        write(GUIDES_OUT / "index.html", guides_index_page(guides))
+        write(GUIDES_OUT / "index.md", guides_index_md(guides))
+    for g in guides:
+        write(GUIDES_OUT / g["slug"] / "index.html", guide_page(g, any_slug))
+        write(GUIDES_OUT / f"{g['slug']}.md", guide_md(g, any_slug))
+    write(ROOT / "download" / "index.html", download_page())
+    write(ROOT / "sitemap.xml", sitemap(topics, articles, guides))
     write(ROOT / "robots.txt", ROBOTS)
-    update_llms(topics)
-    print(f"Built {len(articles)} guides in {sum(1 for t in topics if t['articles'])} topics.")
+    update_llms(topics, guides)
+    print(f"Built {len(articles)} Learn guides in {sum(1 for t in topics if t['articles'])} topics, "
+          f"and {len(guides)} step-by-step Guides.")
 
 
 if __name__ == "__main__":
     main()
+

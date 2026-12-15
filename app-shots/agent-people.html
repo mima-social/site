@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI agent chat (generic dummy view, not a real product)</title>
+<link rel="stylesheet" href="agent-chat.css">
+</head>
+<body>
+<header class="bar"><div class="dots"><span></span><span></span><span></span></div><span class="name">AI assistant</span><span class="example">Example<span class="more">: made-up people</span></span></header>
+<main>
+  <div class="col">
+    <p class="ask" id="ask">Who’s waiting on a reply from me?</p>
+    <p class="status" id="status">Checking your conversations<span id="dotdot">…</span></p>
+    <p class="plan" id="plan"><span data-stream>I’ll look in Mima for conversations where the last message isn’t yours.</span></p>
+    <p class="used" id="used">Used Mima <span class="chev">›</span></p>
+    <div class="answer" id="answer">
+      <p><span data-stream>Two people are waiting on a reply from you:</span></p>
+      <ul><li data-row><b data-stream>Tomás Ruiz</b> <span data-stream>on Bluesky, 7 minutes ago: asked if you’re coming Thursday and saved you a seat. Two messages are unread.</span></li><li data-row><b data-stream>camerawork</b> <span data-stream>on Mastodon, 4 hours ago: is sending you the scans tonight.</span></li></ul>
+      <p class="outro"><span data-stream>In your other conversations, the last message is yours. You set a reminder on your chat with Marisol Vega on LinkedIn.</span></p>
+    </div>
+  </div>
+</main>
+<footer class="composer"><div class="box"><span class="field"><span id="typed"></span><span class="caret" id="caret" hidden></span><span class="ph" id="ph">Type a message</span></span><span class="send">Send</span></div></footer>
+<script>
+// The frame at `ms` into the agent-chat scene, as a pure function of ms: the
+// question types into the box and is sent, a status line shows, the assistant
+// says what it will do, "Used Mima" appears, then the answer streams.
+// Streamed text keeps its place: the part not yet shown is there but hidden, so
+// the layout never moves and the last frame is the still.
+(function () {
+  var Q = 'Who’s waiting on a reply from me?';
+  var TYPE_AT = 600, PER_CHAR = 38, SENT_AT = TYPE_AT + Q.length * PER_CHAR + 400;
+  var STATUS_AT = SENT_AT + 300, PLAN_AT = STATUS_AT + 900, PER_STREAM = 9, GAP = 110;
+  var $ = function (id) { return document.getElementById(id); };
+  var show = function (el, on) { el.style.visibility = on ? "visible" : "hidden"; };
+  var streams = Array.prototype.map.call(document.querySelectorAll("[data-stream]"), function (el) {
+    var rest = document.createElement("span"), text = el.textContent;
+    rest.style.visibility = "hidden";
+    el.textContent = "";
+    var shown = el.appendChild(document.createTextNode(text));
+    el.appendChild(rest);
+    return { shown: shown, rest: rest, text: text, row: el.closest("[data-row]"), plan: !!el.closest("#plan") };
+  });
+  var planLen = streams[0].text.length;
+  var USED_AT = PLAN_AT + planLen * PER_STREAM + 800, ANSWER_AT = USED_AT + 600;
+  // When each stream starts. A table row or bullet shows when its first text does.
+  var at = ANSWER_AT, rowAt = [];
+  streams.forEach(function (s, i) {
+    if (s.plan) { s.at = PLAN_AT; return; }
+    var first = !s.row || s.row !== (streams[i - 1] || {}).row;
+    if (first && i > 1) at += GAP;
+    s.at = at;
+    if (first && s.row) rowAt.push([s.row, at]);
+    at += s.text.length * PER_STREAM;
+  });
+  window.mimaEnd = at; // when the last character lands; the scene should hold after it
+  window.mimaFrame = function (ms) {
+    var n = Math.max(0, Math.min(Q.length, Math.floor((ms - TYPE_AT) / PER_CHAR)));
+    var sent = ms >= SENT_AT;
+    $("typed").textContent = sent ? "" : Q.slice(0, n);
+    $("ph").hidden = !sent && n > 0;
+    $("caret").hidden = sent || ms < TYPE_AT - 300 || Math.floor(ms / 500) % 2 === 1 && n >= Q.length;
+    show($("ask"), sent);
+    show($("status"), ms >= STATUS_AT);
+    // The dots count up while the assistant works, then rest as an ellipsis.
+    $("dotdot").textContent = ms >= USED_AT ? "…" : "...".slice(0, 1 + Math.floor(Math.max(0, ms - STATUS_AT) / 320) % 3);
+    show($("used"), ms >= USED_AT);
+    rowAt.forEach(function (r) { show(r[0], ms >= r[1]); });
+    streams.forEach(function (s) {
+      var k = Math.max(0, Math.min(s.text.length, Math.floor((ms - s.at) / PER_STREAM)));
+      s.shown.data = s.text.slice(0, k);
+      s.rest.textContent = s.text.slice(k);
+    });
+  };
+})();
+</script>
+</body>
+</html>

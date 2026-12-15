@@ -1,16 +1,16 @@
 ---
 name: fix
-description: Drive a fix for a mima.social (site repo) issue end-to-end — reproduce it against the real page first, make the minimal root-cause fix, run the site's checks, keep the mapped docs in step, and open a draft PR against main that links the issue. Use when the user says "fix #NN", hands you a site issue, or asks to sweep open issues that have no draft PR yet. Adapted from mima-social/desktop's /fix for a static site with no build step and no test suite.
+description: Drive a fix for a mima.social (site repo) issue end-to-end — reproduce it against the real page first, make the minimal root-cause fix, run the site's checks, keep the mapped docs in step, and open a draft PR against main that links the issue. Use when the user says "fix #NN", hands you a site issue, or asks to sweep open issues that have no draft PR yet. Adapted from mima-social/desktop's /fix for a static site with no build step; bugs in the Python build scripts and Netlify functions get a unit test in tests/.
 ---
 
 # /fix — issue-to-draft-PR driver (site)
 
 Turns a site issue into a **draft** PR whose fix is *shown* to work on the real
 page, not merely written. The site is static HTML/CSS/JS on Netlify with no
-npm, no test runner, no milestones and one release line (`main` is production;
-every merge deploys). So the desktop skill's npm gates, release-line routing and
-milestone stamping don't apply, and "red-green" means a reproducible check
-against the page, not a unit test.
+npm, no milestones and one release line (`main` is production; every merge
+deploys). So the desktop skill's npm gates, release-line routing and milestone
+stamping don't apply, and "red-green" means a failing unit test in `tests/` for
+testable code, or a reproducible check against the page for DOM and visual bugs.
 
 Repo facts to read first: `README.md` (file map, Learn build, app-shots,
 search-engine submission), `PRODUCT.md` (copy and claim rules), `DESIGN.md`
@@ -72,8 +72,14 @@ The check must fail **for the right reason** — it observes the reported defect
 not an incidental error. Save the exact command/script and its output for the PR
 body. If you can't reproduce it, say so and stop; don't fix blind.
 
-There's no test suite to add the check to. Don't invent test infrastructure in
-the PR; put the repro in the PR body so a reviewer can rerun it.
+**Testable code gets a unit test.** When the bug is in `learn-src/*.py`,
+`tools/*.py` or `netlify/functions/*.mjs`, the red check is a failing test in
+`tests/` (`tests/test_<module>.py` with `unittest`, or `tests/<name>.test.mjs`
+with `node:test`), committed with the fix so CI reruns it on every PR. Watch it
+go red for the right reason (the assertion on the defect, not an import error)
+before fixing. Browser scripts (`app.js`, `launch.js`, `learn/learn.js`) and
+visual, DOM and markup bugs keep the real-page repro above, saved in the PR
+body so a reviewer can rerun it.
 
 ## 3. Green — minimal root-cause fix
 - Fix the root cause (e.g. a selector or specificity rule that suppresses the
@@ -94,15 +100,19 @@ the PR; put the repro in the PR body so a reviewer can rerun it.
 - Re-run the step-2 check: it now passes. Re-check the sibling sites the same way.
 
 ### 3b. Prove the check guards the fix
-Revert just the fix lines (`git stash` the fix, or edit them back), rerun the
-check, confirm it goes red again, then restore. Note the result for the PR body
+Revert just the fix lines (edit them back, or copy the fixed file aside),
+rerun the check (the unit test, when step 2 wrote one), confirm it goes red
+again, then restore. Note the result for the PR body
 (`M1 reverted <rule> → check red`).
 
 ## 4. Checks (all must pass)
-There's no npm. Run whichever apply to what you touched:
+There's no npm. `.github/workflows/checks.yml` runs all of these on every PR;
+run them locally first:
 ```bash
-node --check launch.js app.js netlify/functions/*.mjs   # JS parses
-python3 -m py_compile learn-src/*.py tools/*.py app-shots/*.py
+python3 -m unittest discover -s tests        # Python unit tests
+node --test "tests/**/*.test.mjs"            # Node unit tests (Node 24 needs the glob; `tests/` alone fails)
+for f in launch.js app.js track.js learn/learn.js download/download.js netlify/functions/*.mjs; do node --check "$f"; done   # JS parses (one file per call)
+python3 -m py_compile learn-src/*.py tools/*.py app-shots/*.py tests/*.py
 python3 learn-src/build.py && git status --short   # generated files in step: no unexpected diff
 python3 -c "import json,re,sys; [json.loads(m) for m in re.findall(r'<script type=\"application/ld\+json\">(.*?)</script>', open('index.html').read(), re.S)]"
 ```
@@ -126,7 +136,23 @@ Spec (the issue). Fix real findings and rerun the step-2 check. There's no
 CodeRabbit on this repo; the Netlify bot posts a deploy preview — open it and
 rerun the check against the preview URL before asking for QA.
 
-## 7. Branch & draft PR
+## 7. Confidence and blast radius
+Write both down before opening the PR:
+- **Blast radius:** every file, page and surface the diff touches, and what
+  else reads or depends on them: generated Learn pages (`learn-src/build.py`),
+  `llms.txt`, the JSON-LD on `index.html`, `sitemap.xml`, the Netlify function
+  and its env vars, `_headers`/`_redirects`. A merge deploys all of it to
+  production at once. Rate it **small / medium / wide**.
+- **Confidence:** **high / medium / low** that the fix is right and breaks
+  nothing. Name the evidence: which checks ran against what (local server,
+  deploy preview, 390px, dark mode), and what wasn't verified.
+- **Gate:** open the PR only at *small* blast radius **and** *high*
+  confidence. Otherwise stop and report both ratings to the person (in sweep
+  mode, the parent agent) with what would raise confidence or shrink the
+  change (e.g. split the PR, add a check). Open it only when the person says go
+  ahead, and say so in the PR body.
+
+## 8. Branch & draft PR
 - One issue per branch, named for the change (e.g. `pause-button-focus`), from
   latest `origin/main`: `git fetch origin main && git switch -c <branch> origin/main`.
 - Stage explicit files only. Follow the commit-trailer instructions in effect
@@ -138,6 +164,8 @@ rerun the check against the preview URL before asking for QA.
   - **Repro:** the step-2 command/script, its before and after output;
   - **Mutation check:** the step-3b line;
   - **Checks run:** the step-4 commands;
+  - **Confidence / blast radius:** `<high|medium|low> / <small|medium|wide> —
+    <one line of evidence>` from step 7;
   - **Not verified:** what you couldn't check (e.g. real screen readers, Safari);
   - **QA:** left empty for the human.
 - It **stays draft until a human has QA'd the deploy preview**. Never
@@ -152,8 +180,9 @@ rerun the check against the preview URL before asking for QA.
    assigned to someone else.
 3. Triage the rest with step 0. Report skipped ones with the reason.
 4. For the fixable ones, start **one agent per issue in its own git worktree**,
-   each running this playbook for its own issue and returning its draft-PR link
-   and anything it could not verify. Give each agent its own free server port so
+   each running this playbook for its own issue and returning its draft-PR link,
+   its step-7 confidence / blast-radius ratings, and anything it could not
+   verify. Give each agent its own free server port so
    parallel servers don't collide, and tell it not to start agents of its own.
    - **Under Herdr Core** (`$HC_TERMINAL_ID` is set; read `hc --skill` once), use
      hc terminals so the person can watch and take over each agent. hc doesn't
@@ -163,8 +192,9 @@ rerun the check against the preview URL before asking for QA.
      git worktree add -b <branch> ../site-wt/<branch> origin/main
      hc run --bg --name fix-<n> --cwd ../site-wt/<branch> claude \
        "Run /fix for mima-social/site#<n> on this branch. Serve on port <port>. \
-        No subagents. Report the draft-PR link and what you couldn't verify \
-        with hc send $HC_TERMINAL_ID when done or stuck."
+        No subagents. Report the draft-PR link, your confidence / blast-radius \
+        ratings and what you couldn't verify with hc send $HC_TERMINAL_ID \
+        when done or stuck."
      ```
      Check `first_message.sent` in the result. Then wait with
      `hc wait --children all` (a `timeout` is a check-in; wait again), never
@@ -174,16 +204,19 @@ rerun the check against the preview URL before asking for QA.
      the terminal, then `git worktree remove` its worktree.
    - **Otherwise**, use the Agent tool with `isolation: "worktree"`.
 5. **Finish with a preview-and-approve list** for the human. For each PR, give
-   the PR link, its Netlify deploy preview
+   the PR link, its confidence / blast-radius ratings, its Netlify deploy
+   preview
    (`https://deploy-preview-<pr>--mima-site.netlify.app`, plus the exact page
    path that changed), and one line on what to check there (e.g. "Tab to the
    timeline pause button: a purple ring should appear"). Wait for the Netlify
-   check (`gh pr checks <pr>`) before listing a preview. Then list the issues
-   that were skipped, with the reason for each.
+   check (`gh pr checks <pr>`) before listing a preview. List anything below
+   high / small first, including children stopped at the step-7 gate. Then
+   list the issues that were skipped, with the reason for each.
 
 ## Guardrails
 - **No fix without a reproduction first**, failing for the right reason.
 - **Proven on the real page** — serve it and look; "the CSS looks right" isn't proof.
 - **Generated files come from their sources**: edit `learn-src/`, rebuild, commit both.
+- **Low blast radius, high confidence — or stop and ask.**
 - **Draft until human QA**; merging to `main` is a production deploy.
 - **Scope discipline** — one issue per PR; file a new issue for anything else you find.

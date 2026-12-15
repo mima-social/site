@@ -686,7 +686,7 @@
       "name": "Learn Bar",
       "kind": "nav",
       "refersTo": "nav-pill",
-      "description": "Compact bar: wordmark, Home/Learn nav pills, small pink Download pill.",
+      "description": "Compact bar: wordmark, Home and Guides nav pills (Learn is linked from the footer only), small pink Download pill.",
       "html": "<header class=\"ds-bar\"><b class=\"ds-wm\">Mima</b><nav><a href=\"#\">Home</a><a href=\"#\" aria-current=\"page\">Learn</a></nav><a class=\"ds-pill\" href=\"#\"><svg viewBox=\"0 0 24 24\" fill=\"none\"><path d=\"M16.37 7.26C19.95 7.59 21.25 8.93 21.25 14.26 21.25 21.36 18.94 21.36 12 21.36 5.06 21.36 2.75 21.36 2.75 14.26 2.75 8.93 4.05 7.59 7.63 7.26M12 15.04V3M9 12.04C10.25 12.54 12 15.04 12 15.04S13.75 12.54 15 12.04\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>Download for Mac</a></header>",
       "css": ".ds-bar{display:flex;align-items:center;gap:24px;padding:20px;background:#f8f4fa;font-family:MimaUI,'Helvetica Neue',Helvetica,Arial,sans-serif;}.ds-wm{font:800 1.5rem/1 MimaDisplay,'Avenir Next',sans-serif}.ds-bar nav{display:flex;gap:4px;margin-right:auto}.ds-bar nav a{color:#5b5b70;font-weight:600;font-size:.9375rem;text-decoration:none;padding:8px 14px;border-radius:999px}.ds-bar nav a:hover{color:#0f0f0f;background:rgba(255,255,255,.7)}.ds-bar nav a[aria-current]{color:#6b4394;background:#ecdcf5}.ds-pill{display:inline-flex;align-items:center;gap:8px;background:#e0004a;color:#fff;font:600 .9375rem/1 MimaUI,'Helvetica Neue',sans-serif;padding:11px 20px 11px 16px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(224,0,74,.22)}.ds-pill:hover{background:#c80042;transform:translateY(-1px)}.ds-pill svg{width:18px;height:18px}"
     },

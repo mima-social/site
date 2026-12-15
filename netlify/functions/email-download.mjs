@@ -6,7 +6,8 @@
 //   LOOPS_API_KEY          Loops API key (Settings → API)
 //   LOOPS_DOWNLOAD_EMAIL_ID  id of the "Your Mima download link" transactional email
 const LOOPS = "https://app.loops.so/api/v1";
-const DOWNLOAD_URL = "https://www.mima.social/download";
+// ?from=email lets the download page count downloads that began with this email (#81).
+const DOWNLOAD_URL = "https://www.mima.social/download?from=email";
 const ORIGINS = ["https://mima.social", "https://www.mima.social"];
 
 function json(body, status = 200) {
