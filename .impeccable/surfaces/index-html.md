@@ -19,6 +19,8 @@ Constraints: app views are raster screenshots rendered from dummy pages (app-sho
 
 Build path: code-led for this build (user, 2026-10-14, answering "How should I get past the mockup's invented app window?": "Switch to code-first (Recommended)"). The comp-led run in .impeccable/build/state.json was abandoned at the plates phase by that choice. Critique reference (not an approved comp): .impeccable/mocks/decision/dealt-tabs.png. Its app window is superseded by the user ("the mockup's app window no longer applies, build it from my screenshots"); app views are rasters rendered from app-shots/. Project default buildPath stays "comp" (the switch binds this build only).
 
+Added 2026-11-30 (mima-social/site#50, owner's copy): a fourth feature, "Ask your AI about your people", and a section "Bring your socials to your AI" after the outcomes, both showing a generic, unbranded AI chat window (never a real assistant's name, logo or look). The AI section is now "Catch up faster with AI" and sells summaries; the reassurance copy and the API-keys point are gone by the owner's decision.
+
 Unresolved: demo video. Resolved 2026-11-16: /download redirects to the latest .dmg (live). Since launch the footer links Learn and Mima's Bluesky, X and LinkedIn accounts, and the newsletter success state shows them. Resolved 2026-10-14: privacy copy uses "We never store your passwords" (verified against next) and "No Mima servers"; X/LinkedIn shown without Beta caveats by user decision.
 
 ## Direction contract

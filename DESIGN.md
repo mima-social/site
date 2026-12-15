@@ -30,6 +30,7 @@ colors:
   bluesky: "#1185fe"
   linkedin: "#0a66c2"
   mastodon: "#6364ff"
+  substack: "#ff6719"
 typography:
   display:
     fontFamily: "MimaDisplay, Avenir Next, Helvetica Neue, Helvetica, Arial, sans-serif"
@@ -270,6 +271,7 @@ Learn (/learn/), the knowledge base, carries the same room into reading. It is a
 - One hot-pink pill per viewport; ink pills for secondary actions
 - Product shown as raster screenshots in a soft-shadowed rounded window
 - Network logos always in their true brand colours on rounded tiles
+- AI apps' logos (Claude, OpenAI for Codex, Goose) in their own colours on white rounded tiles, the same size as the network tiles, as one unlabelled group (16px apart) under the copy that names them, each with its app's name as alt text: the tour's fourth tab and the agent section's first outcome, never inside the depicted chat window
 - Line icons from the Mima icon set (2px stroke, rounded caps), never glyphs or emoji
 - AI-written text always in MimaSerif italic, labelled as AI
 - Reading surfaces (Learn) use white 24px cards on lilac and Ube hairline entry rows, never thumbnail card grids
@@ -282,7 +284,7 @@ The palette is a single purple accent scale on lilac neutrals, with hot pink and
 - **Ube Purple** (a-600): icon strokes, the headline spark, the active progress dot, feature icons. This is the brand accent at full strength.
 - **Deep Ube** (a-700): link text, the focus ring colour, pause/retry text, the success check. It is the accessible text-weight purple. Links darken to **Ube Dusk** (a-800) on hover.
 - **Ube Plum** (a-900): body copy on the Ube Lavender AI section, and the tint of every product shadow.
-- **Ube Night** (a-950): the privacy band and the demo video ground. This is the only full-bleed dark purple surface. It is also the text colour of AI-written summaries. On Learn it also fills contained surfaces: the "Try it in Mima" card, prose code blocks, and the closing band's Download pill (darkening to Ube Plum on hover).
+- **Ube Night** (a-950): the privacy band and the demo video ground, and the download page's steps strip. These are the only full-bleed dark purple surfaces. It is also the text colour of AI-written summaries. On Learn it also fills contained surfaces: the "Try it in Mima" card, prose code blocks, and the closing band's Download pill (darkening to Ube Plum on hover).
 - **Ube Mist / Lavender / Wisteria** (a-50, a-100, a-200): hero fallback ground, AI summary panel (a-50), the AI section ground and outcome hairlines (a-100), selected feature tab (a-100 at 85%), success check fill, inactive dots, text selection (a-200), body text on the dark band (a-100/a-200). On Learn: callouts and inline code (a-50), entry and fact-sheet hairlines, the current nav pill and current "On this page" item, the shelf icon tile and the topic-page Mima note (a-100).
 - **Ube Haze / Orchid** (a-300, a-400): scrollbar thumb, and the input hover/focus border.
 
@@ -298,7 +300,7 @@ The palette is a single purple accent scale on lilac neutrals, with hot pink and
 - **Ink** (ink): all display and body text, ink pill buttons, and the X tile. **Onyx** (onyx) is used only for the footer.
 - **Void Slate** (void-600): secondary copy (subhead, ledes, descriptions, captions). **Void Muted** (void-500) is used for placeholder and the "or" divider. **Void Wash** (void-100) fills the input.
 - **Field Ink and Field Stroke** (field-ink, field-stroke): the Mima style guide's input-field text and 1px border, taken verbatim. Used on form fields only; everywhere else text is Ink.
-- **Network colours** (bluesky, linkedin, mastodon; X uses ink): tile fills only, in true brand colour.
+- **Network colours** (bluesky, linkedin, mastodon, substack; X uses ink): tile fills only, in true brand colour.
 - **Destructive** (destructive): form error text only.
 
 ### Named Rules
@@ -346,13 +348,13 @@ The palette is a single purple accent scale on lilac neutrals, with hot pink and
 
 ## Layout
 
-The page is a centred column with a max width of 1180px (wrap) and fluid gutters of 20–48px. Sections stack full-bleed with alternating grounds: lilac hero with a painted plate, then lilac-soft (how it helps), lilac (demo), Ube Night (privacy), Ube Lavender (AI), a lime band, lilac (keep up), and onyx footer. Vertical rhythm is section padding of clamp(64px, 9vw, 120px). The closing band is tighter, at clamp(48px, 6vw, 80px).
+The page is a centred column with a max width of 1180px (wrap) and fluid gutters of 20–48px. Sections stack full-bleed with alternating grounds: lilac hero with a painted plate, then lilac-soft (how it helps), lilac (agent, then demo), Ube Night (privacy), Ube Lavender (AI), a lime band, lilac (keep up), and onyx footer. Vertical rhythm is section padding of clamp(64px, 9vw, 120px). The closing band is tighter, at clamp(48px, 6vw, 80px).
 
-The hero is centred and symmetrical: logo top-left, headline, subhead, CTA flanked by sparks, then the network row. Below it, the showcase breaks out of the wrap by up to 80px per side as a two-column grid, with the tab list at 0.8fr and the window at 1.45fr. "How it helps" mirrors this with the window first at 1.25fr and outcomes at 1fr. Privacy points sit in two columns. The AI section is a 1.1fr/1fr grid with copy and hairline points left, the example card right.
+The hero is centred and symmetrical: logo top-left, headline, subhead, CTA flanked by sparks, then the network row. Below it, the showcase breaks out of the wrap by up to 80px per side as a two-column grid, with the tab list at 0.8fr and the window at 1.45fr, top-aligned so the window stays in the first viewport. "How it helps" mirrors this with the window first at 1.25fr and outcomes at 1fr. The agent section flips it: its heading runs across, then the lede, outcomes and an ink pill at 1fr beside the chat window at 1.25fr, which starts level with the lede, breaks out to the right like the showcase, and stays beside the copy while it scrolls (sticky, 24px from the top, like Learn's margin column). Privacy points sit in two columns. The AI section is a 1.1fr/1fr grid with copy and hairline points left, the example card right.
 
 Responsive behaviour:
 - At ≤900px all grids become a single column, and the product window moves above the tabs.
-- At ≤600px the window switches to a portrait 780×1040 phone render (max 420px), and the compose zoom, typing and scrolling timeline are dropped.
+- At ≤600px the window switches to a portrait 780×1040 phone render (max 420px), and the compose zoom, typing, scrolling timeline and agent chat video are dropped.
 - At ≤560px sparks hide and the Download and ink pills go full width.
 
 Internal gaps step through 8, 14–16 and 22–24px.
@@ -364,6 +366,7 @@ Learn pages share the 1180px wrap and gutters, under a compact bar (20px block p
 - **Topic:** the same two-column grid, with the entry list (max 52rem) left and a margin holding the topic pills and the Mima note.
 - Pages open at clamp(24px, 4vw, 48px) and close at clamp(64px, 9vw, 112px). Prose flows at 1.1em between blocks, 2.2em above h2 and 1.8em above h3.
 - At ≤960px Learn grids collapse to one column, the article margin moves above the prose and stops being sticky, and "On this page" is hidden. At ≤560px the bar drops its Home link and the "for Mac" words, and full Download pills go full width.
+- **Download** (`/download`) is the same world in one centred column: no margin, no band. See "Download Page" under Components.
 - **Guides** (`/guides/`) are an extension of Learn, not a new world: the same bar, wrap, article grid, margin, band and footer. See "Guides" under Components for the two things they add.
 
 ## Elevation & Depth
@@ -401,7 +404,7 @@ There are no square corners and no visible borders, except the window's hairline
 ### Buttons
 - **Shape:** full pill (999px).
 - **Download (primary):** hot-pink pill with a two-row grid: download icon, a 600 title, and a smaller "Free · for Apple Silicon Macs" line. It carries the CTA glow. On hover it turns deep pink, lifts 1px and the glow grows. On press it scales to 0.99. It is the only primary button, repeated once in the lime closing band.
-- **Ink (secondary):** ink pill, 3.375rem tall, 600 1rem white label with an optional 20px trailing or leading icon. On hover it drops to 88% opacity, and it scales to 0.98 on press. Used for "Get updates" and "Join the Discord".
+- **Ink (secondary):** ink pill, 3.375rem tall, 600 1rem white label with an optional 20px trailing or leading icon. On hover it drops to 88% opacity, and it scales to 0.98 on press. Used for "Get updates", "Join the Discord" and "See how to connect".
 - **Retry (tertiary):** Ube Mist pill with a 1.5px Wisteria border and Deep Ube text.
 - **Small Download (Learn bar):** a hot-pink pill at 600 0.9375rem with an 18px download icon and the small CTA glow; it rises 1px and deepens on hover. Below 560px it reads "Download".
 - **Calm Download (Learn band):** the full two-row Download pill in Ube Night with a Ube Night glow, darkening to Ube Plum. It is used where the bar's pink pill already holds the page's pink.
@@ -419,6 +422,7 @@ A vertical tablist next to the product window. Each tab has a 52px white icon di
 A 16px-radius frame on lilac ground with the window-lift shadow and hairline, at an 800/540 aspect ratio. It shows product rasters that cross-fade over 0.5s. Views can act out the feature they show:
 - **Feed:** the News Wall board raster.
 - **Compose:** the raster zooms 1.65× from its bottom-left corner over 0.9s, the upper part fades to the app ground, and a post types itself over the composer (55ms per character) behind an Ube Purple caret.
+- **Agent chat:** the tour's fourth view and the agent section show a generic, unbranded AI chat window (white ground, neutral greys) answering a question from Mima (the tour asks who is waiting on a reply; the section asks which posts did best) in plain text (a sentence, a table, bullets; no avatars, icons, chips or cards, which would read as MCP Apps). Its title bar reads "Example: made-up posts" (or "made-up people"), and a small note under the section's window (the owner's caption) ends by saying the posts and numbers are made up. It is not Mima and not any real assistant: no product name, logo or look. Its text is in that window's own plain sans: the AI Voice Rule covers AI text in Mima and on this site, not text inside a depicted third-party app. The agent section's chat is rendered at 780×600, so its text reads at about 13px at 1280 and the finished answer fills the window. A video of the same chat (opening as the question is sent, then "Checking your accounts…", "Used Mima ›" and the answer streamed, which then holds) plays over the still while on screen. Its round pause control (Ube Mist, control lift) sits under the window, left of the caption, like the tour's controls, never over the chat. At ≤600px and under reduced motion only the still shows.
 - **Catch up:** in "How it helps", a timeline strip scrolls behind the window chrome on a 160s linear loop. It pauses on hover, focus or its round pause control (which carries the control lift), and stays still under reduced motion.
 
 Values inside the window (the typing overlay's Source Sans 3, the #f8f8f8 app ground) belong to the depicted app, not to the site system. The rasters come from `app-shots/`: hand-recreated Mima app pages (real Ube app styles from the desktop repo, fictional people and posts) built by `build.py` and rendered by `render.sh` to `site-assets/app/*.webp`, at 2x 800×540 plus a 780×1040 phone variant, each with a provenance `.json`. Those dummy pages document the app's look. They are not part of this site's system.
@@ -431,6 +435,15 @@ On Ube Night: a 44px, 14px-radius tile at 12% lime holding a lime line icon, a w
 
 ### AI Example Card
 A white 24px-radius card with the card-lift shadow, set on the Ube Lavender AI section. It shows a short thread (40px round avatars, Small names at 600 and messages in Void Slate, a "+ N more replies" line in Void Muted), then the AI summary panel: Ube Mist ground, 16px radius, a Deep Ube 600 0.75rem sentence-case label ("AI summary · on this Mac") over the summary in the AI voice. A Void Muted caption marks it as illustrative.
+
+### Testimonials
+Real quotes from people who use Mima, in a short section straight after the hero's feature tour. Each quote is a small post card, like a post on the News Wall. The section sits on Ube Lavender (a-100) with 48–72px block padding. Its headline is set at the section-heading size (clamp 1.625–2rem), smaller than the other landing headlines, and carries the hero's Ube Purple spark.
+- **Card:** Card White, 24px radius, 20px padding, the shelf lift. The person comes first: a 44px circle photo, the name at 600 as a link in the site link style, and a 0.875rem role line in Void Slate. The quote follows in Body (400, 1.0625rem), in Ink, with no quote-mark ornament. The name link has a 44px tap height, and its focus ring hugs the name.
+- **Layout:** four across, top-aligned, so short quotes make short cards. Two across at ≤1000px and one column at ≤700px. No stars, logos or carousels, and no motion.
+- **Stamp and postmark:** the brand's "mima.social / where your people are" postage stamp and round postmark, from the Mima style guide's marketing backgrounds, sit behind the cards' top right corner (120–240px wide, flush with the page's right edge, faded in at its left). It is a raster on the guide's own Ube Lavender, so it is used only on an a-100 ground, and only flush right, because the postmark is cut at the picture's edge. The postmark's maroon ink and the stamp's lime loop belong to the brand picture, not to the site palette. The hot-pink squiggle beside them in the original was painted out (the One Pink Rule). Decorative: no alt text. The file is `assets/plates/stamp-postmark.webp`, with a provenance sidecar.
+- **A person wrote it, so it is never in the AI serif** (the AI Voice Rule).
+- **Photos** appear only with that person's permission, saved in `site-assets/people/` as an 88px WebP with a provenance sidecar (source, date, the permission). They are never loaded from another site. Someone with no photo gets an initials disc in the same circle: Ube Lavender with Deep Ube 600 initials, hidden from screen readers because the name is next to it.
+- **Quotes are exact.** They are trimmed only with "…", as approved on the issue that collected them. `tests/test_testimonials.py` holds the approved text.
 
 ### Navigation
 The landing page has no nav bar. The animated Mima wordmark sits top-left as the home link: the M strokes on over 350ms (cubic-bezier(0.45, 0, 0.55, 1)), then "ima" fades in over 150ms.
@@ -476,6 +489,19 @@ Guides are step-by-step help for people who already have Mima. A guide page is a
 
 When the address nearly names a real page, a 600 "Did you mean" line with one link appears between the Lead and the card. Nothing on the page is pink except the bar's pill, and nothing loops.
 
+### Download Page
+`/download` is the Learn surface again, not a new one: the page every Download button leads to, where the download is already happening. Its bar, wordmark, fonts and footer are exactly a Guides page's (a test compares them), minus the bar's Download pill. It is one centred column, and it is the one page with **no pink at all**: the bar has no Download pill and there is no lime band, because both would offer what the visitor just did.
+- **Status chip:** a white pill (40px, the shelf-style lift at 0 12px 32px) with a 24px Ube Lavender disc and a Deep Ube check, and a sentence-case 600 0.9375rem label in Ube Plum: "Your download is starting…", or "Your download was started earlier" after a reload. The page can't know whether a download in the background worked, so the chip says what the page did and never that the file arrived. It appears when the page starts the download, rising 6px while the check draws on once, and sits still under reduced motion. Its row keeps its height, so nothing below it moves. It is a live region (`role="status"`), never an eyebrow: it reports a state and is absent when there is none. Right under it, a Small Void Slate line gives the way out: "Didn't start? Download Mima again."
+- **Title and lead:** the Page title, centred, max 15ch, then a centred one-line Lead (max 36rem), then a Small Void Slate line for the price and the Mac it needs. The page opens tighter than other Learn pages (16–24px) so the steps strip starts in the first viewport.
+- **Steps strip:** the install steps sit on a full-bleed **Ube Night** strip, the page's one dark surface, between the lilac title block and the lilac close, so the step pictures stand out. On it, instructions are Ube Lavender with the exact names in white 600, and the Guides disc inverts: a 36px lime (`lime-band`) disc with an Ube Night numeral.
+- **Install steps** (`ol.install`): three columns, 24px apart. Each step is a **picture** over the Guides step, the number beside its instruction, so the pictures share a top edge. At ≤960px (Learn's breakpoint) each step becomes a row in a 40rem column, a 17rem picture beside its instruction; at ≤560px the instruction comes first and its picture follows at full width, as in a guide.
+- **Step pictures** show what the reader will see on their Mac. Each is a 4:3 picture (the install window's own shape) with the product-frame 16px radius and no shadow (the dark strip does the lifting), built in CSS around real art and sized in container units, so it scales as one piece. Steps 1 and 3 are set on an Ube desktop (a-400 to a-200). Step 1 is the Dock running off the left edge, with the Downloads stack showing the .dmg's own file icon, a pointer on it, and the Dock's "Downloads" label above in Ube Night. Step 2 is Mima's real install window: the .dmg's own background, the app icon and the Applications folder as Finder shows it. Step 3 is the alert macOS shows the first time, in its own words, with the confirming button in Deep Ube (a Mac's accent colour can be purple; nothing here is macOS blue except Apple's own folder). **Apple's icons are Apple's artwork**: they are cropped only from the owner's screenshots of her own Mac, never downloaded, and each file's `.json` says so. A Small Ube Wisteria line under the steps says which macOS the pictures show. The pictures are hidden from screen readers; the instructions carry the steps.
+- **Next card:** one white 24px card with the sheet lift (max 40rem, centred): a 600 1.1875rem title, a Small Void Slate line and a trailing Deep Ube arrow that slides 3px on hover. No icon. The whole card is the link, and its focus ring goes on the card. Only visitors who are getting the app see it.
+- **Stuck line:** the Guides callout (Ube Mist, 16px radius, Deep Ube "Stuck?" run-in) at 40rem, with the Discord and email links. The Next card and the Stuck line sit on lilac, after the strip.
+- **Not on a Mac:** the title becomes "Mima is for Macs with Apple Silicon", the chip row and the Next card go, and the lead offers what that visitor can use. Phones and tablets get the email-me-the-link form: a visible 600 Small label, the Inputs field (Void Wash, field stroke, 16px), the opt-in checkbox with a Deep Ube tick in a 44px row, a full-width ink pill, and an Ube Mist confirmation block. They see the steps as text only on the strip, under a white Section heading, "Then, on your Mac": three pictures of a Mac are no use on a phone. A phone that arrived from the emailed link is told to open it on the Mac and gets no form. Windows and Linux get one ink pill to the newsletter and keep the pictures.
+- **Without JavaScript** nothing has started, so the title is "Download Mima for Mac" over one ink Download pill.
+- Actions on this page are ink pills (3.375rem), never pink.
+
 ### Closing Band and Footer
 Learn and Guides reuse the landing page's lime band (headline left, Download right, wrapping) and onyx footer unchanged. The band's Download is the Calm (Ube Night) variant there. The footer links Learn and Guides after the email address.
 
@@ -496,6 +522,7 @@ Learn and Guides reuse the landing page's lime band (headline left, Download rig
 ### Don't:
 - **Don't** use hard, offset or untinted heavy shadows. Lift is soft and palette-tinted.
 - **Don't** tint network logos to the palette or show them in monochrome tiles (X excepted, which is ink by its own brand).
+- **Don't** recolour, redraw or crop the AI apps' logos. OpenAI's Blossom keeps the clear space its file is supplied with.
 - **Don't** add uppercase eyebrows or kickers above headings, and don't use emoji or glyph icons.
 - **Don't** use square corners on buttons, tiles or frames.
 - **Don't** loop decorative motion. Animations play once; repeating motion is allowed only inside the product window, depicting the app, pausable, and stopped under reduced motion.
