@@ -1,0 +1,8 @@
+{
+  "prompt": "Origin: cropped from the owner's own screenshot of her Mac (macOS 26), supplied on 2026-12-11 for mima-social/site#83: mima-dmg-file-icon.png, a Quick Look of Mima-0.8.0-rc.3-arm64.dmg. The .dmg file icon (white page, grey drive, down arrow) was cropped at 184 x 244 and its dark ground made transparent (a flood from the borders through dark pixels, in a canvas), then saved with `cwebp -lossless`. Not generated and not redrawn. It is Apple's artwork, shown as a picture of macOS so the step looks like what the reader will see. It comes only from the owner's own screenshot, not from any icon download. Whether to ship Apple's icon this way is the owner's decision (see mima-social/site#83); to drop it, replace this file with a drawn one.",
+  "source": "owner's screenshot mima-dmg-file-icon.png, 2026-12-11",
+  "artwork": "Apple (macOS disk image document icon)",
+  "size": "184 x 244 WebP with alpha",
+  "createdAt": "2026-12-11T18:00:00.000Z",
+  "use": "The Downloads stack in step 1's picture on the download page (download/index.html), mima-social/site#81."
+}
