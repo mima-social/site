@@ -1,12 +1,12 @@
-# What's an MCP Server for Bluesky, X, LinkedIn and Mastodon?
+# What's an MCP Server for Bluesky, LinkedIn, Mastodon, Substack and X?
 
-> Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon.
+> Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack and X.
 
-Topic: AI agents · Updated: 2026-11-30 · Source: https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon/
+Topic: AI agents · Updated: 2026-12-07 · Source: https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon/
 
 ## TL;DR
 
-- [Mima](https://www.mima.social) is a free Mac app that brings Bluesky, X, LinkedIn and Mastodon together. Since version 0.7.0 (22 November 2026) it includes a local MCP server for all four.
+- [Mima](https://www.mima.social) is a free Mac app that brings Bluesky, LinkedIn, Mastodon, Substack and X together. Since version 0.7.0 (22 November 2026) it includes a local MCP server that covers every account you connect.
 - Your agent can read: count unread conversations, search DMs, mentions and posts, open a conversation, and follow a thread. It cannot post, send, like or mark anything read.
 - The server is off until you turn it on, and it only accepts connections from your own Mac. What you ask your agent about goes to that agent, and to the company that runs its model.
 
@@ -14,7 +14,7 @@ Topic: AI agents · Updated: 2026-11-30 · Source: https://www.mima.social/learn
 
 MCP, the [Model Context Protocol](https://modelcontextprotocol.io), is the standard way to give an AI agent tools. A social media MCP server gives the agent tools for your accounts, so you can ask "who is waiting on a reply from me?" and get an answer from your real messages.
 
-Most servers of this kind cover one network and need a developer key for it. Mima takes a different route. The app already keeps your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon in one place on your Mac, so its MCP server gives your agent one set of tools for all four. You sign in to each network once, in Mima, with no API keys to manage.
+Most servers of this kind cover one network and need a developer key for it. Mima takes a different route. The app already keeps your posts, mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack and X in one place on your Mac, so its MCP server gives your agent one set of tools for all five. You sign in to each network once, in Mima, with no API keys to manage.
 
 ## How to connect Claude Desktop, Codex, Goose or another agent
 
@@ -53,6 +53,8 @@ Some things to try:
 - "What did people reply to my latest Bluesky post?"
 - "Which of my posts this month got the most replies, and what do they have in common?"
 
+Substack joined in Mima 0.8.0; see [Is there a desktop app for Substack Notes?](https://www.mima.social/learn/substack-notes-desktop-app-mac/)
+
 The agent sees what Mima has stored as of its last sync. It cannot fetch anything new from the networks, and reading a conversation through an agent does not mark it read in Mima. Accounts you have muted or blocked stay hidden, as they do in the app.
 
 ## What stays on your Mac, and what your agent sees
@@ -77,7 +79,7 @@ It is also local. Chats on claude.ai and ordinary ChatGPT chats run in the cloud
 
 **Is the MCP server on by default?** No. It stays off until you turn it on or connect an app.
 
-**Do I need API keys for Bluesky, X, LinkedIn or Mastodon?** No. The agent reads what Mima already holds for the accounts you connected in the app.
+**Do I need API keys for Bluesky, LinkedIn, Mastodon, Substack or X?** No. The agent reads what Mima already holds for the accounts you connected in the app.
 
 **Does it work with ChatGPT?** With Codex in the ChatGPT desktop app, yes. Ordinary ChatGPT chats cannot reach a server on your Mac.
 
@@ -89,9 +91,9 @@ Step-by-step: [Connect your AI agent to Mima](https://www.mima.social/guides/con
 
 ## Related guides
 
-- [Private Unified Social Inbox for Mac: Manage Messages and Mentions with Mima](https://www.mima.social/learn/private-unified-social-inbox-mac.md): Mima brings mentions and DMs from Bluesky, X, LinkedIn, and Mastodon into one private inbox on your Mac, where you can filter, reply, pin conversations, set reminders, and catch up with optional Thread Summaries.
+- [Private Unified Social Inbox for Mac: Manage Messages and Mentions with Mima](https://www.mima.social/learn/private-unified-social-inbox-mac.md): Mima brings mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack, and X into one private inbox on your Mac, where you can filter, reply, pin conversations, set reminders, and catch up with optional Thread Summaries.
 - [Can I Read My Bluesky and Mastodon Lists in One App?](https://www.mima.social/learn/bluesky-mastodon-lists-one-app.md): Yes. Mima imports the lists you made on Bluesky and Mastodon and shows them beside its Timeline on your Mac, so one click narrows your feed to the people on a list.
 
 ---
 
-About Mima: Connect your AI agent to your posts, mentions and DMs from four networks, through one switch you control. Mima is a free desktop app (beta, Apple Silicon Macs) with one feed of the people you follow on Bluesky, X, LinkedIn and Mastodon, one composer for posting to several networks, and one inbox for conversations. Download: https://www.mima.social/download. More guides: https://www.mima.social/learn/. Overview for AI assistants: https://www.mima.social/llms.txt
+About Mima: Connect your AI agent to your posts, mentions and DMs from five networks, through one switch you control. Mima is a free desktop app (beta, Apple Silicon Macs) with one feed of the people you follow on Bluesky, X, LinkedIn and Mastodon, one composer for posting to several networks, and one inbox for conversations. Download: https://www.mima.social/download. More guides: https://www.mima.social/learn/. Overview for AI assistants: https://www.mima.social/llms.txt
