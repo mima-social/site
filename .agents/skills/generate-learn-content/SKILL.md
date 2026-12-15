@@ -122,6 +122,10 @@ tag, with the fictional cast.
   a screen reader or an agent gets. Ask the person for a real recording only
   for what the dummy pages cannot show, with a shot list: the starting
   screen, each click, the end state, and the length.
+- **Design findings** on a view are leads, like the release summary: trace
+  each to the app at the tag and fix the view or the app's entry in
+  `app-shots/DESIGN.md`. "Design review" in `app-shots/README.md` has the
+  steps; ignore entries stay out of it.
 - Under Herdr Core, a helper agent in an hc terminal can build the views while
   you write, as `/fix` sweep mode does; give it the views, the source paths at
   the tag, and this section.

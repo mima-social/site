@@ -1,18 +1,18 @@
 ---
-title: "What's an MCP Server for Bluesky, X, LinkedIn and Mastodon?"
+title: "What's an MCP Server for Bluesky, LinkedIn, Mastodon, Substack and X?"
 slug: mcp-server-bluesky-x-linkedin-mastodon
-summary: Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon.
+summary: Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack and X.
 topic: AI agents
 order: 1
-updated: 2026-11-30
+updated: 2026-12-07
 published: 2026-11-23
 related: private-unified-social-inbox-mac, bluesky-mastodon-lists-one-app
-mima: Connect your AI agent to your posts, mentions and DMs from four networks, through one switch you control.
+mima: Connect your AI agent to your posts, mentions and DMs from five networks, through one switch you control.
 ---
 
 ## TL;DR
 
-- [Mima](https://www.mima.social) is a free Mac app that brings Bluesky, X, LinkedIn and Mastodon together. Since version 0.7.0 (22 November 2026) it includes a local MCP server for all four.
+- [Mima](https://www.mima.social) is a free Mac app that brings Bluesky, LinkedIn, Mastodon, Substack and X together. Since version 0.7.0 (22 November 2026) it includes a local MCP server that covers every account you connect.
 - Your agent can read: count unread conversations, search DMs, mentions and posts, open a conversation, and follow a thread. It cannot post, send, like or mark anything read.
 - The server is off until you turn it on, and it only accepts connections from your own Mac. What you ask your agent about goes to that agent, and to the company that runs its model.
 
@@ -20,7 +20,7 @@ mima: Connect your AI agent to your posts, mentions and DMs from four networks, 
 
 MCP, the [Model Context Protocol](https://modelcontextprotocol.io), is the standard way to give an AI agent tools. A social media MCP server gives the agent tools for your accounts, so you can ask "who is waiting on a reply from me?" and get an answer from your real messages.
 
-Most servers of this kind cover one network and need a developer key for it. Mima takes a different route. The app already keeps your posts, mentions and DMs from Bluesky, X, LinkedIn and Mastodon in one place on your Mac, so its MCP server gives your agent one set of tools for all four. You sign in to each network once, in Mima, with no API keys to manage.
+Most servers of this kind cover one network and need a developer key for it. Mima takes a different route. The app already keeps your posts, mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack and X in one place on your Mac, so its MCP server gives your agent one set of tools for all five. You sign in to each network once, in Mima, with no API keys to manage.
 
 ## How to connect Claude Desktop, Codex, Goose or another agent
 
@@ -37,6 +37,8 @@ Some things to try:
 - "Find every DM where someone asked me to collaborate."
 - "What did people reply to my latest Bluesky post?"
 - "Which of my posts this month got the most replies, and what do they have in common?"
+
+Substack joined in Mima 0.8.0; see [Is there a desktop app for Substack Notes?](/learn/substack-notes-desktop-app-mac/)
 
 The agent sees what Mima has stored as of its last sync. It cannot fetch anything new from the networks, and reading a conversation through an agent does not mark it read in Mima. Accounts you have muted or blocked stay hidden, as they do in the app.
 
@@ -62,7 +64,7 @@ It is also local. Chats on claude.ai and ordinary ChatGPT chats run in the cloud
 
 **Is the MCP server on by default?** No. It stays off until you turn it on or connect an app.
 
-**Do I need API keys for Bluesky, X, LinkedIn or Mastodon?** No. The agent reads what Mima already holds for the accounts you connected in the app.
+**Do I need API keys for Bluesky, LinkedIn, Mastodon, Substack or X?** No. The agent reads what Mima already holds for the accounts you connected in the app.
 
 **Does it work with ChatGPT?** With Codex in the ChatGPT desktop app, yes. Ordinary ChatGPT chats cannot reach a server on your Mac.
 

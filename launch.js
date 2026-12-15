@@ -160,7 +160,7 @@
   showcase.addEventListener("mouseleave", function () { paused = false; });
   showcase.addEventListener("focusin", function () { paused = true; });
   showcase.addEventListener("focusout", function () { paused = false; });
-  // #tour-compose / #tour-conversations open the tour on that tab (for links
+  // #tour-compose / #tour-conversations / #tour-agent open the tour on that tab (for links
   // and previews).
   var hashTab = location.hash.indexOf("#tour-") === 0 ? location.hash.slice(6) : "";
   var hashIndex = tabs.map(function (t) { return t.getAttribute("data-shot"); }).indexOf(hashTab);
@@ -184,6 +184,38 @@
   });
   win.addEventListener("mouseenter", function () { apply(true); });
   win.addEventListener("mouseleave", function () { apply(held); });
+})();
+
+// The agent chat plays while it is on screen and stops when it leaves or its
+// button is pressed. Phones and reduced motion keep the still (launch.css), so
+// the video is never fetched there.
+(function () {
+  "use strict";
+  var win = document.querySelector(".chat-win");
+  var video = win && win.querySelector("video");
+  var btn = document.querySelector(".chat-cap .chat-pause");
+  if (!video || !btn) return;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm || !("IntersectionObserver" in window)) { win.classList.add("still"); return; }
+  var phone = window.matchMedia("(max-width: 600px)");
+  var held = false;
+  var seen = false;
+  function sync() {
+    if (seen && !held && !phone.matches) {
+      var playing = video.play();
+      if (playing && playing.catch) playing.catch(function () {});
+    } else video.pause();
+  }
+  btn.addEventListener("click", function () {
+    held = !held;
+    btn.setAttribute("aria-pressed", held ? "true" : "false");
+    btn.setAttribute("aria-label", held ? "Play the chat animation" : "Pause the chat animation");
+    sync();
+  });
+  new IntersectionObserver(function (entries) {
+    seen = entries[entries.length - 1].isIntersecting;
+    sync();
+  }, { threshold: 0.5 }).observe(win);
 })();
 
 // Doodles: every few seconds a brand squiggle draws itself somewhere in the
@@ -230,55 +262,15 @@
   setInterval(draw, 4200);
 })();
 
-// Count Download clicks (intent, not completed downloads) in Google Analytics and
-// in the desktop app's PostHog project, where they're compared with first app
-// launches as a cohort funnel (mima-social/site#16). PostHog gets a bare beacon,
-// no library: an anonymous one-off id, no cookies, no person profile.
+// Count Download clicks (intent, not completed downloads). The beacon itself is
+// in track.js, shared with Learn, Guides and /download, which counts the
+// downloads that start (mima-social/site#16, #81).
 (function () {
   "use strict";
-  var POSTHOG_KEY = "phc_ArqsTR3VWXKrFuV3Pv3uV69QuvHAS2xwWjFqDYyVEdE9";
-  var POSTHOG_URL = "https://eu.i.posthog.com/i/v0/e/";
-  var UTM = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content"];
-
-  function anonId() {
-    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
-    return Date.now().toString(36) + Math.random().toString(36).slice(2);
-  }
-
-  function sendToPostHog(event, link, placement) {
-    if (!navigator.sendBeacon) return;
-    var params = new URLSearchParams(location.search);
-    var props = {
-      $process_person_profile: false,
-      $current_url: location.href,
-      $referrer: document.referrer || "$direct",
-      platform: "mac",
-      arch: "arm64",
-      channel: "beta",
-      release: "latest",
-      placement: placement,
-      link_url: link.href
-    };
-    UTM.forEach(function (key) { if (params.get(key)) props[key] = params.get(key); });
-    // A text/plain body keeps this a simple request (no CORS preflight); PostHog parses it as JSON.
-    navigator.sendBeacon(POSTHOG_URL, JSON.stringify({
-      api_key: POSTHOG_KEY,
-      event: event,
-      distinct_id: anonId(),
-      timestamp: new Date().toISOString(),
-      properties: props
-    }));
-  }
 
   function track(event, link, placement) {
-    try { sendToPostHog(event, link, placement); } catch (e) { /* never block the download */ }
-    if (typeof window.gtag === "function") {
-      window.gtag("event", event === "download_clicked" ? "download_click" : event, {
-        link_url: link.href,
-        placement: placement,
-        transport_type: "beacon"
-      });
-    }
+    // Never block the download: without track.js the click still goes through.
+    try { if (window.MimaTrack) window.MimaTrack.track(event, { placement: placement, link_url: link.href }); } catch (e) { /* nothing to do */ }
   }
 
   // Phones and tablets can't run the Mac app, so Download opens a sheet that

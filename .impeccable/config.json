@@ -12,15 +12,6 @@
     "ignoreFiles": [],
     "ignoreValues": [
       {
-        "rule": "design-system-font",
-        "value": "*",
-        "files": [
-          "app-shots/app.css"
-        ],
-        "createdAt": "2026-10-15T03:22:12.624Z",
-        "reason": "Agent: app-shots/ are fixture pages replicating the Mima desktop app UI (fonts copied from mima-social/desktop@next) to render screenshots; they follow the app's type system, not the website's DESIGN.md"
-      },
-      {
         "rule": "buried-raster",
         "value": "*",
         "files": [
