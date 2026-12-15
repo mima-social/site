@@ -35,7 +35,7 @@ would be live on www.mima.social. The pages, `site-assets/`, `assets/`,
 files are not: `app-shots/` (dummy pages full of fictional people and posts,
 which a search engine could index as real Mima content), `learn-src/`,
 `guides-src/`, `content/`, `tools/`, `tests/`, `netlify/` and the three
-top-level docs. `_redirects` answers those with a forced 404 and `robots.txt`
+top-level docs, plus `emails/` and `legal-src/`, which open PRs add (#87, #90). `_redirects` answers those with a forced 404 and `robots.txt`
 disallows them. The list is `INTERNAL` in `learn-src/build.py`; add a new
 internal folder there and in `_redirects`, and `tests/test_build.py` checks the
 two match. The local preview below still serves everything, which is how the

@@ -15,6 +15,8 @@ Disallow: /netlify/
 Disallow: /README.md
 Disallow: /PRODUCT.md
 Disallow: /DESIGN.md
+Disallow: /emails/
+Disallow: /legal-src/
 Allow: /
 
 Sitemap: https://www.mima.social/sitemap.xml

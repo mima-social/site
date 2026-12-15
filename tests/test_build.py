@@ -458,6 +458,9 @@ INTERNAL_URLS = [
     "/tools/submit_pages.py", "/tests/test_build.py", "/netlify/functions/email-download.mjs",
     "/README.md", "/PRODUCT.md", "/DESIGN.md",
 ]
+# Folders that open PRs add (#87 emails/, #90 legal-src/): blocked before they
+# land, so there is no file to name yet. Move a path to INTERNAL_URLS when one exists.
+COMING_INTERNAL_URLS = ["/emails/any-template.mjml", "/emails/", "/legal-src/any-page.md"]
 PUBLIC_URLS = [
     "/", "/learn/", "/learn/index.md", "/learn/topics/posting/", "/guides/", "/guides/index.md",
     "/site-assets/app/board.webp", "/llms.txt", "/sitemap.xml", "/launch.css", "/download",
@@ -504,7 +507,7 @@ class Internals(unittest.TestCase):
 
     def test_robots_disallows_internal_paths(self):
         robots = self.robots()
-        for path in INTERNAL_URLS:
+        for path in INTERNAL_URLS + COMING_INTERNAL_URLS:
             with self.subTest(path=path):
                 self.assertFalse(robots.can_fetch("*", build.SITE + path))
 
@@ -523,9 +526,15 @@ class Internals(unittest.TestCase):
         forced = {r[0] for r in rules if r[-1] == "404!"}
         self.assertEqual(forced, set(build.INTERNAL))
 
+    @staticmethod
+    def covered(path):
+        return any(path == rule or (rule.endswith("/*") and path.startswith(rule[:-1])) for rule in build.INTERNAL)
+
     def test_sample_internal_files_exist_and_are_covered(self):
         for path in INTERNAL_URLS:
             with self.subTest(path=path):
                 self.assertTrue((ROOT / path.lstrip("/")).is_file(), "test names a file that is gone")
-                self.assertTrue(any(path == rule or (rule.endswith("/*") and path.startswith(rule[:-1]))
-                                    for rule in build.INTERNAL))
+                self.assertTrue(self.covered(path))
+        for path in COMING_INTERNAL_URLS:
+            with self.subTest(path=path):
+                self.assertTrue(self.covered(path))

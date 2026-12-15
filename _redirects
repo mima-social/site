@@ -26,3 +26,7 @@
 /README.md      /404.html  404!
 /PRODUCT.md     /404.html  404!
 /DESIGN.md      /404.html  404!
+# Folders that open PRs add: the email templates and their sources (#87) and
+# the legal pages' Markdown sources (#90). A rule for a missing path does nothing.
+/emails/*       /404.html  404!
+/legal-src/*    /404.html  404!
