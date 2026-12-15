@@ -86,6 +86,12 @@ export function htmlToMarkdown(html, baseUrl) {
     if (el.nextSibling?.nodeType === 1) el.after(doc.createTextNode(" "));
   }
 
+  // A testimonial's "<cite>Name</cite><span>Role</span>" reads as "NameRole":
+  // a name that is followed by another element gets a line break after it.
+  for (const el of [...root.querySelectorAll("cite")]) {
+    if (el.nextSibling?.nodeType === 1) el.after(doc.createElement("br"));
+  }
+
   const title = doc.querySelector("title")?.textContent.trim();
   const body = turndown.turndown(root).replace(/\n{3,}/g, "\n\n").trim();
   if (!body) return "";
