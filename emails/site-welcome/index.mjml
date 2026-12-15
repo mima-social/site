@@ -54,7 +54,7 @@
 
     <mj-section padding="28px 32px 0">
       <mj-column>
-        <mj-button href="https://www.mima.social/download" background-color="#e0004a" color="#ffffff" font-size="20px" inner-padding="17px 36px">Download for Mac</mj-button>
+        <mj-button href="https://www.mima.social/download?from=email_welcome" background-color="#e0004a" color="#ffffff" font-size="20px" inner-padding="17px 36px">Download for Mac</mj-button>
         <mj-text mj-class="small" padding="10px 0 0">Free beta, for Apple Silicon Macs</mj-text>
       </mj-column>
     </mj-section>

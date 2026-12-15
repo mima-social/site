@@ -5,6 +5,8 @@ with, so these tests hold the rules the issue set: who gets a download pitch,
 which pictures a template may load, and the standing copy rules.
 """
 
+import contextlib
+import io
 import json
 import re
 import unittest
@@ -72,7 +74,11 @@ class Templates(unittest.TestCase):
         root = ET.fromstring(source("site-welcome"))
         pink = [el for el in root.iter() if PINK in el.attrib.values()]
         self.assertEqual([el.tag for el in pink], ["mj-button"])
-        self.assertEqual(pink[0].get("href"), SITE + "download")
+        # Tagged like the site's own Download links (#83), so the download
+        # page can say this click came from the welcome email. Not
+        # `from=email`: that is the emailed download link, which a phone is
+        # told to open on its Mac.
+        self.assertEqual(pink[0].get("href"), SITE + "download?from=email_welcome")
         self.assertEqual(body("site-welcome").count(PINK), 1)
 
     def test_the_only_merge_tag_is_the_unsubscribe_link(self):
@@ -91,11 +97,23 @@ class Templates(unittest.TestCase):
                                  ["bluesky", "linkedin", "mastodon", "substack", "x"])
 
     def test_every_link_goes_somewhere_known(self):
-        allowed = {SITE, SITE + "download", SITE + "guides/", "https://discord.gg/KE3utP26kG", "{unsubscribe_link}"}
+        allowed = {SITE, SITE + "download?from=email_welcome", SITE + "guides/?from=email_app_welcome",
+                   "https://discord.gg/KE3utP26kG", "{unsubscribe_link}"}
         for name in email_assets.TEMPLATES:
             with self.subTest(name):
                 self.assertLessEqual(set(re.findall(r'href="([^"]+)"', body(name))), allowed)
         self.assertTrue((_paths.ROOT / "guides" / "index.html").exists())
+
+    def test_download_and_guide_links_say_which_email_they_are_in(self):
+        tags = {"site-welcome": "email_welcome", "app-welcome": "email_app_welcome"}
+        seen = 0
+        for name, tag in tags.items():
+            for href in re.findall(r'href="([^"]+)"', body(name)):
+                if re.match(re.escape(SITE) + r"(download|guides)\b", href):
+                    seen += 1
+                    with self.subTest(name, href=href):
+                        self.assertTrue(href.endswith("?from=" + tag), href)
+        self.assertEqual(seen, 2)
 
     def test_every_picture_is_in_site_assets_email_with_a_sidecar(self):
         for name in email_assets.TEMPLATES:
@@ -177,6 +195,45 @@ class Assets(unittest.TestCase):
         self.assertEqual(list(email_assets.tour_labels()), list(email_assets.TOUR))
         self.assertEqual(json.loads((ASSETS / "tour.gif.json").read_text())["captions"],
                          list(email_assets.tour_labels().values()))
+
+
+class CommandLine(unittest.TestCase):
+    """`--help` and a mistyped word must not redraw anything: the pictures
+    are not the same bytes on every run."""
+
+    def run_main(self, argv):
+        calls = []
+        names = ("pictures", "zips", "previews")
+        saved = {n: getattr(email_assets, n) for n in names}
+        for n in names:
+            setattr(email_assets, n, lambda n=n: calls.append(n))
+        try:
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                try:
+                    email_assets.main(argv)
+                    code = 0
+                except SystemExit as e:
+                    code = e.code
+        finally:
+            for n, f in saved.items():
+                setattr(email_assets, n, f)
+        return code, calls
+
+    def test_help_prints_and_draws_nothing(self):
+        for flag in ("--help", "-h"):
+            with self.subTest(flag):
+                self.assertEqual(self.run_main([flag]), (0, []))
+
+    def test_an_unknown_argument_is_an_error_and_draws_nothing(self):
+        for argv in (["zip"], ["--nope"], ["zips", "previews"]):
+            with self.subTest(argv):
+                code, calls = self.run_main(argv)
+                self.assertEqual((code, calls), (2, []))
+
+    def test_each_command_runs_only_its_own_steps(self):
+        self.assertEqual(self.run_main([]), (0, ["pictures", "zips"]))
+        self.assertEqual(self.run_main(["zips"]), (0, ["zips"]))
+        self.assertEqual(self.run_main(["previews"]), (0, ["previews"]))
 
 
 class Zips(unittest.TestCase):

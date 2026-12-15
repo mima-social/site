@@ -21,6 +21,7 @@ so they show the design and the copy, not Loops' exact HTML: the check that
 counts is Loops' own preview and a test send (emails/README.md).
 """
 
+import argparse
 import datetime
 import functools
 import http.server
@@ -335,9 +336,21 @@ def previews():
     server.shutdown()
 
 
-if __name__ == "__main__":
-    if sys.argv[1:] == ["previews"]:
-        sys.exit(previews())
-    if sys.argv[1:] != ["zips"]:
+def main(argv=None):
+    """Reads the command line before anything is drawn: `--help` and a word
+    this tool doesn't know print and exit, and leave every file as it was."""
+    parser = argparse.ArgumentParser(
+        description="Pictures and import files for the welcome emails (emails/README.md).")
+    parser.add_argument("what", nargs="?", choices=("zips", "previews"),
+                        help="zips: only the Loops zips. previews: only emails/previews/*.png. "
+                             "Neither: the pictures, then the zips.")
+    what = parser.parse_args(argv).what
+    if what == "previews":
+        return previews()
+    if what is None:
         pictures()
     zips()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

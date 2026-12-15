@@ -345,8 +345,9 @@ a cookie-less beacon with no person profile, to the app's PostHog project:
 
 Mima's pages send no referrer, so every Download link says where it is with
 `?from=<placement>`: `hero`, `closing_band`, `learn_bar`, `learn_band`,
-`learn_try`, `learn_margin`, `guide` (the install guide's link) and `email`
-(the emailed link). The page reports it as `from`, or `direct` when there is
+`learn_try`, `learn_margin`, `guide` (the install guide's link), `email`
+(the emailed link) and `email_welcome` (the site welcome email's button, in
+`emails/`). The page reports it as `from`, or `direct` when there is
 none. `track.js` also copies the current page's `utm_*` tags onto Download
 links, so a campaign visit is still tagged when it reaches the download page.
 A new Download button needs a `from` of its own; `tests/test_build.py` fails
