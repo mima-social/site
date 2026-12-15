@@ -14,3 +14,9 @@
 # origin, and a font from another origin loads only with this header.
 /site-assets/*.woff2
   Access-Control-Allow-Origin: *
+# The download page (#81) is for people who clicked Download, not for search
+# results. Netlify serves it at /download/ and redirects /download there.
+/download
+  X-Robots-Tag: noindex
+/download/
+  X-Robots-Tag: noindex
