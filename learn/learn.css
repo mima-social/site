@@ -311,6 +311,13 @@ footer.site .soc:focus-visible { box-shadow: 0 0 0 3px var(--onyx), 0 0 0 6px va
     .pill { padding-inline: 13px; }
     .bar-nav a { padding-inline: 7px; }
 }
+@media (max-width: 359px) {
+    /* 320px to 359px phones: without this the pill ran up to 12px past the edge. */
+    .bar-row { gap: 6px; }
+    .wordmark { width: 70px; }
+    .bar-nav a { padding-inline: 6px; }
+    .pill { padding-inline: 11px; }
+}
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     *, *::before, *::after { transition-duration: 0.01ms !important; }

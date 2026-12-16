@@ -415,6 +415,20 @@ class DraftsStayOutOfProduction(unittest.TestCase):
             self.assertTrue(any(r.match(url) for r in gone), url)
 
 
+class NarrowBar(unittest.TestCase):
+    """Review round 2, finding 3. At 320px the Download pill ran to x=332 on
+    every page with the shared bar. CI has no browser, so this checks the rule
+    that fixes it is in learn.css; the widths were measured in Chrome (see the
+    PR body)."""
+
+    def test_a_320px_bar_tightens_the_gaps_wordmark_and_pill(self):
+        css = (ROOT / "learn/learn.css").read_text()
+        self.assertRegex(css, r"@media \(max-width: 359px\)")
+        narrow = re.search(r"@media \(max-width: 359px\) \{(.*?)\n\}", css, re.S).group(1)
+        for selector in (".bar-row", ".wordmark", ".bar-nav a", ".pill"):
+            self.assertIn(selector + " {", narrow, selector)
+
+
 class LearnBuildHooks(unittest.TestCase):
     def test_nav_link(self):
         self.assertEqual(build.nav_link("/learn/", "Learn", "/learn/"), '<a href="/learn/" aria-current="page">Learn</a>')
