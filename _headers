@@ -1,0 +1,18 @@
+# Markdown versions of the Learn pages, for agents. noindex keeps them out of
+# search results as duplicates of the HTML pages; agents can still fetch them.
+/learn/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+/learn/topics/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+# The same for the step-by-step Guides.
+/guides/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+# The download page (#81) is for people who clicked Download, not for search
+# results. Netlify serves it at /download/ and redirects /download there.
+/download
+  X-Robots-Tag: noindex
+/download/
+  X-Robots-Tag: noindex

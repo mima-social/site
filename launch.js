@@ -1,7 +1,54 @@
+// The phone download sheet's two requests, kept apart on purpose (#23), as on
+// /download:
+//   1. /api/email-download sends the download link. It is never told about
+//      the "send me updates" tick.
+//   2. A ticked address then goes to the same Loops form as the landing
+//      page's signup, so Loops sends a confirmation email (double opt-in)
+//      before anyone joins the list. A stranger's address can't be signed up.
+//      The Updates list must be Public in Loops for the form to accept it.
+// tests/launch.test.mjs loads this file without a page, so each part below
+// stops when there is no document.
+var MimaSheet = (function () {
+  "use strict";
+  var LOOPS_FORM = "https://app.loops.so/api/newsletter-form/cmqbfegi407730j0m5jakbstp";
+  var UPDATES_LIST = "cmqydyxrc4l7d0jy7drbq25ig";
+  var SOURCE = "Mobile download sheet at mima.social 2026.q4";
+
+  function emailRequest(email, website) {
+    return {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, website: website })
+    };
+  }
+  function updatesRequest(email) {
+    return {
+      url: LOOPS_FORM,
+      options: {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "email=" + encodeURIComponent(email) +
+          "&source=" + encodeURIComponent(SOURCE) +
+          "&mailingLists=" + encodeURIComponent(UPDATES_LIST),
+        keepalive: true
+      }
+    };
+  }
+  // Only with the box ticked, after the download email went, and never for a
+  // bot that filled the honeypot.
+  function wantsUpdates(state) {
+    return !!(state && state.ticked && state.sent && !state.website);
+  }
+  var api = { emailRequest: emailRequest, updatesRequest: updatesRequest, wantsUpdates: wantsUpdates };
+  if (typeof module === "object" && module.exports) module.exports = api;
+  return api;
+})();
+
 // Launch page motion: the wordmark draw-on, the rotating headline word and the
 // feature showcase. Everything is readable without it.
 (function () {
   "use strict";
+  if (typeof document === "undefined") return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var ease = "cubic-bezier(0.45, 0, 0.55, 1)";
 
@@ -160,7 +207,7 @@
   showcase.addEventListener("mouseleave", function () { paused = false; });
   showcase.addEventListener("focusin", function () { paused = true; });
   showcase.addEventListener("focusout", function () { paused = false; });
-  // #tour-compose / #tour-conversations open the tour on that tab (for links
+  // #tour-compose / #tour-conversations / #tour-agent open the tour on that tab (for links
   // and previews).
   var hashTab = location.hash.indexOf("#tour-") === 0 ? location.hash.slice(6) : "";
   var hashIndex = tabs.map(function (t) { return t.getAttribute("data-shot"); }).indexOf(hashTab);
@@ -171,6 +218,7 @@
 // with its button, and stays still under reduced motion.
 (function () {
   "use strict";
+  if (typeof document === "undefined") return;
   var win = document.querySelector(".scroller-win");
   var btn = win && win.querySelector(".scroll-pause");
   if (!win || !btn) return;
@@ -186,11 +234,45 @@
   win.addEventListener("mouseleave", function () { apply(held); });
 })();
 
+// The agent chat plays while it is on screen and stops when it leaves or its
+// button is pressed. Phones and reduced motion keep the still (launch.css), so
+// the video is never fetched there.
+(function () {
+  "use strict";
+  if (typeof document === "undefined") return;
+  var win = document.querySelector(".chat-win");
+  var video = win && win.querySelector("video");
+  var btn = document.querySelector(".chat-cap .chat-pause");
+  if (!video || !btn) return;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm || !("IntersectionObserver" in window)) { win.classList.add("still"); return; }
+  var phone = window.matchMedia("(max-width: 600px)");
+  var held = false;
+  var seen = false;
+  function sync() {
+    if (seen && !held && !phone.matches) {
+      var playing = video.play();
+      if (playing && playing.catch) playing.catch(function () {});
+    } else video.pause();
+  }
+  btn.addEventListener("click", function () {
+    held = !held;
+    btn.setAttribute("aria-pressed", held ? "true" : "false");
+    btn.setAttribute("aria-label", held ? "Play the chat animation" : "Pause the chat animation");
+    sync();
+  });
+  new IntersectionObserver(function (entries) {
+    seen = entries[entries.length - 1].isIntersecting;
+    sync();
+  }, { threshold: 0.5 }).observe(win);
+})();
+
 // Doodles: every few seconds a brand squiggle draws itself somewhere in the
 // hero margins, lingers, then fades. Decorative only; skipped under reduced
 // motion and while the tab is hidden.
 (function () {
   "use strict";
+  if (typeof document === "undefined") return;
   var layer = document.querySelector(".doodles");
   if (!layer || !layer.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var shapes = { SimpleHoop: [158, 51], MLoop: [94, 128], DoubleLoop: [201, 122], BounceIn: [191, 97], Repeat: [278, 58], Upset: [178, 169] };
@@ -230,17 +312,90 @@
   setInterval(draw, 4200);
 })();
 
-// Count Download clicks in Google Analytics (intent, not completed downloads).
+// Count Download clicks (intent, not completed downloads). The beacon itself is
+// in track.js, shared with Learn, Guides and /download, which counts the
+// downloads that start (mima-social/site#16, #81).
 (function () {
   "use strict";
-  Array.prototype.forEach.call(document.querySelectorAll("[data-download]"), function (link, i) {
-    link.addEventListener("click", function () {
-      if (typeof window.gtag !== "function") return;
-      window.gtag("event", "download_click", {
-        link_url: link.href,
-        placement: link.closest(".band") ? "closing_band" : "hero",
-        transport_type: "beacon"
-      });
+  if (typeof document === "undefined") return;
+
+  function track(event, link, placement) {
+    // Never block the download: without track.js the click still goes through.
+    try { if (window.MimaTrack) window.MimaTrack.track(event, { placement: placement, link_url: link.href }); } catch (e) { /* nothing to do */ }
+  }
+
+  // Phones and tablets can't run the Mac app, so Download opens a sheet that
+  // emails them the link instead (#12).
+  var sheet = document.getElementById("desktop-sheet");
+  var touch = window.matchMedia && matchMedia("(hover: none) and (pointer: coarse)");
+  var useSheet = !!(sheet && typeof sheet.showModal === "function" && touch);
+  var sheetLink = null;
+  var sheetPlacement = "hero";
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-download]"), function (link) {
+    link.addEventListener("click", function (e) {
+      var placement = link.closest(".band") ? "closing_band" : "hero";
+      if (useSheet && touch.matches) {
+        e.preventDefault();
+        sheetLink = link;
+        sheetPlacement = placement;
+        sheet.showModal();
+        return;
+      }
+      track("download_clicked", link, placement);
     });
+  });
+
+  if (!useSheet) return;
+  // Learn pages send phones here with #get-mima, so the sheet opens straight away.
+  if (location.hash === "#get-mima" && touch.matches) {
+    sheetPlacement = "learn";
+    sheetLink = document.querySelector("[data-download]");
+    history.replaceState(null, "", location.pathname + location.search);
+    sheet.showModal();
+  }
+  var form = document.getElementById("sheet-form");
+  var input = document.getElementById("sheet-email");
+  var updates = document.getElementById("sheet-updates");
+  var error = document.getElementById("sheet-error");
+  var done = document.getElementById("sheet-done");
+  var submit = form.querySelector("button.join");
+
+  sheet.querySelector("[data-close]").addEventListener("click", function () { sheet.close(); });
+  // Tapping the dimmed backdrop closes the sheet too.
+  sheet.addEventListener("click", function (e) { if (e.target === sheet) sheet.close(); });
+  input.addEventListener("input", function () { error.textContent = ""; input.removeAttribute("aria-invalid"); });
+
+  function fail(msg) {
+    error.textContent = msg;
+    input.setAttribute("aria-invalid", "true");
+    submit.disabled = false;
+    submit.removeAttribute("aria-busy");
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = input.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail("Enter a valid email address."); input.focus(); return; }
+    submit.disabled = true;
+    submit.setAttribute("aria-busy", "true");
+    var website = form.elements.website.value;
+    fetch("/api/email-download", MimaSheet.emailRequest(email, website))
+      .then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data, status: res.status }; }); })
+      .then(function (r) {
+        if (r.ok && r.data.ok) {
+          track("download_link_emailed", sheetLink, sheetPlacement);
+          if (MimaSheet.wantsUpdates({ ticked: updates.checked, sent: true, website: website })) {
+            var ask = MimaSheet.updatesRequest(email);
+            fetch(ask.url, ask.options).catch(function () { /* the download email already went; updates are optional */ });
+            done.querySelector(".sent-confirm").hidden = false;
+          }
+          sheet.classList.add("is-done");
+          done.focus();
+        } else {
+          fail(r.status === 429 ? "Too many requests. Try again in a minute." : (r.data.error || "Something went wrong. Please try again."));
+        }
+      })
+      .catch(function () { fail("Couldn’t reach the server. Check your connection and try again."); });
   });
 })();

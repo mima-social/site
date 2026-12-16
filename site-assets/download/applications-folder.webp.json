@@ -1,0 +1,8 @@
+{
+  "prompt": "Origin: cropped from the owner's own screenshot of her Mac (macOS 26), supplied on 2026-12-11 for mima-social/site#83: install-window-applications-icon.png, Mima's real .dmg install window. The Applications folder alias (blue folder, App Store 'A', alias arrow) was cropped at 100 x 88 and the window's own background made transparent (keyed against each row's background colour, in a canvas), then saved with `cwebp -lossless`. Not generated and not redrawn. It is only ever shown on the same background it was cut from (install-window.webp). It is Apple's artwork, shown as a picture of macOS so the step looks like what the reader will see. It comes only from the owner's own screenshot, not from any icon download. Whether to ship Apple's icon this way is the owner's decision (see mima-social/site#83); to drop it, replace this file with a drawn one.",
+  "source": "owner's screenshot install-window-applications-icon.png, 2026-12-11",
+  "artwork": "Apple (macOS Applications folder icon and alias badge)",
+  "size": "100 x 88 WebP with alpha",
+  "createdAt": "2026-12-11T18:00:00.000Z",
+  "use": "The Applications folder in step 2's picture on the download page (download/index.html), mima-social/site#81."
+}
