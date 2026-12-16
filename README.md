@@ -55,7 +55,9 @@ curl -H "Accept: text/markdown" https://www.mima.social/learn/mcp-server-bluesky
 - **The landing page** has no Markdown copy, so its HTML is converted with
   [Turndown](https://github.com/mixmark-io/turndown), after the top bar,
   footer, forms, scripts and icons are removed. A section page whose Markdown
-  copy is missing is converted the same way.
+  copy is missing (404) is converted the same way. If the copy fails in any
+  other way (an error status, a failed fetch, a body that is not Markdown),
+  the agent gets the HTML page unchanged and the reason is logged.
 - **Nothing else is converted**: assets, `/api/`, `/oauth/`, `/app-shots/`
   and the repo's own files are left alone.
 - The Markdown answer carries `X-Markdown-Tokens` (a rough token count),
