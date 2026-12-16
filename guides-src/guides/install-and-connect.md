@@ -50,7 +50,7 @@ LinkedIn, Substack and X connect through a Beta feature that Mima calls a Web Co
 1. Select **LinkedIn (Web Connector)**, **Substack (Web Connector)** or **X (Web Connector)**.
 2. Read the warning, **Experimental Feature - Use with Caution**. Using this connector may violate the platform's Terms of Service, and your account could be suspended or banned. To go on, select **I Understand, Continue**.
 3. Sign in on the platform's own login page, which Mima opens in a window of its own. Use your password: passkeys and security keys do not work in that window. If you are asked how to verify, choose your authenticator app or a text message code. Mima does not store your password.
-4. If X asks you to "Confirm with Face", select it. Mima lets the sign-in page use your Mac's camera for that check. The first time, macOS asks whether Mima may use the camera. The check runs on X's own page, as it would in your browser. The camera is for video only, and only while the sign-in window is on screen.
+4. If X asks you to **Confirm with Face**, select it. Mima lets the sign-in page use your Mac's camera for that check. The first time, macOS asks whether Mima may use the camera. The check runs on X's own page, as it would in your browser. The camera is for video only, and only while the sign-in window is on screen.
 
 Posting works differently on LinkedIn and X: Mima opens the platform's own composer with your text filled in, and you post it there yourself. Substack Notes post directly from Mima.
 

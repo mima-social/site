@@ -22,10 +22,10 @@ Your own posts are in the **News Wall**, next to everyone else's. A post you sen
 
 <!-- steps -->
 1. In the News Wall, find the post and select **Delete** on its card.
-2. Mima asks you to confirm: **Delete post**. Deleting can't be undone. Select **Delete**.
+2. Mima asks you to confirm, in a box titled **Delete post**: "Are you sure you want to delete this post? This action cannot be undone." Select **Delete**.
 3. The card leaves the News Wall at once, while Mima deletes each copy on its network. When every copy is gone, Mima says **Post deleted**.
 
-If you are offline, Mima doesn't start: it says "You're offline, so this post can't be deleted. Reconnect to the internet and try again."
+If you are offline, nothing is deleted: the card comes back at once, and Mima says "You're offline, so this post can't be deleted. Reconnect to the internet and try again."
 
 ## When a copy can't be deleted
 

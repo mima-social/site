@@ -207,8 +207,11 @@ step with the app").
 - **An animation** takes the release all its views share, else `null`.
 - **Edit the map, never a sidecar.** `tests/test_provenance.py` fails when a
   sidecar disagrees with the map.
-- The Guides pictures, the views behind `connect-claude-desktop`,
-  `post-status`, `omni-reply` and `delete-crosspost` are at `0.8.1`: no source
+- These views are at `0.8.1`: `agent-button`, `connectors-card`,
+  `conversations-07` (and `composer`), `lists-rail`, `news-wall`,
+  `news-wall-saved`, `onboard-networks`, `settings-general`, the five
+  `anim-*` views behind `connect-claude-desktop`, `post-status`, `omni-reply`
+  and `delete-crosspost`: no source
   file they copy changed between `v0.8.0` and `v0.8.1` except the Delete rule
   and the version line, and each render was looked at. The other views stay at
   `0.8.0`, the release they were last compared with. The Guides pages cite
