@@ -306,6 +306,52 @@ class Pages(unittest.TestCase):
         self.assertIn('<a href="/labs/" aria-current="page">Labs</a>', page)
 
 
+class StrictFlags(unittest.TestCase):
+    """Review round 2, finding 1: a mistyped `draft:` value used to publish the post."""
+
+    def test_draft_is_only_true_or_false(self):
+        self.assertTrue(post(extra="draft: true\n")["draft"])
+        self.assertFalse(post(extra="draft: false\n")["draft"])
+        self.assertFalse(post()["draft"])  # no `draft:` line: published
+
+    def test_any_other_draft_value_fails_with_the_file_name(self):
+        for value in ("true # optional", "ture", "yes", "True", "1", "", "on"):
+            with self.subTest(value=value):
+                with self.assertRaises(ValueError) as caught:
+                    post("bad", extra=f"draft: {value}\n")
+                self.assertTrue(str(caught.exception).startswith("bad.md: "), str(caught.exception))
+                self.assertIn("draft", str(caught.exception))
+
+    def test_compact_is_strict_too(self):
+        self.assertTrue(post(extra="compact: true\n")["compact"])
+        self.assertFalse(post(extra="compact: false\n")["compact"])
+        with self.assertRaises(ValueError):
+            post(extra="compact: true # optional\n")
+
+    def test_a_mistyped_key_fails_instead_of_publishing(self):
+        for line in ("drafts: true\n", "Draft: true\n", "dratf: true\n"):
+            with self.subTest(line=line):
+                with self.assertRaises(ValueError) as caught:
+                    post("typo", extra=line)
+                self.assertTrue(str(caught.exception).startswith("typo.md: "))
+
+    def test_the_compact_test_post_with_a_readme_style_comment_does_not_publish(self):
+        # The reviewer's reproduction: the compact test post, its `draft:` line
+        # written the README way.
+        source = (labs.HERE / "posts" / "2026-11-22-compact-sleeve-test.md").read_text()
+        source = source.replace("draft: true\n", "draft: true # optional\n")
+        with self.assertRaises(ValueError):
+            labs.load_post(source, "compact.md", labs.load_authors(), labs.load_categories())
+
+    def test_the_readme_front_matter_example_loads_as_a_draft(self):
+        readme = (ROOT / "README.md").read_text()
+        section = readme[readme.index("## Labs"):]
+        example = re.search(r"```\n(---\n.*?\n---)\n```", section, re.S).group(1)
+        p = labs.load_post(example + "\n\nBody.\n", "README.md", labs.load_authors(), labs.load_categories())
+        self.assertTrue(p["draft"])
+        self.assertTrue(p["compact"])
+
+
 class LearnBuildHooks(unittest.TestCase):
     def test_nav_link(self):
         self.assertEqual(build.nav_link("/learn/", "Learn", "/learn/"), '<a href="/learn/" aria-current="page">Learn</a>')

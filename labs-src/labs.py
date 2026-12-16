@@ -238,13 +238,36 @@ def load_categories():
     return {c["name"]: c for c in json.loads((HERE / "categories.json").read_text())}
 
 
+# Every front matter key a post may use, besides callout-1 to callout-5.
+FIELDS = {"title", "slug", "deck", "category", "date", "updated", "author", "shipped", "figure",
+          "figure-alt", "figure-caption", "compact", "draft", "draft-note"}
+
+
+def flag(meta, key, name):
+    """A yes/no field: absent is false; otherwise exactly `true` or `false`.
+
+    Anything else fails the build. `draft: true # optional` (front matter has
+    no comments) or `draft: ture` used to read as false and publish the post.
+    """
+    value = meta.get(key)
+    if value is None or value == "false":
+        return False
+    if value == "true":
+        return True
+    raise ValueError(f"{name}: `{key}` must be `true` or `false`, not `{value}`")
+
+
 def load_post(source, name, authors, categories):
     """One post from its Markdown source. Raises ValueError on a bad post."""
     meta, body = md.front_matter(source)
+    unknown = sorted(k for k in meta if k not in FIELDS and not re.fullmatch(r"callout-\d", k))
+    if unknown:
+        # A mistyped `draft:` key would otherwise publish the post.
+        raise ValueError(f"{name}: unknown front matter {', '.join(f'`{k}`' for k in unknown)}")
     for key in ("title", "slug", "deck", "category", "date", "author"):
         if not meta.get(key):
             raise ValueError(f"{name}: front matter is missing `{key}`")
-    draft = meta.get("draft", "").lower() == "true"
+    draft = flag(meta, "draft", name)
     if not draft:
         missing = [k for k, v in list(meta.items()) + list(authors.get(meta["author"], {}).items())
                    if isinstance(v, str) and NEEDED in v]
@@ -256,7 +279,7 @@ def load_post(source, name, authors, categories):
         raise ValueError(f"{name}: author `{meta['author']}` is not in authors.json")
     p = dict(meta)
     p["draft"] = draft
-    p["compact"] = meta.get("compact", "").lower() == "true"
+    p["compact"] = flag(meta, "compact", name)
     p["author_obj"] = authors[meta["author"]]
     p["category_obj"] = categories.get(meta["category"])
     p["date_d"] = datetime.date.fromisoformat(meta["date"])

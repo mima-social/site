@@ -231,20 +231,34 @@ A post starts with front matter:
 title: The headline on the sleeve
 slug: the-url-slug
 deck: One sentence under the title. Also the description for search and the feed.
-category: Engineering        # must be in labs-src/categories.json
+category: Engineering
 date: 2026-11-23
-updated: 2026-11-30          # optional
-author: dave-monk            # a key in labs-src/authors.json
-shipped: What shipped        # optional, a cell in the credits band
-figure: /site-assets/app/board.webp   # optional hero figure
-figure-alt: What the picture shows    # needed with a figure
+updated: 2026-11-30
+author: dave-monk
+shipped: What shipped
+figure: /site-assets/app/board.webp
+figure-alt: What the picture shows
 figure-caption: Say here if the figure is illustrative or its people are made up.
-callout-1: 46 10 from 54 0 | Network filters   # optional, 3 to 5 of them
-compact: true                # optional: the smaller sleeve for a short post
-draft: true                  # optional: see Drafts
+callout-1: 46 10 from 54 0 | Network filters
+callout-2: 20 40 from 0 40 | Columns
+callout-3: 70 80 from 100 80 | Posts
+compact: true
+draft: true
 ---
 ```
 
+Front matter has no comments: everything after `key:` is the value, so
+`draft: true # optional` is not `true`. The build fails on a key it does not
+know and on a `draft` or `compact` value other than `true` or `false`, and
+names the file.
+
+- `title`, `slug`, `deck`, `category`, `date` and `author` are required.
+  `category` must be in `labs-src/categories.json` and `author` must be a key
+  in `labs-src/authors.json`.
+- Optional: `updated`; `shipped` (a cell in the credits band); `figure`, the
+  hero figure, which needs `figure-alt`, with `figure-caption`; `callout-1` to
+  `callout-5` (3 to 5 of them, or none); `compact: true` for the smaller sleeve
+  of a short post; `draft: true` (see Drafts) with an optional `draft-note`.
 - **Authors** are defined once in `labs-src/authors.json` (`name`, `role`,
   optional `url`, and `"type": "Organization"` for a house author). The photo
   is `site-assets/authors/<id>.webp`, a square WebP of at least 192px with a
