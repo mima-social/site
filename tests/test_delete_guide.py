@@ -104,7 +104,7 @@ class NoDeleteReasonsAreExamples(unittest.TestCase):
 
     def test_what_it_doesnt_do_names_other_reasons(self):
         body = text(SOURCE)
-        self.assertIn("Mima can't check", body)
+        self.assertIn("can't yet confirm", body)
 
 
 class SendingCopiesCount(unittest.TestCase):
@@ -125,7 +125,7 @@ class SendingCopiesCount(unittest.TestCase):
 class DiscardIsLocal(unittest.TestCase):
     """Finding 5. PostCard.tsx:1548-1557 and useTimeline.ts:2119-2123: a
     "Probably posted" card's Discard removes it from Mima only; a Delete of a
-    posted card refuses to call such a copy gone (posts.ts:1880, unsent.ts:191-194,
+    posted card refuses to call such a copy gone (posts.ts:1885, unsent.ts:191-194,
     useTimeline.ts:2017-2020)."""
 
     def test_the_guide_separates_discard_from_deleting_on_the_network(self):
@@ -154,6 +154,13 @@ class RelatedGuides(unittest.TestCase):
         for path in (CROSSPOST, SUBSTACK):
             with self.subTest(path=path.name):
                 self.assertIn("including copies on other cards", text(path))
+
+    def test_related_guides_give_x_and_linkedin_as_examples(self):
+        for path in (CROSSPOST, SUBSTACK):
+            with self.subTest(path=path.name):
+                body = text(path)
+                self.assertIn("such as one on X or LinkedIn", body)
+                self.assertNotIn("and not to X or LinkedIn, goes from every network", body)
 
 
 if __name__ == "__main__":

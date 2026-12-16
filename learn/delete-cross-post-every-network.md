@@ -7,9 +7,9 @@ Topic: Posting · Updated: 2026-12-16 · Source: https://www.mima.social/learn/d
 ## TL;DR
 
 - In [Mima](https://www.mima.social), a post you sent to several networks usually shows as one card in the News Wall. Select **Delete** on that card, and Mima deletes every copy of the post, on every network you sent it to.
-- **Delete** acts on the whole send, including copies this card doesn't show. A copy whose text is different, for example because you changed it for one network, has a card of its own, and it goes too.
+- **Delete** acts on the whole send, including copies this card doesn't show. A copy whose text has since changed, for example after an edit on one network, has a card of its own, and it goes too.
 - This works only when Mima can delete every copy: on Bluesky, Mastodon or Substack (as a Note). A copy that is still sending counts too.
-- If Mima can't delete one of the copies, the card has no **Delete** button. A copy on X or LinkedIn is the most common reason, but not the only one.
+- If Mima can't delete one of the copies, the card has no **Delete** button. A copy on X or LinkedIn is one example, but not the only one.
 - If one copy can't be deleted, the card comes back and Mima names the network to try again.
 - Deleting every copy at once arrived in Mima 0.8.1, released on 15 December 2026.
 
@@ -23,7 +23,7 @@ Your own posts are in the **News Wall**, next to everyone else's. A post you sen
 
 <!-- steps -->
 1. In the News Wall, find the post and select **Delete** on its card.
-2. Before you confirm, remember that **Delete** removes every copy you sent together, including copies this card doesn't show. If you changed the text for one network, that copy has its own card in the News Wall, and it is deleted too. To keep a copy, don't use **Delete** in Mima: delete the copies you don't want on their own networks.
+2. Before you confirm, remember that **Delete** removes every copy you sent together, including copies this card doesn't show. If one copy's text has changed, for example after an edit on one network, that copy has its own card in the News Wall, and it is deleted too. To keep a copy, don't use **Delete** in Mima: delete the copies you don't want on their own networks.
 3. Mima asks you to confirm, in a box titled **Delete post**: "Are you sure you want to delete this post? This action cannot be undone." Select **Delete**.
 4. The card leaves the News Wall at once, while Mima deletes each copy on its network. When every copy is gone, Mima says **Post deleted**.
 
@@ -47,14 +47,14 @@ A copy that was never sent, marked **Not sent**, has no post on its network. **D
 
 ## What it doesn't do
 
-- **Delete when Mima can't delete every copy.** Mima reads X and LinkedIn through its Beta Web Connectors, and they can't delete posts. So, for example, a post with a copy on X or LinkedIn has no **Delete** button in Mima, and its copies on Bluesky, Mastodon and Substack stay too. **Delete** also stays hidden when Mima can't check a copy's account, for example while it is still checking, or when that account is no longer in Mima. Delete each copy on its own network.
+- **Delete when Mima can't delete every copy.** Mima reads X and LinkedIn through its Beta Web Connectors, and they can't delete posts. So, for example, a post with a copy on X or LinkedIn has no **Delete** button in Mima, and its copies on Bluesky, Mastodon and Substack stay too. **Delete** also stays hidden while Mima can't yet confirm that every copy's account can delete, for example while it is still checking. Delete each copy on its own network.
 - **Delete one copy and keep the others.** **Delete** removes every copy of the send, including copies on other cards. To remove only one, delete it on that network.
 - **Delete Substack articles or DMs.** On Substack, Mima deletes Notes only.
 - **Undo.** A deleted post is gone from the network, as it would be if you deleted it there.
 
 ## FAQ
 
-**Why is there no Delete button on my post?** Mima can't delete at least one copy of it, and that copy can be on another card. For example, a copy on X or LinkedIn, a Substack article, a copy that is still sending to a network Mima can't delete from, or a copy whose account Mima can't check. Delete each copy on its own network.
+**Why is there no Delete button on my post?** Mima can't delete at least one copy of it, and that copy can be on another card. For example, a copy on X or LinkedIn, a Substack article, a copy that is still sending to a network Mima can't delete from, or a copy whose account Mima can't yet confirm. Delete each copy on its own network.
 
 **Does deleting in Mima delete the post on Bluesky, Mastodon and Substack too?** Yes. Mima deletes each copy on its network, not only in Mima. The **Discard** button on a **Probably posted** or **Not sent** card is different: it removes that copy from Mima only.
 
