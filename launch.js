@@ -69,7 +69,8 @@ var MimaSheet = (function () {
 
   // "none of the algorithms. / drama. / ads. …" keeps cycling. The word's box
   // glides to each new width so the rest of the line slides rather than
-  // jumps. Only words that keep the heading on its current lines take part
+  // jumps. Only words that fit the heading's width (phones are narrower than
+  // the longest one) and keep it on its current lines take part
   // ("missed conversations." usually sits out), and the heading height is
   // locked. It holds while the tab is hidden.
   var swap = document.querySelector(".swap");
@@ -90,7 +91,7 @@ var MimaSheet = (function () {
       var words = all.filter(function (word, i) {
         if (i > 0 && word === all[0]) return false;
         swap.textContent = word;
-        return h1.offsetHeight === base;
+        return h1.offsetHeight === base && widthOf(word) <= h1.clientWidth;
       });
       swap.textContent = all[0];
       h1.style.minHeight = base + "px";

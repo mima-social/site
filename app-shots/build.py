@@ -593,14 +593,15 @@ agent_chat = chat_page(AGENT_QUESTION, AGENT_STATUS, AGENT_PLAN, AGENT_ANSWER, "
 # which returns each conversation's network, people, unread count, reminder and
 # last message, and says whether that message is yours.
 # The answer agrees with the Conversations picture (ROWS above): only Tomás
-# Ruiz and camerawork have the last word there, and Marisol Vega has a reminder.
+# Ruiz, Ines Okafor and camerawork have the last word there, and Marisol Vega has a reminder.
 PEOPLE_QUESTION = "Who’s waiting on a reply from me?"
 PEOPLE_STATUS = "Checking your conversations"
 PEOPLE_PLAN = "I’ll look in Mima for conversations where the last message isn’t yours."
-PEOPLE_INTRO = "Two people are waiting on a reply from you:"
+PEOPLE_INTRO = "Three people are waiting on a reply from you:"
 PEOPLE_WAITING = [
     ("Tomás Ruiz", "on Bluesky, 7 minutes ago: asked if you’re coming Thursday and saved you a seat. "
                    "Two messages are unread."),
+    ("Ines Okafor", "on Substack, 1 hour ago: saved you a zine and hopes to see you at the market."),
     ("camerawork", "on Mastodon, 4 hours ago: is sending you the scans tonight."),
 ]
 PEOPLE_OUTRO = ("In your other conversations, the last message is yours. You set a reminder on your chat with "
