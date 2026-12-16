@@ -693,7 +693,7 @@ def squiggle(name):
     """One brand squiggle's path from the landing page, for a page that draws it once."""
     m = re.search(rf'<symbol id="sq-{name}" viewBox="([^"]+)"><path pathLength="1" d="([^"]+)"', (ROOT / "index.html").read_text())
     if not m:
-        return ""
+        raise ValueError(f"index.html has no sq-{name} squiggle")
     return (f'<svg class="lost-loop" viewBox="{m.group(1)}" aria-hidden="true" focusable="false">'
             f'<path pathLength="1" d="{m.group(2)}"/></svg>')
 
@@ -731,6 +731,8 @@ DID_YOU_MEAN_JS = """(function () {
     var link = tip.querySelector("a");
     link.href = best[0];
     link.textContent = best[1];
+    // A title that is itself a question already ends in "?".
+    tip.querySelector(".lost-mark").hidden = /\\?$/.test(best[1]);
     tip.hidden = false;
 })();"""
 
@@ -750,7 +752,7 @@ def not_found_page(pages):
       {squiggle("MLoop")}
       <h1>This page isn't here</h1>
       <p class="lede">It may have moved, or the link may be wrong.</p>
-      <p class="lost-hint" id="did-you-mean" hidden>Did you mean <a></a>?</p>
+      <p class="lost-hint" id="did-you-mean" hidden>Did you mean <a></a><span class="lost-mark">?</span></p>
       <nav aria-label="Ways forward">
         <ul class="entries lost-ways">
           {way("/", "Home", "What Mima is, and where to get it.")}

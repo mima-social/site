@@ -45,7 +45,7 @@
       <svg class="lost-loop" viewBox="-10 -10 114 148" aria-hidden="true" focusable="false"><path pathLength="1" d="M93.0021 36.2754C37.0021 30.9947 -12.9979 104.995 17.0021 118.275C47.0021 131.556 61.0021 41.0652 17.0021 6.27538"/></svg>
       <h1>This page isn't here</h1>
       <p class="lede">It may have moved, or the link may be wrong.</p>
-      <p class="lost-hint" id="did-you-mean" hidden>Did you mean <a></a>?</p>
+      <p class="lost-hint" id="did-you-mean" hidden>Did you mean <a></a><span class="lost-mark">?</span></p>
       <nav aria-label="Ways forward">
         <ul class="entries lost-ways">
           <li class="entry"><a href="/">Home<svg class="i" aria-hidden="true" focusable="false"><use href="#arrow-right"></use></svg></a><p>What Mima is, and where to get it.</p></li>
@@ -92,6 +92,8 @@
     var link = tip.querySelector("a");
     link.href = best[0];
     link.textContent = best[1];
+    // A title that is itself a question already ends in "?".
+    tip.querySelector(".lost-mark").hidden = /\?$/.test(best[1]);
     tip.hidden = false;
 })();
 </script>

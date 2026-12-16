@@ -141,6 +141,22 @@ class NotFoundPage(unittest.TestCase):
         articles = build.load_articles(topics)
         self.assertNotIn("/404", build.sitemap(topics, articles, build.load_guides()))
 
+    def test_draws_the_landing_page_squiggle(self):
+        # #67 review: the decorative loop is copied from index.html's sq-MLoop
+        # symbol at build time; the build must not silently drop or break it.
+        index = (build.ROOT / "index.html").read_text()
+        view_box, d = re.search(r'<symbol id="sq-MLoop" viewBox="([^"]+)"><path pathLength="1" d="([^"]+)"', index).groups()
+        svg = (f'<svg class="lost-loop" viewBox="{view_box}" aria-hidden="true" focusable="false">'
+               f'<path pathLength="1" d="{d}"/></svg>')
+        self.assertEqual(self.main.count('class="lost-loop"'), 1)
+        self.assertIn(svg, self.main)
+        self.assertLess(self.main.index(svg), self.main.index("<h1>"))
+        self.assertIn(svg, (build.ROOT / "404.html").read_text())
+
+    def test_a_missing_squiggle_stops_the_build(self):
+        with self.assertRaises(ValueError):
+            build.squiggle("NoSuchSquiggle")
+
 
 if __name__ == "__main__":
     unittest.main()

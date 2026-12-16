@@ -11,9 +11,14 @@ const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m
 const known = JSON.parse(html.match(/<script type="application\/json" id="known-pages">([\s\S]*?)<\/script>/)[1]);
 
 function load(pathname, referrer = "") {
-  const hint = { hidden: true, href: null, textContent: null };
+  // The line reads "Did you mean <a>title</a>?": `shown` is what a reader sees.
+  const mark = { hidden: false };
+  const hint = {
+    hidden: true, href: null, textContent: null,
+    get shown() { return "Did you mean " + this.textContent + (mark.hidden ? "" : "?"); },
+  };
   const link = { set href(v) { hint.href = v; }, set textContent(v) { hint.textContent = v; } };
-  const tip = { querySelector: () => link, set hidden(v) { hint.hidden = v; } };
+  const tip = { querySelector: (s) => ({ a: link, ".lost-mark": mark })[s] || null, set hidden(v) { hint.hidden = v; } };
   const document = {
     referrer,
     getElementById: (id) => (id === "known-pages" ? { textContent: JSON.stringify(known) } : id === "did-you-mean" ? tip : null),
@@ -64,5 +69,17 @@ test("suggests nothing for an unrelated path, and never echoes the path", () => 
     assert.equal(hint.hidden, true, path);
     assert.equal(hint.href, null, path);
     assert.equal(events.filter((e) => e[1] === "page_not_found").length, 1, path);
+  }
+});
+
+test("a title that is a question gets one question mark, not two (#67 review)", () => {
+  const question = known.find(([, title]) => title.endsWith("?"));
+  const plain = known.find(([, title]) => !title.endsWith("?"));
+  assert.ok(question && plain);
+  for (const [target, title] of [question, plain]) {
+    const { hint } = load("/" + target.split("/")[2].slice(0, -1) + "/");
+    assert.equal(hint.href, target);
+    assert.equal(hint.shown, "Did you mean " + title.replace(/\?$/, "") + "?");
+    assert.doesNotMatch(hint.shown, /\?\?$/);
   }
 });
