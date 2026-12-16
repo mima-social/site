@@ -277,12 +277,14 @@ def head(title, description, path, jsonld, extra="", listed=True, pill=True,
 
 
 def band():
-    return f"""<div class="band">
+    # A region named by its heading: outside <main> and <footer>, an unnamed
+    # <div> failed axe's `region` rule (#47 review).
+    return f"""<section class="band" aria-labelledby="band-title">
   <div class="wrap">
-    <h2>Your people, without the noise.</h2>
+    <h2 id="band-title">Your people, without the noise.</h2>
     <a class="download calm" href="{download_from('learn_band')}" data-download>{icon('i-download')}<b>Download for Mac</b><small>Free beta · for Apple Silicon Macs</small></a>
   </div>
-</div>
+</section>
 """
 
 

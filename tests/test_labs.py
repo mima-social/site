@@ -429,6 +429,24 @@ class NarrowBar(unittest.TestCase):
             self.assertIn(selector + " {", narrow, selector)
 
 
+class ClosingBand(unittest.TestCase):
+    """Review round 2, finding 4: axe's `region` rule flagged the closing
+    download band (outside <main> and <footer>) on every Learn, Guides and
+    Labs page. It is now a region named by its heading."""
+
+    def test_band_is_a_named_region(self):
+        band = build.band()
+        self.assertTrue(band.startswith('<section class="band" aria-labelledby="band-title">'), band[:80])
+        self.assertIn('<h2 id="band-title">', band)
+        self.assertTrue(band.rstrip().endswith("</section>"))
+
+    def test_built_pages_carry_it_once(self):
+        for name in ("learn/index.html", "guides/index.html", "labs/index.html"):
+            page = (ROOT / name).read_text()
+            self.assertEqual(page.count('id="band-title"'), 1, name)
+            self.assertNotIn('<div class="band">', page, name)
+
+
 class LearnBuildHooks(unittest.TestCase):
     def test_nav_link(self):
         self.assertEqual(build.nav_link("/learn/", "Learn", "/learn/"), '<a href="/learn/" aria-current="page">Learn</a>')
