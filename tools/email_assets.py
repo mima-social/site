@@ -4,6 +4,7 @@
     python3 tools/email_assets.py            # pictures, then the Loops zips
     python3 tools/email_assets.py zips       # only the zips (no Chrome needed)
     python3 tools/email_assets.py previews   # emails/previews/*.png, to look at a template
+    python3 tools/email_assets.py headers    # only the banner variants waiting for the owner
 
 Pictures go to site-assets/email/, each with a `.json` sidecar that says where
 it came from. They are drawn from emails/src/assets.html in headless Chrome,
@@ -44,6 +45,11 @@ DIST = EMAILS / "dist"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 TEMPLATES = ("site-welcome", "app-welcome")
+
+# Banners for the owner to choose from (#87, 2026-12-16): Ube and lime, with
+# and without the site's squiggles. The templates keep header.jpg until the
+# owner picks one; then it becomes header.jpg.
+HEADER_VARIANTS = {"a": "squiggles", "b": "no squiggles"}
 
 # name -> (simple-icons version, brand, colour of the tile)
 MARKS = {
@@ -130,6 +136,32 @@ def app_version():
     return versions.pop() if len(versions) == 1 else None
 
 
+def headers(base=None):
+    """The banner variants, header-a.jpg and header-b.jpg, at 2x like header.jpg."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    server = None if base else serve()
+    base = base or f"http://127.0.0.1:{server.server_address[1]}"
+    with tempfile.TemporaryDirectory() as tmp:
+        for v, what in HEADER_VARIANTS.items():
+            png = pathlib.Path(tmp) / f"header-{v}.png"
+            shoot(base, f"a=header&v={v}", 600, 176, png)
+            jpeg(png, OUT / f"header-{v}.jpg", 88)
+            sidecar(f"header-{v}.jpg", {
+                "prompt": f"Origin: drawn by tools/email_assets.py from emails/src/assets.html?a=header&v={v}, "
+                          "for the owner to choose (variant " + v.upper() + f", {what}). The Mima wordmark "
+                          "(site-assets/icons/sprites.svg#logo) in ink on a pale lilac seam, over a diagonal "
+                          "sweep from Ube (a-800 to a-200) to lime, with a noise grain. "
+                          + ("Four of the landing page's doodle squiggles (MLoop, SimpleHoop, DoubleLoop, "
+                             "Repeat; the sq-* symbols in index.html) cross its edges in lime and Ube."
+                             if v == "a" else "No squiggles."),
+                "alt": ALT["header.jpg"],
+                "createdAt": now(),
+            })
+            print(f"site-assets/email/header-{v}.jpg")
+    if server:
+        server.shutdown()
+
+
 def pictures():
     OUT.mkdir(parents=True, exist_ok=True)
     server = serve()
@@ -157,6 +189,7 @@ def pictures():
                 "retrievedAt": "2026-12-13",
             })
 
+        headers(base)
         shoot(base, "a=header", 600, 176, tmp / "header.png")
         jpeg(tmp / "header.png", OUT / "header.jpg", 88)
         sidecar("header.jpg", {
@@ -317,35 +350,45 @@ def preview_html(mjml, base=""):
 
 
 def previews():
-    """Each template at 600px, at a phone's 390px and at 320px, as PNGs for the pull request."""
+    """Each template at 600px, at a phone's 390px and at 320px, and at 600px
+    with each banner variant, as PNGs for the pull request."""
     PREVIEWS.mkdir(exist_ok=True)
     server = serve()
     base = f"http://127.0.0.1:{server.server_address[1]}"
     with tempfile.TemporaryDirectory(dir=EMAILS) as tmp:
         tmp = pathlib.Path(tmp)
         rel = tmp.relative_to(ROOT)
+
+        def shot(name, width, png):
+            # Headless Chrome will not make a window as narrow as a phone, so
+            # the email sits in an iframe of that width (as app-shots/phone.html
+            # does). The frame page reports the email's height in its title.
+            (tmp / "frame.html").write_text(
+                f'<!doctype html><body style="margin:0;background:#f8f4fa"><iframe src="{name}.html" '
+                f'style="display:block;margin:0 auto;border:0;width:{width}px;height:100px"></iframe><script>const f=document.querySelector("iframe");'
+                'f.onload=()=>{const h=f.contentDocument.documentElement.scrollHeight;f.style.height=h+"px";document.title="h="+h}</script>')
+            dom = subprocess.run([CHROME, "--headless=new", "--virtual-time-budget=8000", "--dump-dom",
+                                  f"{base}/{rel}/frame.html"], check=True, capture_output=True, text=True).stdout
+            height = int(re.search(r"<title>h=(\d+)", dom).group(1))
+            subprocess.run([CHROME, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=1",
+                            f"--window-size={max(width, 500)},{height}", "--virtual-time-budget=8000",
+                            f"--screenshot={png}", f"{base}/{rel}/frame.html"], check=True, capture_output=True)
+            if width < 500:
+                # sips crops about the centre, where the frame sits.
+                subprocess.run(["sips", "--cropToHeightWidth", str(height), str(width), str(png)],
+                               check=True, capture_output=True)
+            print(f"emails/previews/{png.name}: {width} x {height}")
+
         for name in TEMPLATES:
-            (tmp / f"{name}.html").write_text(preview_html((EMAILS / name / "index.mjml").read_text(), base))
+            mjml = (EMAILS / name / "index.mjml").read_text()
+            (tmp / f"{name}.html").write_text(preview_html(mjml, base))
             for width in WIDTHS:
-                # Headless Chrome will not make a window as narrow as a phone, so
-                # the email sits in an iframe of that width (as app-shots/phone.html
-                # does). The frame page reports the email's height in its title.
-                (tmp / "frame.html").write_text(
-                    f'<!doctype html><body style="margin:0;background:#f8f4fa"><iframe src="{name}.html" '
-                    f'style="display:block;margin:0 auto;border:0;width:{width}px;height:100px"></iframe><script>const f=document.querySelector("iframe");'
-                    'f.onload=()=>{const h=f.contentDocument.documentElement.scrollHeight;f.style.height=h+"px";document.title="h="+h}</script>')
-                dom = subprocess.run([CHROME, "--headless=new", "--virtual-time-budget=8000", "--dump-dom",
-                                      f"{base}/{rel}/frame.html"], check=True, capture_output=True, text=True).stdout
-                height = int(re.search(r"<title>h=(\d+)", dom).group(1))
-                png = PREVIEWS / f"{name}-{width}.png"
-                subprocess.run([CHROME, "--headless=new", "--hide-scrollbars", "--force-device-scale-factor=1",
-                                f"--window-size={max(width, 500)},{height}", "--virtual-time-budget=8000",
-                                f"--screenshot={png}", f"{base}/{rel}/frame.html"], check=True, capture_output=True)
-                if width < 500:
-                    # sips crops about the centre, where the frame sits.
-                    subprocess.run(["sips", "--cropToHeightWidth", str(height), str(width), str(png)],
-                                   check=True, capture_output=True)
-                print(f"emails/previews/{png.name}: {width} x {height}")
+                shot(name, width, PREVIEWS / f"{name}-{width}.png")
+            # The same email with each banner variant, for the owner to choose.
+            for v in HEADER_VARIANTS:
+                swapped = mjml.replace("/email/header.jpg", f"/email/header-{v}.jpg")
+                (tmp / f"{name}.html").write_text(preview_html(swapped, base))
+                shot(name, 600, PREVIEWS / f"{name}-600-{v}.png")
     server.shutdown()
 
 
@@ -354,12 +397,15 @@ def main(argv=None):
     this tool doesn't know print and exit, and leave every file as it was."""
     parser = argparse.ArgumentParser(
         description="Pictures and import files for the welcome emails (emails/README.md).")
-    parser.add_argument("what", nargs="?", choices=("zips", "previews"),
+    parser.add_argument("what", nargs="?", choices=("zips", "previews", "headers"),
                         help="zips: only the Loops zips. previews: only emails/previews/*.png. "
+                             "headers: only the banner variants for the owner. "
                              "Neither: the pictures, then the zips.")
     what = parser.parse_args(argv).what
     if what == "previews":
         return previews()
+    if what == "headers":
+        return headers()
     if what is None:
         pictures()
     zips()

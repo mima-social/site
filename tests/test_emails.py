@@ -247,6 +247,35 @@ class Assets(unittest.TestCase):
                 with self.subTest(path.name):
                     self.assertTrue((ASSETS / (path.name + ".json")).exists())
 
+    def test_two_hero_variants_wait_for_the_owner(self):
+        # Owner's design feedback on #87 (2026-12-16): Ube purple as well as
+        # lime, and two variants to choose from: A with the brand's squiggles
+        # around the wordmark, B with none. header.jpg stays the live one
+        # until the owner picks.
+        self.assertEqual(email_assets.HEADER_VARIANTS, {"a": "squiggles", "b": "no squiggles"})
+        for v in email_assets.HEADER_VARIANTS:
+            with self.subTest(v):
+                data = (ASSETS / f"header-{v}.jpg").read_bytes()
+                self.assertEqual(data[:3], b"\xff\xd8\xff", "a JPEG")
+                side = json.loads((ASSETS / f"header-{v}.jpg.json").read_text())
+                self.assertIn(f"a=header&v={v}", side["prompt"])
+                self.assertEqual(side["alt"], "Mima")
+                for name in email_assets.TEMPLATES:
+                    self.assertTrue((EMAILS / "previews" / f"{name}-600-{v}.png").exists())
+        for name in email_assets.TEMPLATES:
+            with self.subTest(name):
+                self.assertEqual(re.findall(r'src="[^"]*/(header[^"/]*)"', source(name)), ["header.jpg"])
+
+    def test_variant_a_uses_the_sites_own_squiggles(self):
+        page = (EMAILS / "src" / "assets.html").read_text()
+        site = (_paths.ROOT / "index.html").read_text()
+        used = re.findall(r'<symbol id="(sq-\w+)"[^>]*>(.*?)</symbol>', page, re.S)
+        self.assertGreaterEqual(len(used), 3)
+        for sid, body_ in used:
+            with self.subTest(sid):
+                self.assertIn(f'<symbol id="{sid}"', site)
+                self.assertIn(body_.strip(), site, "the same path as index.html")
+
     def test_the_tour_names_each_feature_it_shows(self):
         self.assertEqual(list(email_assets.tour_labels()), list(email_assets.TOUR))
         self.assertEqual(json.loads((ASSETS / "tour.gif.json").read_text())["captions"],
@@ -259,7 +288,7 @@ class CommandLine(unittest.TestCase):
 
     def run_main(self, argv):
         calls = []
-        names = ("pictures", "zips", "previews")
+        names = ("pictures", "zips", "previews", "headers")
         saved = {n: getattr(email_assets, n) for n in names}
         for n in names:
             setattr(email_assets, n, lambda n=n: calls.append(n))
@@ -290,6 +319,7 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(self.run_main([]), (0, ["pictures", "zips"]))
         self.assertEqual(self.run_main(["zips"]), (0, ["zips"]))
         self.assertEqual(self.run_main(["previews"]), (0, ["previews"]))
+        self.assertEqual(self.run_main(["headers"]), (0, ["headers"]))
 
 
 class Zips(unittest.TestCase):

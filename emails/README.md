@@ -189,6 +189,7 @@ All in `site-assets/email/`. The people and posts in them are made up
 | File | Shows | Size |
 |---|---|---|
 | `header.jpg` | The Mima wordmark over the landing page's painted plate | 1200 × 352 |
+| `header-a.jpg`, `header-b.jpg` | **For the owner to choose; no template uses them yet.** The wordmark on a pale seam in a diagonal sweep from Ube to lime: A with four of the landing page's squiggles crossing the edges, B with none. `previews/*-600-a.png` and `*-600-b.png` show each in a whole email. Once one is chosen it replaces `header.jpg` | 1200 × 352 |
 | `net-bluesky.png`, `net-linkedin.png`, `net-mastodon.png`, `net-substack.png`, `net-x.png` | One network tile each: the mark from simple-icons (CC0-1.0) in the network's own colour. The sidecar gives the version and URL | 112 × 112 |
 | `tour.gif` | Three views, each under a strip that names the feature: the News Wall, the composer, Conversations. 9.6 seconds; plays once, then stops on the News Wall. Under 1 MB | 600 × 449 |
 | `news-wall-board.jpg` | The tour's first frame as a still: the News Wall in Board view | 1200 × 898 |
