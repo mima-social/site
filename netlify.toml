@@ -8,8 +8,11 @@
 # `Vary: Accept` rule in _headers (a unit test keeps the two in step).
 #
 # Each entry runs only when the request's Accept header mentions
-# text/markdown (the `header` condition, a regular expression). A browser's
-# request never reaches the function.
+# text/markdown, in any case (the `header` condition, a regular expression;
+# media types are case-insensitive). Netlify does not document regex flags
+# such as (?i), so each letter is a character class with both cases. A
+# browser's request never reaches the function. The function checks the
+# header again itself (q=0 means "not Markdown").
 #
 # Never add /app-shots/* (dummy app pages with made-up people), /api/*,
 # /oauth/* or the asset folders. The function also refuses them itself.
@@ -18,19 +21,19 @@
   function = "markdown"
   path = "/"
   [edge_functions.header]
-  accept = "text/markdown"
+  accept = "[Tt][Ee][Xx][Tt]/[Mm][Aa][Rr][Kk][Dd][Oo][Ww][Nn]"
 
 [[edge_functions]]
   function = "markdown"
   path = "/learn/*"
   [edge_functions.header]
-  accept = "text/markdown"
+  accept = "[Tt][Ee][Xx][Tt]/[Mm][Aa][Rr][Kk][Dd][Oo][Ww][Nn]"
 
 [[edge_functions]]
   function = "markdown"
   path = "/guides/*"
   [edge_functions.header]
-  accept = "text/markdown"
+  accept = "[Tt][Ee][Xx][Tt]/[Mm][Aa][Rr][Kk][Dd][Oo][Ww][Nn]"
 
 # When Labs (#47) merges, add the same entry (with its header condition) for
 # "/labs/*", and a `Vary: Accept` rule for it in _headers. Its twin mapping

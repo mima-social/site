@@ -184,11 +184,23 @@ test("_headers sends Vary: Accept on every path netlify.toml gives the edge func
   const headers = await readFile(new URL("_headers", root), "utf8");
   const paths = [...toml.matchAll(/^\s*path\s*=\s*"([^"]+)"/gm)].map((m) => m[1]);
   assert.deepEqual(paths, ["/", "/learn/*", "/guides/*"]);
-  // Every entry runs only for a request whose Accept mentions text/markdown.
+  // Every entry runs only for a request whose Accept mentions text/markdown,
+  // in any case (media types are case-insensitive, RFC 9110 8.3.1). Netlify
+  // does not document regex flags, so the pattern spells out both cases of
+  // each letter with character classes, which every regex engine reads alike.
   const entries = toml.split("[[edge_functions]]").slice(1);
   assert.equal(entries.length, paths.length);
   for (const entry of entries) {
-    assert.match(entry, /^\s*\[edge_functions\.header\]\s*\n\s*accept\s*=\s*"text\/markdown"\s*$/m);
+    const m = entry.match(/^\s*\[edge_functions\.header\]\s*\n\s*accept\s*=\s*"([^"]+)"\s*$/m);
+    assert.ok(m, "an entry has no Accept header condition");
+    assert.doesNotMatch(m[1], /\(\?i\)|\\/, "flags and escapes are not portable across regex engines");
+    const gate = new RegExp(m[1]);
+    for (const accept of ["text/markdown", "Text/Markdown", "TEXT/MARKDOWN", "text/html;q=0.5, text/Markdown"]) {
+      assert.ok(gate.test(accept), `the gate leaves out ${accept}`);
+    }
+    for (const accept of ["text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8", "*/*", "text/plain"]) {
+      assert.ok(!gate.test(accept), `the gate lets in ${accept}`);
+    }
   }
   assert.doesNotMatch(toml, /^\s*\[build/m); // no [build] section: the UI's publish settings stay
   for (const path of paths) {
