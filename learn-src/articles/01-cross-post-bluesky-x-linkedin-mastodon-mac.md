@@ -67,7 +67,7 @@ Your new post shows up in Mima's News Wall as one card, with a badge for each ne
 
 ![The News Wall showing three of your posts: one greyed out and marked Posting…, one marked Not sent with Retry, Edit and Discard buttons, and one sent to all five networks with replies and likes](/site-assets/app/post-status.webp "Sending, not sent, and sent to all five networks.")
 
-To take a post down, select **Delete** on its card, and Mima deletes every copy at once. That works when all the copies are on Bluesky, Mastodon or Substack. Mima can't delete posts on X or LinkedIn, so a post with a copy there has no **Delete** button, as in the picture above. See [Can I delete a cross-post from Bluesky, Mastodon and Substack at once?](/learn/delete-cross-post-every-network/)
+To take a post down, select **Delete** on its card, and Mima deletes every copy you sent together at once, including copies on other cards (a copy whose text you changed has a card of its own). That works when Mima can delete every copy: on Bluesky, Mastodon or Substack. Mima can't delete posts on X or LinkedIn, so, for example, a post with a copy there has no **Delete** button, as in the picture above. See [Can I delete a cross-post from Bluesky, Mastodon and Substack at once?](/learn/delete-cross-post-every-network/)
 
 The News Wall shows the people you follow in time order, and you can sort it by newest, most active, least active or recent interaction, which puts the people you go back and forth with first. While you are scrolled down reading, new posts wait behind a small "new posts" button until you ask for them, so your place never moves. You can also narrow the Timeline to one of your [Bluesky or Mastodon lists](/learn/bluesky-mastodon-lists-one-app/). As replies come in, the unified inbox brings mentions and direct messages from your connected networks into one place, with pins and reminders for follow-up. To answer replies to a cross-post, write your reply once and choose which networks' copies to reply to. The X and LinkedIn replies finish in that network's own window.
 
@@ -97,4 +97,4 @@ Mima’s compose-and-publish workflow fits when you want to write a post on your
 
 **Can I schedule posts?** Not at this time.
 
-**Can I delete a cross-post from every network at once?** Yes, when every copy is on Bluesky, Mastodon or Substack: one **Delete** removes them all. A post with a copy on X or LinkedIn has no **Delete** button in Mima. See [Can I delete a cross-post from Bluesky, Mastodon and Substack at once?](/learn/delete-cross-post-every-network/)
+**Can I delete a cross-post from every network at once?** Yes, when Mima can delete every copy on Bluesky, Mastodon or Substack: one **Delete** removes them all, including copies on other cards. A post with a copy Mima can't delete, such as one on X or LinkedIn, has no **Delete** button in Mima. See [Can I delete a cross-post from Bluesky, Mastodon and Substack at once?](/learn/delete-cross-post-every-network/)
