@@ -290,6 +290,11 @@ footer.site .soc:focus-visible { box-shadow: 0 0 0 3px var(--onyx), 0 0 0 6px va
     .topic .margin { margin: 40px 0 0; }
     .toc { display: none; }
 }
+@media (max-width: 599px) {
+    /* With Home, Labs and Guides in the bar, "Download for Mac" wrapped to two lines from 561px. */
+    .bar-row { gap: 12px; }
+    .bar-nav a { padding-inline: 10px; }
+}
 @media (max-width: 560px) {
     .wide { display: none; }
     .bar-nav a:first-child { display: none; }
@@ -305,6 +310,18 @@ footer.site .soc:focus-visible { box-shadow: 0 0 0 3px var(--onyx), 0 0 0 6px va
     .shelf { padding: 20px 20px 16px; }
     /* Phones: a step's picture runs the full column width, under its number. */
     .steps figure { margin-left: -52px; }
+}
+@media (max-width: 383px) {
+    .pill svg { display: none; }
+    .pill { padding-inline: 13px; }
+    .bar-nav a { padding-inline: 7px; }
+}
+@media (max-width: 359px) {
+    /* 320px to 359px phones: without this the pill ran up to 12px past the edge. */
+    .bar-row { gap: 6px; }
+    .wordmark { width: 64px; }
+    .bar-nav a { padding-inline: 6px; }
+    .pill { padding-inline: 11px; }
 }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }

@@ -185,7 +185,19 @@ def to_html(body):
     return out, headings
 
 
+def to_blocks(body):
+    """Like to_html, but returns the top-level blocks as a list, one HTML
+    string per block, so a caller (Labs) can hang margin notes on a block."""
+    blocks, headings, _ = _blocks(body)
+    return blocks, headings
+
+
 def _render(body, found=None):
+    blocks, headings, found = _blocks(body, found)
+    return "\n".join(blocks), headings, found
+
+
+def _blocks(body, found=None):
     lines = body.splitlines()
     out, headings, used = [], [], set()
     found = [] if found is None else found
@@ -280,5 +292,4 @@ def _render(body, found=None):
             para.append(lines[i].strip())
             i += 1
         out.append(f"<p>{inline(' '.join(para))}</p>")
-    return "\n".join(out), headings, found
-
+    return out, headings, found
