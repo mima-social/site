@@ -4,7 +4,7 @@
 
 Draft. Not published, and not in the feed, the sitemap or llms.txt.
 
-By [Mima Labs](https://www.mima.social/), The team behind Mima · What shipped: Stand-in: the compact sleeve · Category: Engineering · Published: 2026-11-22 · Source: https://www.mima.social/labs/drafts/compact-sleeve-test/
+By [Mima Labs](https://www.mima.social/), The team behind Mima · Category: Engineering · Published: 2026-11-22 · Source: https://www.mima.social/labs/drafts/compact-sleeve-test/
 
 ![The Mima composer with a short post typed in and the Bluesky, X, Mastodon and LinkedIn toggles switched on](https://www.mima.social/site-assets/app/compose-typed-desk.webp)
 

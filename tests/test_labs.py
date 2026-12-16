@@ -447,6 +447,45 @@ class ClosingBand(unittest.TestCase):
             self.assertNotIn('<div class="band">', page, name)
 
 
+class PreviewCoverage(unittest.TestCase):
+    """Review round 2, finding 5 (#44): the built pages, which the deploy
+    preview serves, show the empty state, the compact sleeve without a
+    `shipped` cell, callouts and sidenotes."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.posts = labs.load_posts()
+
+    def page(self, p):
+        return (ROOT / p["url"].lstrip("/") / "index.html").read_text()
+
+    def test_labs_index_shows_the_empty_state_while_nothing_is_published(self):
+        page = (ROOT / "labs/index.html").read_text()
+        if labs.published(self.posts):
+            self.assertNotIn('<p class="empty">', page)
+        else:
+            self.assertIn('<p class="empty">Nothing is published yet.', page)
+            self.assertIn('class="post index is-empty"', page)
+            self.assertIn('<meta name="robots" content="noindex" />', page)
+
+    def test_every_built_post_shows_its_own_features(self):
+        for p in self.posts:
+            with self.subTest(slug=p["slug"]):
+                page = self.page(p)
+                self.assertEqual('<article class="post compact">' in page, p["compact"])
+                self.assertEqual("What shipped" in page, bool(p.get("shipped")))
+                self.assertEqual(page.count('class="callout-lines"'), 1 if p["callouts"] else 0)
+                self.assertEqual(page.count('class="sidenote"'), p["note_count"])
+
+    def test_the_test_posts_cover_every_case_on_the_preview(self):
+        tests = [p for p in self.posts if p["draft"] and p["author"] == "mima-labs"]
+        if not tests:
+            self.skipTest("no test posts left (removed before publishing)")
+        self.assertTrue(any(p["compact"] and not p.get("shipped") for p in tests), "compact sleeve without `shipped`")
+        self.assertTrue(any(3 <= len(p["callouts"]) <= 5 for p in tests), "a figure with callouts")
+        self.assertTrue(any(p["note_count"] >= 2 for p in tests), "sidenotes")
+
+
 class LearnBuildHooks(unittest.TestCase):
     def test_nav_link(self):
         self.assertEqual(build.nav_link("/learn/", "Learn", "/learn/"), '<a href="/learn/" aria-current="page">Learn</a>')
