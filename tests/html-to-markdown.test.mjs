@@ -14,6 +14,20 @@ const BASE = "https://www.mima.social/";
 const hasDeno = spawnSync("deno", ["--version"]).status === 0;
 const skip = hasDeno || process.env.CI ? false : "Deno is not installed";
 
+// The made-up card must stay made up: no name from the landing page's
+// testimonials may appear in this file.
+test("the testimonial fixtures use no real person's name", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const page = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const self = await readFile(new URL(import.meta.url), "utf8");
+  const names = [...page.matchAll(/<cite>(?:<a [^>]*>)?([^<]+)/g)].map((m) => m[1].trim());
+  assert.ok(names.length >= 4, "found no testimonials on the landing page");
+  for (const name of names) {
+    assert.ok(!self.includes(name), `the test uses the real name ${name}`);
+    assert.ok(!self.includes(name.toLowerCase().replace(/ /g, "-")), `the test uses ${name}'s photo or link`);
+  }
+});
+
 function convert(body) {
   const script = `
     import { htmlToMarkdown } from ${JSON.stringify(LIB)};
@@ -29,24 +43,26 @@ function convert(body) {
   return run.stdout;
 }
 
-// One card from the landing page's "What people are saying" section.
+// A testimonial card with the same markup as the landing page's "What people
+// are saying" section. The person, role and quote are made up: the real
+// quotes stay on the landing page (tests/test_testimonials.py).
 const VOICE = `
   <figure class="voice">
-    <figcaption><img class="face" src="site-assets/people/sterling-chin.webp" alt="Photo of Sterling Chin" width="88" height="88" loading="lazy"><span><cite><a href="https://sterlingchin.com/">Sterling Chin</a></cite><span class="role">Founder of Sannr</span></span></figcaption>
-    <blockquote><p>The board is super intuitive.</p></blockquote>
+    <figcaption><img class="face" src="site-assets/people/example-person.webp" alt="Photo of Juno Marchetti" width="88" height="88" loading="lazy"><span><cite><a href="https://example.com/juno">Juno Marchetti</a></cite><span class="role">Head of Tea at Kettleworks</span></span></figcaption>
+    <blockquote><p>My mornings are quieter now.</p></blockquote>
   </figure>`;
 
 test("a testimonial's name and role are on separate lines", { skip }, () => {
   const md = convert(VOICE);
-  assert.doesNotMatch(md, /\)Founder of Sannr/, "the role runs into the name");
+  assert.doesNotMatch(md, /\)Head of Tea at Kettleworks/, "the role runs into the name");
   // The name's link ends its line with a Markdown line break (two spaces);
   // the role has the next line to itself.
-  assert.match(md, /\[Sterling Chin\]\(https:\/\/sterlingchin\.com\/\) {2}\nFounder of Sannr\n/);
-  assert.match(md, /^> The board is super intuitive\.$/m);
+  assert.match(md, /\[Juno Marchetti\]\(https:\/\/example\.com\/juno\) {2}\nHead of Tea at Kettleworks\n/);
+  assert.match(md, /^> My mornings are quieter now\.$/m);
 });
 
 test("a name with nothing after it gets no line break", { skip }, () => {
-  const md = convert(`<p>As <cite>Sterling Chin</cite> said, it is calm.</p><p><cite>Erica Hu</cite></p>`);
-  assert.match(md, /^As Sterling Chin said, it is calm\.$/m);
-  assert.match(md, /^Erica Hu$/m);
+  const md = convert(`<p>As <cite>Juno Marchetti</cite> said, it is calm.</p><p><cite>Tomas Bright</cite></p>`);
+  assert.match(md, /^As Juno Marchetti said, it is calm\.$/m);
+  assert.match(md, /^Tomas Bright$/m);
 });
