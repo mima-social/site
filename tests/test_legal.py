@@ -201,6 +201,47 @@ class PageChrome(unittest.TestCase):
         self.assertIn("mailto:aloha@mima.social", Page(built("privacy")).links)
 
 
+def css_rule(selector):
+    """The declarations of `selector` in learn/learn.css, wherever it sits."""
+    css = (ROOT / "learn" / "learn.css").read_text()
+    m = re.search(r"(?:^|[}\s])" + re.escape(selector) + r"\s*\{([^}]*)\}", css, re.M)
+    return m.group(1) if m else None
+
+
+class Access(unittest.TestCase):
+    """Review fixes for PR #90: what a keyboard needs on the legal pages."""
+
+    def test_a_table_that_scrolls_sideways_is_a_named_focusable_region(self):
+        # Axe scrollable-region-focusable at 390px: the lawful-basis table.
+        wraps = re.findall(r'<div class="table-wrap[^"]*"[^>]*>', built("privacy"))
+        self.assertTrue(wraps)
+        for wrap in wraps:
+            with self.subTest(wrap):
+                self.assertIn('tabindex="0"', wrap)
+                self.assertIn('role="region"', wrap)
+                self.assertIn('aria-label="Table: How and why we use your personal data"', wrap)
+
+    def test_a_focused_table_shows_the_focus_ring(self):
+        # .table-wrap sets its own box-shadow, which hides the :focus-visible ring.
+        rule = css_rule(".table-wrap:focus-visible")
+        self.assertIsNotNone(rule, ".table-wrap:focus-visible is missing from learn.css")
+        self.assertIn("var(--ring)", rule)
+
+    def test_the_sticky_sidebar_never_runs_past_the_viewport(self):
+        # At 1280x800 the On this page list ran below the window and its last
+        # links could not be reached. The sidebar is capped and the list scrolls.
+        css = (ROOT / "learn" / "learn.css").read_text()
+        block = re.search(r"@media \(min-width: 961px\) \{(.*?)\n\}", css, re.S)
+        self.assertIsNotNone(block, "no desktop-only block in learn.css")
+        margin = re.search(r"\.legal \.margin \{([^}]*)\}", block.group(1))
+        toc = re.search(r"\.legal \.toc \{([^}]*)\}", block.group(1))
+        self.assertIsNotNone(margin)
+        self.assertIsNotNone(toc)
+        self.assertIn("max-height: calc(100vh - 48px)", margin.group(1))
+        self.assertIn("overflow-y: auto", toc.group(1))
+        self.assertIn("min-height: 0", toc.group(1))
+
+
 class Footers(unittest.TestCase):
     LINKS = ('<a href="/privacy/">Privacy</a>', '<a href="/terms/">Terms</a>')
 

@@ -769,6 +769,22 @@ def legal_links(body):
     return re.sub(r"(?<![\w/@.])[\w.+-]+@[\w-]+(?:\.[\w-]+)+", lambda m: f"[{m.group(0)}](mailto:{m.group(0)})", body)
 
 
+def label_tables(html_body):
+    """Make each table a named region a keyboard can reach. On a phone a
+    table scrolls sideways, and a scroll area needs focus to be scrolled
+    without a mouse (Axe scrollable-region-focusable). The name is the
+    nearest heading above the table, so it uses the document's own words."""
+    out, heading, pos = [], "", 0
+    for m in re.finditer(r'<h[23] id="[^"]*">(.*?)</h[23]>|<div class="table-wrap">', html_body):
+        if m.group(1) is not None:
+            heading = html.escape(html.unescape(re.sub(r"<[^>]+>", "", m.group(1))))
+            continue
+        label = f"Table: {heading}" if heading else "Table"
+        out += [html_body[pos:m.start()], f'<div class="table-wrap" tabindex="0" role="region" aria-label="{label}">']
+        pos = m.end()
+    return "".join(out) + html_body[pos:]
+
+
 def legal_doc(text, doc):
     """Read one legal document: `doc` (an entry of LEGAL) plus its front
     matter, its body and the page HTML. Raises ValueError when the front
@@ -797,7 +813,7 @@ def legal_doc(text, doc):
                          "(the Last updated line has to name the day in `lastUpdated`)")
     html_body, headings = md.to_html(legal_links(body[len(opening):]))
     return {**doc, "title": meta["title"], "revision": int(meta["revision"]), "lastUpdated": meta["lastUpdated"],
-            "updated_d": updated, "body_md": body, "html": html_body, "headings": headings,
+            "updated_d": updated, "body_md": body, "html": label_tables(html_body), "headings": headings,
             "url": f"/{doc['slug']}/", "md_url": f"/{doc['slug']}.md"}
 
 
