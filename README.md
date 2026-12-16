@@ -35,11 +35,14 @@ would be live on www.mima.social. The pages, `site-assets/`, `assets/`,
 files are not: `app-shots/` (dummy pages full of fictional people and posts,
 which a search engine could index as real Mima content), `learn-src/`,
 `guides-src/`, `content/`, `tools/`, `tests/`, `netlify/` and the three
-top-level docs, plus `emails/` and `legal-src/`, which open PRs add (#87, #90). `_redirects` answers those with a forced 404 and `robots.txt`
+top-level docs, plus `emails/`, `legal-src/` and `labs-src/`, which open PRs add (#87, #90, #47). `_redirects` answers those with a forced 404 and `robots.txt`
 disallows them. The list is `INTERNAL` in `learn-src/build.py`; add a new
 internal folder there and in `_redirects`, and `tests/test_build.py` checks the
 two match. The local preview below still serves everything, which is how the
-app-shots scripts read their pages.
+app-shots scripts read their pages. The same tests read the generated
+`sitemap.xml`. It may list only `/`, Learn, Guides, published Labs posts and
+`/privacy/` and `/terms/`, and never `/labs/drafts/`. Each listed page must have
+a generated `index.html` that is not `noindex` and whose canonical is that URL.
 
 Preview locally from the repo root:
 

@@ -852,8 +852,9 @@ def sitemap(topics, articles, guides=()):
 # and robots.txt disallows them. tests/test_build.py keeps the three in step.
 INTERNAL = ["/app-shots/*", "/learn-src/*", "/guides-src/*", "/content/*", "/tools/*", "/tests/*",
             "/netlify/*", "/README.md", "/PRODUCT.md", "/DESIGN.md",
-            # Not on main yet: the email templates (#87) and the legal pages' sources (#90).
-            "/emails/*", "/legal-src/*"]
+            # Not on main yet: the email templates (#87), the legal pages' sources (#90)
+            # and the Labs posts' sources (#47).
+            "/emails/*", "/legal-src/*", "/labs-src/*"]
 
 ROBOTS = f"""# mima.social: every page is public. Crawlers and AI agents are welcome.
 # Guides for agents live at /learn/. Every Learn page has a Markdown version,

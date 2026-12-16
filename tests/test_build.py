@@ -458,9 +458,11 @@ INTERNAL_URLS = [
     "/tools/submit_pages.py", "/tests/test_build.py", "/netlify/functions/email-download.mjs",
     "/README.md", "/PRODUCT.md", "/DESIGN.md",
 ]
-# Folders that open PRs add (#87 emails/, #90 legal-src/): blocked before they
-# land, so there is no file to name yet. Move a path to INTERNAL_URLS when one exists.
-COMING_INTERNAL_URLS = ["/emails/any-template.mjml", "/emails/", "/legal-src/any-page.md"]
+# Folders that open PRs add (#87 emails/, #90 legal-src/, #47 labs-src/): blocked
+# before they land, so there is no file to name yet. Move a path to INTERNAL_URLS
+# when one exists.
+COMING_INTERNAL_URLS = ["/emails/any-template.mjml", "/emails/", "/legal-src/any-page.md",
+                        "/labs-src/labs.py", "/labs-src/posts/any-post.md", "/labs-src/"]
 PUBLIC_URLS = [
     "/", "/learn/", "/learn/index.md", "/learn/topics/posting/", "/guides/", "/guides/index.md",
     "/site-assets/app/board.webp", "/llms.txt", "/sitemap.xml", "/launch.css", "/download",
@@ -468,33 +470,66 @@ PUBLIC_URLS = [
 ]
 
 
-class RealSitemap(unittest.TestCase):
-    """The sitemap built from the real sources lists real public pages only."""
+# Pages that may be in the sitemap: the home page, Learn, Guides, Labs posts
+# (#47; never its drafts at /labs/drafts/) and the legal pages (#90). Every other
+# path stays out, even a real page: /download is noindex, for one.
+SITEMAP_SECTIONS = ("/learn/", "/guides/", "/labs/")
+SITEMAP_PAGES = ("/", "/privacy/", "/terms/")
+NEVER_IN_SITEMAP = ("/labs/drafts/",)
 
-    def locs(self):
-        topics = build.load_topics()
-        articles = build.load_articles(topics)
-        root = ET.fromstring(build.sitemap(topics, articles, build.load_guides()))
-        return [u.find("s:loc", NS).text for u in root.findall("s:url", NS)]
+
+def sitemap_path_ok(path):
+    """True if `path` may be listed in sitemap.xml at all."""
+    if not path.endswith("/") or path.startswith(NEVER_IN_SITEMAP):
+        return False
+    return path in SITEMAP_PAGES or path.startswith(SITEMAP_SECTIONS)
+
+
+class SitemapRule(unittest.TestCase):
+    """The rule for sitemap paths, including the pages open PRs add."""
+
+    def test_allows_public_pages_and_those_open_prs_add(self):
+        for path in ("/", "/learn/", "/learn/topics/posting/", "/guides/install-and-connect/",
+                     "/privacy/", "/terms/", "/labs/", "/labs/some-post/"):
+            with self.subTest(path=path):
+                self.assertTrue(sitemap_path_ok(path))
+
+    def test_rejects_drafts_internals_and_other_files(self):
+        for path in ("/labs/drafts/", "/labs/drafts/some-post/", "/labs-src/posts/x/",
+                     "/labs/some-post.md", "/app-shots/board.html", "/app-shots/", "/privacy.md",
+                     "/terms.md", "/download", "/download/", "/emails/", "/legal-src/",
+                     "/content/partials/", "/README.md", "/privacy/old/", "/sitemap.xml"):
+            with self.subTest(path=path):
+                self.assertFalse(sitemap_path_ok(path))
+
+
+class RealSitemap(unittest.TestCase):
+    """The generated sitemap.xml, as committed and served, lists real public pages only."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = ET.fromstring((ROOT / "sitemap.xml").read_text())
+        cls.locs = [u.find("s:loc", NS).text for u in root.findall("s:url", NS)]
 
     def test_every_url_is_a_real_public_page(self):
-        locs = self.locs()
-        self.assertGreater(len(locs), 3)
-        for loc in locs:
+        self.assertGreater(len(self.locs), 3)
+        robots = urllib.robotparser.RobotFileParser()
+        robots.parse(build.ROBOTS.splitlines())
+        for loc in self.locs:
             with self.subTest(loc=loc):
                 self.assertTrue(loc.startswith(build.SITE + "/"), "not on the site")
                 path = loc[len(build.SITE):]
-                self.assertTrue(path == "/" or path.startswith(("/learn/", "/guides/", "/labs/")),
-                                "outside /, /learn/, /guides/ and /labs/")
-                self.assertTrue(path.endswith("/"), "not a page folder")
-                self.assertTrue((ROOT / path.strip("/") / "index.html").is_file(), "no generated index.html")
-                for bad in ("app-shots", "-src/", "/content/", "/tools/", "/tests/", "/netlify/"):
-                    self.assertNotIn(bad, path)
-                self.assertFalse(path.endswith(".md"))
+                self.assertTrue(sitemap_path_ok(path), "not a page the sitemap may list")
+                self.assertFalse(Internals.covered(path), "a path _redirects hides")
+                self.assertTrue(robots.can_fetch("*", loc), "robots.txt disallows it")
+                page = ROOT / path.strip("/") / "index.html"
+                self.assertTrue(page.is_file(), "no generated index.html")
+                html = page.read_text()
+                self.assertNotRegex(html, r'<meta name="robots" content="[^"]*noindex', "page is noindex")
+                self.assertIn(f'<link rel="canonical" href="{loc}" />', html, "canonical is elsewhere")
 
     def test_no_url_is_listed_twice(self):
-        locs = self.locs()
-        self.assertEqual(len(locs), len(set(locs)))
+        self.assertEqual(len(self.locs), len(set(self.locs)))
 
 
 class Internals(unittest.TestCase):

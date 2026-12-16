@@ -17,6 +17,7 @@ Disallow: /PRODUCT.md
 Disallow: /DESIGN.md
 Disallow: /emails/
 Disallow: /legal-src/
+Disallow: /labs-src/
 Allow: /
 
 Sitemap: https://www.mima.social/sitemap.xml
