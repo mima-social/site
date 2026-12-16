@@ -335,13 +335,14 @@ class StrictFlags(unittest.TestCase):
                     post("typo", extra=line)
                 self.assertTrue(str(caught.exception).startswith("typo.md: "))
 
-    def test_the_compact_test_post_with_a_readme_style_comment_does_not_publish(self):
-        # The reviewer's reproduction: the compact test post, its `draft:` line
-        # written the README way.
-        source = (labs.HERE / "posts" / "2026-11-22-compact-sleeve-test.md").read_text()
-        source = source.replace("draft: true\n", "draft: true # optional\n")
-        with self.assertRaises(ValueError):
-            labs.load_post(source, "compact.md", labs.load_authors(), labs.load_categories())
+    def test_a_compact_post_with_a_readme_style_comment_does_not_publish(self):
+        # The reviewer's reproduction: a compact post whose `draft:` line is
+        # written the README way, with an inline comment.
+        source = ("---\ntitle: Short\nslug: short\ndeck: D\ncategory: Engineering\ndate: 2026-11-22\n"
+                  "author: ada\ndraft: true # optional\ncompact: true\n---\n\nA short post.\n")
+        with self.assertRaises(ValueError) as caught:
+            labs.load_post(source, "short.md", AUTHORS, CATEGORIES)
+        self.assertIn("short.md: `draft` must be `true` or `false`", str(caught.exception))
 
     def test_the_readme_front_matter_example_loads_as_a_draft(self):
         readme = (ROOT / "README.md").read_text()
@@ -350,6 +351,68 @@ class StrictFlags(unittest.TestCase):
         p = labs.load_post(example + "\n\nBody.\n", "README.md", labs.load_authors(), labs.load_categories())
         self.assertTrue(p["draft"])
         self.assertTrue(p["compact"])
+
+
+def netlify_rules():
+    """Path patterns the site 404s (forced `404!` in _redirects) and noindexes
+    (`X-Robots-Tag: noindex` in _headers), as regexes."""
+    def rx(pattern):
+        return re.compile("^" + re.escape(pattern).replace(r"\*", ".*") + "$")
+    gone = [rx(line.split()[0]) for line in (ROOT / "_redirects").read_text().splitlines()
+            if line.strip() and not line.startswith("#") and line.split()[-1] == "404!"]
+    noindex, path = [], None
+    for line in (ROOT / "_headers").read_text().splitlines():
+        if line.startswith("/"):
+            path = line.strip()
+        elif line.strip() == "X-Robots-Tag: noindex" and path:
+            noindex.append(rx(path))
+    return gone, noindex
+
+
+class DraftsStayOutOfProduction(unittest.TestCase):
+    """Review round 2, finding 2. The site publishes the repository root, so
+    every file that carries a draft is either 404 (its source) or noindex (its
+    built pages and share images, which deploy previews show), and no public
+    list (sitemap, feed, llms.txt, /labs/) names one."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.drafts = [p for p in labs.load_posts() if p["draft"]]
+        cls.marks = [m for p in cls.drafts for m in (p["slug"], p["title"])]
+
+    def test_no_public_list_names_a_draft(self):
+        for name in ("sitemap.xml", "llms.txt", "labs/feed.xml", "labs/index.html"):
+            text = (ROOT / name).read_text()
+            self.assertNotIn("/labs/drafts/", text, name)
+            for mark in self.marks:
+                self.assertNotIn(mark, text, name)
+
+    def test_every_served_file_with_a_draft_in_it_is_404_or_noindex(self):
+        import subprocess
+        gone, noindex = netlify_rules()
+        files = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+        found = []
+        for name in files:
+            if any(part.startswith(".") for part in name.split("/")):
+                continue  # Netlify does not serve dot folders (/.impeccable/… is 404)
+            path = ROOT / name
+            if not path.is_file():
+                continue
+            text = path.read_bytes().decode("utf-8", "ignore")
+            if not any(m in name or m in text for m in self.marks):
+                continue
+            found.append(name)
+            url = "/" + name
+            if any(r.match(url) for r in gone):
+                continue
+            self.assertTrue(any(r.match(url) for r in noindex) and not name.startswith("labs-src/"),
+                            f"{url} carries a draft but is neither 404 nor noindex in production")
+        self.assertTrue(any(n.startswith("labs-src/posts/") for n in found) or not self.drafts)
+
+    def test_post_sources_are_404(self):
+        gone, _ = netlify_rules()
+        for url in ("/labs-src/posts/2026-01-01-any.md", "/labs-src/authors.json"):
+            self.assertTrue(any(r.match(url) for r in gone), url)
 
 
 class LearnBuildHooks(unittest.TestCase):

@@ -283,7 +283,10 @@ names the file.
 
 **Drafts:** a post with `draft: true` is built to `/labs/drafts/<slug>/` so it
 can be read on a deploy preview. It is marked as a draft, is `noindex`, and
-stays out of `/labs/`, the feed, `sitemap.xml` and `llms.txt`.
+stays out of `/labs/`, the feed, `sitemap.xml` and `llms.txt`. Its pages and
+share images are served with `X-Robots-Tag: noindex`, and `/labs-src/` is
+404 (`_redirects`), so a post's source is never public. A test checks that
+every file carrying a draft is one or the other.
 `/labs/drafts/` shows the index with the drafts in it. To publish, remove
 `draft: true` and rebuild. While nothing is published, `/labs/` says so and is
 left out of the sitemap.

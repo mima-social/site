@@ -18,6 +18,9 @@
 /labs/drafts/*.md
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
+# Their share images (the draft pages use them, so they are not 404).
+/site-assets/og/labs-drafts-*
+  X-Robots-Tag: noindex
 # The same for the step-by-step Guides.
 /guides/*.md
   Content-Type: text/markdown; charset=utf-8
