@@ -7,7 +7,8 @@ first, one feature per email".)
 ## Shape
 
 - **Who:** people on the **Product updates** list who signed up inside the
-  app. The same workflow as the app welcome (`app-welcome/`), continued.
+  app (Source = `onboarding`), so they have Mima installed. The same
+  workflow as the app welcome (`app-welcome/`), after its Audience filter.
 - **How many:** five emails after the welcome, one feature each.
 - **How often:** every four or five days. In Loops, a **Timer** node between
   email nodes ([Workflows](https://loops.so/docs/workflows)).

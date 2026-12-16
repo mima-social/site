@@ -58,10 +58,11 @@ MARKS = {
 # against (app-shots/provenance.py). The labels are in emails/src/assets.html.
 TOUR = ("board", "compose", "conversations")
 HOLD, FADE, FPS = 3.0, 0.4, 8
-# How many times the tour repeats after its first play: 1 plays it twice,
-# then it stops on the News Wall. DESIGN.md wants finite motion, and a mail
-# app gives no way to pause it. (0 would be forever.)
-REPEATS = 1
+# How many times the tour repeats after its first play. 0: it plays once and
+# stops on the News Wall, as DESIGN.md asks ("Animations play once"), and a
+# mail app gives no way to pause it. ffmpeg then writes no NETSCAPE2.0 block,
+# which every reader takes as one play.
+REPEATS = 0
 GIF_WIDTH = 600
 GIF_LIMIT = 1_000_000
 
@@ -184,7 +185,7 @@ def pictures():
         })
 
         # Each frame holds, then fades into the next; the last fades back into
-        # the first, so the second play starts with no jump. The GIF ends on
+        # the first, so the tour ends where it began. The GIF ends on
         # one clean frame of the first view after that fade, which is where it
         # rests once it has played. The first frame stands alone: Outlook on
         # Windows shows only that one.
@@ -207,7 +208,7 @@ def pictures():
         chain.append("[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle")
         gif = OUT / "tour.gif"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(chain),
-                        "-loop", str(REPEATS), str(gif)], check=True)
+                        "-loop", str(REPEATS or -1), str(gif)], check=True)
         size = gif.stat().st_size
         if size > GIF_LIMIT:
             raise SystemExit(f"tour.gif is {size:,} bytes, over the {GIF_LIMIT:,} limit: lower GIF_WIDTH or FPS")
@@ -225,7 +226,7 @@ def pictures():
             "bytes": size,
             "createdAt": now(),
         })
-        print(f"tour.gif: {size:,} bytes, {seconds:.1f} s, plays {REPEATS + 1} times")
+        print(f"tour.gif: {size:,} bytes, {seconds:.1f} s, plays {REPEATS + 1} time(s)")
     server.shutdown()
 
 

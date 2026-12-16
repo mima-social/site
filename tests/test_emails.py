@@ -207,17 +207,16 @@ class Assets(unittest.TestCase):
         self.assertLess(len(data), 1_000_000)
         self.assertEqual(json.loads((ASSETS / "tour.gif.json").read_text())["bytes"], len(data))
 
-    def test_the_gif_plays_twice_then_stops(self):
-        # Review round 2: DESIGN.md wants finite motion, and a mail app gives
-        # no pause button. The NETSCAPE2.0 block's count is how many times the
-        # GIF repeats after the first play: 0 is forever, 1 plays it twice.
+    def test_the_gif_plays_once_then_stops(self):
+        # Review round 2, owner's decision (2026-12-16): DESIGN.md says
+        # animations play once, and a mail app gives no pause button. A GIF
+        # with no NETSCAPE2.0 block plays once; with one, a count of 0 is
+        # forever and N repeats N more times.
         data = (ASSETS / "tour.gif").read_bytes()
-        at = data.index(b"NETSCAPE2.0") + len(b"NETSCAPE2.0")
-        self.assertEqual(data[at:at + 2], b"\x03\x01")
-        count = int.from_bytes(data[at + 2:at + 4], "little")
-        self.assertEqual(count, email_assets.REPEATS)
-        self.assertEqual(count, 1)
-        self.assertEqual(json.loads((ASSETS / "tour.gif.json").read_text())["plays"], 2)
+        self.assertFalse(b"NETSCAPE2.0" in data, "a NETSCAPE2.0 block makes it repeat")
+        self.assertFalse(b"ANIMEXTS1.0" in data, "a ANIMEXTS1.0 block makes it repeat")
+        self.assertEqual(email_assets.REPEATS, 0)
+        self.assertEqual(json.loads((ASSETS / "tour.gif.json").read_text())["plays"], 1)
 
     @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
     def test_the_gif_stops_on_a_clean_news_wall(self):
