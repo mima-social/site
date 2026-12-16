@@ -239,19 +239,47 @@ test("a twin that 404s falls back to converting the HTML page (Guides or Labs be
   assert.deepEqual([log.next, log.converted], [1, 1]);
 });
 
-test("a twin answered with HTML (a 200 error page) is not served as Markdown", async () => {
-  const { call, log } = setup({ twins: { "/guides/index.md": () => htmlResponse() } });
-  const res = await call("/guides/", { accept: "text/markdown" });
-  assert.equal(await res.text(), "# Hi\n");
-  assert.equal(log.converted, 1);
+// Only a missing twin (404) is converted. Any other failure of the twin
+// fetch serves the original HTML page unchanged, with the reason logged: a
+// converted page would hide the failure behind a 200 Markdown answer, and a
+// body that is not Markdown must never be served as Markdown.
+const twinFailures = {
+  "a 503": () => new Response("Service Unavailable", { status: 503, headers: { "Content-Type": "text/plain" } }),
+  "a 500": () => new Response("oops", { status: 500, headers: { "Content-Type": "text/markdown" } }),
+  "a 403": () => new Response("no", { status: 403, headers: { "Content-Type": "text/markdown" } }),
+  "a thrown fetch": () => { throw new Error("network down"); },
+  "a 200 HTML error page": () => htmlResponse(),
+  "a 200 JSON body": () => new Response('{"error":"x"}', { headers: { "Content-Type": "application/json" } }),
+  "a 200 with no Content-Type": () => new Response("# Learn\n", { headers: { "Content-Type": "" } }),
+  "an empty 200 Markdown body": () => md("  \n"),
+};
+for (const [name, twin] of Object.entries(twinFailures)) {
+  test(`a twin fetch that fails with ${name} serves the original HTML unchanged and logs it`, async () => {
+    const { call, log } = setup({ twins: { "/learn/index.md": twin } });
+    const res = await call("/learn/", { accept: "text/markdown" });
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get("content-type"), "text/html; charset=UTF-8");
+    assert.equal(res.headers.get("vary"), "Accept");
+    assert.equal(res.headers.get("x-markdown-source"), null);
+    assert.equal(await res.text(), HTML);
+    assert.deepEqual([log.next, log.converted], [1, 0]);
+    assert.match(log.errors.join("\n"), /\/learn\/index\.md/);
+  });
+}
+
+test("a failed twin on HEAD serves the original page's headers, not Markdown", async () => {
+  const { call, log } = setup({ twins: { "/learn/index.md": twinFailures["a 503"] } });
+  const res = await call("/learn/", { accept: "text/markdown", method: "HEAD" });
+  assert.equal(res.headers.get("content-type"), "text/html; charset=UTF-8");
+  assert.deepEqual([log.next, log.converted], [1, 0]);
 });
 
-test("a twin fetch that throws falls back to converting the HTML page", async () => {
-  const { call, log } = setup({ twins: { "/learn/index.md": () => { throw new Error("network down"); } } });
+test("a twin with a Markdown Content-Type in any case is served", async () => {
+  const twin = "# Learn\n";
+  const { call } = setup({ twins: { "/learn/index.md": new Response(twin, { headers: { "Content-Type": "Text/Markdown;charset=UTF-8" } }) } });
   const res = await call("/learn/", { accept: "text/markdown" });
-  assert.equal(await res.text(), "# Hi\n");
-  assert.equal(res.headers.get("x-markdown-source"), "html");
-  assert.match(log.errors.join("\n"), /network down/);
+  assert.equal(await res.text(), twin);
+  assert.equal(res.headers.get("x-markdown-source"), "twin");
 });
 
 test("the landing page is converted from its HTML", async () => {

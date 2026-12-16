@@ -6,9 +6,10 @@
 // text/markdown); _headers adds `Vary: Accept` to those pages.
 //
 //   1. A page with a hand-built Markdown twin (Learn, Guides) gets the twin.
-//   2. A page with no twin (the landing page), or whose twin is missing,
-//      gets its HTML converted with Turndown.
-//   3. Anything else, and any error, gets the normal response.
+//   2. A page with no twin (the landing page), or whose twin is missing
+//      (404), gets its HTML converted with Turndown.
+//   3. Anything else, and any error (a twin that fails in any other way
+//      included), gets the normal response.
 //
 // Try it (add -I to see only the headers):
 //   curl -H "Accept: text/markdown" https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon/

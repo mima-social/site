@@ -11,7 +11,9 @@
 //   /<section>/<slug>/         -> /<section>/<slug>.md
 //   /<section>/<group>/<slug>/ -> /<section>/<group>/<slug>.md
 // A twin that isn't there (404) is not an error: the handler converts the
-// HTML page instead.
+// HTML page instead. Any other failure (5xx, another non-OK status, a thrown
+// fetch, a body that is not Markdown) is logged and the agent gets the HTML
+// page unchanged.
 const SECTIONS = {
   learn: { indexTwin: true },   // learn-src/build.py: /learn/<slug>.md, /learn/topics/<slug>.md
   guides: { indexTwin: true },  // learn-src/build.py: /guides/<slug>.md
@@ -61,6 +63,7 @@ export function estimateTokens(text) {
   return Math.ceil(text.length / 4);
 }
 
+const isMarkdown = (res) => /^text\/markdown\b/i.test(res.headers.get("content-type") || "");
 const isHtml = (res) => /^text\/html\b/i.test(res.headers.get("content-type") || "");
 
 // Add `Vary: Accept` to an agent's response that could not become Markdown,
@@ -125,18 +128,29 @@ export function createHandler({ fetch, convert, logError = console.error }) {
     // whole page again instead of a 304. `Vary: Accept` comes from _headers.
     if (!wantsMarkdown(request.headers.get("accept"))) return;
 
-    // 1. The twin, where the section has one.
+    // 1. The twin, where the section has one. Only a 404 moves on to the
+    // conversion; any other failure gets the page as it is.
     const twin = twinFor(url.pathname);
     if (twin) {
+      let problem;
       try {
         // No Accept header from the client here: the twin is a static file.
         const res = await fetch(new URL(twin, url), { headers: { Accept: "text/plain, */*" } });
-        if (res.ok && !isHtml(res)) {
+        if (res.ok && isMarkdown(res)) {
           const body = await res.text();
           if (body.trim()) return markdownResponse(body, "twin", request.method);
+          problem = "it is empty";
+        } else if (res.status !== 404) {
+          problem = res.ok
+            ? `its Content-Type is ${JSON.stringify(res.headers.get("content-type") || "")}, not text/markdown`
+            : `HTTP ${res.status}`;
         }
       } catch (err) {
-        logError(`markdown: twin ${twin} failed, converting the HTML instead:`, err?.message || err);
+        problem = err?.message || String(err);
+      }
+      if (problem !== undefined) {
+        logError(`markdown: twin ${twin} failed (${problem}), serving the HTML unchanged`);
+        return varyOnAccept(await context.next());
       }
     }
 
