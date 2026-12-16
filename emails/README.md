@@ -8,10 +8,10 @@ checklist below is the Loops work, written to be copied and pasted.
 | File | What it is |
 |---|---|
 | `site-welcome/index.mjml` | Welcome for the **Newsletter** list: someone signed up on mima.social. One Download button. |
-| `app-welcome/index.mjml` | Welcome for the **Product updates** list: someone signed up inside the installed app. No download link or pitch, three things to try first. |
+| `app-welcome/index.mjml` | Welcome for the **Product updates** list: someone signed up inside the app, on the phone download sheet or on `/download`. No download link or pitch, three things to try first. Its copy holds whether or not they have installed Mima yet. |
 | `dist/mima-site-welcome.zip`, `dist/mima-app-welcome.zip` | The same two templates, zipped the way Loops imports them. Upload these. |
 | `drip-outline.md` | **Draft, for the owner to approve:** the emails that follow the app welcome, one feature each. |
-| `previews/*.png` | Each template at 600px and at a phone's 390px. |
+| `previews/*.png` | Each template at 600px, at a phone's 390px, and at the narrowest phone's 320px. |
 | `src/assets.html`, `src/marks/` | Source for the pictures: the page they are drawn from, and the five network marks as downloaded. |
 | `../site-assets/email/` | The pictures the emails load, served from `https://www.mima.social/site-assets/email/`. Each has a `.json` sidecar with its origin and licence. |
 | `../tools/email_assets.py` | Draws the pictures, the zips and the previews. |
@@ -95,7 +95,8 @@ Loops' editor has no phone preview, so the check is a real send
   - [ ] the copy sits in one centred column, about 600px wide on a computer
   - [ ] the banner, the five network logos (Bluesky, LinkedIn, Mastodon,
         Substack, X) and the app picture all load
-  - [ ] site welcome: the picture moves through three views and loops
+  - [ ] site welcome: the picture moves through three views, plays twice, then
+        stops on the News Wall
   - [ ] site welcome: one pink **Download for Mac** button, and it downloads Mima
   - [ ] app welcome: no download link anywhere
   - [ ] **Unsubscribe** at the bottom is a link
@@ -116,18 +117,24 @@ above, so the email can be rebuilt in Loops' editor from the previews.
 ### One decision for the owner
 
 #84 sends three sign-up points to **Product updates**: the app's consent
-screen, the phone download sheet's tick, and the `/download` page's tick. The
-app welcome says "You have Mima open already". That is true for the first
-group only. People who tick the box on a phone have just been emailed the
-download link and have not installed Mima yet.
+screen, the phone download sheet's tick, and the `/download` page's tick.
+People who tick the box on a phone have just been emailed the download link
+and may not have installed Mima yet. So the app welcome never says Mima is
+open: it says "Here is where to start when you open Mima", which is true for
+all three groups. A test holds that.
 
-Recommended: in step 4, add an **Audience filter** so the app welcome goes only
-to contacts whose **Source** is the app's. At Mima 0.8.0 the app sends the
-source `onboarding` (`src/lib/loops.ts`). mima-social/desktop#2318 rewrites
-that screen, so check the value again when it ships. The phone sheet's source
-is `Mobile download sheet at mima.social 2026.q4`. People who come from the
-phone sheet or the `/download` page get no welcome: they already have the
-download-link email.
+So both choices work. Pick one in step 4:
+
+- **Send it to everyone on the list** (no filter). Phone and `/download`
+  sign-ups get the download-link email and then this one.
+- **Send it to app sign-ups only.** Add an **Audience filter** so the app
+  welcome goes only to contacts whose **Source** is the app's. At Mima 0.8.0
+  the app sends the source `onboarding` (`src/lib/loops.ts`).
+  mima-social/desktop#2318 rewrites that screen, so check the value again when
+  it ships. The phone sheet's source is
+  `Mobile download sheet at mima.social 2026.q4`. People who come from the
+  phone sheet or the `/download` page then get no welcome: they already have
+  the download-link email.
 
 ## Decisions in these templates
 
@@ -153,6 +160,12 @@ download-link email.
   element, not in a style block, because some mail apps drop style blocks. Pink is the Download button and nothing
   else, so the app welcome has no pink. The emails ask mail apps for the light
   theme only.
+- **Motion.** The tour GIF plays twice, then stops on the News Wall.
+  `DESIGN.md` wants motion that ends, and a mail app gives no way to pause a
+  GIF. Not every mail app keeps to the count: look in the test send (step 5).
+- **Phones.** On a screen 480px wide or less the network names hide and the
+  tiles shrink to 40px, so the row fits a 320px phone. Mail apps that drop
+  the style block keep the names and the 48px tiles.
 - **Pictures.** PNG, JPEG and GIF only. Gmail and Outlook do not show SVG or
   WebP. The tour's first frame makes sense alone, because Outlook on Windows
   shows only that frame.
@@ -176,7 +189,7 @@ All in `site-assets/email/`. The people and posts in them are made up
 |---|---|---|
 | `header.jpg` | The Mima wordmark over the landing page's painted plate | 1200 × 352 |
 | `net-bluesky.png`, `net-linkedin.png`, `net-mastodon.png`, `net-substack.png`, `net-x.png` | One network tile each: the mark from simple-icons (CC0-1.0) in the network's own colour. The sidecar gives the version and URL | 112 × 112 |
-| `tour.gif` | Three views, each under a strip that names the feature: the News Wall, the composer, Conversations. 9.4 seconds, loops, under 1 MB | 600 × 449 |
+| `tour.gif` | Three views, each under a strip that names the feature: the News Wall, the composer, Conversations. 9.6 seconds a play; plays twice, then stops on the News Wall. Under 1 MB | 600 × 449 |
 | `news-wall-board.jpg` | The tour's first frame as a still: the News Wall in Board view | 1200 × 898 |
 
 The app pictures match Mima 0.8.0. When a release changes how the News Wall,

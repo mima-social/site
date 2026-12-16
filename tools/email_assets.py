@@ -27,6 +27,7 @@ import functools
 import http.server
 import importlib.util
 import json
+import math
 import pathlib
 import re
 import subprocess
@@ -57,6 +58,10 @@ MARKS = {
 # against (app-shots/provenance.py). The labels are in emails/src/assets.html.
 TOUR = ("board", "compose", "conversations")
 HOLD, FADE, FPS = 3.0, 0.4, 8
+# How many times the tour repeats after its first play: 1 plays it twice,
+# then it stops on the News Wall. DESIGN.md wants finite motion, and a mail
+# app gives no way to pause it. (0 would be forever.)
+REPEATS = 1
 GIF_WIDTH = 600
 GIF_LIMIT = 1_000_000
 
@@ -179,8 +184,10 @@ def pictures():
         })
 
         # Each frame holds, then fades into the next; the last fades back into
-        # the first, so the loop has no jump. The first frame stands alone:
-        # Outlook on Windows shows only that one.
+        # the first, so the second play starts with no jump. The GIF ends on
+        # one clean frame of the first view after that fade, which is where it
+        # rests once it has played. The first frame stands alone: Outlook on
+        # Windows shows only that one.
         # Every input lasts HOLD + FADE and each fade starts HOLD after the
         # one before, so a view is on screen for HOLD seconds, fades included.
         inputs, chain = [], []
@@ -190,13 +197,17 @@ def pictures():
         for i in range(1, len(frames) + 1):
             chain.append(f"[{last}][{i}:v]xfade=transition=fade:duration={FADE}:offset={HOLD * i:.2f}[x{i}]")
             last = f"x{i}"
-        seconds = HOLD * len(frames) + FADE
-        chain.append(f"[{last}]trim=duration={seconds:.2f},fps={FPS},scale={GIF_WIDTH}:-1:flags=lanczos,split[a][b]")
+        # The last fade ends at HOLD * len(frames) + FADE. Keep one frame past
+        # the first frame at or after that, so the GIF stops on the first view
+        # whole and not on a blend (tests/test_emails.py compares them).
+        count = math.ceil((HOLD * len(frames) + FADE) * FPS) + 1
+        seconds = count / FPS
+        chain.append(f"[{last}]fps={FPS},trim=end_frame={count},scale={GIF_WIDTH}:-1:flags=lanczos,split[a][b]")
         chain.append("[a]palettegen=max_colors=128:stats_mode=diff[p]")
         chain.append("[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle")
         gif = OUT / "tour.gif"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *inputs, "-filter_complex", ";".join(chain),
-                        "-loop", "0", str(gif)], check=True)
+                        "-loop", str(REPEATS), str(gif)], check=True)
         size = gif.stat().st_size
         if size > GIF_LIMIT:
             raise SystemExit(f"tour.gif is {size:,} bytes, over the {GIF_LIMIT:,} limit: lower GIF_WIDTH or FPS")
@@ -210,10 +221,11 @@ def pictures():
             "captions": [labels[v] for v in TOUR],
             "width": GIF_WIDTH,
             "seconds": round(seconds, 1),
+            "plays": REPEATS + 1,
             "bytes": size,
             "createdAt": now(),
         })
-        print(f"tour.gif: {size:,} bytes, {seconds:.1f} s")
+        print(f"tour.gif: {size:,} bytes, {seconds:.1f} s, plays {REPEATS + 1} times")
     server.shutdown()
 
 
@@ -232,7 +244,7 @@ def zips():
 
 SITE = "https://www.mima.social/"
 PREVIEWS = EMAILS / "previews"
-WIDTHS = (600, 390)
+WIDTHS = (600, 390, 320)
 
 
 def _inner(el):
@@ -304,7 +316,7 @@ def preview_html(mjml, base=""):
 
 
 def previews():
-    """Each template at 600px and at a phone's 390px, as PNGs for the pull request."""
+    """Each template at 600px, at a phone's 390px and at 320px, as PNGs for the pull request."""
     PREVIEWS.mkdir(exist_ok=True)
     server = serve()
     base = f"http://127.0.0.1:{server.server_address[1]}"

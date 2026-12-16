@@ -9,6 +9,8 @@ import contextlib
 import io
 import json
 import re
+import shutil
+import subprocess
 import unittest
 import xml.etree.ElementTree as ET
 import zipfile
@@ -96,6 +98,36 @@ class Templates(unittest.TestCase):
                 self.assertEqual(re.findall(r"email/net-(\w+)\.png", source(name)),
                                  ["bluesky", "linkedin", "mastodon", "substack", "x"])
 
+    def test_the_network_row_fits_a_320px_phone(self):
+        # Review round 2: at 320px the row of five tiles was 290px wide in a
+        # 256px column, so both emails scrolled sideways by 34px (measured on
+        # MJML 4.16.1's output in Chrome). On phones the names hide, so the
+        # row is five tiles, each its width plus its cell's side padding.
+        for name in email_assets.TEMPLATES:
+            with self.subTest(name):
+                src = source(name)
+                phone = re.search(r"@media only screen and \(max-width: 480px\) \{(.*?)\n      \}", src, re.S).group(1)
+                pad = re.search(r"\.nets td \{ padding: 0 (\d+)px !important; \}", phone)
+                img = re.search(r"\.nets img \{ width: (\d+)px !important; height: (\d+)px !important; \}", phone)
+                section = next(s for s in ET.fromstring(src).find("mj-body") if "net-bluesky.png" in ET.tostring(s, encoding="unicode"))
+                gutter = int(re.findall(r"(\d+)px", section.get("padding"))[1])
+                tiles = len(re.findall(r"email/net-\w+\.png", src))
+                tile = int(img.group(1)) if img else 48
+                cell = int(pad.group(1)) if pad else 7
+                self.assertEqual(tiles, 5)
+                if img:
+                    self.assertEqual(img.group(1), img.group(2), "square tiles")
+                self.assertLessEqual(tiles * (tile + 2 * cell), 320 - 2 * gutter)
+
+    def test_the_app_welcome_is_true_before_mima_is_installed(self):
+        # Review round 2: Product updates also gets the phone sheet's and the
+        # /download page's sign-ups (#84), who may not have Mima yet. So the
+        # app welcome must not say the reader has it open.
+        text = re.sub(r"\s+", " ", body("app-welcome")).lower()
+        for claim in ("open already", "you have mima", "already open", "you've installed", "you have installed"):
+            with self.subTest(claim):
+                self.assertFalse(claim in text, f"the app welcome says {claim!r}")
+
     def test_every_link_goes_somewhere_known(self):
         allowed = {SITE, SITE + "download?from=email_welcome", SITE + "guides/?from=email_app_welcome",
                    "https://discord.gg/KE3utP26kG", "{unsubscribe_link}"}
@@ -169,12 +201,37 @@ class Copy(unittest.TestCase):
 
 
 class Assets(unittest.TestCase):
-    def test_the_gif_is_a_looping_gif_under_a_megabyte(self):
+    def test_the_gif_is_a_gif_under_a_megabyte(self):
         data = (ASSETS / "tour.gif").read_bytes()
         self.assertEqual(data[:6], b"GIF89a")
-        self.assertIn(b"NETSCAPE2.0", data, "loops")
         self.assertLess(len(data), 1_000_000)
         self.assertEqual(json.loads((ASSETS / "tour.gif.json").read_text())["bytes"], len(data))
+
+    def test_the_gif_plays_twice_then_stops(self):
+        # Review round 2: DESIGN.md wants finite motion, and a mail app gives
+        # no pause button. The NETSCAPE2.0 block's count is how many times the
+        # GIF repeats after the first play: 0 is forever, 1 plays it twice.
+        data = (ASSETS / "tour.gif").read_bytes()
+        at = data.index(b"NETSCAPE2.0") + len(b"NETSCAPE2.0")
+        self.assertEqual(data[at:at + 2], b"\x03\x01")
+        count = int.from_bytes(data[at + 2:at + 4], "little")
+        self.assertEqual(count, email_assets.REPEATS)
+        self.assertEqual(count, 1)
+        self.assertEqual(json.loads((ASSETS / "tour.gif.json").read_text())["plays"], 2)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "needs ffmpeg")
+    def test_the_gif_stops_on_a_clean_news_wall(self):
+        # A finite GIF rests on its last frame, so that frame must be the
+        # first view, whole, and not part of a fade.
+        def frame(select):
+            return subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(ASSETS / "tour.gif"), "-vf", select,
+                                   "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                                  check=True, capture_output=True).stdout
+        first = frame("select=eq(n\\,0)")
+        last = frame("reverse")
+        self.assertEqual(len(first), len(last))
+        mean = sum(abs(a - b) for a, b in zip(first, last)) / len(first)
+        self.assertLess(mean, 1.0, f"last frame differs from the first by {mean:.1f} a channel")
 
     def test_logo_sidecars_name_their_source_and_licence(self):
         for name, (version, brand, _) in email_assets.MARKS.items():

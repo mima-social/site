@@ -1,7 +1,8 @@
 <mjml lang="en">
   <!--
     Mima app sign-up welcome (Loops list: Product updates). See emails/README.md.
-    For people who signed up inside the installed app: no download link or pitch.
+    No download link or pitch. The list also gets sign-ups from the phone sheet and
+    /download, who may not have installed Mima yet, so the copy never says Mima is open.
     Subject: Three things to try first in Mima
     Preview: Add a second network, try the Board, and post to several networks at once.
     Sender name: Mima Team
@@ -32,7 +33,8 @@
       @font-face { font-family: "MimaUI"; src: url("https://www.mima.social/site-assets/MimaUI-SemiBold.subset.woff2") format("woff2"); font-weight: 600; font-style: normal; }
       @media only screen and (max-width: 480px) {
         .display div { font-size: 32px !important; }
-        .nets td { padding: 0 5px !important; }
+        .nets td { padding: 0 4px !important; }
+        .nets img { width: 40px !important; height: 40px !important; }
         .nets span { display: none !important; }
       }
     </mj-style>
@@ -49,7 +51,7 @@
     <mj-section padding="36px 32px 0">
       <mj-column>
         <mj-text mj-class="display" css-class="display">Three things to try first</mj-text>
-        <mj-text padding="16px 0 0">Thanks for signing up for product updates. You have Mima open already, so here is where to start.</mj-text>
+        <mj-text padding="16px 0 0">Thanks for signing up for product updates. Here is where to start when you open Mima.</mj-text>
       </mj-column>
     </mj-section>
 

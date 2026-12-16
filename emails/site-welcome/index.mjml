@@ -31,7 +31,8 @@
       @font-face { font-family: "MimaUI"; src: url("https://www.mima.social/site-assets/MimaUI-SemiBold.subset.woff2") format("woff2"); font-weight: 600; font-style: normal; }
       @media only screen and (max-width: 480px) {
         .display div { font-size: 32px !important; }
-        .nets td { padding: 0 5px !important; }
+        .nets td { padding: 0 4px !important; }
+        .nets img { width: 40px !important; height: 40px !important; }
         .nets span { display: none !important; }
       }
     </mj-style>
