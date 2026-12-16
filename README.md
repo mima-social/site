@@ -413,26 +413,27 @@ the page without one.
 
 On touch devices, Download opens a sheet instead of starting a .dmg download that
 can't be used there. The download page shows the same form to a phone or tablet
-that reaches it directly. There, a ticked "send me updates" box never reaches
-the function: after the download email goes, the browser sends the address to
-the same Loops form as the landing-page signup (source `Download page at
-mima.social 2026.q4`, the Updates list), so Loops sends a confirmation email
-first (double opt-in, as #23 does for the sheet). The Updates list must be
-Public in Loops for that form to accept it. The link that is emailed is the download page, with
-`?from=email`. The Netlify function at `netlify/functions/email-download.mjs`
-sends a Loops transactional email with the link. If the person ticks "Also send me
-occasional Mima updates" (unticked by default), it also adds them to the mailing
-list. New contacts get the Loops source `Mobile download sheet at mima.social 2026.q4`;
-existing contacts keep their original source. Either way `optInAt` records when they
-agreed, as proof of consent.
+that reaches it directly. The Netlify function at
+`netlify/functions/email-download.mjs` sends a Loops transactional email with
+the link, and does nothing else. The link that is emailed is the download page,
+with `?from=email`.
 
-It needs these Netlify environment variables:
+Both forms have an "Also send me occasional Mima updates" box, unticked by
+default. A ticked box never reaches the function, which ignores an `updates`
+field if one is sent. After the download email goes, the browser sends the
+address to the same Loops form as the landing-page signup, with the Updates
+list, so Loops sends a confirmation email first (double opt-in). That way nobody
+can sign up someone else's address. The Updates list must be Public in Loops for
+that form to accept it. The Loops source says which form it was: `Mobile
+download sheet at mima.social 2026.q4` for the sheet, `Download page at
+mima.social 2026.q4` for the download page.
+
+The function needs these Netlify environment variables:
 
 | Variable | Where it comes from |
 |---|---|
 | `LOOPS_API_KEY` | Loops → Settings → API |
 | `LOOPS_DOWNLOAD_EMAIL_ID` | The transactional email's id. It must use a `downloadUrl` data variable for the link. |
-| `LOOPS_MAILING_LIST_ID` | Loops → Audience → Lists |
 
 ## Unsubscribing from the app
 
