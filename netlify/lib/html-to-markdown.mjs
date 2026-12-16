@@ -49,6 +49,57 @@ turndown.addRule("listItem", {
   },
 });
 
+// Tables become GFM tables (Turndown alone gives each cell a paragraph of its
+// own). The first row is the header row. A cell's text stays on one line, and
+// a "|" in it is escaped. Only childNodes, parentNode and nodeName are used,
+// which deno-dom provides.
+const elements = (node) => [...node.childNodes].filter((n) => n.nodeType === 1);
+const isCell = (n) => n.nodeName === "TH" || n.nodeName === "TD";
+function tableOf(node) {
+  let el = node.parentNode;
+  while (el && el.nodeName !== "TABLE") el = el.parentNode;
+  return el;
+}
+function firstRow(table) {
+  for (const el of elements(table)) {
+    if (el.nodeName === "TR") return el;
+    if (el.nodeName === "THEAD" || el.nodeName === "TBODY" || el.nodeName === "TFOOT") {
+      const tr = elements(el).find((n) => n.nodeName === "TR");
+      if (tr) return tr;
+    }
+  }
+  return null;
+}
+turndown.addRule("tableCell", {
+  filter: ["th", "td"],
+  replacement(content) {
+    return " " + content.replace(/\s*\n\s*/g, " ").replace(/\|/g, "\\|").trim() + " |";
+  },
+});
+turndown.addRule("tableRow", {
+  filter: "tr",
+  replacement(content, node) {
+    let row = "|" + content + "\n";
+    if (firstRow(tableOf(node)) === node) {
+      row += "|" + " --- |".repeat(elements(node).filter(isCell).length) + "\n";
+    }
+    return row;
+  },
+});
+turndown.addRule("tableSection", {
+  filter: ["thead", "tbody", "tfoot"],
+  replacement: (content) => content,
+});
+turndown.addRule("tableCaption", { filter: "caption", replacement: () => "" });
+turndown.addRule("table", {
+  filter: "table",
+  replacement(content, node) {
+    const caption = elements(node).find((n) => n.nodeName === "CAPTION")?.textContent.trim();
+    const rows = content.split("\n").map((l) => l.trim()).filter(Boolean).join("\n");
+    return "\n\n" + (caption ? caption + "\n\n" : "") + rows + "\n\n";
+  },
+});
+
 /** The page's content as Markdown. `baseUrl` makes links and pictures absolute. */
 export function htmlToMarkdown(html, baseUrl) {
   const doc = new DOMParser().parseFromString(html, "text/html");

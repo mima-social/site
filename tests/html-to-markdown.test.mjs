@@ -66,3 +66,29 @@ test("a name with nothing after it gets no line break", { skip }, () => {
   assert.match(md, /^As Juno Marchetti said, it is calm\.$/m);
   assert.match(md, /^Tomas Bright$/m);
 });
+
+// The video limits table on a real Learn page. Each cell used to come out as
+// a paragraph of its own; it must stay a Markdown table.
+test("a table stays a Markdown table with its header, rows and cells", { skip }, async () => {
+  const { readFile } = await import("node:fs/promises");
+  const page = await readFile(new URL("../learn/post-video-bluesky-mastodon-x-linkedin-substack/index.html", import.meta.url), "utf8");
+  const table = page.match(/<div class="table-wrap"><table>[\s\S]*?<\/table><\/div>/)?.[0];
+  assert.ok(table, "the page has no table");
+  const md = convert(table);
+  const rows = md.split("\n").filter((line) => line.startsWith("|"));
+  assert.deepEqual(rows, [
+    "| Network | Formats | Longest | Largest file |",
+    "| --- | --- | --- | --- |",
+    "| Bluesky | MP4, MOV, WebM, MPEG | 3 minutes | 100 MB |",
+    "| LinkedIn | MP4 | 15 minutes (3 seconds at least) | 512 MB |",
+    "| Mastodon | MP4, MOV, WebM | No limit in Mima | 99 MB |",
+    "| Substack | MP4, WebM | 15 minutes | 512 MB |",
+    "| X | MP4, MOV | 2 minutes 20 seconds | 512 MB |",
+  ]);
+  assert.doesNotMatch(md, /^Network$/m, "a header cell is a paragraph of its own");
+});
+
+test("a pipe or a line break in a cell does not break the table", { skip }, () => {
+  const md = convert("<table><tr><th>A</th><th>B</th></tr><tr><td>x | y</td><td>one<br>two</td></tr></table>");
+  assert.match(md, /^\| A \| B \|\n\| --- \| --- \|\n\| x \\\| y \| one two \|$/m);
+});
