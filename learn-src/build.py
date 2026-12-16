@@ -9,7 +9,8 @@ learn-src/articles/*.md and the topics in learn-src/topics.json, then writes:
 - learn/<slug>/index.html           each article
 - learn/<slug>.md                   each article as plain Markdown, for agents
 - sitemap.xml, robots.txt           for crawlers
-- llms.txt                          its "## Learn" and "## Guides" sections are regenerated
+- llms.txt                          its "## Learn" and "## Guides" sections and its
+                                    "- For AI agents:" line are regenerated
 - download/index.html               the page Download leads to, in no crawler file
 
 It also builds Guides, the step-by-step help, from guides-src/guides/*.md:
@@ -851,6 +852,8 @@ ROBOTS = f"""# mima.social: everything is public. Crawlers and AI agents are wel
 # Guides for agents live at /learn/. Every Learn page has a Markdown version,
 # linked from its <head>; start at /learn/index.md. Step-by-step help for
 # Mima is at /guides/, with Markdown versions too; start at /guides/index.md.
+# The home page and every page under /learn/ and /guides/ also answer the
+# header "Accept: text/markdown" with Markdown. Other pages stay HTML.
 User-agent: *
 Allow: /
 Disallow: /api/
@@ -883,9 +886,23 @@ def put_section(text, name, section):
     return text.rstrip() + "\n\n" + section
 
 
+# The routes netlify.toml gives the Markdown edge function (#62).
+LLMS_AGENTS = (f"- For AI agents: send the header `Accept: text/markdown` to the home page ({SITE}/) "
+               "or to any page under /learn/ or /guides/ to get it as Markdown. "
+               "Other pages, such as /download, stay HTML.")
+
+
+def put_agents_line(text):
+    """Replace llms.txt's "- For AI agents:" line with LLMS_AGENTS."""
+    text, n = re.subn(r"^- For AI agents:.*$", lambda _: LLMS_AGENTS, text, count=1, flags=re.M)
+    if not n:
+        raise SystemExit('llms.txt has no "- For AI agents:" line to update')
+    return text
+
+
 def update_llms(topics, guides=()):
     path = ROOT / "llms.txt"
-    text = put_section(path.read_text(), "Learn", llms_section(topics))
+    text = put_section(put_agents_line(path.read_text()), "Learn", llms_section(topics))
     if guides:
         text = put_section(text, "Guides", llms_guides_section(guides))
     path.write_text(text)

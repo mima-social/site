@@ -109,6 +109,35 @@ STEPS = ("1. Open **Settings**.\n\n"
          "   ![The whole flow](/site-assets/app/b.mp4)\n")
 
 
+class AgentsMarkdownScope(unittest.TestCase):
+    """robots.txt and llms.txt tell agents where `Accept: text/markdown` works
+    (#62): only the routes netlify.toml gives the edge function, the home
+    page, /learn/ and /guides/. Never "any page": /download stays HTML."""
+
+    def assert_scoped(self, text):
+        self.assertNotRegex(text, r"(?i)any page on|ask any page")
+        self.assertIn("home page", text)
+        self.assertIn("/learn/", text)
+        self.assertIn("/guides/", text)
+
+    def test_robots_template_names_the_markdown_routes(self):
+        self.assert_scoped(build.ROBOTS.split("User-agent")[0])
+
+    def test_llms_agents_line_is_regenerated(self):
+        old = "# Mima\n\n- Made by us.\n- For AI agents: send the header `Accept: text/markdown` to any page on x.\n\n## Learn\n"
+        new = build.put_agents_line(old)
+        self.assertEqual(build.put_agents_line(new), new)
+        line = [l for l in new.splitlines() if l.startswith("- For AI agents:")]
+        self.assertEqual(len(line), 1)
+        self.assert_scoped(line[0])
+        self.assertIn("/download", line[0])
+
+    def test_committed_files_are_scoped(self):
+        for name in ("robots.txt", "llms.txt"):
+            text = (_paths.ROOT / name).read_text()
+            self.assertNotRegex(text, r"(?i)any page on|ask any page", name)
+
+
 class Guides(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
