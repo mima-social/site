@@ -2,7 +2,7 @@
 
 > Mima includes a local, read-only MCP server, so Claude Desktop, Codex, Goose and other AI agents on your Mac can search and summarize your posts, mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack and X.
 
-Topic: AI agents · Updated: 2026-12-07 · Source: https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon/
+Topic: AI agents · Updated: 2026-12-16 · Source: https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon/
 
 ## TL;DR
 
@@ -86,6 +86,12 @@ It is also local. Chats on claude.ai and ordinary ChatGPT chats run in the cloud
 **Does Mima need to be open?** Yes. If Mima is closed or the server is off, your agent is told that Mima is not reachable.
 
 **Which version of Mima do I need?** Mima 0.7.0 or later, on an Apple Silicon Mac.
+
+**Can I update Mima while an AI app is connected?** Yes, from Mima 0.8.1 on. When you select **Restart to update**, Mima closes its connection to your AI apps so the update can install. Your AI app may need a restart afterwards to reach Mima again.
+
+Updating from Mima 0.7.0 or 0.8.0 still needs one extra step: if Mima keeps asking you to restart to update, quit Claude Desktop, Codex or ChatGPT once, then update.
+
+If you install Mima from the download instead of updating inside Mima, first quit Claude Desktop, ChatGPT, Codex and any other AI app connected to Mima.
 
 Step-by-step: [Connect your AI agent to Mima](https://www.mima.social/guides/connect-your-agent/)
 

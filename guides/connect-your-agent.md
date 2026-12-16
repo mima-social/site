@@ -2,7 +2,7 @@
 
 > Let Claude Desktop, Codex, Claude Code, Goose or another AI app on your Mac search and read your posts, mentions and DMs through Mima.
 
-Section: AI agents · Works with Mima 0.8.0 · Updated: 2026-12-07 · Source: https://www.mima.social/guides/connect-your-agent/
+Section: AI agents · Works with Mima 0.8.1 · Updated: 2026-12-16 · Source: https://www.mima.social/guides/connect-your-agent/
 
 Mima can share what it holds with an AI app on the same Mac: your posts, mentions and DMs from Bluesky, LinkedIn, Mastodon, Substack and X. The app can search and read them. It cannot post, send, like or mark anything read.
 
@@ -46,6 +46,14 @@ If your agent says Mima is not reachable, check that Mima is open and that the *
 ## Turn it off
 
 The **Local MCP server** switch at the top of **Settings > Connectors** turns every connection off at once. To remove Mima from one app, select **Disconnect** on the Claude Desktop or ChatGPT card, then quit and reopen that app.
+
+## Update Mima with an agent connected
+
+**Can I update Mima while an AI app is connected?** Yes, from Mima 0.8.1 on. When you select **Restart to update**, Mima closes its connection to your AI apps so the update can install. Your AI app may need a restart afterwards to reach Mima again.
+
+Updating from Mima 0.7.0 or 0.8.0 still needs one extra step: if Mima keeps asking you to restart to update, quit Claude Desktop, Codex or ChatGPT once, then update.
+
+If you install Mima from the download instead of updating inside Mima, first quit Claude Desktop, ChatGPT, Codex and any other AI app connected to Mima.
 
 ## What this connection cannot do
 

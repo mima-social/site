@@ -43,7 +43,7 @@
       "description": "Download Mima for your Mac, open it, and sign in to Bluesky, LinkedIn, Mastodon, Substack or X so Mima can start collecting your feeds.",
       "url": "https://www.mima.social/guides/install-and-connect/",
       "mainEntityOfPage": "https://www.mima.social/guides/install-and-connect/",
-      "dateModified": "2026-12-11",
+      "dateModified": "2026-12-16",
       "inLanguage": "en",
       "author": {
         "@id": "https://www.mima.social/#organization"
@@ -65,7 +65,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "softwareVersion": "0.8.0"
+        "softwareVersion": "0.8.1"
       },
       "step": [
         {
@@ -162,26 +162,32 @@
         {
           "@type": "HowToStep",
           "position": 16,
-          "text": "When at least one tile says Connected, select Continue.",
+          "text": "If X asks you to \"Confirm with Face\", select it. Mima lets the sign-in page use your Mac's camera for that check. The first time, macOS asks whether Mima may use the camera. The check runs on X's own page, as it would in your browser. The camera is for video only, and only while the sign-in window is on screen.",
           "url": "https://www.mima.social/guides/install-and-connect/#step-16"
         },
         {
           "@type": "HowToStep",
           "position": 17,
-          "text": "Choose whether to turn on Thread Summaries, Mima's optional AI feature. It stays off unless you turn it on. If you turn it on, the next screen asks how to run it: Download Local Model (about 2 GB, works offline) or Use API Key (your own OpenAI, Anthropic or Google key, which sends the text to that provider).",
+          "text": "When at least one tile says Connected, select Continue.",
           "url": "https://www.mima.social/guides/install-and-connect/#step-17"
         },
         {
           "@type": "HowToStep",
           "position": 18,
-          "text": "Choose which usage data to share with the people who make Mima.",
+          "text": "Choose whether to turn on Thread Summaries, Mima's optional AI feature. It stays off unless you turn it on. If you turn it on, the next screen asks how to run it: Download Local Model (about 2 GB, works offline) or Use API Key (your own OpenAI, Anthropic or Google key, which sends the text to that provider).",
           "url": "https://www.mima.social/guides/install-and-connect/#step-18"
         },
         {
           "@type": "HowToStep",
           "position": 19,
-          "text": "On the last screen you can sign up for updates or join the Discord. Both are optional. Select Finish.",
+          "text": "Choose which usage data to share with the people who make Mima.",
           "url": "https://www.mima.social/guides/install-and-connect/#step-19"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 20,
+          "text": "On the last screen you can join the Discord, select Book a call to talk with the people who make Mima, or sign up for updates. All three are optional. Select Finish.",
+          "url": "https://www.mima.social/guides/install-and-connect/#step-20"
         }
       ],
       "encoding": {
@@ -257,8 +263,8 @@
     <aside class="margin" aria-label="About this guide">
       <dl class="facts">
         <div><dt>Section</dt><dd><a href="/guides/#get-started">Get started</a></dd></div>
-        <div><dt>Updated</dt><dd><time datetime="2026-12-11">11 Dec 2026</time></dd></div>
-        <div><dt>Works with</dt><dd>Mima 0.8.0</dd></div>
+        <div><dt>Updated</dt><dd><time datetime="2026-12-16">16 Dec 2026</time></dd></div>
+        <div><dt>Works with</dt><dd>Mima 0.8.1</dd></div>
         <div><dt>Plain text</dt><dd><a href="/guides/install-and-connect.md" type="text/markdown">Markdown version</a></dd></div>
       </dl>
       <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ol><li class="l2"><a href="#install-and-open-mima">Install and open Mima</a></li><li class="l2"><a href="#choose-a-network">Choose a network</a></li><li class="l3"><a href="#bluesky">Bluesky</a></li><li class="l3"><a href="#mastodon">Mastodon</a></li><li class="l3"><a href="#linkedin-substack-or-x">LinkedIn, Substack or X</a></li><li class="l2"><a href="#finish-setting-up">Finish setting up</a></li></ol></nav>
@@ -276,10 +282,10 @@
 <ol class="steps"><li id="step-10"><p>Select <strong>Mastodon</strong>.</p></li><li id="step-11"><p>Type your Mastodon address, such as <code>@you@mastodon.social</code>, or only your server, such as <code>mastodon.social</code>.</p></li><li id="step-12"><p>Select <strong>Connect Mastodon</strong>. Your browser opens so you can authorize Mima. Your password is not shared with Mima.</p></li></ol>
 <h3 id="linkedin-substack-or-x">LinkedIn, Substack or X</h3>
 <p>LinkedIn, Substack and X connect through a Beta feature that Mima calls a Web Connector.</p>
-<ol class="steps"><li id="step-13"><p>Select <strong>LinkedIn (Web Connector)</strong>, <strong>Substack (Web Connector)</strong> or <strong>X (Web Connector)</strong>.</p></li><li id="step-14"><p>Read the warning, <strong>Experimental Feature - Use with Caution</strong>. Using this connector may violate the platform's Terms of Service, and your account could be suspended or banned. To go on, select <strong>I Understand, Continue</strong>.</p></li><li id="step-15"><p>Sign in on the platform's own login page, which Mima opens in a window of its own. Use your password: passkeys and security keys do not work in that window. If you are asked how to verify, choose your authenticator app or a text message code. Mima does not store your password.</p></li></ol>
+<ol class="steps"><li id="step-13"><p>Select <strong>LinkedIn (Web Connector)</strong>, <strong>Substack (Web Connector)</strong> or <strong>X (Web Connector)</strong>.</p></li><li id="step-14"><p>Read the warning, <strong>Experimental Feature - Use with Caution</strong>. Using this connector may violate the platform's Terms of Service, and your account could be suspended or banned. To go on, select <strong>I Understand, Continue</strong>.</p></li><li id="step-15"><p>Sign in on the platform's own login page, which Mima opens in a window of its own. Use your password: passkeys and security keys do not work in that window. If you are asked how to verify, choose your authenticator app or a text message code. Mima does not store your password.</p></li><li id="step-16"><p>If X asks you to "Confirm with Face", select it. Mima lets the sign-in page use your Mac's camera for that check. The first time, macOS asks whether Mima may use the camera. The check runs on X's own page, as it would in your browser. The camera is for video only, and only while the sign-in window is on screen.</p></li></ol>
 <p>Posting works differently on LinkedIn and X: Mima opens the platform's own composer with your text filled in, and you post it there yourself. Substack Notes post directly from Mima.</p>
 <h2 id="finish-setting-up">Finish setting up</h2>
-<ol class="steps"><li id="step-16"><p>When at least one tile says <strong>Connected</strong>, select <strong>Continue</strong>.</p></li><li id="step-17"><p>Choose whether to turn on <strong>Thread Summaries</strong>, Mima's optional AI feature. It stays off unless you turn it on. If you turn it on, the next screen asks how to run it: <strong>Download Local Model</strong> (about 2 GB, works offline) or <strong>Use API Key</strong> (your own OpenAI, Anthropic or Google key, which sends the text to that provider).</p></li><li id="step-18"><p>Choose which usage data to share with the people who make Mima.</p></li><li id="step-19"><p>On the last screen you can sign up for updates or join the Discord. Both are optional. Select <strong>Finish</strong>.</p></li></ol>
+<ol class="steps"><li id="step-17"><p>When at least one tile says <strong>Connected</strong>, select <strong>Continue</strong>.</p></li><li id="step-18"><p>Choose whether to turn on <strong>Thread Summaries</strong>, Mima's optional AI feature. It stays off unless you turn it on. If you turn it on, the next screen asks how to run it: <strong>Download Local Model</strong> (about 2 GB, works offline) or <strong>Use API Key</strong> (your own OpenAI, Anthropic or Google key, which sends the text to that provider).</p></li><li id="step-19"><p>Choose which usage data to share with the people who make Mima.</p></li><li id="step-20"><p>On the last screen you can join the Discord, select <strong>Book a call</strong> to talk with the people who make Mima, or sign up for updates. All three are optional. Select <strong>Finish</strong>.</p></li></ol>
 <p>To connect another network later, open <strong>Settings &gt; Accounts</strong>.</p>
 <p class="stuck"><strong>Stuck?</strong> Ask in <a href="https://discord.gg/KE3utP26kG">the Mima Discord</a>.</p>
     </div>

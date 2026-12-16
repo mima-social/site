@@ -19,6 +19,7 @@
 - Compose once, share everywhere: write one post for several networks. Mima posts to Bluesky and Mastodon directly.
 - On X and LinkedIn, posting and replying are assisted: Mima opens the network's own composer with your text, links and images filled in, and you click Post there.
 - Substack (since 0.8.0): Notes and article cards from your subscriptions appear in the News Wall. Mima posts Notes directly, and you can reply, like, restack and answer one-to-one DMs. It does not publish articles or start new DMs.
+- Delete a cross-post (since 0.8.1): one Delete removes a post from every network it went to, when every copy is on Bluesky, Mastodon or Substack (Notes). Mima can't delete posts on X or LinkedIn, so a post with a copy there has no Delete button in Mima. Your own posts and replies stay in Mima until you delete them on the network.
 - Video (since 0.8.0): attach one video to a post for Bluesky, LinkedIn, Mastodon, Substack and X. An MP4 under 99 MB, between 3 seconds and 2 minutes 20 seconds, fits all five.
 - Every conversation in one universal inbox: mentions and DMs from every network, with pins and reminders.
 - Notifications (since 0.8.0): the Dock icon shows your unread conversation count, and optional Mac alerts announce new DMs, mentions and replies while Mima is running.
@@ -40,6 +41,7 @@
 - Works with the apps you use: one-click setup for Claude Desktop and Codex. Claude Code, Goose and other MCP apps connect with a prompt you copy from Settings. [How to connect](https://www.mima.social/guides/connect-your-agent/).
 - Ask, don't scroll: "Who's waiting on a reply from me?" "Which of my posts did best on each network this week?" "Catch me up on what Juno has been posting." "Find that thread about the meetup."
 - Every network in one question: Bluesky, X, LinkedIn and Mastodon answer together, through one connection.
+- Updating (since 0.8.1): Mima updates itself with an AI app connected. Coming from 0.7.0 or 0.8.0, quit the AI app once if Mima keeps asking to restart to update. Before installing from the download, quit every connected AI app.
 - The server is local and read-only, and off until you turn it on. It works with AI apps on the same computer; the agent cannot post or change anything. What you ask it about goes to that agent and the company that runs its model.
 
 ## AI
@@ -60,6 +62,7 @@ Guides from the makers of Mima. Each is also published as Markdown at the link b
 
 - [How to Cross-Post to Bluesky, LinkedIn, Mastodon, Substack, and X from a Mac](https://www.mima.social/learn/cross-post-bluesky-x-linkedin-mastodon-mac.md): On an Apple Silicon Mac, Mima lets you write one post for Bluesky, LinkedIn, Mastodon, Substack, and X. It publishes to Bluesky, Mastodon and Substack directly, and for X and LinkedIn it opens each network’s own composer with your post filled in, and you click Post there.
 - [How Do I Post One Video to Bluesky, Mastodon, X, LinkedIn and Substack?](https://www.mima.social/learn/post-video-bluesky-mastodon-x-linkedin-substack.md): In Mima, a free Mac app, you attach a video to one post and send it to Bluesky, LinkedIn, Mastodon, Substack and X together. An MP4 under 99 MB that runs between 3 seconds and 2 minutes 20 seconds fits all five.
+- [Can I Delete a Cross-Post from Bluesky, Mastodon and Substack at Once?](https://www.mima.social/learn/delete-cross-post-every-network.md): Yes. In Mima, a free Mac app, one Delete removes a post from every network you sent it to, as long as all its copies are on Bluesky, Mastodon or Substack; a post that also went to X or LinkedIn has no Delete button.
 
 ### Conversations
 
@@ -81,12 +84,12 @@ Step-by-step help for people who use Mima, with the Mima release each was checke
 
 ### Get started
 
-- [Install Mima and connect your first network](https://www.mima.social/guides/install-and-connect.md): Download Mima for your Mac, open it, and sign in to Bluesky, LinkedIn, Mastodon, Substack or X so Mima can start collecting your feeds. (Works with Mima 0.8.0.)
-- [Find your way around Mima](https://www.mima.social/guides/find-your-way-around.md): A tour of Mima's functionality, settings and controls. (Works with Mima 0.8.0.)
+- [Install Mima and connect your first network](https://www.mima.social/guides/install-and-connect.md): Download Mima for your Mac, open it, and sign in to Bluesky, LinkedIn, Mastodon, Substack or X so Mima can start collecting your feeds. (Works with Mima 0.8.1.)
+- [Find your way around Mima](https://www.mima.social/guides/find-your-way-around.md): A tour of Mima's functionality, settings and controls. (Works with Mima 0.8.1.)
 
 ### AI agents
 
-- [Connect your AI agent to Mima](https://www.mima.social/guides/connect-your-agent.md): Let Claude Desktop, Codex, Claude Code, Goose or another AI app on your Mac search and read your posts, mentions and DMs through Mima. (Works with Mima 0.8.0.)
+- [Connect your AI agent to Mima](https://www.mima.social/guides/connect-your-agent.md): Let Claude Desktop, Codex, Claude Code, Goose or another AI app on your Mac search and read your posts, mentions and DMs through Mima. (Works with Mima 0.8.1.)
 
 ## Optional
 

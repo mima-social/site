@@ -4,7 +4,7 @@ slug: post-video-bluesky-mastodon-x-linkedin-substack
 summary: In Mima, a free Mac app, you attach a video to one post and send it to Bluesky, LinkedIn, Mastodon, Substack and X together. An MP4 under 99 MB that runs between 3 seconds and 2 minutes 20 seconds fits all five.
 topic: Posting
 order: 2
-updated: 2026-12-07
+updated: 2026-12-16
 published: 2026-12-07
 related: cross-post-bluesky-x-linkedin-mastodon-mac, substack-notes-desktop-app-mac
 mima: Attach a video once and post it to every network you use.
@@ -60,7 +60,7 @@ For LinkedIn and X, Mima opens the network's own composer in a window, with your
 
 ## Video in replies and messages
 
-- **Replies:** the reply box in Conversations takes images or a video, under the same rules for each network. LinkedIn comments are the exception: they take no attachments from Mima.
+- **Replies:** the reply box in Conversations takes images or a video, under the same rules for each network. The exceptions: LinkedIn comments take no attachments from Mima, and replies under a Substack article are text only, so Mima shows no attach button there.
 - **Substack:** a reply in a Note's thread can carry a video. A reply in an article's comments takes no pictures or video.
 - **Direct messages:** Substack DMs take images only, and Bluesky DMs take no attachments.
 
