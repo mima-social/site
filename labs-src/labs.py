@@ -260,6 +260,11 @@ def flag(meta, key, name):
 def load_post(source, name, authors, categories):
     """One post from its Markdown source. Raises ValueError on a bad post."""
     meta, body = md.front_matter(source)
+    head = source[4:].partition("\n---\n")[0] if source.startswith("---\n") else ""
+    for line in head.splitlines():
+        # md.front_matter skips a line with no colon, so `draft true` would publish.
+        if line.strip() and not line.lstrip().startswith("#") and ":" not in line:
+            raise ValueError(f"{name}: front matter line `{line.strip()}` is not `key: value`")
     unknown = sorted(k for k in meta if k not in FIELDS and not re.fullmatch(r"callout-\d", k))
     if unknown:
         # A mistyped `draft:` key would otherwise publish the post.

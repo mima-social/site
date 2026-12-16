@@ -344,6 +344,15 @@ class StrictFlags(unittest.TestCase):
             labs.load_post(source, "short.md", AUTHORS, CATEGORIES)
         self.assertIn("short.md: `draft` must be `true` or `false`", str(caught.exception))
 
+    def test_a_front_matter_line_without_a_colon_fails(self):
+        # `draft true` was skipped as if it were not there: the post published.
+        for line in ("draft true\n", "draft = true\n"):
+            with self.subTest(line=line):
+                with self.assertRaises(ValueError) as caught:
+                    post("nocolon", extra=line)
+                self.assertTrue(str(caught.exception).startswith("nocolon.md: "))
+        self.assertTrue(post(extra="# a comment line\ndraft: true\n\n")["draft"])  # whole-line comments and blanks are fine
+
     def test_the_readme_front_matter_example_loads_as_a_draft(self):
         readme = (ROOT / "README.md").read_text()
         section = readme[readme.index("## Labs"):]
@@ -427,6 +436,26 @@ class NarrowBar(unittest.TestCase):
         narrow = re.search(r"@media \(max-width: 359px\) \{(.*?)\n\}", css, re.S).group(1)
         for selector in (".bar-row", ".wordmark", ".bar-nav a", ".pill"):
             self.assertIn(selector + " {", narrow, selector)
+
+
+    def block(self, width):
+        css = (ROOT / "learn/learn.css").read_text()
+        return re.search(rf"@media \(max-width: {width}px\) \{{(.*?)\n\}}", css, re.S).group(1)
+
+    def test_the_320px_wordmark_leaves_the_pill_inside_the_gutter(self):
+        # At 70px the pill still ended 6px into the 20px gutter at 320px.
+        width = int(re.search(r"\.wordmark \{ width: (\d+)px; \}", self.block(359)).group(1))
+        self.assertLessEqual(width, 64)
+
+    def test_a_599px_step_keeps_the_download_pill_on_one_line(self):
+        # With Home, Labs and Guides in the bar, "Download for Mac" wrapped to
+        # two lines from 561px to 594px. The step must come before the 560px
+        # one, which overrides it on phones.
+        css = (ROOT / "learn/learn.css").read_text()
+        narrow = self.block(599)
+        self.assertIn(".bar-nav a {", narrow)
+        self.assertIn(".bar-row {", narrow)
+        self.assertLess(css.index("@media (max-width: 599px)"), css.index("@media (max-width: 560px)"))
 
 
 class ClosingBand(unittest.TestCase):
