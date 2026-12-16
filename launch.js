@@ -44,6 +44,27 @@ var MimaSheet = (function () {
   return api;
 })();
 
+// Which headline words rotate. fits(word) says whether the heading keeps its
+// width and lines with that word in it; the list repeats the first word at
+// the end for the no-script reading, and that repeat never rotates. After a
+// width change the rotation carries on from the word showing, or from the
+// start if that word no longer fits.
+var MimaSwap = (function () {
+  "use strict";
+  function fitting(all, fits) {
+    return all.filter(function (word, i) {
+      if (i > 0 && word === all[0]) return false;
+      return fits(word);
+    });
+  }
+  function place(words, showing) {
+    return Math.max(0, words.indexOf(showing));
+  }
+  var api = { fitting: fitting, place: place };
+  if (typeof module === "object" && module.exports) module.exports.MimaSwap = api;
+  return api;
+})();
+
 // Launch page motion: the wordmark draw-on, the rotating headline word and the
 // feature showcase. Everything is readable without it.
 (function () {
@@ -72,7 +93,10 @@ var MimaSheet = (function () {
   // jumps. Only words that fit the heading's width (phones are narrower than
   // the longest one) and keep it on its current lines take part
   // ("missed conversations." usually sits out), and the heading height is
-  // locked. It holds while the tab is hidden.
+  // locked. Both are worked out again when the window's width changes, so a
+  // window narrowed after loading doesn't clip and a widened one gets the
+  // long word back. One timer drives the rotation. It holds while the tab is
+  // hidden.
   var swap = document.querySelector(".swap");
   if (swap && !reduce) {
     var all = swap.getAttribute("data-words").split("|");
@@ -86,31 +110,54 @@ var MimaSheet = (function () {
       meas.textContent = word;
       return meas.getBoundingClientRect().width;
     };
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+    var words = [];
+    var w = 0;
+    var showing = all[0];
+    var spin = null;
+    var next = function () {
+      spin = null;
+      if (words.length < 2) return;
+      if (document.hidden) { spin = setTimeout(next, 1000); return; }
+      w = (w + 1) % words.length;
+      showing = words[w];
+      swap.classList.add("out");
+      swap.style.width = widthOf(showing) + "px";
+      spin = setTimeout(function () {
+        swap.textContent = showing;
+        swap.classList.remove("out");
+        spin = setTimeout(next, w === 0 ? 2600 : 1600);
+      }, 350);
+    };
+    var fit = function () {
+      swap.classList.remove("sizing");
+      swap.style.width = "";
+      h1.style.minHeight = "";
+      swap.textContent = all[0];
       var base = h1.offsetHeight;
-      var words = all.filter(function (word, i) {
-        if (i > 0 && word === all[0]) return false;
+      words = MimaSwap.fitting(all, function (word) {
         swap.textContent = word;
         return h1.offsetHeight === base && widthOf(word) <= h1.clientWidth;
       });
-      swap.textContent = all[0];
+      w = MimaSwap.place(words, showing);
+      showing = words[w] || all[0];
+      swap.textContent = showing;
       h1.style.minHeight = base + "px";
       if (words.length < 2) return;
-      swap.style.width = widthOf(all[0]) + "px";
+      swap.style.width = widthOf(showing) + "px";
+      void swap.offsetWidth;
       swap.classList.add("sizing");
-      var w = 0;
-      var next = function () {
-        if (document.hidden) { setTimeout(next, 1000); return; }
-        w = (w + 1) % words.length;
-        swap.classList.add("out");
-        swap.style.width = widthOf(words[w]) + "px";
-        setTimeout(function () {
-          swap.textContent = words[w];
-          swap.classList.remove("out");
-          setTimeout(next, w === 0 ? 2600 : 1600);
-        }, 350);
-      };
-      setTimeout(next, 1100);
+      if (!spin) spin = setTimeout(next, 1100);
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+      fit();
+      var wide = window.innerWidth;
+      var settle = null;
+      window.addEventListener("resize", function () {
+        if (window.innerWidth === wide) return;
+        wide = window.innerWidth;
+        clearTimeout(settle);
+        settle = setTimeout(fit, 150);
+      });
     });
   }
 
