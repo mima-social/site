@@ -4,7 +4,7 @@
     python3 tools/email_assets.py            # pictures, then the Loops zips
     python3 tools/email_assets.py zips       # only the zips (no Chrome needed)
     python3 tools/email_assets.py previews   # emails/previews/*.png, to look at a template
-    python3 tools/email_assets.py headers    # only the banner variants waiting for the owner
+    python3 tools/email_assets.py headers    # only the banner (header.jpg and header-a.jpg)
 
 Pictures go to site-assets/email/, each with a `.json` sidecar that says where
 it came from. They are drawn from emails/src/assets.html in headless Chrome,
@@ -46,10 +46,10 @@ CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 TEMPLATES = ("site-welcome", "app-welcome")
 
-# Banners for the owner to choose from (#87, 2026-12-16): Ube and lime, with
-# and without the site's squiggles. The templates keep header.jpg until the
-# owner picks one; then it becomes header.jpg.
-HEADER_VARIANTS = {"a": "squiggles", "b": "no squiggles"}
+# The banner is the variant the owner chose on #87 (2026-12-16), "A": it is
+# drawn once and saved as header.jpg, which the templates load, and as
+# header-a.jpg, the name it was chosen under.
+HEADER_NAMES = ("header.jpg", "header-a.jpg")
 
 # name -> (simple-icons version, brand, colour of the tile)
 MARKS = {
@@ -137,27 +137,28 @@ def app_version():
 
 
 def headers(base=None):
-    """The banner variants, header-a.jpg and header-b.jpg, at 2x like header.jpg."""
+    """The banner, at 2x: header.jpg, and the same bytes as header-a.jpg."""
     OUT.mkdir(parents=True, exist_ok=True)
     server = None if base else serve()
     base = base or f"http://127.0.0.1:{server.server_address[1]}"
     with tempfile.TemporaryDirectory() as tmp:
-        for v, what in HEADER_VARIANTS.items():
-            png = pathlib.Path(tmp) / f"header-{v}.png"
-            shoot(base, f"a=header&v={v}", 600, 176, png)
-            jpeg(png, OUT / f"header-{v}.jpg", 88)
-            sidecar(f"header-{v}.jpg", {
-                "prompt": f"Origin: drawn by tools/email_assets.py from emails/src/assets.html?a=header&v={v}, "
-                          "for the owner to choose (variant " + v.upper() + f", {what}). The Mima wordmark "
-                          "(site-assets/icons/sprites.svg#logo) in ink on a pale lilac seam, over a diagonal "
-                          "sweep from Ube (a-800 to a-200) to lime, with a noise grain. "
-                          + ("Four of the landing page's doodle squiggles (MLoop, SimpleHoop, DoubleLoop, "
-                             "Repeat; the sq-* symbols in index.html) cross its edges in lime and Ube."
-                             if v == "a" else "No squiggles."),
-                "alt": ALT["header.jpg"],
-                "createdAt": now(),
-            })
-            print(f"site-assets/email/header-{v}.jpg")
+        png = pathlib.Path(tmp) / "header.png"
+        shoot(base, "a=header", 600, 176, png)
+        jpeg(png, OUT / "header.jpg", 88)
+    (OUT / "header-a.jpg").write_bytes((OUT / "header.jpg").read_bytes())
+    for name in HEADER_NAMES:
+        sidecar(name, {
+            "prompt": "Origin: drawn by tools/email_assets.py from emails/src/assets.html?a=header. The banner the "
+                      "owner chose on #87 (variant A, 2026-12-16; header.jpg and header-a.jpg are the same picture). "
+                      "The Mima wordmark (site-assets/icons/sprites.svg#logo) in ink on a pale lilac middle, with "
+                      "sprayed clouds of Ube (a-300 to a-700) and lime bleeding in from the edges, in the manner of "
+                      "the site's painted plate (assets/plates/background.webp), drawn with SVG noise filters. Four "
+                      "of the landing page's doodle squiggles (MLoop, SimpleHoop, DoubleLoop, Repeat; the sq-* "
+                      "symbols in index.html) sit in the clouds, crossing the edges.",
+            "alt": ALT["header.jpg"],
+            "createdAt": now(),
+        })
+        print(f"site-assets/email/{name}")
     if server:
         server.shutdown()
 
@@ -190,15 +191,6 @@ def pictures():
             })
 
         headers(base)
-        shoot(base, "a=header", 600, 176, tmp / "header.png")
-        jpeg(tmp / "header.png", OUT / "header.jpg", 88)
-        sidecar("header.jpg", {
-            "prompt": "Origin: drawn by tools/email_assets.py from emails/src/assets.html?a=header. The Mima wordmark "
-                      "(site-assets/icons/sprites.svg#logo) and a spark over the landing page's painted plate "
-                      "(assets/plates/background.webp, whose own sidecar records its origin).",
-            "alt": ALT["header.jpg"],
-            "createdAt": now(),
-        })
 
         frames = []
         for view in TOUR:
@@ -350,8 +342,7 @@ def preview_html(mjml, base=""):
 
 
 def previews():
-    """Each template at 600px, at a phone's 390px and at 320px, and at 600px
-    with each banner variant, as PNGs for the pull request."""
+    """Each template at 600px, at a phone's 390px and at 320px, as PNGs for the pull request."""
     PREVIEWS.mkdir(exist_ok=True)
     server = serve()
     base = f"http://127.0.0.1:{server.server_address[1]}"
@@ -384,11 +375,6 @@ def previews():
             (tmp / f"{name}.html").write_text(preview_html(mjml, base))
             for width in WIDTHS:
                 shot(name, width, PREVIEWS / f"{name}-{width}.png")
-            # The same email with each banner variant, for the owner to choose.
-            for v in HEADER_VARIANTS:
-                swapped = mjml.replace("/email/header.jpg", f"/email/header-{v}.jpg")
-                (tmp / f"{name}.html").write_text(preview_html(swapped, base))
-                shot(name, 600, PREVIEWS / f"{name}-600-{v}.png")
     server.shutdown()
 
 
@@ -399,7 +385,7 @@ def main(argv=None):
         description="Pictures and import files for the welcome emails (emails/README.md).")
     parser.add_argument("what", nargs="?", choices=("zips", "previews", "headers"),
                         help="zips: only the Loops zips. previews: only emails/previews/*.png. "
-                             "headers: only the banner variants for the owner. "
+                             "headers: only the banner. "
                              "Neither: the pictures, then the zips.")
     what = parser.parse_args(argv).what
     if what == "previews":

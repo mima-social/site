@@ -247,24 +247,37 @@ class Assets(unittest.TestCase):
                 with self.subTest(path.name):
                     self.assertTrue((ASSETS / (path.name + ".json")).exists())
 
-    def test_two_hero_variants_wait_for_the_owner(self):
-        # Owner's design feedback on #87 (2026-12-16): Ube purple as well as
-        # lime, and two variants to choose from: A with the brand's squiggles
-        # around the wordmark, B with none. header.jpg stays the live one
-        # until the owner picks.
-        self.assertEqual(email_assets.HEADER_VARIANTS, {"a": "squiggles", "b": "no squiggles"})
-        for v in email_assets.HEADER_VARIANTS:
-            with self.subTest(v):
-                data = (ASSETS / f"header-{v}.jpg").read_bytes()
-                self.assertEqual(data[:3], b"\xff\xd8\xff", "a JPEG")
-                side = json.loads((ASSETS / f"header-{v}.jpg.json").read_text())
-                self.assertIn(f"a=header&v={v}", side["prompt"])
-                self.assertEqual(side["alt"], "Mima")
-                for name in email_assets.TEMPLATES:
-                    self.assertTrue((EMAILS / "previews" / f"{name}-600-{v}.png").exists())
+    def test_the_owners_banner_a_is_the_live_header(self):
+        # The owner chose variant A (2026-12-16): header-a.jpg is the live
+        # header.jpg, and B and its previews are gone.
+        self.assertEqual((ASSETS / "header-a.jpg").read_bytes(), (ASSETS / "header.jpg").read_bytes())
+        for side in ("header.jpg.json", "header-a.jpg.json"):
+            with self.subTest(side):
+                data = json.loads((ASSETS / side).read_text())
+                self.assertIn("a=header", data["prompt"])
+                self.assertIn("squiggles", data["prompt"])
+                self.assertEqual(data["alt"], "Mima")
+        self.assertFalse((ASSETS / "header-b.jpg").exists())
+        self.assertEqual(sorted(p.name for p in (EMAILS / "previews").glob("*-b.png")), [])
         for name in email_assets.TEMPLATES:
             with self.subTest(name):
                 self.assertEqual(re.findall(r'src="[^"]*/(header[^"/]*)"', source(name)), ["header.jpg"])
+
+    def test_the_banner_is_sprayed_clouds_in_ube_and_lime(self):
+        # The owner: "the gradient is very mechanical ... make it more
+        # organic". Like the site's plate (assets/plates/background.webp):
+        # irregular sprayed clouds from the edges, not a straight sweep, and
+        # purple and lime only, no hot pink.
+        page = (EMAILS / "src" / "assets.html").read_text().lower()
+        css = re.search(r"/\* banner.*?\*/(.*?)/\* tour frame", page, re.S).group(1)
+        self.assertNotIn("linear-gradient", css)
+        for pink in ("#ff0054", "#e0004a", "#ff7ab0", "#c4003f"):
+            self.assertNotIn(pink, page)
+        banner = re.search(r'<div class="header">(.*?)</div>', page, re.S).group(1)
+        for part in ("fedisplacementmap", "feturbulence", "fegaussianblur"):
+            self.assertIn(part, page)
+        self.assertIn("filter=\"url(#spray", banner)
+        self.assertNotIn("class=\"spark\"", banner, "the lone tick is gone")
 
     def test_variant_a_uses_the_sites_own_squiggles(self):
         page = (EMAILS / "src" / "assets.html").read_text()

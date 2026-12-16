@@ -3,8 +3,6 @@
      this page in headless Chrome once per picture and screenshots it:
        ?a=tile&n=bluesky      a network tile (56px, transparent corners)
        ?a=header              the banner at the top of each email (600 x 176)
-       ?a=header&v=a          a banner for the owner to choose: Ube and lime, with the site's squiggles
-       ?a=header&v=b          the same ground with the wordmark alone
        ?a=frame&v=board&i=0   one frame of the tour: a label strip over an app picture (600 x 449)
      Serve the repo root to look at it: /emails/src/assets.html?a=header -->
 <html lang="en">
@@ -15,8 +13,7 @@
   @font-face { font-family: "MimaUI"; src: url("/site-assets/MimaUI-SemiBold.subset.woff2") format("woff2"); font-weight: 600; }
   html, body { margin: 0; background: transparent; }
   body > * { display: none; }
-  body[data-a="tile"] .tile, body[data-a="header"]:not([data-v]) .header, body[data-a="frame"] .frame,
-  body[data-v] .banner { display: block; }
+  body[data-a="tile"] .tile, body[data-a="header"] .header, body[data-a="frame"] .frame { display: block; }
 
   /* Network tiles: DESIGN.md's network-tile (true brand colour, white mark at
      64%, 16px corners). LinkedIn's mark is its whole square logo, so it fills
@@ -30,26 +27,19 @@
   .tile.linkedin { background: #fff; color: #0a66c2; }
   .tile.linkedin svg { inset: -4%; width: 108%; height: 108%; }
 
-  /* Banner: the landing page's painted plate behind the wordmark. */
-  .header { width: 600px; height: 176px; position: relative; overflow: hidden;
-    background: url("/assets/plates/background.webp") 100% 0 / 1500px auto no-repeat, #f5f0f8; }
-  .header svg.word { position: absolute; left: 50%; top: 50%; width: 176px; height: 85px; margin: -44px 0 0 -88px; color: #0f0f0f; }
-  .header svg.spark { position: absolute; left: 50%; top: 50%; width: 22px; height: 31px; margin: -52px 0 0 92px; color: #8351b4; transform: rotate(20deg); }
-
-  /* Banner variants (owner's feedback on #87): Ube rises from the lower left,
-     lime falls from the upper right, and they meet in a pale lilac middle
-     where the ink wordmark sits, so it keeps its contrast. The grain is the
-     painted plate's. Variant A adds the site's own squiggles (the hero's
-     doodle symbols, copied from index.html), crossing the banner's edges the
-     way the hero's loop crosses the page's; variant B has none. */
-  .banner { width: 600px; height: 176px; position: relative; overflow: hidden;
-    background:
-      radial-gradient(150px 74px at 50% 50%, #fcfafd 0%, rgba(252, 250, 253, 0.85) 50%, rgba(252, 250, 253, 0) 100%),
-      linear-gradient(104deg, #543773 0%, #6b4394 12%, #8351b4 22%, #b188d2 32%, #dabfeb 40%, #f5f0f8 47%, #f8f8e8 54%, #e9f57e 66%, #e6f81a 80%, #e6f81a 100%); }
-  .banner .grain { position: absolute; inset: 0; width: 600px; height: 176px; mix-blend-mode: overlay; opacity: 0.5; }
-  .banner .word { position: absolute; left: 50%; top: 50%; width: 176px; height: 85px; margin: -44px 0 0 -88px; color: #0f0f0f; }
-  .banner .doodle { position: absolute; fill: none; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
-  body[data-v="b"] .banner .doodle { display: none; }
+  /* Banner (the owner's variant A, #87): sprayed clouds of Ube and lime bleed
+     in from the edges around a pale lilac middle, in the manner of the site's
+     painted plate (assets/plates/background.webp), with purple and lime in
+     place of its pink. Each cloud is an irregular shape, pushed about by
+     low-frequency noise, blurred, then cut against fine noise so its edge
+     breaks up into spray (the #spray filters below). The ink wordmark sits in
+     the pale middle. Four of the landing page's doodle squiggles (copied from
+     index.html) sit in the clouds, lime on purple and Ube on lime, each
+     crossing an edge the way the hero's loop crosses the page's. */
+  .header { width: 600px; height: 176px; position: relative; overflow: hidden; background: #f5f0f8; }
+  .header .clouds { position: absolute; inset: 0; width: 600px; height: 176px; }
+  .header .word { position: absolute; left: 50%; top: 50%; width: 176px; height: 85px; margin: -44px 0 0 -88px; color: #0f0f0f; }
+  .header .doodle { position: absolute; fill: none; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
 
   /* Tour frame: Ube Night strip naming the feature, then the app picture. */
   .frame { width: 600px; height: 449px; background: #f8f4fa; overflow: hidden; }
@@ -64,25 +54,71 @@
 <body>
   <div class="tile"></div>
 
-  <div class="header">
-    <svg class="word" viewBox="0 0 108 52" aria-label="Mima"><use href="/site-assets/icons/sprites.svg#logo"></use></svg>
-    <svg class="spark" viewBox="0 0 40 56" fill="none" aria-hidden="true"><path d="M26 17L15 7M24 28H7M26 39L15 49" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>
-  </div>
-
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="sq-MLoop" viewBox="-10 -10 114 148"><path pathLength="1" d="M93.0021 36.2754C37.0021 30.9947 -12.9979 104.995 17.0021 118.275C47.0021 131.556 61.0021 41.0652 17.0021 6.27538"/></symbol>
     <symbol id="sq-SimpleHoop" viewBox="-10 -10 178 71"><path pathLength="1" d="M150.993 45.515C118.993 -6.48486 80.9932 -2.48506 114.993 45.515C80.9932 -2.48506 26.9932 -0.484865 6.99316 35.515"/></symbol>
     <symbol id="sq-DoubleLoop" viewBox="-10 -10 221 142"><path pathLength="1" d="M6.42188 50C58.4219 -20 98.4219 78 68.4219 78C38.4219 78 57.8775 14.3993 88.4219 18C118.966 21.6007 158.699 114 116.422 114C74.1447 114 96.4219 8 148.422 8C180.422 8 192.422 50 192.422 50"/></symbol>
     <symbol id="sq-Repeat" viewBox="-10 -10 298 78"><path pathLength="1" d="M5.65698 52.2538C61.657 -3.74678 111.657 -7.74678 53.657 52.2538C111.657 -7.74702 151.657 -5.74708 105.657 52.2538C151.657 -5.747 203.657 -7.74711 157.657 52.2538C203.657 -7.74694 249.657 -3.74686 203.657 52.2538C249.657 -3.74686 296.741 -1.52545 249.657 52.2538"/></symbol>
-    <filter id="grain"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <filter id="spray" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="3" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="90" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feGaussianBlur in="shape" stdDeviation="34" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="13" result="fine"/>
+      <feColorMatrix in="fine" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="speck"/>
+      <feColorMatrix in="soft" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="softA"/>
+      <feComposite in="softA" in2="speck" operator="arithmetic" k2="1.7" k3="-0.75" k4="0" result="cut"/>
+      <feComponentTransfer in="cut" result="mask"><feFuncA type="linear" slope="1.5" intercept="0"/></feComponentTransfer>
+      <feComponentTransfer in="soft" result="solid"><feFuncA type="table" tableValues="0 1 1 1 1 1"/></feComponentTransfer>
+      <feComposite in="solid" in2="mask" operator="in"/>
+    </filter>
+    <filter id="spray-lime" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="5" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="90" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feGaussianBlur in="shape" stdDeviation="36" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="15" result="fine"/>
+      <feColorMatrix in="fine" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="speck"/>
+      <feColorMatrix in="soft" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="softA"/>
+      <feComposite in="softA" in2="speck" operator="arithmetic" k2="1.7" k3="-0.75" k4="0" result="cut"/>
+      <feComponentTransfer in="cut" result="mask"><feFuncA type="linear" slope="1.5" intercept="0"/></feComponentTransfer>
+      <feComponentTransfer in="soft" result="solid"><feFuncA type="table" tableValues="0 1 1 1 1 1"/></feComponentTransfer>
+      <feComposite in="solid" in2="mask" operator="in"/>
+    </filter>
+    <filter id="spray-low" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="9" result="warp"/>
+      <feDisplacementMap in="SourceGraphic" in2="warp" scale="90" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feGaussianBlur in="shape" stdDeviation="28" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="19" result="fine"/>
+      <feColorMatrix in="fine" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="speck"/>
+      <feColorMatrix in="soft" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="softA"/>
+      <feComposite in="softA" in2="speck" operator="arithmetic" k2="1.7" k3="-0.75" k4="0" result="cut"/>
+      <feComponentTransfer in="cut" result="mask"><feFuncA type="linear" slope="1.5" intercept="0"/></feComponentTransfer>
+      <feComponentTransfer in="soft" result="solid"><feFuncA type="table" tableValues="0 1 1 1 1 1"/></feComponentTransfer>
+      <feComposite in="solid" in2="mask" operator="in"/>
+    </filter>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
   </svg>
 
-  <div class="banner">
-    <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#grain)"/></svg>
+  <div class="header">
+    <svg class="clouds" viewBox="0 0 600 176" aria-hidden="true">
+      <g filter="url(#spray)">
+        <ellipse cx="-40" cy="132" rx="170" ry="120" fill="#b188d2"/>
+        <ellipse cx="80" cy="-22" rx="140" ry="64" fill="#c6a3e0"/>
+      </g>
+      <g filter="url(#spray-low)">
+        <ellipse cx="-50" cy="170" rx="130" ry="90" fill="#6b4394"/>
+      </g>
+      <g filter="url(#spray-lime)">
+        <ellipse cx="620" cy="-10" rx="210" ry="104" fill="#e6f81a"/>
+      </g>
+      <g filter="url(#spray-low)">
+        <ellipse cx="640" cy="200" rx="190" ry="88" fill="#8351b4"/>
+      </g>
+      <rect width="600" height="176" filter="url(#grain)" opacity="0.18" style="mix-blend-mode:soft-light"/>
+    </svg>
     <svg class="doodle" viewBox="-10 -10 114 148" style="left:-22px;top:58px;width:96px;stroke:#e6f81a;transform:rotate(-14deg)"><use href="#sq-MLoop"/></svg>
-    <svg class="doodle" viewBox="-10 -10 178 71" style="left:58px;top:-14px;width:112px;stroke:#dabfeb;transform:rotate(8deg)"><use href="#sq-SimpleHoop"/></svg>
+    <svg class="doodle" viewBox="-10 -10 178 71" style="left:58px;top:-14px;width:112px;stroke:#8351b4;transform:rotate(8deg)"><use href="#sq-SimpleHoop"/></svg>
     <svg class="doodle" viewBox="-10 -10 221 142" style="left:452px;top:-22px;width:150px;stroke:#6b4394;transform:rotate(-10deg)"><use href="#sq-DoubleLoop"/></svg>
-    <svg class="doodle" viewBox="-10 -10 298 78" style="left:468px;top:138px;width:156px;stroke:#8351b4;transform:rotate(-6deg)"><use href="#sq-Repeat"/></svg>
+    <svg class="doodle" viewBox="-10 -10 298 78" style="left:468px;top:138px;width:156px;stroke:#e6f81a;transform:rotate(-6deg)"><use href="#sq-Repeat"/></svg>
     <svg class="word" viewBox="0 0 108 52" aria-label="Mima"><use href="/site-assets/icons/sprites.svg#logo"></use></svg>
   </div>
 
@@ -101,7 +137,6 @@
     const q = new URLSearchParams(location.search);
     const a = q.get("a") || "header";
     document.body.dataset.a = a;
-    if (a === "header" && q.get("v")) document.body.dataset.v = q.get("v");
     if (a === "tile") {
       const n = q.get("n");
       const tile = document.querySelector(".tile");
