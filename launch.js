@@ -1,7 +1,54 @@
+// The phone download sheet's two requests, kept apart on purpose (#23), as on
+// /download:
+//   1. /api/email-download sends the download link. It is never told about
+//      the "send me updates" tick.
+//   2. A ticked address then goes to the same Loops form as the landing
+//      page's signup, so Loops sends a confirmation email (double opt-in)
+//      before anyone joins the list. A stranger's address can't be signed up.
+//      The Updates list must be Public in Loops for the form to accept it.
+// tests/launch.test.mjs loads this file without a page, so each part below
+// stops when there is no document.
+var MimaSheet = (function () {
+  "use strict";
+  var LOOPS_FORM = "https://app.loops.so/api/newsletter-form/cmqbfegi407730j0m5jakbstp";
+  var UPDATES_LIST = "cmqydyxrc4l7d0jy7drbq25ig";
+  var SOURCE = "Mobile download sheet at mima.social 2026.q4";
+
+  function emailRequest(email, website) {
+    return {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, website: website })
+    };
+  }
+  function updatesRequest(email) {
+    return {
+      url: LOOPS_FORM,
+      options: {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "email=" + encodeURIComponent(email) +
+          "&source=" + encodeURIComponent(SOURCE) +
+          "&mailingLists=" + encodeURIComponent(UPDATES_LIST),
+        keepalive: true
+      }
+    };
+  }
+  // Only with the box ticked, after the download email went, and never for a
+  // bot that filled the honeypot.
+  function wantsUpdates(state) {
+    return !!(state && state.ticked && state.sent && !state.website);
+  }
+  var api = { emailRequest: emailRequest, updatesRequest: updatesRequest, wantsUpdates: wantsUpdates };
+  if (typeof module === "object" && module.exports) module.exports = api;
+  return api;
+})();
+
 // Launch page motion: the wordmark draw-on, the rotating headline word and the
 // feature showcase. Everything is readable without it.
 (function () {
   "use strict";
+  if (typeof document === "undefined") return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var ease = "cubic-bezier(0.45, 0, 0.55, 1)";
 
@@ -171,6 +218,7 @@
 // with its button, and stays still under reduced motion.
 (function () {
   "use strict";
+  if (typeof document === "undefined") return;
   var win = document.querySelector(".scroller-win");
   var btn = win && win.querySelector(".scroll-pause");
   if (!win || !btn) return;
@@ -191,6 +239,7 @@
 // the video is never fetched there.
 (function () {
   "use strict";
+  if (typeof document === "undefined") return;
   var win = document.querySelector(".chat-win");
   var video = win && win.querySelector("video");
   var btn = document.querySelector(".chat-cap .chat-pause");
@@ -223,6 +272,7 @@
 // motion and while the tab is hidden.
 (function () {
   "use strict";
+  if (typeof document === "undefined") return;
   var layer = document.querySelector(".doodles");
   if (!layer || !layer.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var shapes = { SimpleHoop: [158, 51], MLoop: [94, 128], DoubleLoop: [201, 122], BounceIn: [191, 97], Repeat: [278, 58], Upset: [178, 169] };
@@ -267,6 +317,7 @@
 // downloads that start (mima-social/site#16, #81).
 (function () {
   "use strict";
+  if (typeof document === "undefined") return;
 
   function track(event, link, placement) {
     // Never block the download: without track.js the click still goes through.
@@ -328,15 +379,17 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail("Enter a valid email address."); input.focus(); return; }
     submit.disabled = true;
     submit.setAttribute("aria-busy", "true");
-    fetch("/api/email-download", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: email, updates: updates.checked, website: form.elements.website.value })
-    })
+    var website = form.elements.website.value;
+    fetch("/api/email-download", MimaSheet.emailRequest(email, website))
       .then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data, status: res.status }; }); })
       .then(function (r) {
         if (r.ok && r.data.ok) {
           track("download_link_emailed", sheetLink, sheetPlacement);
+          if (MimaSheet.wantsUpdates({ ticked: updates.checked, sent: true, website: website })) {
+            var ask = MimaSheet.updatesRequest(email);
+            fetch(ask.url, ask.options).catch(function () { /* the download email already went; updates are optional */ });
+            done.querySelector(".sent-confirm").hidden = false;
+          }
           sheet.classList.add("is-done");
           done.focus();
         } else {
