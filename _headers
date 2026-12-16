@@ -10,6 +10,13 @@
 /guides/*.md
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
+# And for the legal pages, /privacy/ and /terms/.
+/privacy.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
+/terms.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
 # The download page (#81) is for people who clicked Download, not for search
 # results. Netlify serves it at /download/ and redirects /download there.
 /download
