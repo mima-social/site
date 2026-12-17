@@ -480,6 +480,15 @@ Guides are step-by-step help for people who already have Mima. A guide page is a
 - **Stuck line:** every guide ends with an Ube Mist callout (16px radius, no stripe): a Deep Ube "Stuck?" run-in and a link to the Discord.
 - **Index:** a single-column intro (headline max 16ch, lede, the Markdown note), then one white 24px shelf per section in an auto-fill grid (columns at least 420px). A shelf head is the section name (display face, 1.5rem) over a Void Muted count; each guide is a hairline row with a 600 1.0625rem title and its one-sentence summary in Void Slate. Shelves never show thumbnails.
 
+### Not Found Page
+`404.html` is the Learn surface again, not a new one: the same bar (with the page's one pink, the small Download pill) and the onyx footer, with no lime band between, because a lost visitor needs a way back before a pitch. One block sits centred in a 36rem column:
+- the brand's M loop squiggle (56px, Ube Haze 12-unit round stroke, tilted -14deg) that draws on once over 1.2s and is already drawn under reduced motion;
+- the page title ("This page isn't here") and a Lead line, both centred;
+- **three ways forward** (Home, Guides, Join the Discord) as hairline entry rows in a white 24px card with the sheet lift: a 600 Ink title with a trailing Ube Purple arrow that slides 3px on hover, over a one-line Void Slate description. The rows are left-aligned inside the centred column;
+- a Small Void Slate line with the email address for reporting the broken link.
+
+When the address nearly names a real page, a 600 "Did you mean" line with one link appears between the Lead and the card. Nothing on the page is pink except the bar's pill, and nothing loops.
+
 ### Download Page
 `/download` is the Learn surface again, not a new one: the page every Download button leads to, where the download is already happening. Its bar, wordmark, fonts and footer are exactly a Guides page's (a test compares them), minus the bar's Download pill. It is one centred column, and it is the one page with **no pink at all**: the bar has no Download pill and there is no lime band, because both would offer what the visitor just did.
 - **Status chip:** a white pill (40px, the shelf-style lift at 0 12px 32px) with a 24px Ube Lavender disc and a Deep Ube check, and a sentence-case 600 0.9375rem label in Ube Plum: "Your download is starting…", or "Your download was started earlier" after a reload. The page can't know whether a download in the background worked, so the chip says what the page did and never that the file arrived. It appears when the page starts the download, rising 6px while the check draws on once, and sits still under reduced motion. Its row keeps its height, so nothing below it moves. It is a live region (`role="status"`), never an eyebrow: it reports a state and is absent when there is none. Right under it, a Small Void Slate line gives the way out: "Didn't start? Download Mima again."
