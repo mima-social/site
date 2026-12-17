@@ -75,6 +75,89 @@ class BarAndFooter(unittest.TestCase):
         self.assertIn('<a href="/learn/">Learn</a>', build.foot())
 
 
+class NotFoundPage(unittest.TestCase):
+    # #64: the 404 page. Netlify serves /404.html with a 404 status for any
+    # missing path, at any depth, so these check the HTML itself.
+    def setUp(self):
+        self.page = build.not_found_page([{"url": "/learn/what-is-mima/", "title": "What is <Mima>?"},
+                                          {"url": "/guides/install-and-connect/", "title": "Install Mima"}])
+        self.main = re.search(r"<main\b.*?</main>", self.page, re.S).group(0)
+
+    def test_title_and_noindex(self):
+        self.assertIn("<title>Page not found · Mima</title>", self.page)
+        self.assertIn('<meta name="robots" content="noindex" />', self.page)
+
+    def test_no_canonical_share_tags_or_structured_data(self):
+        for absent in ('rel="canonical"', "og:", "twitter:", "application/ld+json", 'rel="alternate"'):
+            self.assertNotIn(absent, self.page)
+
+    def test_other_pages_keep_their_canonical_and_stay_indexable(self):
+        page = build.head("T", "D", "/learn/", {})
+        self.assertIn('<link rel="canonical" href="https://www.mima.social/learn/" />', page)
+        self.assertIn("application/ld+json", page)
+        self.assertNotIn("noindex", page)
+
+    def test_three_ways_forward_and_the_report_address(self):
+        links = re.findall(r'<a [^>]*href="([^"]+)"', self.main)
+        self.assertEqual(links, ["/", "/guides/", build.DISCORD, "mailto:aloha@mima.social"])
+
+    def test_standard_bar_and_footer(self):
+        nav = re.search(r'<nav class="bar-nav"[^>]*>(.*?)</nav>', self.page, re.S).group(1)
+        self.assertIn('<a href="/">Home</a>', nav)
+        self.assertIn('<a href="/guides/">Guides</a>', nav)  # not marked current
+        self.assertNotIn('href="/learn/"', nav)
+        self.assertIn(build.foot(), self.page)
+
+    def test_every_url_works_at_any_depth(self):
+        # The page is served at paths like /learn/old/thing/, so nothing may be relative.
+        for url in re.findall(r'(?:href|src)="([^"]+)"', self.page):
+            with self.subTest(url=url):
+                self.assertRegex(url, r"^(/|https://|mailto:|#)")
+
+    def test_copy_has_no_em_dash(self):
+        self.assertNotIn("\u2014", self.page)
+
+    def test_sends_the_ga_event_after_gtag_is_defined(self):
+        event = self.page.index('gtag("event", "page_not_found"')
+        self.assertEqual(self.page.count('"page_not_found"'), 1)
+        self.assertLess(self.page.index("function gtag()"), event)
+        self.assertIn("page_path: location.pathname", self.page)
+        self.assertIn("page_referrer: document.referrer", self.page)
+
+    def test_did_you_mean_gets_real_page_urls_only(self):
+        (raw,) = re.findall(r'<script type="application/json" id="known-pages">(.*?)</script>', self.page, re.S)
+        self.assertEqual(json.loads(raw), [["/learn/what-is-mima/", "What is <Mima>?"],
+                                           ["/guides/install-and-connect/", "Install Mima"]])
+        self.assertNotIn("<", raw)  # a title can't close the script element
+
+    def test_generated_file_is_committed_and_left_out_of_crawler_files(self):
+        root = build.ROOT
+        built = (root / "404.html").read_text()
+        self.assertIn("<title>Page not found · Mima</title>", built)
+        self.assertIn('<meta name="robots" content="noindex" />', built)
+        for name in ("sitemap.xml", "llms.txt"):
+            self.assertNotIn("/404", (root / name).read_text(), name)
+        topics = build.load_topics()
+        articles = build.load_articles(topics)
+        self.assertNotIn("/404", build.sitemap(topics, articles, build.load_guides()))
+
+    def test_draws_the_landing_page_squiggle(self):
+        # #67 review: the decorative loop is copied from index.html's sq-MLoop
+        # symbol at build time; the build must not silently drop or break it.
+        index = (build.ROOT / "index.html").read_text()
+        view_box, d = re.search(r'<symbol id="sq-MLoop" viewBox="([^"]+)"><path pathLength="1" d="([^"]+)"', index).groups()
+        svg = (f'<svg class="lost-loop" viewBox="{view_box}" aria-hidden="true" focusable="false">'
+               f'<path pathLength="1" d="{d}"/></svg>')
+        self.assertEqual(self.main.count('class="lost-loop"'), 1)
+        self.assertIn(svg, self.main)
+        self.assertLess(self.main.index(svg), self.main.index("<h1>"))
+        self.assertIn(svg, (build.ROOT / "404.html").read_text())
+
+    def test_a_missing_squiggle_stops_the_build(self):
+        with self.assertRaises(ValueError):
+            build.squiggle("NoSuchSquiggle")
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -107,6 +190,35 @@ STEPS = ("1. Open **Settings**.\n\n"
          "2. Select **Connect**.\n"
          "3. Quit and reopen.\n\n"
          "   ![The whole flow](/site-assets/app/b.mp4)\n")
+
+
+class AgentsMarkdownScope(unittest.TestCase):
+    """robots.txt and llms.txt tell agents where `Accept: text/markdown` works
+    (#62): only the routes netlify.toml gives the edge function, the home
+    page, /learn/ and /guides/. Never "any page": /download stays HTML."""
+
+    def assert_scoped(self, text):
+        self.assertNotRegex(text, r"(?i)any page on|ask any page")
+        self.assertIn("home page", text)
+        self.assertIn("/learn/", text)
+        self.assertIn("/guides/", text)
+
+    def test_robots_template_names_the_markdown_routes(self):
+        self.assert_scoped(build.ROBOTS.split("User-agent")[0])
+
+    def test_llms_agents_line_is_regenerated(self):
+        old = "# Mima\n\n- Made by us.\n- For AI agents: send the header `Accept: text/markdown` to any page on x.\n\n## Learn\n"
+        new = build.put_agents_line(old)
+        self.assertEqual(build.put_agents_line(new), new)
+        line = [l for l in new.splitlines() if l.startswith("- For AI agents:")]
+        self.assertEqual(len(line), 1)
+        self.assert_scoped(line[0])
+        self.assertIn("/download", line[0])
+
+    def test_committed_files_are_scoped(self):
+        for name in ("robots.txt", "llms.txt"):
+            text = (_paths.ROOT / name).read_text()
+            self.assertNotRegex(text, r"(?i)any page on|ask any page", name)
 
 
 class Guides(unittest.TestCase):

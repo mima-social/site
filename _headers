@@ -14,6 +14,16 @@
 # origin, and a font from another origin loads only with this header.
 /site-assets/*.woff2
   Access-Control-Allow-Origin: *
+# Markdown for agents (#62): these pages answer `Accept: text/markdown` with
+# Markdown (netlify/edge-functions/markdown.ts), so the HTML says it varies by
+# Accept and no cache hands one kind of client the other's copy. Keep one
+# rule per `[[edge_functions]]` path in netlify.toml.
+/
+  Vary: Accept
+/learn/*
+  Vary: Accept
+/guides/*
+  Vary: Accept
 # The download page (#81) is for people who clicked Download, not for search
 # results. Netlify serves it at /download/ and redirects /download there.
 /download
