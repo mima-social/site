@@ -102,21 +102,22 @@ To look at a dummy page in a browser, serve the repo root
    | `thread.html` | An open Bluesky DM over the Conversations list | Landing page: decorative picture |
    | `phone.html` | Loads any page in a 390px frame | Phone renders (see below) |
    | `accounts-card.html` | Settings, Accounts tab with all five networks connected, in the app's order, "Experimental" on the web-connector accounts (dialog alone) | Learn: cross-posting guide |
-   | `post-status.html` | Your own posts on the News Wall: Posting…, Not sent (Retry / Edit / Discard), and sent to five networks | Learn: cross-posting guide |
+   | `post-status.html` | Your own posts on the News Wall: Posting…, Not sent (Retry / Edit / Discard), and sent to five networks, with no Delete because X and LinkedIn copies can't be deleted (0.8.1) | Learn: cross-posting guide |
+| `delete-crosspost.html` | Two of your own posts at `v0.8.1`: one sent to Bluesky, Mastodon and Substack, its actions ending in Delete; one sent to Bluesky and X, with no Delete (`PostCard.tsx`, `useCopiesCanDelete.ts`, `ipc/posts.ts` `checkEveryCopyDeletable`) | Learn: deleting a cross-post |
    | `sort-menu.html` | The News Wall at `v0.8.0` with the sort menu open: Newest, Most active, Least active, Recent interaction (`utils/feed-sort.ts`) | Learn: cross-posting guide |
    | `omni-reply.html` | The composer replying to your own cross-post: the reply context, Reply, all five networks selected | Learn: cross-posting guide |
    | `accounts.html` | The same Settings dialog over Conversations, as the app opens it. No picture is made from it | Spare view |
    | `inbox-summary.html` | Conversations list with an AI summary row for a busy conversation | Learn: inbox guide |
-| `connectors-card.html` | Settings at `v0.8.0` (eight tabs), Connectors tab: Local MCP server on, Claude Desktop connected, the other three app cards not yet connected (dialog alone) | Learn: AI agents guide |
+| `connectors-card.html` | Settings at `v0.8.1` (eight tabs), Connectors tab: Local MCP server on, Claude Desktop connected, the other three app cards not yet connected (dialog alone) | Learn: AI agents guide |
 | `agent-button.html` | The top of the News Wall with the header's "Connect Mima to your agent" button | Learn: AI agents guide |
 | `lists-rail.html` | News Wall Timeline at 1280px with the Lists rail: a Bluesky list selected, a Mastodon list with the new-posts dot. At this width the header has no Lists dropdown | Learn: lists guide |
 | `agent-chat.html` | **Not a Mima view.** A generic, unbranded AI chat window: asked "Over the last week, which of my posts have done the best on each network?", it answers in plain text: "Checking your accounts…", what it will do, "Used Mima ›", then a table (Network, Top post, Likes, Reposts, Replies) with a row for each of the five networks, and one bullet. Invented posts and numbers for the cast's Rosa Lin | The "Give your AI Assistant social awareness" section (still and animation) |
 | `agent-people.html` | **Not a Mima view.** The same chat window with a question about people: asked "Who's waiting on a reply from me?", it answers in plain text with three bullets (Tomás Ruiz on Bluesky, Ines Okafor on Substack, camerawork on Mastodon) and a closing note. It agrees with the Conversations picture. Labelled "Example: made-up people" | Hero tour: "Connect to your AI Assistant" |
-| `conversations-07.html` | Conversations at `v0.8.0`, the whole window (the name is from the release that first drew it): the shared page header with the five account chips (`PlatformFilterToggles.tsx`), All / Public / Private and All / Unread; the list as one lifted card with a pinned row, two unread rows with `CountBadge` counts, a row with a reminder, one row drawn hovered so Pin conversation and Set reminder show, a public reply on Substack among the unread, and Mima's own conversation last (`ConversationsView.tsx`, `ConversationListItem.tsx`, `SystemConversationListItem.tsx`). Its shell was checked against a screenshot of the running app; the rows were not. `conversations.html` is the landing page's shorter cut of the same list | Guides: find your way around; and, cropped to the composer, `composer.webp` |
-| `settings-general.html` | Settings as Mima > Settings… opens it: the General tab with Appearance (Light / Dark / System, System selected), Accent color (Ube selected) and Version ("Your version: Mima v0.8.0") with Check for updates (dialog alone). The eight tabs are wider than the dialog, so the last runs off its edge, as in the app. Matched to `Settings/SettingsModal.tsx` and `Settings/PreferencesPanel.tsx` at `v0.8.0`; drawn from the source, not checked against the running app | Guides: find your way around |
-| `onboard-networks.html` | Onboarding's first step as a new person sees it: the Welcome heading and the Connect tiles in the app's order (Bluesky, LinkedIn Web Connector, Mastodon, Substack Web Connector, X Web Connector, X OAuth coming soon), Continue not yet available (dialog alone). The tiles' region scrolls in the app, so the last row is cut. A screenshot of the running app with every network connected confirms the tiles' order, marks and the scrolling region; the not-yet-connected state shown here was not seen running. Matched to `Onboarding/GettingStartedModal.tsx` and `Accounts/ConnectAccountForm.tsx` at `v0.8.0`; drawn from the source, not checked against the running app | Guides: install and connect |
-| `news-wall.html` | The News Wall Timeline at `v0.8.0`: the `anim-news` page under its own name | Guides: `news-wall.webp` |
-| `news-wall-saved.html` | The News Wall Timeline at `v0.8.0` with Saved switched on (`SavedFilterToggle.tsx`) and only saved posts, each bookmark filled (`PostCard.tsx`: Bookmark Filled, `.action-btn-bookmark-active` in `globals.css`). Saved lists by date saved, so the posts' ages need not run in order | Guides: find your way around |
+| `conversations-07.html` | Conversations at `v0.8.1`, the whole window (the name is from the release that first drew it): the shared page header with the five account chips (`PlatformFilterToggles.tsx`), All / Public / Private and All / Unread; the list as one lifted card with a pinned row, two unread rows with `CountBadge` counts, a row with a reminder, one row drawn hovered so Pin conversation and Set reminder show, a public reply on Substack among the unread, and Mima's own conversation last (`ConversationsView.tsx`, `ConversationListItem.tsx`, `SystemConversationListItem.tsx`). Its shell was checked against a screenshot of the running app; the rows were not. `conversations.html` is the landing page's shorter cut of the same list | Guides: find your way around; and, cropped to the composer, `composer.webp` |
+| `settings-general.html` | Settings as Mima > Settings… opens it: the General tab with Appearance (Light / Dark / System, System selected), Accent color (Ube selected) and Version ("Your version: Mima v0.8.1") with Check for updates (dialog alone). The eight tabs are wider than the dialog, so the last runs off its edge, as in the app. Matched to `Settings/SettingsModal.tsx` and `Settings/PreferencesPanel.tsx` at `v0.8.1`; drawn from the source, not checked against the running app | Guides: find your way around |
+| `onboard-networks.html` | Onboarding's first step as a new person sees it: the Welcome heading and the Connect tiles in the app's order (Bluesky, LinkedIn Web Connector, Mastodon, Substack Web Connector, X Web Connector, X OAuth coming soon), Continue not yet available (dialog alone). The tiles' region scrolls in the app, so the last row is cut. A screenshot of the running app with every network connected confirms the tiles' order, marks and the scrolling region; the not-yet-connected state shown here was not seen running. Matched to `Onboarding/GettingStartedModal.tsx` and `Accounts/ConnectAccountForm.tsx` at `v0.8.1`; drawn from the source, not checked against the running app | Guides: install and connect |
+| `news-wall.html` | The News Wall Timeline at `v0.8.1`: the `anim-news` page under its own name | Guides: `news-wall.webp` |
+| `news-wall-saved.html` | The News Wall Timeline at `v0.8.1` with Saved switched on (`SavedFilterToggle.tsx`) and only saved posts, each bookmark filled (`PostCard.tsx`: Bookmark Filled, `.action-btn-bookmark-active` in `globals.css`). Saved lists by date saved, so the posts' ages need not run in order | Guides: find your way around |
 | `substack-wall.html` | The News Wall Timeline with two Substack posts: a Note, and an article, whose link card is the post (cover, the publication's domain, title, and the article's opening lines; `substack-parsers.ts`, `PostCard.tsx` `LinkCardComponent`). Both show Reply, Repost, Like, Save and Share | Learn: Mima 0.8.0, Substack |
 | `notifications-card.html` | Settings, Notifications tab (`Settings/NotificationsPanel.tsx`): "Show unread conversations count" on, "Alert me about new activity" on, the "Alert me about" grid with a row per connected network, sound and Dock bounce off, "Who it's from" chosen (dialog alone) | Learn: Mima 0.8.0, notifications |
 | `video-post.html` | Your own post at the top of the News Wall while its video is sent to Bluesky, Mastodon and Substack: dimmed, with "Processing video… 40%" and a progress bar in place of the actions (`PostCard.tsx`, `media/MediaUploadStatus.tsx`) | Learn: Mima 0.8.0, video |
@@ -168,6 +169,7 @@ To look at a dummy page in a browser, serve the repo root
    | `post-status` | 960 × 890 | Learn. The height fits the three posts |
    | `sort-menu` | 960 × 420 | Learn |
    | `omni-reply` | 960 × 648 | Learn |
+| `delete-crosspost` | 960 × 720 | Learn. The height fits the two posts |
    | `compose-typed-desk` | 960 × 648, cropped to the bottom 288 px | Learn: just the composer |
 | `connectors-card` | 720 × 928 | Learn. The height fits the dialog's content: change it if the cards change |
 | `agent-button` | 960 × 360 | Learn. Short, so the header button reads |
@@ -205,9 +207,15 @@ step with the app").
 - **An animation** takes the release all its views share, else `null`.
 - **Edit the map, never a sidecar.** `tests/test_provenance.py` fails when a
   sidecar disagrees with the map.
-- Every view is at `0.8.0`: each was compared with the tag and its render
-  looked at. The Guides pages cite these pictures, so `tools/guides_drift.py`
-  compares against this number.
+- These views are at `0.8.1`: `agent-button`, `connectors-card`,
+  `conversations-07` (and `composer`), `lists-rail`, `news-wall`,
+  `news-wall-saved`, `onboard-networks`, `settings-general`, the five
+  `anim-*` views behind `connect-claude-desktop`, `post-status`, `omni-reply`
+  and `delete-crosspost`: no source
+  file they copy changed between `v0.8.0` and `v0.8.1` except the Delete rule
+  and the version line, and each render was looked at. The other views stay at
+  `0.8.0`, the release they were last compared with. The Guides pages cite
+  these pictures, so `tools/guides_drift.py` compares against this number.
 - The phone frames (`-m`) carry their view's version, but their layout is the
   site's own reflow, which no release vouches for.
 

@@ -2,7 +2,7 @@
 
 > A tour of Mima's functionality, settings and controls.
 
-Section: Get started · Works with Mima 0.8.0 · Updated: 2026-12-07 · Source: https://www.mima.social/guides/find-your-way-around/
+Section: Get started · Works with Mima 0.8.1 · Updated: 2026-12-16 · Source: https://www.mima.social/guides/find-your-way-around/
 
 Mima has two places: the News Wall, where you read, and Conversations, where you talk with people. The composer is how you post, and it stays at the bottom of the window in both. This tour covers each of them, then Settings.
 
@@ -74,7 +74,7 @@ Settings is where you change how Mima looks and works: its appearance, notificat
 
 1. In the menu bar, choose **Mima > Settings…**, or press Cmd+, (comma). Settings opens on the **General** tab.
 
-   ![Mima's Settings on the General tab. The tabs are General, Notifications, Accounts, AI, Your Data, Filters, Connectors and Advanced. Under Appearance are three buttons, Light, Dark and System, with System selected. Under Accent color are four choices, Ube, Matcha, Soda and Persimmon, with Ube selected. Under Version is the line Your version: Mima v0.8.0 and a Check for updates button.](https://www.mima.social/site-assets/app/settings-general.webp "Settings opens on the General tab.")
+   ![Mima's Settings on the General tab. The tabs are General, Notifications, Accounts, AI, Your Data, Filters, Connectors and Advanced. Under Appearance are three buttons, Light, Dark and System, with System selected. Under Accent color are four choices, Ube, Matcha, Soda and Persimmon, with Ube selected. Under Version is the line Your version: Mima v0.8.1 and a Check for updates button.](https://www.mima.social/site-assets/app/settings-general.webp "Settings opens on the General tab.")
 2. On **General**, choose **Light**, **Dark** or **System** under **Appearance**, and a colour under **Accent color**. **Check for updates** is under **Version**.
 3. Pick another tab for the rest: **Notifications**, **Accounts**, **AI**, **Your Data**, **Filters**, **Connectors** or **Advanced**. **Notifications** is where you turn on alerts for new messages and replies; see [How do I get notified about DMs and mentions from all my social networks in one place?](https://www.mima.social/learn/notifications-dms-mentions-all-networks-mac/)
 

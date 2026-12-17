@@ -217,6 +217,11 @@ def chips_08():
 # Mastodon, Substack; not the X and LinkedIn web connectors); Save and Share
 # on every post.
 BOOST_AND_LIKE = ("bluesky", "mastodon", "substack")
+# Networks whose posts Mima can delete at v0.8.1 (connector canDelete; X and
+# LinkedIn web connectors are false). A cross-post shows Delete only when every
+# posted copy is on one of these (PostCard.tsx, useCopiesCanDelete.ts,
+# electron/main/ipc/posts.ts checkEveryCopyDeletable, #2698).
+DELETABLE = ("bluesky", "mastodon", "substack")
 
 
 def glyph_08(net):
@@ -244,7 +249,8 @@ def post_08(av, name, nets, handle, time, body="", link=None, counts=(0, 0, 0), 
     in place of the actions, the card dimmed); "failed" is one a network
     refused: "Not sent", the reason, then Retry, Edit and Discard
     (NewsWall/UnsentPostActions.tsx).
-    own: your own sent post, which adds Delete where the connector can delete.
+    own: your own sent post, which adds Delete when every network it went to
+    can delete (DELETABLE; at v0.8.1 none of its copies may be on X or LinkedIn).
     board: the Board's tile (NewsWall/BentoGrid.tsx): its label, "View post"
     or "View thread". The tile is a .board-card with that ghost button over a
     PostCard with compactHeader: the time sits beside the platform mark, the
@@ -288,7 +294,7 @@ def post_08(av, name, nets, handle, time, body="", link=None, counts=(0, 0, 0), 
             acts.append(f"<span class=\"{'liked' if liked else ''}\">{icon('heart-filled' if liked else 'heart')}<b>{l}</b></span>")
         acts.append(f"<span class=\"saved\">{icon('bookmark-filled')}</span>" if saved else f"<span>{icon('bookmark')}</span>")
         acts.append(f"<span>{icon('share')}</span>")
-        if own and nets[0] in BOOST_AND_LIKE:
+        if own and all(n in DELETABLE for n in nets):
             acts.append(f"<span>{icon('delete')}</span>")
         actions = f'<div class="actions">{"".join(acts)}</div>'
     dim = " pending" if progress or state == "pending" else ""
@@ -782,7 +788,7 @@ settings_general = card_only("Settings: General", f"""<div class="settings gen s
     <section><h3>Accent color</h3>
       <div class="accents">{''.join(accent_card(*a, on=(a[0] == "Ube")) for a in ACCENTS)}</div></section>
     <section><h3>Version</h3>
-      <div class="ver"><p>Your version: Mima v0.8.0</p><span class="btn-sm">Check for updates</span></div></section>
+      <div class="ver"><p>Your version: Mima v0.8.1</p><span class="btn-sm">Check for updates</span></div></section>
   </div>
 </div>""")
 
@@ -1039,7 +1045,8 @@ accounts_card = card_only("Settings: Accounts", ACCOUNTS_DIALOG)
 # dimmed), one a network refused ("Not sent" with the queue's reason,
 # electron/main/utils/friendly-error-messages.ts, then Retry, Edit and Discard:
 # NewsWall/UnsentPostActions.tsx), and one sent to all five networks, a mark
-# for each (CrosspostBadges) and Delete at the end of its actions.
+# for each (CrosspostBadges). Since v0.8.1 it has no Delete: its X and LinkedIn
+# copies can't be deleted from Mima, so neither can the card (#2698).
 MAP_TEXT = "Our community garden map is live! Every plot, every compost bin, and who to ask about the tomatoes."
 DOORS_TEXT = "Doors at 7 on Thursday for the map launch. Bring a friend!"
 P_SENT = dict(P_ME, time="1h ago", counts=(6, 11, 48), body=MAP_TEXT, own=True)
@@ -1047,6 +1054,16 @@ P_SENDING = dict(P_ME, nets=["bluesky", "substack"], time="just now", body=DOORS
 P_FAILED = dict(P_ME, nets=["mastodon"], handle="rosa@social.example", time="2m ago", body=DOORS_TEXT, state="failed",
                 error="Connection issue. Check your internet and try again.")
 post_status = page("News Wall", news_head_08("Timeline") + "\n" + feed_08((P_SENDING, P_FAILED, P_SENT)))
+
+# Deleting a cross-post (new in 0.8.1, #2698): two of your own posts. The newer
+# went to Bluesky, Mastodon and Substack, so Delete ends its actions and removes
+# every copy. The older also went to X, which Mima can't delete from, so it has
+# no Delete.
+GARDEN_TEXT = "Seed swap moved to Saturday morning. Same spot by the shed, coffee on us."
+P_DELETABLE = dict(P_ME, nets=["bluesky", "mastodon", "substack"], time="20m ago", counts=(2, 5, 19), body=GARDEN_TEXT,
+                   own=True)
+P_NOT_DELETABLE = dict(P_ME, nets=["bluesky", "x"], time="1h ago", counts=(4, 3, 27), body=MAP_TEXT, own=True)
+delete_crosspost = page("News Wall", news_head_08("Timeline") + "\n" + feed_08((P_DELETABLE, P_NOT_DELETABLE)))
 
 # Replying to your own cross-post: one reply, sent to each network's copy. The
 # network buttons are the cross-post's own networks, all selected.
@@ -1066,7 +1083,7 @@ VIEWS = {
     "agent-chat": agent_chat, "agent-people": agent_people,
     # The landing page's pictures and the cross-posting and inbox guides'
     "inbox-summary": inbox_summary, "accounts": accounts, "accounts-card": accounts_card, "post-status": post_status,
-    "omni-reply": omni_reply, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip,
+    "omni-reply": omni_reply, "delete-crosspost": delete_crosspost, "summary-card": summary_card, "summary": summary, "timeline-strip": timeline_strip,
     "feed": feed, "board": board, "compose": compose, "compose-typed": compose_typed,
     "conversations": conversations, "thread": thread,
 }

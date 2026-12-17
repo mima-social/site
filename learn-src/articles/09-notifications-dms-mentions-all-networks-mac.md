@@ -4,7 +4,7 @@ slug: notifications-dms-mentions-all-networks-mac
 summary: Mima, a free Mac app, puts one unread count on its Dock icon for your conversations on Bluesky, LinkedIn, Mastodon, Substack and X, and can send a Mac alert when a new DM, mention or reply arrives.
 topic: Conversations
 order: 2
-updated: 2026-12-07
+updated: 2026-12-16
 published: 2026-12-07
 related: private-unified-social-inbox-mac, substack-notes-desktop-app-mac
 mima: One unread count and one set of alerts for the conversations on every network you use.
@@ -61,7 +61,6 @@ Mima alerts you about what is new, and it holds back the rest without any setup:
 ## What notifications in Mima do not do
 
 - **Alert you while Mima is closed.** Mima has no servers, so it checks for messages itself. Keep it open, in the background if you like.
-- **Arrive the instant a message is sent.** Mima alerts you when it sees the message. A new DM on X can take a minute or two to appear.
 - **Alert you about posts.** New posts from people you follow never send an alert. They wait in the News Wall.
 - **Quiet hours.** Mima has no schedule of its own. Use a Focus on your Mac to silence alerts at set times.
 
