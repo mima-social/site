@@ -168,6 +168,40 @@ class Templates(unittest.TestCase):
             self.assertIn("The people and posts are made up.", body(name))
 
 
+class Loops(unittest.TestCase):
+    """What Loops does to an uploaded zip (#86, the owner's import on 2026-12-17)."""
+
+    # Loops reads every {...} in index.mjml as a merge tag and does not send an
+    # email whose tag has no value. A CSS rule in <mj-style> (`.x { ... }`) is
+    # read as a tag too, so the import reported "missing variables". Only real
+    # Loops tags may hold braces, anywhere in the file, comments included.
+    LOOPS_TAGS = ("{unsubscribe_link}",)
+
+    def test_the_only_braces_are_loops_tags(self):
+        for name in email_assets.TEMPLATES:
+            with self.subTest(name):
+                text = source(name)
+                for tag in self.LOOPS_TAGS:
+                    text = text.replace(tag, "")
+                stray = [m.start() for m in re.finditer(r"[{}]", text)]
+                self.assertEqual(stray, [], "a brace that is not a Loops tag: Loops reads it as a missing variable")
+
+    def test_pictures_are_in_the_zip_under_img_and_linked_relatively(self):
+        # Loops hosts the pictures in the zip's img/ folder and rewrites each
+        # path to its own URL. It does not document absolute picture URLs, and
+        # the owner's import showed them broken.
+        for name in email_assets.TEMPLATES:
+            srcs = re.findall(r'src="([^"]+)"', body(name))
+            self.assertTrue(srcs)
+            with zipfile.ZipFile(EMAILS / "dist" / f"mima-{name}.zip") as z:
+                for src in srcs:
+                    with self.subTest(name=name, src=src):
+                        self.assertRegex(src, r"^img/[\w.-]+\.(png|jpg|gif)$")
+                        self.assertEqual(z.read(src), (ASSETS / src[4:]).read_bytes())
+                self.assertEqual(sorted(n for n in z.namelist() if n.startswith("img/")), sorted(set(srcs)),
+                                 "the zip holds exactly the pictures the template uses")
+
+
 class Copy(unittest.TestCase):
     FILES = [EMAILS / "site-welcome" / "index.mjml", EMAILS / "app-welcome" / "index.mjml",
              EMAILS / "drip-outline.md", EMAILS / "README.md"]
