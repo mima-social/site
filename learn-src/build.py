@@ -936,15 +936,26 @@ def sitemap(topics, articles, guides=()):
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "\n".join(rows) + "\n</urlset>\n")
 
 
-ROBOTS = f"""# mima.social: everything is public. Crawlers and AI agents are welcome.
+# Repo folders and files that are not part of the site (#63). Netlify publishes
+# the whole repo root, so `_redirects` answers each of these with a forced 404
+# and robots.txt disallows them. tests/test_build.py keeps the three in step.
+INTERNAL = ["/app-shots/*", "/learn-src/*", "/guides-src/*", "/content/*", "/tools/*", "/tests/*",
+            "/netlify/*", "/README.md", "/PRODUCT.md", "/DESIGN.md",
+            # Not on main yet: the email templates (#87), the legal pages' sources (#90)
+            # and the Labs posts' sources (#47).
+            "/emails/*", "/legal-src/*", "/labs-src/*"]
+
+ROBOTS = f"""# mima.social: every page is public. Crawlers and AI agents are welcome.
 # Guides for agents live at /learn/. Every Learn page has a Markdown version,
 # linked from its <head>; start at /learn/index.md. Step-by-step help for
 # Mima is at /guides/, with Markdown versions too; start at /guides/index.md.
 # The home page and every page under /learn/ and /guides/ also answer the
 # header "Accept: text/markdown" with Markdown. Other pages stay HTML.
+# The rules below exclude the API and internal files. Internal files return 404.
 User-agent: *
-Allow: /
 Disallow: /api/
+{chr(10).join("Disallow: " + p.rstrip("*") for p in INTERNAL)}
+Allow: /
 
 Sitemap: {SITE}/sitemap.xml
 """

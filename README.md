@@ -21,7 +21,7 @@ step.
 | `netlify/functions/email-unsubscribe.mjs` | `/api/email-unsubscribe`: the desktop app calls it when someone withdraws email consent (see below) |
 | `netlify.toml` | Netlify config: only the paths the Markdown edge function runs on. No `[build]` section, so the publish settings stay in the Netlify UI |
 | `netlify/edge-functions/markdown.ts`, `netlify/lib/` | Markdown for agents: a request with `Accept: text/markdown` gets a page's Markdown copy, or the page converted to Markdown where it has none (see "Markdown for agents" below) |
-| `_redirects` | Netlify redirects: `/download/mima.dmg` → the latest .dmg in the R2 bucket (the only place the file's host is written), and a forced rewrite that serves the download page at `/download` itself. Without it Netlify answers `/download` with a 301 to `/download/` first. |
+| `_redirects` | Netlify redirects: `/download/mima.dmg` → the latest .dmg in the R2 bucket (the only place the file's host is written), and a forced rewrite that serves the download page at `/download` itself. Without it Netlify answers `/download` with a 301 to `/download/` first. Also the forced 404s that keep the repo's own files off the site (see "What's served" below). |
 | `oauth/bluesky/client-metadata.json` | Bluesky OAuth client metadata for the desktop app. Must stay at this path on `www.mima.social`. |
 | `site-assets/`, `assets/` | Fonts, logo, hero art, app screenshots, fake avatars and photos |
 | `site-assets/download/` | Art for the download page's step pictures, each with a `.json` sidecar: the install window's background and the app icon from mima-social/desktop, and two macOS icons (the .dmg file icon, the Applications folder) cropped from the owner's own screenshots. Those two are Apple's artwork; don't replace them with icons downloaded from elsewhere. |
@@ -33,6 +33,21 @@ step.
 | `tools/email_assets.py` | Draws the email pictures, the zips Loops imports and the previews (see `emails/README.md`) |
 | `tools/guides_drift.py` | Lists the guides and app pictures that are behind a Mima release (see "Keeping Guides in step with the app") |
 | `tests/`, `.github/workflows/checks.yml` | Unit tests for the build scripts, the Netlify function and the Markdown edge function, and the PR check workflow that runs them (see Tests) |
+
+**What's served:** Netlify publishes the whole repo root, so every file here
+would be live on www.mima.social. The pages, `site-assets/`, `assets/`,
+`oauth/`, `llms.txt` and the crawler files are meant to be. The repo's own
+files are not: `app-shots/` (dummy pages full of fictional people and posts,
+which a search engine could index as real Mima content), `learn-src/`,
+`guides-src/`, `content/`, `tools/`, `tests/`, `netlify/` and the three
+top-level docs, plus `emails/`, `legal-src/` and `labs-src/`, which open PRs add (#87, #90, #47). `_redirects` answers those with a forced 404 and `robots.txt`
+disallows them. The list is `INTERNAL` in `learn-src/build.py`; add a new
+internal folder there and in `_redirects`, and `tests/test_build.py` checks the
+two match. The local preview below still serves everything, which is how the
+app-shots scripts read their pages. The same tests read the generated
+`sitemap.xml`. It may list only `/`, Learn, Guides, published Labs posts and
+`/privacy/` and `/terms/`, and never `/labs/drafts/`. Each listed page must have
+a generated `index.html` that is not `noindex` and whose canonical is that URL.
 
 Preview locally from the repo root:
 

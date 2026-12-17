@@ -1,11 +1,25 @@
-# mima.social: everything is public. Crawlers and AI agents are welcome.
+# mima.social: every page is public. Crawlers and AI agents are welcome.
 # Guides for agents live at /learn/. Every Learn page has a Markdown version,
 # linked from its <head>; start at /learn/index.md. Step-by-step help for
 # Mima is at /guides/, with Markdown versions too; start at /guides/index.md.
 # The home page and every page under /learn/ and /guides/ also answer the
 # header "Accept: text/markdown" with Markdown. Other pages stay HTML.
+# The rules below exclude the API and internal files. Internal files return 404.
 User-agent: *
-Allow: /
 Disallow: /api/
+Disallow: /app-shots/
+Disallow: /learn-src/
+Disallow: /guides-src/
+Disallow: /content/
+Disallow: /tools/
+Disallow: /tests/
+Disallow: /netlify/
+Disallow: /README.md
+Disallow: /PRODUCT.md
+Disallow: /DESIGN.md
+Disallow: /emails/
+Disallow: /legal-src/
+Disallow: /labs-src/
+Allow: /
 
 Sitemap: https://www.mima.social/sitemap.xml
