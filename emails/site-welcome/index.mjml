@@ -1,0 +1,123 @@
+<mjml lang="en">
+  <!--
+    Mima site sign-up welcome (Loops list: Newsletter). See emails/README.md.
+    Subject: Welcome to Mima
+    Preview: All your socials in one calm place. Here is where to start.
+    Sender name: Mima Team
+  -->
+  <mj-head>
+    <mj-title>Welcome to Mima</mj-title>
+    <mj-raw>
+      <meta name="color-scheme" content="light only" />
+      <meta name="supported-color-schemes" content="light only" />
+    </mj-raw>
+    <mj-attributes>
+      <mj-all font-family="MimaUI, 'Helvetica Neue', Helvetica, Arial, sans-serif" />
+      <mj-body background-color="#f8f4fa" width="600px" />
+      <mj-section background-color="#ffffff" padding="0 32px" />
+      <mj-column padding="0" />
+      <mj-text align="center" color="#5b5b70" font-size="17px" line-height="1.55" padding="0" />
+      <mj-image align="center" padding="0" />
+      <mj-button align="center" border-radius="999px" font-size="17px" font-weight="600" line-height="1.2" padding="0" />
+      <mj-divider border-color="#ecdcf5" border-width="1px" padding="0" />
+      <mj-class name="display" color="#0f0f0f" font-family="MimaDisplay, 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" font-size="38px" line-height="1.08" letter-spacing="-0.02em" />
+      <mj-class name="heading" color="#0f0f0f" font-family="MimaDisplay, 'Avenir Next', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-weight="800" font-size="26px" line-height="1.12" letter-spacing="-0.015em" />
+      <mj-class name="title" color="#0f0f0f" font-size="20px" font-weight="600" line-height="1.3" />
+      <mj-class name="small" font-size="14px" line-height="1.45" />
+    </mj-attributes>
+    <mj-style>
+      @font-face { font-family: "MimaDisplay"; src: url("https://www.mima.social/site-assets/MimaDisplay-ExtraBold.subset.woff2") format("woff2"); font-weight: 800; font-style: normal; }
+      @font-face { font-family: "MimaUI"; src: url("https://www.mima.social/site-assets/MimaUI-Regular.subset.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "MimaUI"; src: url("https://www.mima.social/site-assets/MimaUI-SemiBold.subset.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+      @media only screen and (max-width: 480px) {
+        .display div { font-size: 32px !important; }
+        .nets td { padding: 0 4px !important; }
+        .nets img { width: 40px !important; height: 40px !important; }
+        .nets span { display: none !important; }
+      }
+    </mj-style>
+  </mj-head>
+  <mj-body>
+    <mj-section background-color="#f8f4fa" padding="0"><mj-column><mj-spacer height="24px" /></mj-column></mj-section>
+
+    <mj-section padding="0" border-radius="24px 24px 0 0" background-color="#f5f0f8">
+      <mj-column>
+        <mj-image src="https://www.mima.social/site-assets/email/header.jpg" alt="Mima" width="600px" href="https://www.mima.social/" border-radius="24px 24px 0 0" />
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="36px 32px 0">
+      <mj-column>
+        <mj-text mj-class="display" css-class="display">All your socials,<br />in one calm place.</mj-text>
+        <mj-text padding="16px 0 0">Thanks for signing up. Mima is a free app that puts the people you follow, your posts and your conversations in one window, in the order you choose.</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="28px 32px 0">
+      <mj-column>
+        <mj-button href="https://www.mima.social/download?from=email_welcome" background-color="#e0004a" color="#ffffff" font-size="20px" inner-padding="17px 36px">Download for Mac</mj-button>
+        <mj-text mj-class="small" padding="10px 0 0">Free beta, for Apple Silicon Macs</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="32px 32px 0">
+      <mj-column>
+        <mj-text css-class="nets">
+          <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
+            <tr>
+              <td style="padding:0 7px;font-size:14px;line-height:1.3;font-weight:600;color:#5b5b70;text-align:center;"><img src="https://www.mima.social/site-assets/email/net-bluesky.png" width="48" height="48" alt="Bluesky" style="display:block;width:48px;height:48px;margin:0 auto 6px;border:0;" /><span aria-hidden="true">Bluesky</span></td>
+              <td style="padding:0 7px;font-size:14px;line-height:1.3;font-weight:600;color:#5b5b70;text-align:center;"><img src="https://www.mima.social/site-assets/email/net-linkedin.png" width="48" height="48" alt="LinkedIn" style="display:block;width:48px;height:48px;margin:0 auto 6px;border:0;" /><span aria-hidden="true">LinkedIn</span></td>
+              <td style="padding:0 7px;font-size:14px;line-height:1.3;font-weight:600;color:#5b5b70;text-align:center;"><img src="https://www.mima.social/site-assets/email/net-mastodon.png" width="48" height="48" alt="Mastodon" style="display:block;width:48px;height:48px;margin:0 auto 6px;border:0;" /><span aria-hidden="true">Mastodon</span></td>
+              <td style="padding:0 7px;font-size:14px;line-height:1.3;font-weight:600;color:#5b5b70;text-align:center;"><img src="https://www.mima.social/site-assets/email/net-substack.png" width="48" height="48" alt="Substack" style="display:block;width:48px;height:48px;margin:0 auto 6px;border:0;" /><span aria-hidden="true">Substack</span></td>
+              <td style="padding:0 7px;font-size:14px;line-height:1.3;font-weight:600;color:#5b5b70;text-align:center;"><img src="https://www.mima.social/site-assets/email/net-x.png" width="48" height="48" alt="X" style="display:block;width:48px;height:48px;margin:0 auto 6px;border:0;" /><span aria-hidden="true">X</span></td>
+            </tr>
+          </table>
+        </mj-text>
+        <mj-text mj-class="small" padding="12px 0 0">Connect your accounts, no new signup required.</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="36px 32px 0">
+      <mj-column>
+        <mj-image border="1px solid #ecdcf5" src="https://www.mima.social/site-assets/email/tour.gif" width="536px" border-radius="16px" href="https://www.mima.social/" alt="Three views of Mima, one after another. The News Wall as a board of posts from five networks. The composer with a post typed in and five networks selected. Conversations: a list of messages, mentions and replies. The people and posts are made up." />
+        <mj-text mj-class="small" padding="12px 0 0">A look around Mima: the News Wall, the composer and Conversations. The people and posts are made up.</mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="36px 32px 0">
+      <mj-column>
+        <mj-divider />
+        <mj-text mj-class="title" padding="22px 0 0">One feed for your people</mj-text>
+        <mj-text padding="6px 0 22px">Everyone you follow, ordered how you want. Mima does not rank posts for engagement, and it shows no ads.</mj-text>
+        <mj-divider />
+        <mj-text mj-class="title" padding="22px 0 0">One composer for your networks</mj-text>
+        <mj-text padding="6px 0 22px">Write a post once. Mima sends it to Bluesky, Mastodon and Substack. For X and LinkedIn, it opens their composer with your post filled in, and you select Post there.</mj-text>
+        <mj-divider />
+        <mj-text mj-class="title" padding="22px 0 0">Every conversation in one place</mj-text>
+        <mj-text padding="6px 0 22px">Mentions, replies and DMs from the networks you connect, with pins and reminders so nobody gets left on read.</mj-text>
+        <mj-divider />
+      </mj-column>
+    </mj-section>
+
+    <mj-section padding="24px 32px 36px">
+      <mj-column>
+        <mj-text>See you in there,<br /><span style="color:#0f0f0f;font-weight:600;">Mima Team</span></mj-text>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#e9f57e" padding="32px 32px 34px" border-radius="0 0 24px 24px">
+      <mj-column>
+        <mj-text mj-class="heading" css-class="heading">Come and say hello</mj-text>
+        <mj-text color="#0f0f0f" padding="10px 0 20px">The people who make Mima are on Discord, and so are the people who use it. Ask a question or tell us what you want next.</mj-text>
+        <mj-button href="https://discord.gg/KE3utP26kG" background-color="#0f0f0f" color="#ffffff" inner-padding="15px 28px">Join the Discord</mj-button>
+      </mj-column>
+    </mj-section>
+
+    <mj-section background-color="#f8f4fa" padding="24px 32px 40px">
+      <mj-column>
+        <mj-text mj-class="small">You are getting this email because you signed up for the Mima newsletter at mima.social. <a href="{unsubscribe_link}" style="color:#6b4394;text-decoration:underline;">Unsubscribe</a></mj-text>
+        <mj-text mj-class="small" padding="12px 0 0">Mima Labs LTD is registered in England and Wales, company number 17376227. 36 East Stockwell Street, Colchester, Essex, CO1 1ST, England, United Kingdom.</mj-text>
+      </mj-column>
+    </mj-section>
+  </mj-body>
+</mjml>
