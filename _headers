@@ -10,6 +10,10 @@
 /guides/*.md
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex
+# The welcome emails (emails/) load the site's fonts. A mail app is another
+# origin, and a font from another origin loads only with this header.
+/site-assets/*.woff2
+  Access-Control-Allow-Origin: *
 # Markdown for agents (#62): these pages answer `Accept: text/markdown` with
 # Markdown (netlify/edge-functions/markdown.ts), so the HTML says it varies by
 # Accept and no cache hands one kind of client the other's copy. Keep one

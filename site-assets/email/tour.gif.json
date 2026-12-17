@@ -1,0 +1,15 @@
+{
+  "prompt": "Origin: made by tools/email_assets.py with ffmpeg from three frames drawn from emails/src/assets.html?a=frame: site-assets/app/board.webp, app-shots/compose-typed.html and site-assets/app/conversations.webp (matched to mima-social/desktop@v0.8.0), each under a strip that names the feature. Fictional people and posts from app-shots/build.py. No screen recording.",
+  "appVersion": "0.8.0",
+  "alt": "Three views of Mima, one after another. The News Wall as a board of posts from five networks. The composer with a post typed in and five networks selected. Conversations: a list of messages, mentions and replies. The people and posts are made up.",
+  "captions": [
+    "One feed for your people",
+    "One composer for your networks",
+    "Every conversation in one place"
+  ],
+  "width": 600,
+  "seconds": 9.6,
+  "plays": 1,
+  "bytes": 818471,
+  "createdAt": "2026-12-16T17:34:58.000Z"
+}

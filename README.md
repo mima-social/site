@@ -26,9 +26,11 @@ step.
 | `site-assets/`, `assets/` | Fonts, logo, hero art, app screenshots, fake avatars and photos |
 | `site-assets/download/` | Art for the download page's step pictures, each with a `.json` sidecar: the install window's background and the app icon from mima-social/desktop, and two macOS icons (the .dmg file icon, the Applications folder) cropped from the owner's own screenshots. Those two are Apple's artwork; don't replace them with icons downloaded from elsewhere. |
 | `site-assets/people/` | Real profile pictures for the landing page's testimonials, used with each person's permission. Each has a `.json` sidecar with its source, the date fetched and the permission (#20). Never load these from another site. |
+| `emails/`, `site-assets/email/` | The welcome emails Loops sends: MJML templates, their pictures, and the Loops checklist in [`emails/README.md`](emails/README.md). Loops holds the live copies |
 | `content/partials/` | Shared text, written once and included in several pages with `<!-- include: name -->` (see "Shared text" below) |
 | `app-shots/` | Dummy app pages and the script that renders the app screenshots |
 | `PRODUCT.md`, `DESIGN.md` | Product facts and copy rules; the page's design system |
+| `tools/email_assets.py` | Draws the email pictures, the zips Loops imports and the previews (see `emails/README.md`) |
 | `tools/guides_drift.py` | Lists the guides and app pictures that are behind a Mima release (see "Keeping Guides in step with the app") |
 | `tests/`, `.github/workflows/checks.yml` | Unit tests for the build scripts, the Netlify function and the Markdown edge function, and the PR check workflow that runs them (see Tests) |
 
@@ -415,8 +417,9 @@ a cookie-less beacon with no person profile, to the app's PostHog project:
 
 Mima's pages send no referrer, so every Download link says where it is with
 `?from=<placement>`: `hero`, `closing_band`, `learn_bar`, `learn_band`,
-`learn_try`, `learn_margin`, `guide` (the install guide's link) and `email`
-(the emailed link). The page reports it as `from`, or `direct` when there is
+`learn_try`, `learn_margin`, `guide` (the install guide's link), `email`
+(the emailed link) and `email_welcome` (the site welcome email's button, in
+`emails/`). The page reports it as `from`, or `direct` when there is
 none. `track.js` also copies the current page's `utm_*` tags onto Download
 links, so a campaign visit is still tagged when it reaches the download page.
 A new Download button needs a `from` of its own; `tests/test_build.py` fails
