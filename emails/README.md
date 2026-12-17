@@ -7,27 +7,30 @@ checklist below is the Loops work, written to be copied and pasted.
 
 | File | What it is |
 |---|---|
-| `site-welcome/index.mjml` | Welcome for the **Newsletter** list: someone signed up on mima.social. One Download button. |
-| `app-welcome/index.mjml` | Welcome for the **Product updates** list: someone signed up inside the app, on the phone download sheet or on `/download`. No download link or pitch, three things to try first. Its copy holds whether or not they have installed Mima yet. |
-| `dist/mima-site-welcome.zip`, `dist/mima-app-welcome.zip` | The same two templates, zipped the way Loops imports them. Upload these. |
+| `site-welcome/index.mjml` | Welcome for the **Newsletter** list: someone signed up on mima.social. The owner's own words, with a Download button at the top and after the pitch. |
+| `app-welcome/index.mjml` | Welcome for the **Product updates** list, sent to app sign-ups only. No download link or pitch: three things to try first, each with its guide. Its copy holds whether or not they have installed Mima yet. |
+| `dist/mima-site-welcome.zip`, `dist/mima-app-welcome.zip` | The same two templates, zipped the way Loops imports them: `index.mjml` and an `img/` folder with every picture. Upload these. |
 | `drip-outline.md` | **Draft, for the owner to approve:** the emails that follow the app welcome, one feature each. |
 | `previews/*.png` | Each template at 600px, at a phone's 390px, and at the narrowest phone's 320px. |
 | `src/assets.html`, `src/marks/` | Source for the pictures: the page they are drawn from, and the five network marks as downloaded. |
-| `../site-assets/email/` | The pictures the emails load, served from `https://www.mima.social/site-assets/email/`. Each has a `.json` sidecar with its origin and licence. |
+| `../site-assets/email/` | The pictures, each with a `.json` sidecar with its origin and licence. The zips copy them into `img/`, and the previews read them from here. |
+| `../site-assets/email-fonts.css` | The web fonts, linked with `<mj-font>`, because `@font-face` in the template is braces (see "Braces"). |
 | `../tools/email_assets.py` | Draws the pictures, the zips and the previews. |
-| `../tests/test_emails.py` | Holds the rules: no download pitch in the app welcome, one pink button in the site welcome, no dashes, pictures present. |
+| `../tests/test_emails.py` | Holds the rules: no brace but `{unsubscribe_link}`, every picture in the zip's `img/`, no download pitch in the app welcome, pink only on Download, the owner's words, no dashes but her sign-off. |
 
 Which list is which, and why there are two, is mima-social/site#84.
 
 ## Loops checklist
 
-Do these in order. Steps 2 to 6 need the pictures to be live, so **merge this
-pull request first**.
+Do these in order. Steps 2 to 6 need the font stylesheet to be live, so
+**merge this pull request first**.
 
 ### 1. Before you start
 
 - [ ] This pull request is merged, and
-      <https://www.mima.social/site-assets/email/tour.gif> opens in a browser.
+      <https://www.mima.social/site-assets/email-fonts.css> opens in a browser.
+      (The pictures no longer come from the site: Loops hosts the ones in
+      each zip's `img/` folder.)
 - [ ] The **Newsletter** and **Product updates** lists exist in Loops and are
       Public (the owner steps in #84).
 
@@ -50,8 +53,14 @@ above the email editor: select `>` to show them all
 
 - [ ] Open **Workflows**. Open the welcome workflow you have now, or create one.
 - [ ] Set its trigger to **Contact added to list**, choose **Newsletter**, and
-      choose **One time**
+      set the frequency to **One time**, not **Every time**, so nobody gets the
+      same welcome twice
       ([Triggering workflows](https://loops.so/docs/workflows/triggers)).
+- [ ] **Required:** add an **Audience filter** node before the email:
+      **Source** *is not* `onboarding`. App sign-ups are on this list too, and
+      they get the app welcome instead of a download pitch. Loops cannot
+      filter on membership of another list, but it can filter on the
+      **Source** contact property.
 - [ ] Select the email node, then **Edit email**. A running workflow must be
       paused first.
 - [ ] In the editor panel choose the **Code** styling option. Upload
@@ -63,15 +72,15 @@ above the email editor: select `>` to show them all
   |---|---|
   | Name | `Mima Team` |
   | Subject | `Welcome to Mima` |
-  | Preview | `All your socials in one calm place. Here is where to start.` |
+  | Preview | `One app for your social networks, running on your Mac. Here is where to start.` |
 
 ### 4. App welcome (Product updates)
 
 - [ ] Create a second workflow. Trigger: **Contact added to list**, list
-      **Product updates**, **One time**.
-- [ ] **Required:** add an **Audience filter** node before the email, so only
-      contacts whose **Source** is `onboarding` (the app's sign-up source) get
-      it. Phone-sheet and `/download` sign-ups get no app welcome. See "Who
+      **Product updates**, frequency **One time** (not **Every time**).
+- [ ] **Required:** add an **Audience filter** node before the email:
+      **Source** *is* `onboarding` (the app's sign-up source), so only
+      app sign-ups get it. Phone-sheet and `/download` sign-ups get no app welcome. See "Who
       gets the app welcome" below.
 - [ ] Add an email node, choose **Code**, upload `dist/mima-app-welcome.zip`.
 - [ ] Fill in the fields above the editor:
@@ -80,7 +89,7 @@ above the email editor: select `>` to show them all
   |---|---|
   | Name | `Mima Team` |
   | Subject | `Three things to try first in Mima` |
-  | Preview | `Add a second network, try the Board, and post to several networks at once.` |
+  | Preview | `Connect another network, try the Board, and bring in your AI assistant.` |
 
 - [ ] Check that the old welcome can no longer reach these people: its trigger
       must be the Newsletter list (step 3), not **Contact added**.
@@ -95,12 +104,19 @@ Loops' editor has no phone preview, so the check is a real send
 - [ ] In each one, look for:
   - [ ] the sender reads **Mima Team**
   - [ ] the copy sits in one centred column, about 600px wide on a computer
-  - [ ] the banner (purple and lime clouds around the wordmark), the five network logos (Bluesky, LinkedIn, Mastodon,
-        Substack, X) and the app picture all load
+  - [ ] every picture loads: the banner (purple and lime clouds around the
+        wordmark), RL's signature, and the app pictures; in the app welcome
+        also the five network logos (Bluesky, LinkedIn, Mastodon, Substack, X)
+  - [ ] no "missing variables" warning in Loops when you save
   - [ ] site welcome: the picture moves through three views once, then stops
         on the News Wall
-  - [ ] site welcome: one pink **Download for Mac** button, and it downloads Mima
-  - [ ] app welcome: no download link anywhere
+  - [ ] site welcome: two pink **Download Mima for macOS** buttons, and they
+        download Mima
+  - [ ] app welcome: no download link anywhere; its three guide links open
+        the right guides
+  - [ ] **put some time on my calendar** opens RL's Reclaim booking page
+  - [ ] in a mail app's dark mode (Apple Mail, Outlook), RL's black signature
+        is still readable
   - [ ] **Unsubscribe** at the bottom is a link
 - [ ] Fonts: Apple Mail shows Mima's own fonts. Gmail and Outlook show
       Helvetica or Arial. That is expected (see "Fonts").
@@ -115,8 +131,8 @@ Loops' editor has no phone preview, so the check is a real send
 
 Loops says custom MJML is supported but recommends its own editor. If the
 upload fails, or the result looks wrong, copy the error or a screenshot to
-#86. The words are in the `.mjml` files and the pictures are at the URLs
-above, so the email can be rebuilt in Loops' editor from the previews.
+#86. The words are in the `.mjml` files and the pictures are in each zip's
+`img/` folder, so the email can be rebuilt in Loops' editor from the previews.
 
 ### Who gets the app welcome
 
@@ -133,11 +149,35 @@ Phone-sheet sign-ups (source `Mobile download sheet at mima.social 2026.q4`)
 and `/download` sign-ups (source `Download page at mima.social 2026.q4`) get
 no app welcome: they already have the download-link email.
 
+The Newsletter welcome has the opposite filter (**Source** is not
+`onboarding`, step 3), so an app sign-up who also joins the Newsletter gets
+one welcome, not a download pitch for an app they have.
+
 The copy still never says Mima is open ("Here is where to start when you open
 Mima"), so it stays true if the filter is ever missed. A test holds that.
 
 ## Decisions in these templates
 
+- **Braces.** Loops reads every `{...}` in `index.mjml` as a merge tag, and it
+  does not send an email whose tag has no value. The first import (2026-12-17)
+  reported missing variables: the CSS rules in `<mj-style>`. So the only
+  braces are `{unsubscribe_link}`, in comments too. There is no style block:
+  styles are attributes, and the fonts come from `site-assets/email-fonts.css`
+  through `<mj-font>`. A test holds this.
+- **Pictures in the zip.** Loops hosts the pictures in the zip's `img/`
+  folder and rewrites each `img/...` path to its own URL
+  ([Uploading a custom email](https://loops.so/docs/creating-emails/uploading-custom-email)).
+  It does not document absolute picture URLs, and in the first import they
+  showed broken. The templates load `img/header.jpg` and so on.
+- **Words.** The site welcome is the owner's own welcome, word for word (two
+  full stops added), plus one sentence: Mima news and updates, including
+  when Mima supports more platforms. A test holds her text. The app welcome
+  is in RL's voice to match. Both end with RL's signature and the sign-off
+  `RL Nabors & the Mima team` after an em dash (the owner's choice, and the
+  only dash in the emails), and a link to book time
+  with RL: the app's **Book a call** link (mima-social/desktop v0.8.1,
+  `src/components/Feedback/feedbackActions.ts`), tagged `?from=`; Reclaim
+  shows the same page with it.
 - **Format: MJML in a zip.** It is the only custom format Loops imports, and
   the file must be named `index.mjml`
   ([Uploading a custom email](https://loops.so/docs/creating-emails/uploading-custom-email)).
@@ -157,16 +197,17 @@ Mima"), so it stays true if the filter is ever missed. A test holds that.
 - **Layout.** One column, 600px wide, everything centred.
 - **Colour.** The site's `DESIGN.md`: lilac ground, a white card, Ube
   hairlines, the lime band to close. Colours and sizes are written on each
-  element, not in a style block, because some mail apps drop style blocks. Pink is the Download button and nothing
+  element, never in a style block. Pink is the Download buttons and nothing
   else, so the app welcome has no pink. The emails ask mail apps for the light
   theme only.
 - **Motion.** The tour GIF plays once, then stops on the News Wall, as
   `DESIGN.md` asks ("Animations play once"); a mail app gives no way to pause
   a GIF. It has no loop block, which readers take as one play. Look in the
   test send (step 5).
-- **Phones.** On a screen 480px wide or less the network names hide and the
-  tiles shrink to 40px, so the row fits a 320px phone. Mail apps that drop
-  the style block keep the names and the 48px tiles.
+- **Phones.** No media query (that is CSS, so braces). The network row is
+  five 44px tiles with 3px each side, 250px, which fits the 256px column of a
+  320px phone at every width; their names are a line of their own under it.
+  The display heading is 34px everywhere.
 - **Pictures.** PNG, JPEG and GIF only. Gmail and Outlook do not show SVG or
   WebP. The tour's first frame makes sense alone, because Outlook on Windows
   shows only that frame.
@@ -177,9 +218,9 @@ Mima"), so it stays true if the filter is ever missed. A test holds that.
 - **Networks.** Five, in the app's order. Substack shipped in Mima 0.8.0: the
   release notes and `PRODUCT.md` list it, and the connector is in
   mima-social/desktop at the `v0.8.0` tag.
-- **Claims.** `PRODUCT.md`. Posting to X and LinkedIn is described as assisted,
-  because only the landing page may shorten that. "Mac" appears only beside
-  the Download button.
+- **Claims.** `PRODUCT.md`. The site welcome is marketing, so "Write once,
+  post everywhere" stands under the landing page's copy decision (posting to
+  X and LinkedIn is assisted). The app welcome makes no posting claim.
 
 ## The pictures
 
@@ -193,6 +234,7 @@ All in `site-assets/email/`. The people and posts in them are made up
 | `net-bluesky.png`, `net-linkedin.png`, `net-mastodon.png`, `net-substack.png`, `net-x.png` | One network tile each: the mark from simple-icons (CC0-1.0) in the network's own colour. The sidecar gives the version and URL | 112 × 112 |
 | `tour.gif` | Three views, each under a strip that names the feature: the News Wall, the composer, Conversations. 9.6 seconds; plays once, then stops on the News Wall. Under 1 MB | 600 × 449 |
 | `news-wall-board.jpg` | The tour's first frame as a still: the News Wall in Board view | 1200 × 898 |
+| `rln-signature.png` | RL Nabors's signature ('RLN', black on transparent), supplied by the owner on 2026-12-17 and used as supplied. Shown 120px wide | 592 × 516 |
 
 The app pictures match Mima 0.8.0. When a release changes how the News Wall,
 the composer or Conversations look, re-render them:
@@ -206,7 +248,8 @@ python3 tools/email_assets.py    # the email pictures and the zips
 
 1. Edit `site-welcome/index.mjml` or `app-welcome/index.mjml`. The two share
    one `<mj-head>`: change both.
-2. `python3 tools/email_assets.py zips` rebuilds the zips.
+2. `python3 tools/email_assets.py zips` rebuilds the zips. A new picture goes
+   in `site-assets/email/` with a sidecar; the template loads it as `img/<name>`.
 3. `python3 tools/email_assets.py previews` redraws `previews/`. Look at them.
 4. `python3 -m unittest discover -s tests` must pass.
 5. Upload the new zip in Loops (step 3 or 4 above) and send yourself a preview.
