@@ -55,7 +55,6 @@ Mima alerts you about what is new, and it holds back the rest without any setup:
 ## What notifications in Mima do not do
 
 - **Alert you while Mima is closed.** Mima has no servers, so it checks for messages itself. Keep it open, in the background if you like.
-- **Arrive the instant a message is sent.** Mima alerts you when it sees the message. New DMs on X show up sooner since Mima 0.8.1, but they are not instant.
 - **Alert you about posts.** New posts from people you follow never send an alert. They wait in the News Wall.
 - **Quiet hours.** Mima has no schedule of its own. Use a Focus on your Mac to silence alerts at set times.
 
