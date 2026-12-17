@@ -37,10 +37,10 @@
 
 ## Give your AI Assistant social awareness
 
-- Connect the AI apps you already use (Claude Desktop, Codex, Goose) to your social networks so they can read your feed and conversations across Bluesky, LinkedIn, Mastodon, and X (Twitter). *Your agent never gets write access, so it can't post without you.*
+- Connect the AI apps you already use (Claude Desktop, Codex, Goose) to your social networks so they can read your feed and conversations across Bluesky, LinkedIn, Mastodon, Substack, and X (Twitter). *Your agent never gets write access, so it can't post without you.*
 - Works with the apps you use: one-click setup for Claude Desktop and Codex. Claude Code, Goose and other MCP apps connect with a prompt you copy from Settings. [How to connect](https://www.mima.social/guides/connect-your-agent/).
 - Ask, don't scroll: "Who's waiting on a reply from me?" "Which of my posts did best on each network this week?" "Catch me up on what Juno has been posting." "Find that thread about the meetup."
-- Every network in one question: Bluesky, X, LinkedIn and Mastodon answer together, through one connection.
+- Every network in one question: Bluesky, LinkedIn, Mastodon, Substack and X answer together, through one connection.
 - The server is local and read-only, and off until you turn it on. It works with AI apps on the same computer; the agent cannot post or change anything. What you ask it about goes to that agent and the company that runs its model.
 
 ## AI

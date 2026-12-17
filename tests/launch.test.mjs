@@ -65,3 +65,31 @@ test("the sheet's success copy matches /download's", async () => {
   }
   assert.match(home, /<p class="sent-confirm" hidden>/);
 });
+
+// The rotating headline word (#92 review): which words take part depends on
+// the heading's width, so it is worked out again whenever the width changes,
+// not once at load. A fresh load at 390px was fine; a page loaded at 844px
+// and narrowed to 390px kept "missed conversations." and it ran off the
+// screen.
+test("the rotating words are the ones that fit, without the first word's repeat", () => {
+  const all = ["algorithms.", "drama.", "ads.", "missed conversations.", "algorithms."];
+  assert.deepEqual(sheet.MimaSwap.fitting(all, () => true), ["algorithms.", "drama.", "ads.", "missed conversations."]);
+  assert.deepEqual(sheet.MimaSwap.fitting(all, (w) => w.length < 15), ["algorithms.", "drama.", "ads."]);
+  assert.deepEqual(sheet.MimaSwap.fitting(all, (w) => w === "ads."), ["ads."]);
+});
+
+test("after a width change the rotation carries on from the word showing, or starts again if it no longer fits", () => {
+  const wide = ["algorithms.", "drama.", "ads.", "missed conversations."];
+  const narrow = ["algorithms.", "drama.", "ads."];
+  assert.equal(sheet.MimaSwap.place(narrow, "ads."), 2);
+  assert.equal(sheet.MimaSwap.place(narrow, "missed conversations."), 0);
+  assert.equal(sheet.MimaSwap.place(wide, "ads."), 2);
+  assert.equal(sheet.MimaSwap.place([], "ads."), 0);
+});
+
+test("launch.js fits the words again when the window's width changes, with one rotation timer", async () => {
+  const code = (await readFile(new URL("../launch.js", import.meta.url), "utf8")).replace(/\/\/.*$/gm, "");
+  assert.match(code, /addEventListener\("resize"/);
+  assert.match(code, /MimaSwap\.fitting\(all,/);
+  assert.doesNotMatch(code, /setTimeout\(next, 1100\)\s*;\s*\}\);/, "the first rotation must not be started unconditionally");
+});
