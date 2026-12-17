@@ -1,0 +1,6 @@
+/* The welcome emails' web fonts (emails/README.md, "Fonts"). The templates
+   link this file with <mj-font> instead of writing @font-face in <mj-style>,
+   because Loops reads every brace pair in index.mjml as a merge tag (#86). */
+@font-face { font-family: "MimaDisplay"; src: url("https://www.mima.social/site-assets/MimaDisplay-ExtraBold.subset.woff2") format("woff2"); font-weight: 800; font-style: normal; }
+@font-face { font-family: "MimaUI"; src: url("https://www.mima.social/site-assets/MimaUI-Regular.subset.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "MimaUI"; src: url("https://www.mima.social/site-assets/MimaUI-SemiBold.subset.woff2") format("woff2"); font-weight: 600; font-style: normal; }
