@@ -2,7 +2,7 @@
 
 > Download Mima for your Mac, open it, and sign in to Bluesky, LinkedIn, Mastodon, Substack or X so Mima can start collecting your feeds.
 
-Section: Get started · Works with Mima 0.8.0 · Updated: 2026-12-11 · Source: https://www.mima.social/guides/install-and-connect/
+Section: Get started · Works with Mima 0.8.1 · Updated: 2026-12-16 · Source: https://www.mima.social/guides/install-and-connect/
 
 Mima is a free beta for Apple Silicon Macs. Setting it up takes a few minutes: install it, agree to the terms, and connect at least one network.
 
@@ -45,6 +45,7 @@ LinkedIn, Substack and X connect through a Beta feature that Mima calls a Web Co
 1. Select **LinkedIn (Web Connector)**, **Substack (Web Connector)** or **X (Web Connector)**.
 2. Read the warning, **Experimental Feature - Use with Caution**. Using this connector may violate the platform's Terms of Service, and your account could be suspended or banned. To go on, select **I Understand, Continue**.
 3. Sign in on the platform's own login page, which Mima opens in a window of its own. Use your password: passkeys and security keys do not work in that window. If you are asked how to verify, choose your authenticator app or a text message code. Mima does not store your password.
+4. If X asks you to **Confirm with Face**, select it. Mima lets the sign-in page use your Mac's camera for that check. The first time, macOS asks whether Mima may use the camera. The check runs on X's own page, as it would in your browser. The camera is for video only, and only while the sign-in window is on screen.
 
 Posting works differently on LinkedIn and X: Mima opens the platform's own composer with your text filled in, and you post it there yourself. Substack Notes post directly from Mima.
 
@@ -54,7 +55,7 @@ Posting works differently on LinkedIn and X: Mima opens the platform's own compo
 1. When at least one tile says **Connected**, select **Continue**.
 2. Choose whether to turn on **Thread Summaries**, Mima's optional AI feature. It stays off unless you turn it on. If you turn it on, the next screen asks how to run it: **Download Local Model** (about 2 GB, works offline) or **Use API Key** (your own OpenAI, Anthropic or Google key, which sends the text to that provider).
 3. Choose which usage data to share with the people who make Mima.
-4. On the last screen you can sign up for updates or join the Discord. Both are optional. Select **Finish**.
+4. On the last screen you can join the Discord, select **Book a call** to talk with the people who make Mima, or sign up for updates. All three are optional. Select **Finish**.
 
 To connect another network later, open **Settings > Accounts**.
 

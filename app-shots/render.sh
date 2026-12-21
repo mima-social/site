@@ -80,7 +80,7 @@ fi
 # Learn guide views: the cross-posting, inbox, AI agents and lists guides.
 # provenance.py records which release each was matched to. accounts-card and
 # post-status are as tall as their content: change the height if it changes.
-for spec in "inbox-summary 960 648" "accounts-card 720 800" "post-status 960 890" "sort-menu 960 420" "omni-reply 960 648" "compose-typed 960 648" "connectors-card 720 928" "agent-button 960 360" "lists-rail 1280 800"; do
+for spec in "inbox-summary 960 648" "accounts-card 720 800" "post-status 960 890" "sort-menu 960 420" "omni-reply 960 648" "delete-crosspost 960 720" "compose-typed 960 648" "connectors-card 720 928" "agent-button 960 360" "lists-rail 1280 800"; do
   set -- $spec
   OUT="$1"; [ "$1" = compose-typed ] && OUT=compose-typed-desk
   want "$OUT" || continue

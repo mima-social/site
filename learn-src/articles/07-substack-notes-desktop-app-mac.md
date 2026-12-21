@@ -4,9 +4,9 @@ slug: substack-notes-desktop-app-mac
 summary: Yes. Mima is a free Mac app that shows Substack Notes and new articles from the writers you follow beside Bluesky, LinkedIn, Mastodon and X, and lets you post Notes, reply, restack and answer DMs without opening Substack.
 topic: Reading
 order: 2
-updated: 2026-12-07
+updated: 2026-12-16
 published: 2026-12-07
-related: post-video-bluesky-mastodon-x-linkedin-substack, notifications-dms-mentions-all-networks-mac, cross-post-bluesky-x-linkedin-mastodon-mac
+related: post-video-bluesky-mastodon-x-linkedin-substack, delete-cross-post-every-network, notifications-dms-mentions-all-networks-mac, cross-post-bluesky-x-linkedin-mastodon-mac
 mima: Substack Notes, replies and DMs in the same calm feed and inbox as your other networks.
 ---
 
@@ -38,7 +38,7 @@ Write in Mima's composer and switch on **Substack** under **Post to**. Mima publ
 - **Replies:** reply to a Note or a comment. A reply in a Note's thread can carry images or one video.
 - **Likes and restacks:** like a Note or an article, and restack it with the **Repost** button, which is Mima's name for a restack.
 - **DMs:** answer a one-to-one conversation, with up to four images.
-- **Deleting:** delete your own Notes.
+- **Deleting:** delete your own Notes. A Note you cross-posted to Bluesky or Mastodon goes from every network with one **Delete**, including copies on other cards, when Mima can delete every copy. A post with a copy Mima can't delete, such as one on X or LinkedIn, has no **Delete**; see [Can I delete a cross-post from Bluesky, Mastodon and Substack at once?](/learn/delete-cross-post-every-network/)
 
 ## How to connect Substack
 
@@ -59,7 +59,7 @@ Mima sends nothing from your Substack account until it has confirmed who is sign
 - **Publish articles.** Mima posts Notes. Writing and publishing a newsletter stays in Substack.
 - **Start a new DM.** You can answer a conversation that exists. Message requests and publication group chats do not appear.
 - **Restack with a note.** A restack from Mima is a plain restack.
-- **Add pictures or video to an article's comments.** Replies in an article's thread are text only, and Mima says so before you send.
+- **Add pictures or video to an article's comments.** Replies in an article's thread are text only, so Mima shows no attach button when you reply there.
 - **Send video in a DM.** Substack DMs from Mima take images only.
 - **Lists.** Substack has no lists for Mima to import.
 
