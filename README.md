@@ -361,10 +361,14 @@ Action (`.github/workflows/submit-new-pages.yml`, running
 1. waits until Netlify has deployed it (the live sitemap matches the commit);
 2. sends every new or updated URL to [IndexNow](https://www.indexnow.org),
    which Bing, Yandex, Seznam and Naver share. The key file is
-   `2cc6a4774d121117fdfe713396e952cb.txt` at the site root; keep it there;
-3. opens an issue, "Submit N new page(s) to Brave Search", with a checkbox per
-   new URL. Brave has no submission API, so submit each one at
-   https://search.brave.com/submit-url, tick it, and close the issue.
+   `2cc6a4774d121117fdfe713396e952cb.txt` at the site root; keep it there.
+
+Brave Search isn't notified. It has no submission API, and its
+[submit form](https://search.brave.com/submit-url) is a re-fetch request behind
+a bot check. Brave's crawler finds pages by following links, and `robots.txt`
+also lists the sitemap (we couldn't confirm whether Brave reads it). To check,
+search `site:mima.social` on Brave now and then. If a page is still missing
+after a few weeks, submit just that one by hand.
 
 Google reads the sitemap from Search Console on its own. To submit pages from
 an older range again, run the workflow by hand (Actions → Submit new pages →

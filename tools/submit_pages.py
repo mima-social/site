@@ -5,14 +5,14 @@ Run by .github/workflows/submit-new-pages.yml when a push to main changes
 sitemap.xml. It compares the sitemap with the one at --base, then:
 
 1. waits until the live sitemap matches this commit (Netlify has deployed);
-2. sends new and updated URLs to IndexNow (Bing, Yandex, Seznam, Naver);
-3. writes a Markdown checklist of the NEW URLs to --issue-body, for someone
-   to submit by hand at https://search.brave.com/submit-url (Brave has no
-   submission API).
+2. sends new and updated URLs to IndexNow (Bing, Yandex, Seznam, Naver).
+
+Brave Search has no submission API and its submit form is behind a bot check,
+so nothing is sent to Brave; its crawler finds pages by following links.
 
 Prints `new=<n>` and `updated=<n>` for GITHUB_OUTPUT. Standard library only.
 
-    python3 tools/submit_pages.py --base HEAD~1 --issue-body /tmp/brave.md
+    python3 tools/submit_pages.py --base HEAD~1
     python3 tools/submit_pages.py --base HEAD~1 --dry-run   # show, send nothing
 """
 
@@ -32,7 +32,6 @@ HOST = "www.mima.social"
 # The IndexNow key is public by design: it's served at /<key>.txt.
 INDEXNOW_KEY = "2cc6a4774d121117fdfe713396e952cb"
 INDEXNOW_ENDPOINT = "https://api.indexnow.org/indexnow"
-BRAVE_FORM = "https://search.brave.com/submit-url"
 UA = "mima-site-deploy (+https://www.mima.social)"
 
 
@@ -89,7 +88,6 @@ def indexnow(urls):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default="HEAD~1", help="commit to compare the sitemap with")
-    ap.add_argument("--issue-body", help="write the Brave checklist here when there are new URLs")
     ap.add_argument("--dry-run", action="store_true", help="list the URLs; don't wait or send")
     args = ap.parse_args()
 
@@ -112,15 +110,8 @@ def main():
     ok = status in (200, 202)
     print(f"IndexNow: HTTP {status}", file=sys.stderr)
 
-    if new and args.issue_body:
-        lines = [f"These pages went live with this deploy. Brave Search has no submission API, so please submit each one at **{BRAVE_FORM}** and tick it off.", ""]
-        lines += [f"- [ ] {u}" for u in new]
-        lines += ["", f"IndexNow (Bing, Yandex, Seznam, Naver) {'was notified automatically' if ok else f'returned HTTP {status}; check the workflow log'} "
-                  f"about {len(new) + len(updated)} new or updated URL{'s' if len(new) + len(updated) != 1 else ''}.",
-                  "", "Close this issue once every box is ticked."]
-        pathlib.Path(args.issue_body).write_text("\n".join(lines) + "\n")
-    if not ok and not (new and args.issue_body):
-        sys.exit(1)  # the issue (when there is one) reports the failure instead
+    if not ok:
+        sys.exit(f"IndexNow returned HTTP {status}.")
 
 
 if __name__ == "__main__":
