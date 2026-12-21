@@ -1,8 +1,8 @@
 name: Submit new pages
 
 # When a push to main changes sitemap.xml: wait for Netlify to deploy it,
-# notify IndexNow about new and updated pages, and open an issue listing the
-# new pages to submit to Brave Search by hand. See tools/submit_pages.py.
+# notify IndexNow about new and updated pages. See tools/submit_pages.py.
+# Brave Search is not notified: it has no submission API (see the README).
 
 on:
   push:
@@ -17,7 +17,6 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 concurrency:
   group: submit-new-pages
@@ -32,12 +31,5 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Notify IndexNow and list new pages
-        id: pages
-        run: python3 tools/submit_pages.py --base "${{ inputs.base || 'HEAD~1' }}" --issue-body brave.md >> "$GITHUB_OUTPUT"
-
-      - name: Open the Brave Search checklist
-        if: steps.pages.outputs.new != '0'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh issue create --title "Submit ${{ steps.pages.outputs.new }} new page(s) to Brave Search" --body-file brave.md
+      - name: Notify IndexNow
+        run: python3 tools/submit_pages.py --base "${{ inputs.base || 'HEAD~1' }}"
