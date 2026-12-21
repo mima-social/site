@@ -1,7 +1,8 @@
 name: Checks
 
 # Unit tests (tests/) and the site checks from /fix step 4, on every PR and
-# every push to main. Standard library only: no npm, no pip.
+# every push to main. Standard library only: no npm, no pip. Deno is installed
+# because the Markdown edge function's converter only runs there (#62).
 
 on:
   pull_request:
@@ -30,6 +31,13 @@ jobs:
         with:
           node-version: "24"
 
+      # The converter tests (tests/html-to-markdown.test.mjs) run the real
+      # Turndown conversion in a Deno child process. Keep the version in step
+      # with the one used locally.
+      - uses: denoland/setup-deno@v2.0.5
+        with:
+          deno-version: "2.9.8"
+
       - name: Python unit tests
         run: python3 -m unittest discover -s tests -v
 
@@ -38,9 +46,12 @@ jobs:
 
       - name: JavaScript parses
         run: |
-          for f in launch.js app.js track.js learn/learn.js download/download.js netlify/functions/*.mjs; do
+          for f in launch.js app.js track.js learn/learn.js download/download.js netlify/functions/*.mjs netlify/lib/*.mjs; do
             node --check "$f"
           done
+
+      - name: Edge function type-checks
+        run: deno check netlify/edge-functions/*.ts
 
       - name: Python compiles
         run: python3 -m py_compile learn-src/*.py tools/*.py app-shots/*.py tests/*.py

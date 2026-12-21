@@ -4,8 +4,8 @@ slug: connect-your-agent
 summary: Let Claude Desktop, Codex, Claude Code, Goose or another AI app on your Mac search and read your posts, mentions and DMs through Mima.
 section: AI agents
 order: 1
-updated: 2026-12-07
-app_version: 0.8.0
+updated: 2026-12-16
+app_version: 0.8.1
 related: mcp-server-bluesky-x-linkedin-mastodon
 ---
 
@@ -30,6 +30,10 @@ If your agent says Mima is not reachable, check that Mima is open and that the *
 ## Turn it off
 
 The **Local MCP server** switch at the top of **Settings > Connectors** turns every connection off at once. To remove Mima from one app, select **Disconnect** on the Claude Desktop or ChatGPT card, then quit and reopen that app.
+
+## Update Mima with an agent connected
+
+<!-- include: update-with-agent -->
 
 ## What this connection cannot do
 

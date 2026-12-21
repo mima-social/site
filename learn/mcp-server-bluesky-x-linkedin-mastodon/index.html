@@ -44,10 +44,10 @@
       "url": "https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon/",
       "mainEntityOfPage": "https://www.mima.social/learn/mcp-server-bluesky-x-linkedin-mastodon/",
       "datePublished": "2026-11-23",
-      "dateModified": "2026-12-07",
+      "dateModified": "2026-12-16",
       "articleSection": "AI agents",
       "inLanguage": "en",
-      "timeRequired": "PT5M",
+      "timeRequired": "PT6M",
       "author": {
         "@id": "https://www.mima.social/#organization"
       },
@@ -162,6 +162,30 @@
             "@type": "Answer",
             "text": "Mima 0.7.0 or later, on an Apple Silicon Mac."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I update Mima while an AI app is connected?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, from Mima 0.8.1 on. When you select Restart to update, Mima closes its connection to your AI apps so the update can install. Your AI app may need a restart afterwards to reach Mima again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does Mima keep asking me to restart to update?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You are probably updating from Mima 0.7.0 or 0.8.0 with an AI app connected. Those versions can't close the connection themselves. Quit Claude Desktop, ChatGPT or Codex once, then update."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need to quit my AI app before installing Mima from the download?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If you install Mima from the download instead of updating inside Mima, first quit Claude Desktop, ChatGPT, Codex and any other AI app connected to Mima."
+          }
         }
       ]
     }
@@ -209,8 +233,8 @@
     <aside class="margin" aria-label="About this guide">
       <dl class="facts">
         <div><dt>Topic</dt><dd><a href="/learn/topics/ai-agents/">AI agents</a></dd></div>
-        <div><dt>Updated</dt><dd><time datetime="2026-12-07">7 Dec 2026</time></dd></div>
-        <div><dt>Reading time</dt><dd>5 min</dd></div>
+        <div><dt>Updated</dt><dd><time datetime="2026-12-16">16 Dec 2026</time></dd></div>
+        <div><dt>Reading time</dt><dd>6 min</dd></div>
         <div><dt>Plain text</dt><dd><a href="/learn/mcp-server-bluesky-x-linkedin-mastodon.md" type="text/markdown">Markdown version</a></dd></div>
       </dl>
       <nav class="toc" aria-labelledby="toc-title"><h2 id="toc-title">On this page</h2><ol><li class="l2"><a href="#tldr">TL;DR</a></li><li class="l2"><a href="#what-an-mcp-server-does-for-your-social-accounts">What an MCP server does for your social accounts</a></li><li class="l2"><a href="#how-to-connect-claude-desktop-codex-goose-or-another-agent">How to connect Claude Desktop, Codex, Goose or another agent</a></li><li class="l2"><a href="#what-you-can-ask-your-agent">What you can ask your agent</a></li><li class="l2"><a href="#what-stays-on-your-mac-and-what-your-agent-sees">What stays on your Mac, and what your agent sees</a></li><li class="l2"><a href="#when-another-kind-of-mcp-server-fits-better">When another kind of MCP server fits better</a></li><li class="l2"><a href="#faq">FAQ</a></li></ol></nav>
@@ -249,6 +273,9 @@
 <p><strong>Does it work with ChatGPT?</strong> With Codex in the ChatGPT desktop app, yes. Ordinary ChatGPT chats cannot reach a server on your Mac.</p>
 <p><strong>Does Mima need to be open?</strong> Yes. If Mima is closed or the server is off, your agent is told that Mima is not reachable.</p>
 <p><strong>Which version of Mima do I need?</strong> Mima 0.7.0 or later, on an Apple Silicon Mac.</p>
+<p><strong>Can I update Mima while an AI app is connected?</strong> Yes, from Mima 0.8.1 on. When you select <strong>Restart to update</strong>, Mima closes its connection to your AI apps so the update can install. Your AI app may need a restart afterwards to reach Mima again.</p>
+<p><strong>Why does Mima keep asking me to restart to update?</strong> You are probably updating from Mima 0.7.0 or 0.8.0 with an AI app connected. Those versions can't close the connection themselves. Quit Claude Desktop, ChatGPT or Codex once, then update.</p>
+<p><strong>Do I need to quit my AI app before installing Mima from the download?</strong> Yes. If you install Mima from the download instead of updating inside Mima, first quit Claude Desktop, ChatGPT, Codex and any other AI app connected to Mima.</p>
 <p>Step-by-step: <a href="/guides/connect-your-agent/">Connect your AI agent to Mima</a></p>
     </div>
     <section class="try" aria-labelledby="try-title">

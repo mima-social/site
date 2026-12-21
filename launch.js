@@ -1,7 +1,75 @@
+// The phone download sheet's two requests, kept apart on purpose (#23), as on
+// /download:
+//   1. /api/email-download sends the download link. It is never told about
+//      the "send me updates" tick.
+//   2. A ticked address then goes to the same Loops form as the landing
+//      page's signup, so Loops sends a confirmation email (double opt-in)
+//      before anyone joins the list. A stranger's address can't be signed up.
+//      The Updates list must be Public in Loops for the form to accept it.
+// tests/launch.test.mjs loads this file without a page, so each part below
+// stops when there is no document.
+var MimaSheet = (function () {
+  "use strict";
+  var LOOPS_FORM = "https://app.loops.so/api/newsletter-form/cmqbfegi407730j0m5jakbstp";
+  var UPDATES_LIST = "cmqydyxrc4l7d0jy7drbq25ig";
+  var SOURCE = "Mobile download sheet at mima.social 2026.q4";
+
+  function emailRequest(email, website) {
+    return {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email, website: website })
+    };
+  }
+  function updatesRequest(email) {
+    return {
+      url: LOOPS_FORM,
+      options: {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: "email=" + encodeURIComponent(email) +
+          "&source=" + encodeURIComponent(SOURCE) +
+          "&mailingLists=" + encodeURIComponent(UPDATES_LIST),
+        keepalive: true
+      }
+    };
+  }
+  // Only with the box ticked, after the download email went, and never for a
+  // bot that filled the honeypot.
+  function wantsUpdates(state) {
+    return !!(state && state.ticked && state.sent && !state.website);
+  }
+  var api = { emailRequest: emailRequest, updatesRequest: updatesRequest, wantsUpdates: wantsUpdates };
+  if (typeof module === "object" && module.exports) module.exports = api;
+  return api;
+})();
+
+// Which headline words rotate. fits(word) says whether the heading keeps its
+// width and lines with that word in it; the list repeats the first word at
+// the end for the no-script reading, and that repeat never rotates. After a
+// width change the rotation carries on from the word showing, or from the
+// start if that word no longer fits.
+var MimaSwap = (function () {
+  "use strict";
+  function fitting(all, fits) {
+    return all.filter(function (word, i) {
+      if (i > 0 && word === all[0]) return false;
+      return fits(word);
+    });
+  }
+  function place(words, showing) {
+    return Math.max(0, words.indexOf(showing));
+  }
+  var api = { fitting: fitting, place: place };
+  if (typeof module === "object" && module.exports) module.exports.MimaSwap = api;
+  return api;
+})();
+
 // Launch page motion: the wordmark draw-on, the rotating headline word and the
 // feature showcase. Everything is readable without it.
 (function () {
   "use strict";
+  if (typeof document === "undefined") return;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var ease = "cubic-bezier(0.45, 0, 0.55, 1)";
 
@@ -22,9 +90,13 @@
 
   // "none of the algorithms. / drama. / ads. …" keeps cycling. The word's box
   // glides to each new width so the rest of the line slides rather than
-  // jumps. Only words that keep the heading on its current lines take part
+  // jumps. Only words that fit the heading's width (phones are narrower than
+  // the longest one) and keep it on its current lines take part
   // ("missed conversations." usually sits out), and the heading height is
-  // locked. It holds while the tab is hidden.
+  // locked. Both are worked out again when the window's width changes, so a
+  // window narrowed after loading doesn't clip and a widened one gets the
+  // long word back. One timer drives the rotation. It holds while the tab is
+  // hidden.
   var swap = document.querySelector(".swap");
   if (swap && !reduce) {
     var all = swap.getAttribute("data-words").split("|");
@@ -38,31 +110,54 @@
       meas.textContent = word;
       return meas.getBoundingClientRect().width;
     };
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
-      var base = h1.offsetHeight;
-      var words = all.filter(function (word, i) {
-        if (i > 0 && word === all[0]) return false;
-        swap.textContent = word;
-        return h1.offsetHeight === base;
-      });
+    var words = [];
+    var w = 0;
+    var showing = all[0];
+    var spin = null;
+    var next = function () {
+      spin = null;
+      if (words.length < 2) return;
+      if (document.hidden) { spin = setTimeout(next, 1000); return; }
+      w = (w + 1) % words.length;
+      showing = words[w];
+      swap.classList.add("out");
+      swap.style.width = widthOf(showing) + "px";
+      spin = setTimeout(function () {
+        swap.textContent = showing;
+        swap.classList.remove("out");
+        spin = setTimeout(next, w === 0 ? 2600 : 1600);
+      }, 350);
+    };
+    var fit = function () {
+      swap.classList.remove("sizing");
+      swap.style.width = "";
+      h1.style.minHeight = "";
       swap.textContent = all[0];
+      var base = h1.offsetHeight;
+      words = MimaSwap.fitting(all, function (word) {
+        swap.textContent = word;
+        return h1.offsetHeight === base && widthOf(word) <= h1.clientWidth;
+      });
+      w = MimaSwap.place(words, showing);
+      showing = words[w] || all[0];
+      swap.textContent = showing;
       h1.style.minHeight = base + "px";
       if (words.length < 2) return;
-      swap.style.width = widthOf(all[0]) + "px";
+      swap.style.width = widthOf(showing) + "px";
+      void swap.offsetWidth;
       swap.classList.add("sizing");
-      var w = 0;
-      var next = function () {
-        if (document.hidden) { setTimeout(next, 1000); return; }
-        w = (w + 1) % words.length;
-        swap.classList.add("out");
-        swap.style.width = widthOf(words[w]) + "px";
-        setTimeout(function () {
-          swap.textContent = words[w];
-          swap.classList.remove("out");
-          setTimeout(next, w === 0 ? 2600 : 1600);
-        }, 350);
-      };
-      setTimeout(next, 1100);
+      if (!spin) spin = setTimeout(next, 1100);
+    };
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () {
+      fit();
+      var wide = window.innerWidth;
+      var settle = null;
+      window.addEventListener("resize", function () {
+        if (window.innerWidth === wide) return;
+        wide = window.innerWidth;
+        clearTimeout(settle);
+        settle = setTimeout(fit, 150);
+      });
     });
   }
 
@@ -171,6 +266,7 @@
 // with its button, and stays still under reduced motion.
 (function () {
   "use strict";
+  if (typeof document === "undefined") return;
   var win = document.querySelector(".scroller-win");
   var btn = win && win.querySelector(".scroll-pause");
   if (!win || !btn) return;
@@ -191,6 +287,7 @@
 // the video is never fetched there.
 (function () {
   "use strict";
+  if (typeof document === "undefined") return;
   var win = document.querySelector(".chat-win");
   var video = win && win.querySelector("video");
   var btn = document.querySelector(".chat-cap .chat-pause");
@@ -223,6 +320,7 @@
 // motion and while the tab is hidden.
 (function () {
   "use strict";
+  if (typeof document === "undefined") return;
   var layer = document.querySelector(".doodles");
   if (!layer || !layer.animate || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var shapes = { SimpleHoop: [158, 51], MLoop: [94, 128], DoubleLoop: [201, 122], BounceIn: [191, 97], Repeat: [278, 58], Upset: [178, 169] };
@@ -267,6 +365,7 @@
 // downloads that start (mima-social/site#16, #81).
 (function () {
   "use strict";
+  if (typeof document === "undefined") return;
 
   function track(event, link, placement) {
     // Never block the download: without track.js the click still goes through.
@@ -328,15 +427,17 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { fail("Enter a valid email address."); input.focus(); return; }
     submit.disabled = true;
     submit.setAttribute("aria-busy", "true");
-    fetch("/api/email-download", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email: email, updates: updates.checked, website: form.elements.website.value })
-    })
+    var website = form.elements.website.value;
+    fetch("/api/email-download", MimaSheet.emailRequest(email, website))
       .then(function (res) { return res.json().catch(function () { return {}; }).then(function (data) { return { ok: res.ok, data: data, status: res.status }; }); })
       .then(function (r) {
         if (r.ok && r.data.ok) {
           track("download_link_emailed", sheetLink, sheetPlacement);
+          if (MimaSheet.wantsUpdates({ ticked: updates.checked, sent: true, website: website })) {
+            var ask = MimaSheet.updatesRequest(email);
+            fetch(ask.url, ask.options).catch(function () { /* the download email already went; updates are optional */ });
+            done.querySelector(".sent-confirm").hidden = false;
+          }
           sheet.classList.add("is-done");
           done.focus();
         } else {

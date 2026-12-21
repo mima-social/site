@@ -10,3 +10,25 @@
 # Serve the page at /download itself. Without this Netlify answers /download
 # with a 301 to /download/ first; every link and email uses the short form.
 /download  /download/index.html  200!
+
+# Netlify publishes the whole repo root, so these keep the repo's own files off
+# the site (#63): the dummy app pages (fictional people and posts), the build
+# sources, tools, tests and docs. `!` forces the 404 even though the file
+# exists. The list is INTERNAL in learn-src/build.py, which also writes the
+# matching Disallow lines in robots.txt; tests/test_build.py checks both.
+/app-shots/*    /404.html  404!
+/learn-src/*    /404.html  404!
+/guides-src/*   /404.html  404!
+/content/*      /404.html  404!
+/tools/*        /404.html  404!
+/tests/*        /404.html  404!
+/netlify/*      /404.html  404!
+/README.md      /404.html  404!
+/PRODUCT.md     /404.html  404!
+/DESIGN.md      /404.html  404!
+# Folders that open PRs add: the email templates and their sources (#87), the
+# legal pages' Markdown sources (#90) and the Labs posts' sources (#47). A rule
+# for a missing path does nothing.
+/emails/*       /404.html  404!
+/legal-src/*    /404.html  404!
+/labs-src/*     /404.html  404!

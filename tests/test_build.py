@@ -75,6 +75,89 @@ class BarAndFooter(unittest.TestCase):
         self.assertIn('<a href="/learn/">Learn</a>', build.foot())
 
 
+class NotFoundPage(unittest.TestCase):
+    # #64: the 404 page. Netlify serves /404.html with a 404 status for any
+    # missing path, at any depth, so these check the HTML itself.
+    def setUp(self):
+        self.page = build.not_found_page([{"url": "/learn/what-is-mima/", "title": "What is <Mima>?"},
+                                          {"url": "/guides/install-and-connect/", "title": "Install Mima"}])
+        self.main = re.search(r"<main\b.*?</main>", self.page, re.S).group(0)
+
+    def test_title_and_noindex(self):
+        self.assertIn("<title>Page not found · Mima</title>", self.page)
+        self.assertIn('<meta name="robots" content="noindex" />', self.page)
+
+    def test_no_canonical_share_tags_or_structured_data(self):
+        for absent in ('rel="canonical"', "og:", "twitter:", "application/ld+json", 'rel="alternate"'):
+            self.assertNotIn(absent, self.page)
+
+    def test_other_pages_keep_their_canonical_and_stay_indexable(self):
+        page = build.head("T", "D", "/learn/", {})
+        self.assertIn('<link rel="canonical" href="https://www.mima.social/learn/" />', page)
+        self.assertIn("application/ld+json", page)
+        self.assertNotIn("noindex", page)
+
+    def test_three_ways_forward_and_the_report_address(self):
+        links = re.findall(r'<a [^>]*href="([^"]+)"', self.main)
+        self.assertEqual(links, ["/", "/guides/", build.DISCORD, "mailto:aloha@mima.social"])
+
+    def test_standard_bar_and_footer(self):
+        nav = re.search(r'<nav class="bar-nav"[^>]*>(.*?)</nav>', self.page, re.S).group(1)
+        self.assertIn('<a href="/">Home</a>', nav)
+        self.assertIn('<a href="/guides/">Guides</a>', nav)  # not marked current
+        self.assertNotIn('href="/learn/"', nav)
+        self.assertIn(build.foot(), self.page)
+
+    def test_every_url_works_at_any_depth(self):
+        # The page is served at paths like /learn/old/thing/, so nothing may be relative.
+        for url in re.findall(r'(?:href|src)="([^"]+)"', self.page):
+            with self.subTest(url=url):
+                self.assertRegex(url, r"^(/|https://|mailto:|#)")
+
+    def test_copy_has_no_em_dash(self):
+        self.assertNotIn("\u2014", self.page)
+
+    def test_sends_the_ga_event_after_gtag_is_defined(self):
+        event = self.page.index('gtag("event", "page_not_found"')
+        self.assertEqual(self.page.count('"page_not_found"'), 1)
+        self.assertLess(self.page.index("function gtag()"), event)
+        self.assertIn("page_path: location.pathname", self.page)
+        self.assertIn("page_referrer: document.referrer", self.page)
+
+    def test_did_you_mean_gets_real_page_urls_only(self):
+        (raw,) = re.findall(r'<script type="application/json" id="known-pages">(.*?)</script>', self.page, re.S)
+        self.assertEqual(json.loads(raw), [["/learn/what-is-mima/", "What is <Mima>?"],
+                                           ["/guides/install-and-connect/", "Install Mima"]])
+        self.assertNotIn("<", raw)  # a title can't close the script element
+
+    def test_generated_file_is_committed_and_left_out_of_crawler_files(self):
+        root = build.ROOT
+        built = (root / "404.html").read_text()
+        self.assertIn("<title>Page not found · Mima</title>", built)
+        self.assertIn('<meta name="robots" content="noindex" />', built)
+        for name in ("sitemap.xml", "llms.txt"):
+            self.assertNotIn("/404", (root / name).read_text(), name)
+        topics = build.load_topics()
+        articles = build.load_articles(topics)
+        self.assertNotIn("/404", build.sitemap(topics, articles, build.load_guides()))
+
+    def test_draws_the_landing_page_squiggle(self):
+        # #67 review: the decorative loop is copied from index.html's sq-MLoop
+        # symbol at build time; the build must not silently drop or break it.
+        index = (build.ROOT / "index.html").read_text()
+        view_box, d = re.search(r'<symbol id="sq-MLoop" viewBox="([^"]+)"><path pathLength="1" d="([^"]+)"', index).groups()
+        svg = (f'<svg class="lost-loop" viewBox="{view_box}" aria-hidden="true" focusable="false">'
+               f'<path pathLength="1" d="{d}"/></svg>')
+        self.assertEqual(self.main.count('class="lost-loop"'), 1)
+        self.assertIn(svg, self.main)
+        self.assertLess(self.main.index(svg), self.main.index("<h1>"))
+        self.assertIn(svg, (build.ROOT / "404.html").read_text())
+
+    def test_a_missing_squiggle_stops_the_build(self):
+        with self.assertRaises(ValueError):
+            build.squiggle("NoSuchSquiggle")
+
+
 if __name__ == "__main__":
     unittest.main()
 
@@ -107,6 +190,35 @@ STEPS = ("1. Open **Settings**.\n\n"
          "2. Select **Connect**.\n"
          "3. Quit and reopen.\n\n"
          "   ![The whole flow](/site-assets/app/b.mp4)\n")
+
+
+class AgentsMarkdownScope(unittest.TestCase):
+    """robots.txt and llms.txt tell agents where `Accept: text/markdown` works
+    (#62): only the routes netlify.toml gives the edge function, the home
+    page, /learn/ and /guides/. Never "any page": /download stays HTML."""
+
+    def assert_scoped(self, text):
+        self.assertNotRegex(text, r"(?i)any page on|ask any page")
+        self.assertIn("home page", text)
+        self.assertIn("/learn/", text)
+        self.assertIn("/guides/", text)
+
+    def test_robots_template_names_the_markdown_routes(self):
+        self.assert_scoped(build.ROBOTS.split("User-agent")[0])
+
+    def test_llms_agents_line_is_regenerated(self):
+        old = "# Mima\n\n- Made by us.\n- For AI agents: send the header `Accept: text/markdown` to any page on x.\n\n## Learn\n"
+        new = build.put_agents_line(old)
+        self.assertEqual(build.put_agents_line(new), new)
+        line = [l for l in new.splitlines() if l.startswith("- For AI agents:")]
+        self.assertEqual(len(line), 1)
+        self.assert_scoped(line[0])
+        self.assertIn("/download", line[0])
+
+    def test_committed_files_are_scoped(self):
+        for name in ("robots.txt", "llms.txt"):
+            text = (_paths.ROOT / name).read_text()
+            self.assertNotRegex(text, r"(?i)any page on|ask any page", name)
 
 
 class Guides(unittest.TestCase):
@@ -445,3 +557,131 @@ class DownloadPlacements(unittest.TestCase):
         self.assertIn("(https://www.mima.social/download?from=guide)", guide)
         mailer = (_paths.ROOT / "netlify" / "functions" / "email-download.mjs").read_text()
         self.assertIn('const DOWNLOAD_URL = "https://www.mima.social/download?from=email";', mailer)
+
+
+# ---------------------------------------------------------------- what's public (#63)
+
+import urllib.robotparser  # noqa: E402
+
+ROOT = pathlib.Path(build.ROOT)
+INTERNAL_URLS = [
+    "/app-shots/board.html", "/app-shots/README.md", "/learn-src/build.py",
+    "/guides-src/guides/install-and-connect.md", "/content/partials/connect-agent-howto.md",
+    "/tools/submit_pages.py", "/tests/test_build.py", "/netlify/functions/email-download.mjs",
+    "/README.md", "/PRODUCT.md", "/DESIGN.md",
+]
+# Folders that open PRs add (#87 emails/, #90 legal-src/, #47 labs-src/): blocked
+# before they land, so there is no file to name yet. Move a path to INTERNAL_URLS
+# when one exists.
+COMING_INTERNAL_URLS = ["/emails/any-template.mjml", "/emails/", "/legal-src/any-page.md",
+                        "/labs-src/labs.py", "/labs-src/posts/any-post.md", "/labs-src/"]
+PUBLIC_URLS = [
+    "/", "/learn/", "/learn/index.md", "/learn/topics/posting/", "/guides/", "/guides/index.md",
+    "/site-assets/app/board.webp", "/llms.txt", "/sitemap.xml", "/launch.css", "/download",
+    "/oauth/bluesky/client-metadata.json",
+]
+
+
+# Pages that may be in the sitemap: the home page, Learn, Guides, Labs posts
+# (#47; never its drafts at /labs/drafts/) and the legal pages (#90). Every other
+# path stays out, even a real page: /download is noindex, for one.
+SITEMAP_SECTIONS = ("/learn/", "/guides/", "/labs/")
+SITEMAP_PAGES = ("/", "/privacy/", "/terms/")
+NEVER_IN_SITEMAP = ("/labs/drafts/",)
+
+
+def sitemap_path_ok(path):
+    """True if `path` may be listed in sitemap.xml at all."""
+    if not path.endswith("/") or path.startswith(NEVER_IN_SITEMAP):
+        return False
+    return path in SITEMAP_PAGES or path.startswith(SITEMAP_SECTIONS)
+
+
+class SitemapRule(unittest.TestCase):
+    """The rule for sitemap paths, including the pages open PRs add."""
+
+    def test_allows_public_pages_and_those_open_prs_add(self):
+        for path in ("/", "/learn/", "/learn/topics/posting/", "/guides/install-and-connect/",
+                     "/privacy/", "/terms/", "/labs/", "/labs/some-post/"):
+            with self.subTest(path=path):
+                self.assertTrue(sitemap_path_ok(path))
+
+    def test_rejects_drafts_internals_and_other_files(self):
+        for path in ("/labs/drafts/", "/labs/drafts/some-post/", "/labs-src/posts/x/",
+                     "/labs/some-post.md", "/app-shots/board.html", "/app-shots/", "/privacy.md",
+                     "/terms.md", "/download", "/download/", "/emails/", "/legal-src/",
+                     "/content/partials/", "/README.md", "/privacy/old/", "/sitemap.xml"):
+            with self.subTest(path=path):
+                self.assertFalse(sitemap_path_ok(path))
+
+
+class RealSitemap(unittest.TestCase):
+    """The generated sitemap.xml, as committed and served, lists real public pages only."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = ET.fromstring((ROOT / "sitemap.xml").read_text())
+        cls.locs = [u.find("s:loc", NS).text for u in root.findall("s:url", NS)]
+
+    def test_every_url_is_a_real_public_page(self):
+        self.assertGreater(len(self.locs), 3)
+        robots = urllib.robotparser.RobotFileParser()
+        robots.parse(build.ROBOTS.splitlines())
+        for loc in self.locs:
+            with self.subTest(loc=loc):
+                self.assertTrue(loc.startswith(build.SITE + "/"), "not on the site")
+                path = loc[len(build.SITE):]
+                self.assertTrue(sitemap_path_ok(path), "not a page the sitemap may list")
+                self.assertFalse(Internals.covered(path), "a path _redirects hides")
+                self.assertTrue(robots.can_fetch("*", loc), "robots.txt disallows it")
+                page = ROOT / path.strip("/") / "index.html"
+                self.assertTrue(page.is_file(), "no generated index.html")
+                html = page.read_text()
+                self.assertNotRegex(html, r'<meta name="robots" content="[^"]*noindex', "page is noindex")
+                self.assertIn(f'<link rel="canonical" href="{loc}" />', html, "canonical is elsewhere")
+
+    def test_no_url_is_listed_twice(self):
+        self.assertEqual(len(self.locs), len(set(self.locs)))
+
+
+class Internals(unittest.TestCase):
+    """Repo internals are blocked for crawlers and 404 in production."""
+
+    def robots(self):
+        parser = urllib.robotparser.RobotFileParser()
+        parser.parse(build.ROBOTS.splitlines())
+        return parser
+
+    def test_robots_disallows_internal_paths(self):
+        robots = self.robots()
+        for path in INTERNAL_URLS + COMING_INTERNAL_URLS:
+            with self.subTest(path=path):
+                self.assertFalse(robots.can_fetch("*", build.SITE + path))
+
+    def test_robots_still_allows_public_pages(self):
+        robots = self.robots()
+        for path in PUBLIC_URLS:
+            with self.subTest(path=path):
+                self.assertTrue(robots.can_fetch("*", build.SITE + path))
+
+    def test_robots_file_matches_the_source(self):
+        self.assertEqual((ROOT / "robots.txt").read_text(), build.ROBOTS)
+
+    def test_redirects_force_a_404_for_every_internal_path(self):
+        rules = [line.split() for line in (ROOT / "_redirects").read_text().splitlines()
+                 if line.strip() and not line.startswith("#")]
+        forced = {r[0] for r in rules if r[-1] == "404!"}
+        self.assertEqual(forced, set(build.INTERNAL))
+
+    @staticmethod
+    def covered(path):
+        return any(path == rule or (rule.endswith("/*") and path.startswith(rule[:-1])) for rule in build.INTERNAL)
+
+    def test_sample_internal_files_exist_and_are_covered(self):
+        for path in INTERNAL_URLS:
+            with self.subTest(path=path):
+                self.assertTrue((ROOT / path.lstrip("/")).is_file(), "test names a file that is gone")
+                self.assertTrue(self.covered(path))
+        for path in COMING_INTERNAL_URLS:
+            with self.subTest(path=path):
+                self.assertTrue(self.covered(path))
