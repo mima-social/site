@@ -202,6 +202,8 @@ h1 { font: 800 clamp(2.5rem, 5vw, 4rem)/1.04 var(--font-display); letter-spacing
 .prose video { display: block; width: 100%; height: auto; background: var(--card); }
 .prose img, .prose video { border-radius: 16px; box-shadow: 0 1px 0 rgba(17, 17, 17, 0.04), 0 30px 70px rgba(61, 41, 82, 0.22); }
 .table-wrap { overflow-x: auto; background: var(--card); border-radius: 16px; box-shadow: 0 1px 0 rgba(17, 17, 17, 0.03), 0 12px 32px rgba(61, 41, 82, 0.08); }
+/* .table-wrap sets its own shadow, so a focused table needs the ring set again. */
+.table-wrap:focus-visible { box-shadow: 0 0 0 3px var(--ring), 0 12px 32px rgba(61, 41, 82, 0.08); }
 .prose table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; font-variant-numeric: tabular-nums; }
 .prose th, .prose td { text-align: left; padding: 12px 16px; vertical-align: top; }
 /* Phones: tighter cells, so a four-column table fits without cutting its last column. */
@@ -301,6 +303,14 @@ footer.site .soc, footer.site .soc:hover { color: #fff; }
 footer.site .soc:focus-visible { box-shadow: 0 0 0 3px var(--onyx), 0 0 0 6px var(--a-300); }
 
 /* ---- responsive ---- */
+/* Legal pages: the On this page list is longer than a laptop window. Keep the
+   sticky sidebar inside the viewport and let the list scroll on its own, so
+   every link stays reachable by mouse and keyboard. The padding and matching
+   negative margin leave room for the link pills and focus rings. */
+@media (min-width: 961px) {
+    .legal .margin { display: flex; flex-direction: column; max-height: calc(100vh - 48px); }
+    .legal .toc { min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 6px 4px 16px; margin-inline: -16px -6px; scrollbar-width: thin; scrollbar-color: var(--a-100) transparent; }
+}
 @media (max-width: 960px) {
     .intro-grid { grid-template-columns: 1fr; }
     .art { grid-template-columns: minmax(0, 1fr); grid-template-areas: "top" "margin" "prose" "try" "after"; }

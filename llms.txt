@@ -92,6 +92,13 @@ Step-by-step help for people who use Mima, with the Mima release each was checke
 
 - [Connect your AI agent to Mima](https://www.mima.social/guides/connect-your-agent.md): Let Claude Desktop, Codex, Claude Code, Goose or another AI app on your Mac search and read your posts, mentions and DMs through Mima. (Works with Mima 0.8.1.)
 
+## Legal
+
+The documents that apply to Mima, from Mima Labs Ltd. Each is Markdown at the link below; the HTML version is at the same path without `.md`.
+
+- [Mima Labs Privacy Notice](https://www.mima.social/privacy.md): last updated 19 November 2026.
+- [Platform Terms of Use](https://www.mima.social/terms.md): last updated 1 September 2026.
+
 ## Optional
 
 - [Contact](mailto:aloha@mima.social): aloha@mima.social
