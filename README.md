@@ -345,6 +345,11 @@ python3 -m unittest discover -s tests
 node --test "tests/**/*.test.mjs"   # Node 24 needs the glob; `tests/` alone fails
 ```
 
+Run `sh tools/check.sh` for the full local checks with compact output.
+It requires Deno, stops on the first failing command, rebuilds the pages and
+shows Git status so you can review unexpected changes. Keep its file lists
+in step with the workflow. The advisory Guides drift report runs separately.
+
 The **Checks** GitHub Action (`.github/workflows/checks.yml`) runs both on every
 pull request and push to `main`, along with the JS syntax check (add any new
 script to its list), the edge function's type check (`deno check`), Python compile,
