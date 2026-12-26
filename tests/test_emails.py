@@ -21,6 +21,29 @@ EMAILS = _paths.ROOT / "emails"
 ASSETS = _paths.ROOT / "site-assets" / "email"
 SITE = "https://www.mima.social/"
 PINK = "#e0004a"
+BOOK = "https://app.reclaim.ai/m/nearest-nabors/mima-meet"
+
+# The owner's welcome (#86, 2026-12-17), kept word for word. Her text had
+# no full stop after two lines; those are added. The rest is hers.
+OWNER_SITE_WELCOME = (
+    "Hi, RL Nabors here, founder of Mima. Thanks for signing up. Mima is one app for your social networks, running on your Mac.",
+    "Download Mima for macOS",
+    "Three things Mima can do for you",
+    "One timeline",
+    "Combine your X, LinkedIn, Bluesky, Mastodon and more in a single feed, organized by recency, no algorithm. "
+    "Read it as a list or flip it to the board view, to see it all at once.",
+    "Write once, post everywhere",
+    "Write it, tick the networks, send. Mima handles the differences between them so you're not copying and pasting four times.",
+    "Don't check mentions, have conversations",
+    "Every DM, reply and mention from every network can be found in one universal inbox. "
+    "Leave it open while you work and stop checking your phone every 15 minutes.",
+    "Connect one network and you'll see. Connect two, and you'll never go back.",
+    "Mima is in public beta and free to try. Download her, then connect one network. "
+    "That's the whole first step; the timeline fills in from there.",
+    "You'll hear from me when something changes: new networks, new features. Reply to this email if you have any "
+    "questions or run into anything. I read all of them! Or put some time on my calendar and show me how you're using Mima.",
+    "\u2014RL Nabors & the Mima team",
+)
 
 import email_assets  # noqa: E402  (tools/ is on sys.path through _paths)
 
@@ -72,52 +95,60 @@ class Templates(unittest.TestCase):
         self.assertNotIn("for mac", text)
         self.assertNotIn(PINK, text, "pink marks the download action only (DESIGN.md, the One Pink Rule)")
 
-    def test_the_site_welcome_has_exactly_one_pink_download_button(self):
+    def test_pink_in_the_site_welcome_is_only_its_two_download_buttons(self):
+        # The owner's own welcome (2026-12-17) asks for Download twice, at the
+        # top and after the pitch, like the landing page's hero and closing
+        # band. Pink still marks the download action and nothing else.
         root = ET.fromstring(source("site-welcome"))
         pink = [el for el in root.iter() if PINK in el.attrib.values()]
-        self.assertEqual([el.tag for el in pink], ["mj-button"])
-        # Tagged like the site's own Download links (#83), so the download
-        # page can say this click came from the welcome email. Not
-        # `from=email`: that is the emailed download link, which a phone is
-        # told to open on its Mac.
-        self.assertEqual(pink[0].get("href"), SITE + "download?from=email_welcome")
-        self.assertEqual(body("site-welcome").count(PINK), 1)
+        self.assertEqual([el.tag for el in pink], ["mj-button", "mj-button"])
+        for button in pink:
+            # Tagged like the site's own Download links (#83), so the download
+            # page can say this click came from the welcome email. Not
+            # `from=email`: that is the emailed download link, which a phone is
+            # told to open on its Mac.
+            self.assertEqual(button.get("href"), SITE + "download?from=email_welcome")
+            self.assertEqual(button.text, "Download Mima for macOS")
+        self.assertEqual(body("site-welcome").count(PINK), 2)
 
     def test_the_only_merge_tag_is_the_unsubscribe_link(self):
         # Loops does not send an email whose tag has no value, and a fallback
         # cannot be written in MJML, so a name tag would stop sends to people
-        # who gave only an address.
+        # who gave only an address. Loops.test_the_only_braces_are_loops_tags
+        # holds every other brace out.
         for name in email_assets.TEMPLATES:
             with self.subTest(name):
-                tags = re.findall(r"\{[A-Za-z_:.\[\]]+\}", re.sub(r"<mj-style>.*?</mj-style>", "", body(name), flags=re.S))
-                self.assertEqual(tags, ["{unsubscribe_link}"])
+                self.assertEqual(re.findall(r"\{[^{}]*\}", source(name)), ["{unsubscribe_link}"])
+
+    def test_no_style_block(self):
+        # A style block is CSS, and CSS is braces. Styles are attributes.
+        for name in email_assets.TEMPLATES:
+            with self.subTest(name):
+                self.assertNotIn("<mj-style", source(name))
 
     def test_the_network_row_is_the_five_shipped_networks_in_the_apps_order(self):
-        for name in email_assets.TEMPLATES:
-            with self.subTest(name):
-                self.assertEqual(re.findall(r"email/net-(\w+)\.png", source(name)),
-                                 ["bluesky", "linkedin", "mastodon", "substack", "x"])
+        # Only the app welcome has the row, under "Connect another network".
+        # The site welcome is the owner's text, which names the networks.
+        nets = ["bluesky", "linkedin", "mastodon", "substack", "x"]
+        self.assertEqual(re.findall(r"img/net-(\w+)\.png", source("app-welcome")), nets)
+        self.assertIn("Bluesky, LinkedIn, Mastodon, Substack and X", body("app-welcome"))
+        self.assertEqual(re.findall(r"img/net-(\w+)\.png", source("site-welcome")), [])
 
     def test_the_network_row_fits_a_320px_phone(self):
         # Review round 2: at 320px the row of five tiles was 290px wide in a
         # 256px column, so both emails scrolled sideways by 34px (measured on
-        # MJML 4.16.1's output in Chrome). On phones the names hide, so the
-        # row is five tiles, each its width plus its cell's side padding.
-        for name in email_assets.TEMPLATES:
-            with self.subTest(name):
-                src = source(name)
-                phone = re.search(r"@media only screen and \(max-width: 480px\) \{(.*?)\n      \}", src, re.S).group(1)
-                pad = re.search(r"\.nets td \{ padding: 0 (\d+)px !important; \}", phone)
-                img = re.search(r"\.nets img \{ width: (\d+)px !important; height: (\d+)px !important; \}", phone)
-                section = next(s for s in ET.fromstring(src).find("mj-body") if "net-bluesky.png" in ET.tostring(s, encoding="unicode"))
-                gutter = int(re.findall(r"(\d+)px", section.get("padding"))[1])
-                tiles = len(re.findall(r"email/net-\w+\.png", src))
-                tile = int(img.group(1)) if img else 48
-                cell = int(pad.group(1)) if pad else 7
-                self.assertEqual(tiles, 5)
-                if img:
-                    self.assertEqual(img.group(1), img.group(2), "square tiles")
-                self.assertLessEqual(tiles * (tile + 2 * cell), 320 - 2 * gutter)
+        # MJML 4.16.1's output in Chrome). A media query shrank it then, but a
+        # media query is CSS, and Loops reads CSS braces as merge tags. So the
+        # row fits at every width: five tiles, each its width plus its cell's
+        # side padding, with the names on a line of their own.
+        src = source("app-welcome")
+        section = next(s for s in ET.fromstring(src).find("mj-body") if "net-bluesky.png" in ET.tostring(s, encoding="unicode"))
+        gutter = int(re.findall(r"(\d+)px", section.get("padding"))[1])
+        cells = re.findall(r'<td style="padding:0 (\d+)px;"><img src="img/net-\w+\.png" width="(\d+)" height="(\d+)"', src)
+        self.assertEqual(len(cells), 5)
+        for pad, width, height in cells:
+            self.assertEqual(width, height, "square tiles")
+        self.assertLessEqual(sum(int(w) + 2 * int(p) for p, w, _ in cells), 320 - 2 * gutter)
 
     def test_the_app_welcome_is_true_before_mima_is_installed(self):
         # Review round 2: Product updates also gets the phone sheet's and the
@@ -129,12 +160,42 @@ class Templates(unittest.TestCase):
                 self.assertFalse(claim in text, f"the app welcome says {claim!r}")
 
     def test_every_link_goes_somewhere_known(self):
-        allowed = {SITE, SITE + "download?from=email_welcome", SITE + "guides/?from=email_app_welcome",
+        allowed = {SITE, SITE + "download?from=email_welcome",
+                   SITE + "guides/install-and-connect/?from=email_app_welcome",
+                   SITE + "guides/find-your-way-around/?from=email_app_welcome",
+                   SITE + "guides/connect-your-agent/?from=email_app_welcome",
+                   BOOK + "?from=email_welcome", BOOK + "?from=email_app_welcome",
                    "https://discord.gg/KE3utP26kG", "{unsubscribe_link}"}
         for name in email_assets.TEMPLATES:
             with self.subTest(name):
-                self.assertLessEqual(set(re.findall(r'href="([^"]+)"', body(name))), allowed)
-        self.assertTrue((_paths.ROOT / "guides" / "index.html").exists())
+                links = re.findall(r'href="([^"]+)"', re.sub(r"<mj-font [^>]*/>", "", body(name)))
+                self.assertLessEqual(set(links), allowed)
+
+    def test_the_web_fonts_come_from_a_stylesheet_on_the_site(self):
+        # @font-face is CSS, so it lives in a file the templates link with
+        # <mj-font>, not in the template.
+        css = (_paths.ROOT / "site-assets" / "email-fonts.css").read_text()
+        for name in email_assets.TEMPLATES:
+            with self.subTest(name):
+                fonts = re.findall(r'<mj-font name="(\w+)" href="([^"]+)" />', source(name))
+                self.assertEqual(fonts, [("MimaUI", SITE + "site-assets/email-fonts.css"),
+                                         ("MimaDisplay", SITE + "site-assets/email-fonts.css")])
+        for family, file in (("MimaDisplay", "MimaDisplay-ExtraBold"), ("MimaUI", "MimaUI-Regular"), ("MimaUI", "MimaUI-SemiBold")):
+            with self.subTest(file):
+                self.assertIn(f'font-family: "{family}"; src: url("{SITE}site-assets/{file}.subset.woff2")', css)
+                self.assertTrue((_paths.ROOT / "site-assets" / f"{file}.subset.woff2").exists())
+        for guide in ("install-and-connect", "find-your-way-around", "connect-your-agent"):
+            self.assertTrue((_paths.ROOT / "guides" / guide / "index.html").exists(), guide)
+
+    def test_both_emails_link_to_book_time_with_rl(self):
+        # The app's "Book a call" link (mima-social/desktop v0.8.1,
+        # src/components/Feedback/feedbackActions.ts). Reclaim shows the same
+        # booking page with a query string, so it is tagged like site links.
+        tags = {"site-welcome": "email_welcome", "app-welcome": "email_app_welcome"}
+        for name, tag in tags.items():
+            with self.subTest(name):
+                self.assertIn(f'<a href="{BOOK}?from={tag}"', body(name))
+                self.assertIn(">put some time on my calendar</a> and show me how you're using Mima.", body(name))
 
     def test_download_and_guide_links_say_which_email_they_are_in(self):
         tags = {"site-welcome": "email_welcome", "app-welcome": "email_app_welcome"}
@@ -145,15 +206,17 @@ class Templates(unittest.TestCase):
                     seen += 1
                     with self.subTest(name, href=href):
                         self.assertTrue(href.endswith("?from=" + tag), href)
-        self.assertEqual(seen, 2)
+        self.assertEqual(seen, 5, "two Download buttons and three guides")
 
     def test_every_picture_is_in_site_assets_email_with_a_sidecar(self):
+        # The zip's img/ copies come from site-assets/email/, which also
+        # serves the previews and keeps each picture's sidecar.
         for name in email_assets.TEMPLATES:
             for url in re.findall(r'src="([^"]+)"', source(name)):
                 with self.subTest(name=name, url=url):
-                    self.assertTrue(url.startswith(SITE + "site-assets/email/"), "absolute, on www.mima.social")
+                    self.assertTrue(url.startswith("img/"), "relative, in the zip's img/ folder")
                     self.assertNotRegex(url, r"\.(svg|webp)$", "Gmail and Outlook do not show these")
-                    path = _paths.ROOT / url[len(SITE):]
+                    path = ASSETS / url[len("img/"):]
                     self.assertTrue(path.exists(), f"{path} is missing")
                     self.assertTrue(json.loads((path.parent / (path.name + ".json")).read_text())["prompt"])
 
@@ -163,19 +226,62 @@ class Templates(unittest.TestCase):
             for image in root.find("mj-body").iter("mj-image"):
                 with self.subTest(name=name, src=image.get("src")):
                     self.assertTrue(image.get("alt"))
-                    if "/header." not in image.get("src"):
+                    if image.get("src") == "img/rln-signature.png":
+                        self.assertEqual(image.get("alt"), "RL Nabors")
+                    elif "header." not in image.get("src"):
                         self.assertIn("made up", image.get("alt"))
             self.assertIn("The people and posts are made up.", body(name))
+
+
+class Loops(unittest.TestCase):
+    """What Loops does to an uploaded zip (#86, the owner's import on 2026-12-17)."""
+
+    # Loops reads every {...} in index.mjml as a merge tag and does not send an
+    # email whose tag has no value. A CSS rule in <mj-style> (`.x { ... }`) is
+    # read as a tag too, so the import reported "missing variables". Only real
+    # Loops tags may hold braces, anywhere in the file, comments included.
+    LOOPS_TAGS = ("{unsubscribe_link}",)
+
+    def test_the_only_braces_are_loops_tags(self):
+        for name in email_assets.TEMPLATES:
+            with self.subTest(name):
+                text = source(name)
+                for tag in self.LOOPS_TAGS:
+                    text = text.replace(tag, "")
+                stray = [m.start() for m in re.finditer(r"[{}]", text)]
+                self.assertEqual(stray, [], "a brace that is not a Loops tag: Loops reads it as a missing variable")
+
+    def test_pictures_are_in_the_zip_under_img_and_linked_relatively(self):
+        # Loops hosts the pictures in the zip's img/ folder and rewrites each
+        # path to its own URL. It does not document absolute picture URLs, and
+        # the owner's import showed them broken.
+        for name in email_assets.TEMPLATES:
+            srcs = re.findall(r'src="([^"]+)"', body(name))
+            self.assertTrue(srcs)
+            with zipfile.ZipFile(EMAILS / "dist" / f"mima-{name}.zip") as z:
+                for src in srcs:
+                    with self.subTest(name=name, src=src):
+                        self.assertRegex(src, r"^img/[\w.-]+\.(png|jpg|gif)$")
+                        self.assertEqual(z.read(src), (ASSETS / src[4:]).read_bytes())
+                self.assertEqual(sorted(n for n in z.namelist() if n.startswith("img/")), sorted(set(srcs)),
+                                 "the zip holds exactly the pictures the template uses")
 
 
 class Copy(unittest.TestCase):
     FILES = [EMAILS / "site-welcome" / "index.mjml", EMAILS / "app-welcome" / "index.mjml",
              EMAILS / "drip-outline.md", EMAILS / "README.md"]
 
-    def test_no_em_or_en_dashes(self):
+    SIGN_OFF = "\u2014RL Nabors &amp; the Mima team"
+
+    def test_no_em_or_en_dashes_but_the_owners_sign_off(self):
+        # The owner chose the em dash in her sign-off (2026-12-17). Nowhere else.
         for path in self.FILES:
             with self.subTest(path.name):
-                self.assertNotRegex(path.read_text(), "[\u2014\u2013]")
+                text = path.read_text()
+                if path.suffix == ".mjml":
+                    self.assertEqual(text.count(self.SIGN_OFF), 1)
+                    text = text.replace(self.SIGN_OFF, "")
+                self.assertNotRegex(text, "[\u2014\u2013]")
 
     def test_no_ai_reassurance_and_no_unshipped_claims(self):
         banned = ("no ai", "without ai", "turn it on", "what's human", "own key", "api key", "windows", "linux",
@@ -186,18 +292,32 @@ class Copy(unittest.TestCase):
                 with self.subTest(name=name, phrase=phrase):
                     self.assertNotIn(phrase, text)
 
-    def test_x_and_linkedin_posting_is_described_as_assisted(self):
-        # PRODUCT.md: only index.html may say "post to every network".
-        for name in email_assets.TEMPLATES:
-            with self.subTest(name):
-                self.assertIn("For X and LinkedIn, it opens their composer with your post filled in", body(name))
-                self.assertNotIn("every network", body(name))
+    def test_posting_claims(self):
+        # The site welcome is marketing in the owner's words: "Write once,
+        # post everywhere" stands under the landing page's copy decision
+        # (PRODUCT.md, 2026-10-14). The app welcome makes no posting claim.
+        self.assertIn("Write once, post everywhere", body("site-welcome"))
+        for phrase in ("post everywhere", "post to every network", "posts directly"):
+            self.assertNotIn(phrase, body("app-welcome").lower())
 
-    def test_the_sender_is_mima_team(self):
+    def test_the_owners_site_welcome_is_word_for_word(self):
+        text = re.sub(r"<[^>]+>", "", body("site-welcome")).replace("&amp;", "&")
+        text = re.sub(r"\s+", " ", text)
+        for line in OWNER_SITE_WELCOME:
+            with self.subTest(line[:40]):
+                self.assertIn(line, text)
+
+    def test_the_sender_is_mima_team_and_rl_signs(self):
         for name in email_assets.TEMPLATES:
             with self.subTest(name):
                 self.assertIn("Sender name: Mima Team", source(name))
-                self.assertRegex(body(name), r">Mima Team</span>")
+                self.assertIn(self.SIGN_OFF + "</mj-text>", body(name))
+                self.assertIn("Hi, RL Nabors here, founder of Mima.", body(name))
+                root = ET.fromstring(source(name))
+                sig = [i for i in root.iter("mj-image") if i.get("src") == "img/rln-signature.png"]
+                self.assertEqual(len(sig), 1)
+                self.assertEqual((sig[0].get("alt"), sig[0].get("width")), ("RL Nabors", "120px"))
+                self.assertIsNone(sig[0].get("href"))
 
 
 class Assets(unittest.TestCase):
@@ -341,7 +461,8 @@ class Zips(unittest.TestCase):
         for name in email_assets.TEMPLATES:
             with self.subTest(name):
                 with zipfile.ZipFile(EMAILS / "dist" / f"mima-{name}.zip") as z:
-                    self.assertEqual(z.namelist(), ["index.mjml"])
+                    self.assertEqual(z.namelist()[0], "index.mjml")
+                    self.assertEqual([n for n in z.namelist()[1:] if not n.startswith("img/")], [])
                     self.assertEqual(z.read("index.mjml"), (EMAILS / name / "index.mjml").read_bytes(),
                                      "run python3 tools/email_assets.py zips")
 

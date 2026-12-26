@@ -12,9 +12,10 @@ so a re-run gives the same pictures. Needs Google Chrome, ffmpeg and sips
 (macOS). The tour's app pictures are the ones in site-assets/app/, so run
 `sh app-shots/render.sh` first when the app's look has changed.
 
-The zips go to emails/dist/: one per template, holding its `index.mjml`,
-which is the only thing Loops imports
-(https://loops.so/docs/creating-emails/uploading-custom-email).
+The zips go to emails/dist/: one per template, holding its `index.mjml` and,
+in `img/`, every picture it uses, the shape Loops imports
+(https://loops.so/docs/creating-emails/uploading-custom-email). Loops hosts
+those pictures itself and rewrites each `img/...` path to its own URL.
 
 The previews are drawn by `preview_html` below, a small stand-in for the MJML
 compiler that knows only the tags these templates use. This repo has no npm,
@@ -79,6 +80,7 @@ ALT = {
     "news-wall-board.jpg": "Mima's News Wall in Board view: three columns of posts from Bluesky, LinkedIn, Mastodon, "
                            "Substack and X, with the composer under them. The people and posts are made up.",
     "header.jpg": "Mima",
+    "rln-signature.png": "RL Nabors",
 }
 
 
@@ -255,16 +257,32 @@ def pictures():
     server.shutdown()
 
 
+def pictures_in(mjml):
+    """The pictures a template loads, as their paths in the zip (img/...)."""
+    return list(dict.fromkeys(re.findall(r'src="(img/[^"]+)"', mjml)))
+
+
 def zips():
-    """One zip per template, the shape Loops imports. Fixed dates, so a re-run
-    with the same template gives the same bytes."""
+    """One zip per template, the shape Loops imports: index.mjml, and in img/
+    each picture the template loads, copied from site-assets/email/. Fixed
+    dates, so a re-run with the same files gives the same bytes."""
     DIST.mkdir(exist_ok=True)
-    for name in TEMPLATES:
-        info = zipfile.ZipInfo("index.mjml", date_time=(2026, 1, 1, 0, 0, 0))
+
+    def entry(path, data, z):
+        info = zipfile.ZipInfo(path, date_time=(2026, 1, 1, 0, 0, 0))
         info.compress_type = zipfile.ZIP_DEFLATED
         info.external_attr = 0o644 << 16
+        z.writestr(info, data)
+
+    for name in TEMPLATES:
+        mjml = (EMAILS / name / "index.mjml").read_text()
         with zipfile.ZipFile(DIST / f"mima-{name}.zip", "w") as z:
-            z.writestr(info, (EMAILS / name / "index.mjml").read_bytes())
+            entry("index.mjml", mjml.encode(), z)
+            for path in pictures_in(mjml):
+                picture = OUT / path[len("img/"):]
+                if not picture.exists():
+                    raise SystemExit(f"{name} loads {path}, but site-assets/email/{picture.name} is missing")
+                entry(path, picture.read_bytes(), z)
         print(f"emails/dist/mima-{name}.zip")
 
 
@@ -283,9 +301,9 @@ def _css(pairs):
 
 
 def preview_html(mjml, base=""):
-    """The template as plain HTML, close to what MJML makes of it. Pictures on
-    www.mima.social are read from this checkout (under `base`) instead, so a
-    preview works before the pictures are live."""
+    """The template as plain HTML, close to what MJML makes of it. Pictures
+    (img/..., which Loops hosts) and anything on www.mima.social are read from
+    this checkout (under `base`) instead, so a preview needs no network."""
     root = ET.fromstring(mjml)
     head, body = root.find("mj-head"), root.find("mj-body")
     defaults, classes = {}, {}
@@ -334,10 +352,14 @@ def preview_html(mjml, base=""):
                       ("border-radius", a.get("border-radius")), ("overflow", "hidden")])
         sections.append(f'<div style="{style}">' + "".join(block(el) for col in section for el in col) + "</div>")
 
+    # <mj-font> links a stylesheet on www.mima.social; read this checkout's copy.
+    fonts = "".join((ROOT / el.get("href")[len(SITE):]).read_text() for el in head.iter("mj-font")
+                    if el.get("href", "").startswith(SITE))
     width = defaults["mj-body"]["width"]
     page = (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
             f'<title>{head.findtext("mj-title")}</title><style>body{{margin:0;background:{defaults["mj-body"]["background-color"]}}}'
-            f'{head.findtext("mj-style")}</style><body><div style="max-width:{width};margin:0 auto">{"".join(sections)}</div></body></html>')
+            f'{fonts}{head.findtext("mj-style") or ""}</style><body><div style="max-width:{width};margin:0 auto">{"".join(sections)}</div></body></html>')
+    page = page.replace('src="img/', f'src="{SITE}site-assets/email/')
     return page.replace(SITE, base + "/")
 
 
