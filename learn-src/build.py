@@ -1147,15 +1147,29 @@ def update_llms(topics, guides=(), legal=()):
         text = put_section(text, "Guides", llms_guides_section(guides))
     if legal:
         text = put_section(text, "Legal", llms_legal_section(legal))
-    path.write_text(text)
+    write_if_changed(path, text)
 
 
 # ---------------------------------------------------------------- main
 
-def write(path, text):
+def write_if_changed(path, text):
+    data = text.encode("utf-8")
+    if path.is_symlink():
+        path.unlink()
+    elif path.is_file() and path.read_bytes() == data:
+        return
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text)
+    path.write_bytes(data)
 
+
+def prune(folder, generated):
+    """Remove stale pages after generation so renamed or deleted guides don't linger."""
+    keep = {"learn.css", "learn.js"}
+    for p in sorted(folder.rglob("*"), reverse=True):
+        if p.is_file() and p.name not in keep and p not in generated:
+            p.unlink()
+        elif p.is_dir() and not any(p.iterdir()):
+            p.rmdir()
 
 def main():
     global SPRITE, WORDMARK
@@ -1168,15 +1182,11 @@ def main():
     # A guide's `related` may name guides or Learn articles; a guide wins a shared slug.
     any_slug = {**by_slug, **{g["slug"]: g for g in guides}}
 
-    # Clear previously generated pages so renamed or deleted guides don't linger.
-    keep = {"learn.css", "learn.js"}
-    for folder in (OUT, GUIDES_OUT):
-        if folder.exists():
-            for p in sorted(folder.rglob("*"), reverse=True):
-                if p.is_file() and p.name not in keep:
-                    p.unlink()
-                elif p.is_dir() and not any(p.iterdir()):
-                    p.rmdir()
+    generated = set()
+
+    def write(path, text):
+        generated.add(path)
+        write_if_changed(path, text)
 
     write(OUT / "index.html", index_page(topics, articles))
     write(OUT / "index.md", index_md(topics, articles))
@@ -1201,6 +1211,10 @@ def main():
     write(ROOT / "sitemap.xml", sitemap(topics, articles, guides, legal))
     write(ROOT / "robots.txt", ROBOTS)
     update_llms(topics, guides, legal)
+
+    for folder in (OUT, GUIDES_OUT):
+        prune(folder, generated)
+
     print(f"Built {len(articles)} Learn guides in {sum(1 for t in topics if t['articles'])} topics, "
           f"and {len(guides)} step-by-step Guides, and {len(legal)} legal pages.")
 
