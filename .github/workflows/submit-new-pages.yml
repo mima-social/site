@@ -29,7 +29,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          # Pushes compare HEAD with its first parent. Manual runs may
+          # name any older commit. Neither needs the site's media files.
+          fetch-depth: ${{ github.event_name == 'push' && 2 || 0 }}
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /sitemap.xml
+            /tools/submit_pages.py
 
       - name: Notify IndexNow
-        run: python3 tools/submit_pages.py --base "${{ inputs.base || 'HEAD~1' }}"
+        env:
+          BASE: ${{ inputs.base || 'HEAD~1' }}
+        run: python3 tools/submit_pages.py --base "$BASE"
