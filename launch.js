@@ -262,14 +262,20 @@ var MimaSwap = (function () {
   if (hashIndex > 0) { select(hashIndex); stop(); } else start();
 })();
 
-// The catch-up timeline scrolls on its own; it pauses on hover, on focus and
-// with its button, and stays still under reduced motion.
+// Keep the feed still until the timeline enters the viewport. Visibility
+// and the visitor's pause button are independent, so scrolling can't undo a pause.
 (function () {
   "use strict";
   if (typeof document === "undefined") return;
   var win = document.querySelector(".scroller-win");
   var btn = win && win.querySelector(".scroll-pause");
   if (!win || !btn) return;
+  if (!("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (entries) {
+    var visible = entries[entries.length - 1].isIntersecting;
+    if (visible) win.classList.add("timeline-ready");
+    win.classList.toggle("offscreen", !visible);
+  }).observe(win);
   var held = false;
   function apply(paused) { win.classList.toggle("paused", paused); }
   btn.addEventListener("click", function () {
