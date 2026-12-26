@@ -36,7 +36,7 @@ ROOT = HERE.parent
 OUT = ROOT / "site-assets" / "app"
 CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
 SCALE = 1.5   # device pixels per CSS px: 960 wide -> 1440, sharp without a heavy file
-WORKERS = int(os.environ.get("WORKERS", "6"))   # Chrome captures at once; lower it on a busy machine
+WORKERS = int(os.environ.get("WORKERS", "3"))   # Chrome captures at once; lower it on a busy machine
 TRIES = 3   # per frame
 
 sys.path.insert(0, str(HERE))
@@ -82,15 +82,53 @@ def shoot(url, out, size):
     sys.exit(f"Chrome failed {TRIES} times on {url}")
 
 
+def capture_indices(scene, times):
+    """For each output frame, the first frame with the same still image."""
+    sources = list(range(len(times)))
+    start = i = 0
+    for step in scene["steps"]:
+        end = start + step["ms"]
+        # Match draw() in player.html. A plain view is still after its fade.
+        fade = step.get("fade", 200) if start else 0
+        moving = step.get("clock") or step.get("to") or step.get("click")
+        first = None
+        while i < len(times) and times[i] < end:
+            if not moving and times[i] >= start + fade:
+                if first is None:
+                    first = i
+                sources[i] = first
+            i += 1
+        start = end
+    return sources
+
+
+def capture_frames(scene, times, base, tmp):
+    sources = capture_indices(scene, times)
+
+    def path(i):
+        return tmp / f"f{i:05d}.png"
+
+    def capture(i):
+        shoot(f"{base}&t={times[i]}", path(i), scene["size"])
+
+    with concurrent.futures.ThreadPoolExecutor(WORKERS) as pool:
+        list(pool.map(capture, (i for i, source in enumerate(sources) if i == source)))
+    # Keep ffmpeg's numbered sequence and arbitrary poster selection intact.
+    for i, source in enumerate(sources):
+        if i != source:
+            try:
+                os.link(path(source), path(i))
+            except OSError:
+                shutil.copyfile(path(source), path(i))
+
+
 def render(name, scene, port):
     check(name, scene)
     times = frame_times(scene)
     base = f"http://localhost:{port}/app-shots/player.html?scene={name}"
     with tempfile.TemporaryDirectory() as tmp:
         tmp = pathlib.Path(tmp)
-        with concurrent.futures.ThreadPoolExecutor(WORKERS) as pool:
-            list(pool.map(lambda it: shoot(f"{base}&t={it[1]}", tmp / f"f{it[0]:05d}.png", scene["size"]),
-                          enumerate(times)))
+        capture_frames(scene, times, base, tmp)
         mp4 = OUT / f"{name}.mp4"
         # Even dimensions and yuv420p so every browser and phone can play it.
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(scene["fps"]),

@@ -251,8 +251,11 @@ python3 app-shots/animate.py          # every scene (or name one)
 For each scene it writes `site-assets/app/<scene>.mp4` (H.264, no sound),
 `<scene>-poster.webp` (the still shown before it plays) and `<scene>.mp4.json`
 (origin, the Mima release it matches, size, length and a description in
-words). It takes each frame again when Chrome fails, up to three times; on a
-busy machine, lower the number of captures at once with `WORKERS=2`.
+words). When a step has no pointer movement, click or clock, the renderer
+reuses the first still after the fade for the rest of that step. Use a clock
+for any view that changes on its own. Chrome gets up to three attempts per
+capture. Up to three captures run at once. Set `WORKERS=1` on a busy machine
+or `WORKERS=6` to restore the previous concurrency.
 
 To add one:
 
