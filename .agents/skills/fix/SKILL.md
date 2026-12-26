@@ -106,17 +106,13 @@ again, then restore. Note the result for the PR body
 (`M1 reverted <rule> → check red`).
 
 ## 4. Checks (all must pass)
-There's no npm. `.github/workflows/checks.yml` runs all of these on every PR;
-run them locally first:
-```bash
-python3 -m unittest discover -s tests        # Python unit tests
-node --test "tests/**/*.test.mjs"            # Node unit tests (Node 24 needs the glob; `tests/` alone fails)
-for f in launch.js app.js track.js learn/learn.js download/download.js netlify/functions/*.mjs netlify/lib/*.mjs; do node --check "$f"; done   # JS parses (one file per call)
-deno check netlify/edge-functions/*.ts        # edge function type-checks (needs Deno; so do the converter tests above)
-python3 -m py_compile learn-src/*.py tools/*.py app-shots/*.py tests/*.py
-python3 learn-src/build.py && git status --short   # generated files in step: no unexpected diff
-python3 -c "import json,re,sys; [json.loads(m) for m in re.findall(r'<script type=\"application/ld\+json\">(.*?)</script>', open('index.html').read(), re.S)]"
-```
+While editing, rerun the specific failing test. Before opening the PR,
+run the full local checks once on the final changes. From the repo root run
+`sh tools/check.sh` and check the final Git status for unexpected generated
+changes. This includes both test suites, syntax, Deno types, JSON-LD and the
+Learn rebuild. Deno is required. The script stops on failure and keeps the
+diagnostics. Avoid piping test commands to `tail`, which can hide failures.
+
 - The **Impeccable detector hook** runs on edits and reports design findings;
   address them, or record a narrow `ignoreValues` entry with a reason only when
   the finding is a false positive (as PR #21 did).
@@ -131,6 +127,13 @@ how-tos), `DESIGN.md` (tokens, components, focus/interaction rules),
 Skip only if nothing they describe changed.
 
 ## 6. Review before it's a PR
+Start with `git diff --stat origin/main...HEAD` for committed changes
+and `git status --short` for local edits. Inspect relevant source diffs
+by path. For large generated changes, check the generator, the rebuild
+and the affected output. Narrow long output to the relevant lines before
+sharing it. Give reviewers the base and head commits, paths and check
+results so they can reuse the same evidence across reviews.
+
 Run the **`/code-review`** skill on the branch against `main` (it replaces
 desktop's `/interrogate`): Standards (this skill, `DESIGN.md`, `PRODUCT.md`) and
 Spec (the issue). Fix real findings and rerun the step-2 check. There's no
